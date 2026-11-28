@@ -1,0 +1,1538 @@
+{
+ "title": "The Last Slice",
+ "narrator": "milo",
+ "fps": 24,
+ "duration": 61.58,
+ "screenplay": "fe234f9cf199",
+ "frames": 1478,
+ "scratch_timing": false,
+ "shots": [
+  {
+   "id": "sh01",
+   "scene": "sc1",
+   "set": "house_hall",
+   "time": "night",
+   "beat": "hook",
+   "t0": 0.0,
+   "t1": 4.03,
+   "f0": 1,
+   "f1": 97,
+   "size": "ecu",
+   "ambience": "house_night",
+   "reverb": [
+    0.45,
+    0.09
+   ],
+   "subjects": [
+    "milo"
+   ]
+  },
+  {
+   "id": "sh02",
+   "scene": "sc1",
+   "set": "house_hall",
+   "time": "night",
+   "beat": "hook",
+   "t0": 4.03,
+   "t1": 6.63,
+   "f0": 98,
+   "f1": 159,
+   "size": "ws",
+   "ambience": "house_night",
+   "reverb": [
+    0.45,
+    0.09
+   ],
+   "subjects": [
+    "milo"
+   ]
+  },
+  {
+   "id": "sh03",
+   "scene": "sc1",
+   "set": "house_hall",
+   "time": "night",
+   "beat": "wound",
+   "t0": 6.63,
+   "t1": 10.06,
+   "f0": 160,
+   "f1": 241,
+   "size": "insert",
+   "ambience": "house_night",
+   "reverb": [
+    0.45,
+    0.09
+   ],
+   "subjects": []
+  },
+  {
+   "id": "sh04",
+   "scene": "sc1",
+   "set": "house_hall",
+   "time": "night",
+   "beat": "wound",
+   "t0": 10.06,
+   "t1": 12.46,
+   "f0": 242,
+   "f1": 299,
+   "size": "ms",
+   "ambience": "house_night",
+   "reverb": [
+    0.45,
+    0.09
+   ],
+   "subjects": [
+    "milo"
+   ]
+  },
+  {
+   "id": "sh05",
+   "scene": "sc1",
+   "set": "house_hall",
+   "time": "night",
+   "beat": "wound",
+   "t0": 12.46,
+   "t1": 14.36,
+   "f0": 300,
+   "f1": 345,
+   "size": "cu",
+   "ambience": "house_night",
+   "reverb": [
+    0.45,
+    0.09
+   ],
+   "subjects": [
+    "milo"
+   ]
+  },
+  {
+   "id": "sh06",
+   "scene": "sc2",
+   "set": "house_living",
+   "time": "night",
+   "beat": "mystery",
+   "t0": 14.36,
+   "t1": 17.56,
+   "f0": 346,
+   "f1": 421,
+   "size": "ws",
+   "ambience": "house_night",
+   "reverb": [
+    0.5,
+    0.1
+   ],
+   "subjects": [
+    "milo"
+   ]
+  },
+  {
+   "id": "sh07",
+   "scene": "sc2",
+   "set": "house_living",
+   "time": "night",
+   "beat": "mystery",
+   "t0": 17.56,
+   "t1": 19.76,
+   "f0": 422,
+   "f1": 474,
+   "size": "mcu",
+   "ambience": "house_night",
+   "reverb": [
+    0.5,
+    0.1
+   ],
+   "subjects": [
+    "milo"
+   ]
+  },
+  {
+   "id": "sh08",
+   "scene": "sc2",
+   "set": "house_living",
+   "time": "night",
+   "beat": "mystery",
+   "t0": 19.76,
+   "t1": 24.16,
+   "f0": 475,
+   "f1": 580,
+   "size": "fs",
+   "ambience": "house_night",
+   "reverb": [
+    0.5,
+    0.1
+   ],
+   "subjects": [
+    "milo"
+   ]
+  },
+  {
+   "id": "sh09",
+   "scene": "sc3",
+   "set": "house_kitchen",
+   "time": "night",
+   "beat": "turn",
+   "t0": 24.16,
+   "t1": 27.16,
+   "f0": 581,
+   "f1": 652,
+   "size": "ws",
+   "ambience": "house_night",
+   "reverb": [
+    0.55,
+    0.12
+   ],
+   "subjects": [
+    "milo"
+   ]
+  },
+  {
+   "id": "sh10",
+   "scene": "sc3",
+   "set": "house_kitchen",
+   "time": "night",
+   "beat": "turn",
+   "t0": 27.16,
+   "t1": 28.96,
+   "f0": 653,
+   "f1": 695,
+   "size": "insert",
+   "ambience": "house_night",
+   "reverb": [
+    0.55,
+    0.12
+   ],
+   "subjects": []
+  },
+  {
+   "id": "sh11",
+   "scene": "sc3",
+   "set": "house_kitchen",
+   "time": "night",
+   "beat": "turn",
+   "t0": 28.96,
+   "t1": 31.56,
+   "f0": 696,
+   "f1": 757,
+   "size": "ms",
+   "ambience": "house_night",
+   "reverb": [
+    0.55,
+    0.12
+   ],
+   "subjects": [
+    "milo"
+   ]
+  },
+  {
+   "id": "sh12",
+   "scene": "sc3",
+   "set": "house_kitchen",
+   "time": "night",
+   "beat": "reveal",
+   "t0": 31.56,
+   "t1": 33.26,
+   "f0": 758,
+   "f1": 798,
+   "size": "cu",
+   "ambience": "house_night",
+   "reverb": [
+    0.55,
+    0.12
+   ],
+   "subjects": [
+    "dad"
+   ]
+  },
+  {
+   "id": "sh13",
+   "scene": "sc3",
+   "set": "house_kitchen",
+   "time": "night",
+   "beat": "reveal",
+   "t0": 33.26,
+   "t1": 34.46,
+   "f0": 799,
+   "f1": 827,
+   "size": "ecu",
+   "ambience": "house_night",
+   "reverb": [
+    0.55,
+    0.12
+   ],
+   "subjects": [
+    "milo"
+   ]
+  },
+  {
+   "id": "sh14",
+   "scene": "sc3",
+   "set": "house_kitchen",
+   "time": "night",
+   "beat": "reveal",
+   "t0": 34.46,
+   "t1": 37.62,
+   "f0": 828,
+   "f1": 903,
+   "size": "cu",
+   "ambience": "house_night",
+   "reverb": [
+    0.55,
+    0.12
+   ],
+   "subjects": [
+    "dad"
+   ]
+  },
+  {
+   "id": "sh15",
+   "scene": "sc3",
+   "set": "house_kitchen",
+   "time": "night",
+   "beat": "reveal",
+   "t0": 37.62,
+   "t1": 39.57,
+   "f0": 904,
+   "f1": 950,
+   "size": "cu",
+   "ambience": "house_night",
+   "reverb": [
+    0.55,
+    0.12
+   ],
+   "subjects": [
+    "milo"
+   ]
+  },
+  {
+   "id": "sh16",
+   "scene": "sc3",
+   "set": "house_kitchen",
+   "time": "night",
+   "beat": "reveal",
+   "t0": 39.57,
+   "t1": 41.5,
+   "f0": 951,
+   "f1": 996,
+   "size": "mcu",
+   "ambience": "house_night",
+   "reverb": [
+    0.55,
+    0.12
+   ],
+   "subjects": [
+    "dad"
+   ]
+  },
+  {
+   "id": "sh17",
+   "scene": "sc3",
+   "set": "house_kitchen",
+   "time": "night",
+   "beat": "reveal",
+   "t0": 41.5,
+   "t1": 43.18,
+   "f0": 997,
+   "f1": 1036,
+   "size": "ecu",
+   "ambience": "house_night",
+   "reverb": [
+    0.55,
+    0.12
+   ],
+   "subjects": [
+    "milo"
+   ]
+  },
+  {
+   "id": "sh18",
+   "scene": "sc3",
+   "set": "house_kitchen",
+   "time": "night",
+   "beat": "reveal",
+   "t0": 43.18,
+   "t1": 45.58,
+   "f0": 1037,
+   "f1": 1094,
+   "size": "two",
+   "ambience": "house_night",
+   "reverb": [
+    0.55,
+    0.12
+   ],
+   "subjects": [
+    "milo",
+    "dad"
+   ]
+  },
+  {
+   "id": "sh19",
+   "scene": "sc3",
+   "set": "house_kitchen",
+   "time": "night",
+   "beat": "choice",
+   "t0": 45.58,
+   "t1": 47.18,
+   "f0": 1095,
+   "f1": 1132,
+   "size": "ecu",
+   "ambience": "house_night",
+   "reverb": [
+    0.55,
+    0.12
+   ],
+   "subjects": [
+    "milo"
+   ]
+  },
+  {
+   "id": "sh20",
+   "scene": "sc3",
+   "set": "house_kitchen",
+   "time": "night",
+   "beat": "choice",
+   "t0": 47.18,
+   "t1": 48.38,
+   "f0": 1133,
+   "f1": 1161,
+   "size": "ecu",
+   "ambience": "house_night",
+   "reverb": [
+    0.55,
+    0.12
+   ],
+   "subjects": [
+    "dad"
+   ]
+  },
+  {
+   "id": "sh21",
+   "scene": "sc3",
+   "set": "house_kitchen",
+   "time": "night",
+   "beat": "choice",
+   "t0": 48.38,
+   "t1": 49.48,
+   "f0": 1162,
+   "f1": 1188,
+   "size": "insert",
+   "ambience": "house_night",
+   "reverb": [
+    0.55,
+    0.12
+   ],
+   "subjects": []
+  },
+  {
+   "id": "sh22",
+   "scene": "sc4",
+   "set": "house_kitchen",
+   "time": "night",
+   "beat": "choice",
+   "t0": 49.48,
+   "t1": 51.78,
+   "f0": 1189,
+   "f1": 1243,
+   "size": "ws",
+   "ambience": "house_night",
+   "reverb": [
+    0.55,
+    0.12
+   ],
+   "subjects": [
+    "mom"
+   ]
+  },
+  {
+   "id": "sh23",
+   "scene": "sc4",
+   "set": "house_kitchen",
+   "time": "night",
+   "beat": "choice",
+   "t0": 51.78,
+   "t1": 53.98,
+   "f0": 1244,
+   "f1": 1296,
+   "size": "two",
+   "ambience": "house_night",
+   "reverb": [
+    0.55,
+    0.12
+   ],
+   "subjects": [
+    "milo",
+    "dad"
+   ]
+  },
+  {
+   "id": "sh24",
+   "scene": "sc4",
+   "set": "house_kitchen",
+   "time": "night",
+   "beat": "button",
+   "t0": 53.98,
+   "t1": 56.37,
+   "f0": 1297,
+   "f1": 1353,
+   "size": "mcu",
+   "ambience": "house_night",
+   "reverb": [
+    0.55,
+    0.12
+   ],
+   "subjects": [
+    "mom"
+   ]
+  },
+  {
+   "id": "sh25",
+   "scene": "sc4",
+   "set": "house_kitchen",
+   "time": "night",
+   "beat": "button",
+   "t0": 56.37,
+   "t1": 61.58,
+   "f0": 1354,
+   "f1": 1478,
+   "size": "ws",
+   "ambience": "house_night",
+   "reverb": [
+    0.55,
+    0.12
+   ],
+   "subjects": [
+    "dad"
+   ]
+  }
+ ],
+ "lines": [
+  {
+   "id": "n01",
+   "who": "milo",
+   "kind": "vo",
+   "text": "Two in the morning. One slice of birthday cake left.",
+   "t0": 0.25,
+   "t1": 3.73,
+   "shot": "sh01",
+   "file": "voice/takes/n01.wav",
+   "words": [
+    {
+     "w": "Two",
+     "s": 0.25,
+     "e": 0.49
+    },
+    {
+     "w": "in",
+     "s": 0.49,
+     "e": 0.61
+    },
+    {
+     "w": "the",
+     "s": 0.61,
+     "e": 0.71
+    },
+    {
+     "w": "morning.",
+     "s": 0.71,
+     "e": 0.99
+    },
+    {
+     "w": "One",
+     "s": 1.69,
+     "e": 1.99
+    },
+    {
+     "w": "slice",
+     "s": 1.99,
+     "e": 2.35
+    },
+    {
+     "w": "of",
+     "s": 2.35,
+     "e": 2.67
+    },
+    {
+     "w": "birthday",
+     "s": 2.67,
+     "e": 2.99
+    },
+    {
+     "w": "cake",
+     "s": 2.99,
+     "e": 3.29
+    },
+    {
+     "w": "left.",
+     "s": 3.29,
+     "e": 3.63
+    }
+   ],
+   "gain": 0.0
+  },
+  {
+   "id": "n02",
+   "who": "milo",
+   "kind": "vo",
+   "text": "And I had a plan.",
+   "t0": 4.53,
+   "t1": 6.26,
+   "shot": "sh02",
+   "file": "voice/takes/n02.wav",
+   "words": [
+    {
+     "w": "And",
+     "s": 4.53,
+     "e": 4.97
+    },
+    {
+     "w": "I",
+     "s": 4.97,
+     "e": 5.33
+    },
+    {
+     "w": "had",
+     "s": 5.33,
+     "e": 5.55
+    },
+    {
+     "w": "a",
+     "s": 5.55,
+     "e": 5.67
+    },
+    {
+     "w": "plan.",
+     "s": 5.67,
+     "e": 5.97
+    }
+   ],
+   "gain": 0.0
+  },
+  {
+   "id": "n03",
+   "who": "milo",
+   "kind": "vo",
+   "text": "Rule one: never step on the creaky board.",
+   "t0": 6.75,
+   "t1": 9.76,
+   "shot": "sh03",
+   "file": "voice/takes/n03.wav",
+   "words": [
+    {
+     "w": "Rule",
+     "s": 6.75,
+     "e": 7.01
+    },
+    {
+     "w": "one",
+     "s": 7.01,
+     "e": 7.37
+    },
+    {
+     "w": "never",
+     "s": 7.91,
+     "e": 8.17
+    },
+    {
+     "w": "step",
+     "s": 8.17,
+     "e": 8.47
+    },
+    {
+     "w": "on",
+     "s": 8.47,
+     "e": 8.69
+    },
+    {
+     "w": "the",
+     "s": 8.69,
+     "e": 8.81
+    },
+    {
+     "w": "creaky",
+     "s": 8.81,
+     "e": 9.25
+    },
+    {
+     "w": "board.",
+     "s": 9.25,
+     "e": 9.57
+    }
+   ],
+   "gain": 0.0
+  },
+  {
+   "id": "n04",
+   "who": "milo",
+   "kind": "vo",
+   "text": "Rule two: stay in the shadows.",
+   "t0": 14.86,
+   "t1": 17.15,
+   "shot": "sh06",
+   "file": "voice/takes/n04.wav",
+   "words": [
+    {
+     "w": "Rule",
+     "s": 14.86,
+     "e": 15.08
+    },
+    {
+     "w": "two",
+     "s": 15.08,
+     "e": 15.42
+    },
+    {
+     "w": "stay",
+     "s": 16.08,
+     "e": 16.28
+    },
+    {
+     "w": "in",
+     "s": 16.28,
+     "e": 16.4
+    },
+    {
+     "w": "the",
+     "s": 16.4,
+     "e": 16.52
+    },
+    {
+     "w": "shadows.",
+     "s": 16.52,
+     "e": 16.86
+    }
+   ],
+   "gain": 0.0
+  },
+  {
+   "id": "n05",
+   "who": "milo",
+   "kind": "vo",
+   "text": "Rule three: never, ever get caught.",
+   "t0": 20.16,
+   "t1": 23.08,
+   "shot": "sh08",
+   "file": "voice/takes/n05.wav",
+   "words": [
+    {
+     "w": "Rule",
+     "s": 20.16,
+     "e": 20.42
+    },
+    {
+     "w": "three",
+     "s": 20.42,
+     "e": 20.8
+    },
+    {
+     "w": "never,",
+     "s": 20.8,
+     "e": 21.74
+    },
+    {
+     "w": "ever",
+     "s": 21.74,
+     "e": 22.36
+    },
+    {
+     "w": "get",
+     "s": 22.36,
+     "e": 22.66
+    },
+    {
+     "w": "caught.",
+     "s": 22.66,
+     "e": 22.98
+    }
+   ],
+   "gain": 0.0
+  },
+  {
+   "id": "n06",
+   "who": "milo",
+   "kind": "vo",
+   "text": "There it was.",
+   "t0": 25.76,
+   "t1": 26.52,
+   "shot": "sh09",
+   "file": "voice/takes/n06.wav",
+   "words": [
+    {
+     "w": "There",
+     "s": 25.76,
+     "e": 25.98
+    },
+    {
+     "w": "it",
+     "s": 25.98,
+     "e": 26.1
+    },
+    {
+     "w": "was.",
+     "s": 26.1,
+     "e": 26.34
+    }
+   ],
+   "gain": 0.0
+  },
+  {
+   "id": "d01",
+   "who": "dad",
+   "kind": "dialogue",
+   "text": "This isn't what it looks like.",
+   "t0": 34.86,
+   "t1": 37.22,
+   "shot": "sh14",
+   "file": "voice/takes/d01.wav",
+   "words": [
+    {
+     "w": "This",
+     "s": 34.86,
+     "e": 35.18
+    },
+    {
+     "w": "isn't",
+     "s": 35.18,
+     "e": 35.9
+    },
+    {
+     "w": "what",
+     "s": 35.9,
+     "e": 36.1
+    },
+    {
+     "w": "it",
+     "s": 36.1,
+     "e": 36.26
+    },
+    {
+     "w": "looks",
+     "s": 36.26,
+     "e": 36.56
+    },
+    {
+     "w": "like.",
+     "s": 36.56,
+     "e": 37.0
+    }
+   ],
+   "gain": 0.0
+  },
+  {
+   "id": "m01",
+   "who": "milo",
+   "kind": "dialogue",
+   "text": "You're eating my cake.",
+   "t0": 37.92,
+   "t1": 39.17,
+   "shot": "sh15",
+   "file": "voice/takes/m01.wav",
+   "words": [
+    {
+     "w": "You're",
+     "s": 37.92,
+     "e": 38.16
+    },
+    {
+     "w": "eating",
+     "s": 38.16,
+     "e": 38.34
+    },
+    {
+     "w": "my",
+     "s": 38.34,
+     "e": 38.58
+    },
+    {
+     "w": "cake.",
+     "s": 38.58,
+     "e": 38.92
+    }
+   ],
+   "gain": 0.0
+  },
+  {
+   "id": "d02",
+   "who": "dad",
+   "kind": "dialogue",
+   "text": "Split it?",
+   "t0": 40.07,
+   "t1": 41.0,
+   "shot": "sh16",
+   "file": "voice/takes/d02.wav",
+   "words": [
+    {
+     "w": "Split",
+     "s": 40.07,
+     "e": 40.69
+    },
+    {
+     "w": "it?",
+     "s": 40.69,
+     "e": 40.97
+    }
+   ],
+   "gain": 0.0
+  },
+  {
+   "id": "m02",
+   "who": "milo",
+   "kind": "dialogue",
+   "text": "Deal.",
+   "t0": 42.4,
+   "t1": 42.78,
+   "shot": "sh17",
+   "file": "voice/takes/m02.wav",
+   "words": [
+    {
+     "w": "Deal.",
+     "s": 42.4,
+     "e": 42.62
+    }
+   ],
+   "gain": 0.0
+  },
+  {
+   "id": "u01",
+   "who": "mom",
+   "kind": "dialogue",
+   "text": "Two in the morning?",
+   "t0": 50.08,
+   "t1": 51.18,
+   "shot": "sh22",
+   "file": "voice/takes/u01.wav",
+   "words": [
+    {
+     "w": "Two",
+     "s": 50.08,
+     "e": 50.3
+    },
+    {
+     "w": "in",
+     "s": 50.3,
+     "e": 50.46
+    },
+    {
+     "w": "the",
+     "s": 50.46,
+     "e": 50.56
+    },
+    {
+     "w": "morning?",
+     "s": 50.56,
+     "e": 50.86
+    }
+   ],
+   "gain": 0.0
+  },
+  {
+   "id": "u02",
+   "who": "mom",
+   "kind": "dialogue",
+   "text": "Scoot over.",
+   "t0": 54.88,
+   "t1": 55.87,
+   "shot": "sh24",
+   "file": "voice/takes/u02.wav",
+   "words": [
+    {
+     "w": "Scoot",
+     "s": 54.88,
+     "e": 55.28
+    },
+    {
+     "w": "over.",
+     "s": 55.28,
+     "e": 55.6
+    }
+   ],
+   "gain": 0.0
+  },
+  {
+   "id": "n07",
+   "who": "milo",
+   "kind": "vo",
+   "text": "Turns out, everyone in my house had the same plan.",
+   "t0": 57.37,
+   "t1": 60.38,
+   "shot": "sh25",
+   "file": "voice/takes/n07.wav",
+   "words": [
+    {
+     "w": "Turns",
+     "s": 57.37,
+     "e": 57.59
+    },
+    {
+     "w": "out,",
+     "s": 57.59,
+     "e": 57.89
+    },
+    {
+     "w": "everyone",
+     "s": 58.27,
+     "e": 58.51
+    },
+    {
+     "w": "in",
+     "s": 58.51,
+     "e": 58.77
+    },
+    {
+     "w": "my",
+     "s": 58.77,
+     "e": 58.95
+    },
+    {
+     "w": "house",
+     "s": 58.95,
+     "e": 59.21
+    },
+    {
+     "w": "had",
+     "s": 59.21,
+     "e": 59.39
+    },
+    {
+     "w": "the",
+     "s": 59.39,
+     "e": 59.53
+    },
+    {
+     "w": "same",
+     "s": 59.53,
+     "e": 59.79
+    },
+    {
+     "w": "plan.",
+     "s": 59.79,
+     "e": 60.17
+    }
+   ],
+   "gain": 0.0
+  }
+ ],
+ "events": [
+  {
+   "t": 4.7233,
+   "kind": "step",
+   "who": "milo",
+   "surface": "wood",
+   "set": "house_hall",
+   "shot": "sh02",
+   "scale": 0.76
+  },
+  {
+   "t": 5.33,
+   "kind": "step",
+   "who": "milo",
+   "surface": "wood",
+   "set": "house_hall",
+   "shot": "sh02",
+   "scale": 0.76
+  },
+  {
+   "t": 5.9367,
+   "kind": "step",
+   "who": "milo",
+   "surface": "wood",
+   "set": "house_hall",
+   "shot": "sh02",
+   "scale": 0.76
+  },
+  {
+   "t": 6.43,
+   "kind": "step",
+   "who": "milo",
+   "surface": "wood",
+   "set": "house_hall",
+   "shot": "sh02",
+   "scale": 0.76
+  },
+  {
+   "t": 7.3567,
+   "kind": "step",
+   "who": "milo",
+   "surface": "wood",
+   "set": "house_hall",
+   "shot": "sh03",
+   "scale": 0.76
+  },
+  {
+   "t": 8.03,
+   "kind": "step",
+   "who": "milo",
+   "surface": "wood",
+   "set": "house_hall",
+   "shot": "sh03",
+   "scale": 0.76
+  },
+  {
+   "t": 8.7033,
+   "kind": "step",
+   "who": "milo",
+   "surface": "wood",
+   "set": "house_hall",
+   "shot": "sh03",
+   "scale": 0.76
+  },
+  {
+   "t": 9.23,
+   "kind": "step",
+   "who": "milo",
+   "surface": "wood",
+   "set": "house_hall",
+   "shot": "sh03",
+   "scale": 0.76
+  },
+  {
+   "t": 10.4533,
+   "kind": "step",
+   "who": "milo",
+   "surface": "wood",
+   "set": "house_hall",
+   "shot": "sh04",
+   "scale": 0.76
+  },
+  {
+   "t": 10.86,
+   "kind": "step",
+   "who": "milo",
+   "surface": "wood",
+   "set": "house_hall",
+   "shot": "sh04",
+   "scale": 0.76
+  },
+  {
+   "t": 11.2667,
+   "kind": "step",
+   "who": "milo",
+   "surface": "wood",
+   "set": "house_hall",
+   "shot": "sh04",
+   "scale": 0.76
+  },
+  {
+   "t": 11.66,
+   "kind": "step",
+   "who": "milo",
+   "surface": "wood",
+   "set": "house_hall",
+   "shot": "sh04",
+   "scale": 0.76
+  },
+  {
+   "t": 14.706,
+   "kind": "step",
+   "who": "milo",
+   "surface": "wood",
+   "set": "house_living",
+   "shot": "sh06",
+   "scale": 0.76
+  },
+  {
+   "t": 15.0225,
+   "kind": "step",
+   "who": "milo",
+   "surface": "wood",
+   "set": "house_living",
+   "shot": "sh06",
+   "scale": 0.76
+  },
+  {
+   "t": 15.3375,
+   "kind": "step",
+   "who": "milo",
+   "surface": "wood",
+   "set": "house_living",
+   "shot": "sh06",
+   "scale": 0.76
+  },
+  {
+   "t": 15.6525,
+   "kind": "step",
+   "who": "milo",
+   "surface": "wood",
+   "set": "house_living",
+   "shot": "sh06",
+   "scale": 0.76
+  },
+  {
+   "t": 15.9675,
+   "kind": "step",
+   "who": "milo",
+   "surface": "wood",
+   "set": "house_living",
+   "shot": "sh06",
+   "scale": 0.76
+  },
+  {
+   "t": 16.2825,
+   "kind": "step",
+   "who": "milo",
+   "surface": "wood",
+   "set": "house_living",
+   "shot": "sh06",
+   "scale": 0.76
+  },
+  {
+   "t": 16.5975,
+   "kind": "step",
+   "who": "milo",
+   "surface": "wood",
+   "set": "house_living",
+   "shot": "sh06",
+   "scale": 0.76
+  },
+  {
+   "t": 16.914,
+   "kind": "step",
+   "who": "milo",
+   "surface": "wood",
+   "set": "house_living",
+   "shot": "sh06",
+   "scale": 0.76
+  },
+  {
+   "t": 17.26,
+   "kind": "step",
+   "who": "milo",
+   "surface": "wood",
+   "set": "house_living",
+   "shot": "sh06",
+   "scale": 0.76
+  },
+  {
+   "t": 20.1793,
+   "kind": "step",
+   "who": "milo",
+   "surface": "wood",
+   "set": "house_living",
+   "shot": "sh08",
+   "scale": 0.76
+  },
+  {
+   "t": 20.4525,
+   "kind": "step",
+   "who": "milo",
+   "surface": "wood",
+   "set": "house_living",
+   "shot": "sh08",
+   "scale": 0.76
+  },
+  {
+   "t": 20.7208,
+   "kind": "step",
+   "who": "milo",
+   "surface": "wood",
+   "set": "house_living",
+   "shot": "sh08",
+   "scale": 0.76
+  },
+  {
+   "t": 20.9892,
+   "kind": "step",
+   "who": "milo",
+   "surface": "wood",
+   "set": "house_living",
+   "shot": "sh08",
+   "scale": 0.76
+  },
+  {
+   "t": 21.2575,
+   "kind": "step",
+   "who": "milo",
+   "surface": "wood",
+   "set": "house_living",
+   "shot": "sh08",
+   "scale": 0.76
+  },
+  {
+   "t": 21.5258,
+   "kind": "step",
+   "who": "milo",
+   "surface": "wood",
+   "set": "house_living",
+   "shot": "sh08",
+   "scale": 0.76
+  },
+  {
+   "t": 21.7942,
+   "kind": "step",
+   "who": "milo",
+   "surface": "wood",
+   "set": "house_living",
+   "shot": "sh08",
+   "scale": 0.76
+  },
+  {
+   "t": 22.0625,
+   "kind": "step",
+   "who": "milo",
+   "surface": "wood",
+   "set": "house_living",
+   "shot": "sh08",
+   "scale": 0.76
+  },
+  {
+   "t": 22.3308,
+   "kind": "step",
+   "who": "milo",
+   "surface": "wood",
+   "set": "house_living",
+   "shot": "sh08",
+   "scale": 0.76
+  },
+  {
+   "t": 22.5992,
+   "kind": "step",
+   "who": "milo",
+   "surface": "wood",
+   "set": "house_living",
+   "shot": "sh08",
+   "scale": 0.76
+  },
+  {
+   "t": 22.8675,
+   "kind": "step",
+   "who": "milo",
+   "surface": "wood",
+   "set": "house_living",
+   "shot": "sh08",
+   "scale": 0.76
+  },
+  {
+   "t": 23.1407,
+   "kind": "step",
+   "who": "milo",
+   "surface": "wood",
+   "set": "house_living",
+   "shot": "sh08",
+   "scale": 0.76
+  },
+  {
+   "t": 23.46,
+   "kind": "step",
+   "who": "milo",
+   "surface": "wood",
+   "set": "house_living",
+   "shot": "sh08",
+   "scale": 0.76
+  },
+  {
+   "t": 24.448,
+   "kind": "step",
+   "who": "milo",
+   "surface": "vinyl",
+   "set": "house_kitchen",
+   "shot": "sh09",
+   "scale": 0.76
+  },
+  {
+   "t": 24.6775,
+   "kind": "step",
+   "who": "milo",
+   "surface": "vinyl",
+   "set": "house_kitchen",
+   "shot": "sh09",
+   "scale": 0.76
+  },
+  {
+   "t": 24.8958,
+   "kind": "step",
+   "who": "milo",
+   "surface": "vinyl",
+   "set": "house_kitchen",
+   "shot": "sh09",
+   "scale": 0.76
+  },
+  {
+   "t": 25.1142,
+   "kind": "step",
+   "who": "milo",
+   "surface": "vinyl",
+   "set": "house_kitchen",
+   "shot": "sh09",
+   "scale": 0.76
+  },
+  {
+   "t": 25.3325,
+   "kind": "step",
+   "who": "milo",
+   "surface": "vinyl",
+   "set": "house_kitchen",
+   "shot": "sh09",
+   "scale": 0.76
+  },
+  {
+   "t": 25.5508,
+   "kind": "step",
+   "who": "milo",
+   "surface": "vinyl",
+   "set": "house_kitchen",
+   "shot": "sh09",
+   "scale": 0.76
+  },
+  {
+   "t": 25.7692,
+   "kind": "step",
+   "who": "milo",
+   "surface": "vinyl",
+   "set": "house_kitchen",
+   "shot": "sh09",
+   "scale": 0.76
+  },
+  {
+   "t": 25.9875,
+   "kind": "step",
+   "who": "milo",
+   "surface": "vinyl",
+   "set": "house_kitchen",
+   "shot": "sh09",
+   "scale": 0.76
+  },
+  {
+   "t": 26.2058,
+   "kind": "step",
+   "who": "milo",
+   "surface": "vinyl",
+   "set": "house_kitchen",
+   "shot": "sh09",
+   "scale": 0.76
+  },
+  {
+   "t": 26.4242,
+   "kind": "step",
+   "who": "milo",
+   "surface": "vinyl",
+   "set": "house_kitchen",
+   "shot": "sh09",
+   "scale": 0.76
+  },
+  {
+   "t": 26.6425,
+   "kind": "step",
+   "who": "milo",
+   "surface": "vinyl",
+   "set": "house_kitchen",
+   "shot": "sh09",
+   "scale": 0.76
+  },
+  {
+   "t": 26.872,
+   "kind": "step",
+   "who": "milo",
+   "surface": "vinyl",
+   "set": "house_kitchen",
+   "shot": "sh09",
+   "scale": 0.76
+  },
+  {
+   "t": 27.16,
+   "kind": "step",
+   "who": "milo",
+   "surface": "vinyl",
+   "set": "house_kitchen",
+   "shot": "sh09",
+   "scale": 0.76
+  },
+  {
+   "t": 45.68,
+   "kind": "creak",
+   "who": "milo",
+   "surface": "vinyl",
+   "set": "house_kitchen",
+   "shot": "sh19",
+   "scale": 0.76
+  },
+  {
+   "t": 48.63,
+   "kind": "click",
+   "who": "milo",
+   "surface": "vinyl",
+   "set": "house_kitchen",
+   "shot": "sh21",
+   "scale": 0.76
+  },
+  {
+   "t": 56.7967,
+   "kind": "step",
+   "who": "mom",
+   "surface": "vinyl",
+   "set": "house_kitchen",
+   "shot": "sh25",
+   "scale": 0.97
+  },
+  {
+   "t": 57.27,
+   "kind": "step",
+   "who": "mom",
+   "surface": "vinyl",
+   "set": "house_kitchen",
+   "shot": "sh25",
+   "scale": 0.97
+  },
+  {
+   "t": 57.7433,
+   "kind": "step",
+   "who": "mom",
+   "surface": "vinyl",
+   "set": "house_kitchen",
+   "shot": "sh25",
+   "scale": 0.97
+  },
+  {
+   "t": 58.17,
+   "kind": "step",
+   "who": "mom",
+   "surface": "vinyl",
+   "set": "house_kitchen",
+   "shot": "sh25",
+   "scale": 0.97
+  }
+ ],
+ "fx": [],
+ "music": [
+  {
+   "at": "sh01",
+   "mood": "sneak",
+   "t": 0.0
+  },
+  {
+   "at": "sh09",
+   "mood": "hush",
+   "t": 24.16
+  },
+  {
+   "at": "sh12",
+   "mood": "sparse",
+   "t": 31.56
+  },
+  {
+   "at": "sh18",
+   "mood": "warm",
+   "t": 43.18
+  },
+  {
+   "at": "sh19",
+   "mood": "hush",
+   "t": 45.58
+  },
+  {
+   "at": "sh24",
+   "mood": "resolve",
+   "offset": 0.4,
+   "t": 54.38
+  },
+  {
+   "at": "sh25",
+   "mood": "outro",
+   "offset": 0.6,
+   "t": 56.97
+  }
+ ],
+ "notes": [
+  "scene sc1 at house_hall night: 0.00-14.36s",
+  "scene sc2 at house_living night: 14.36-24.16s",
+  "scene sc3 at house_kitchen night: 24.16-49.48s",
+  "scene sc4 at house_kitchen night: 49.48-61.58s"
+ ]
+}

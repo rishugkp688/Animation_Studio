@@ -1,0 +1,34 @@
+{
+ "desc": "Police officer in a dark uniform and peaked cap",
+ "tags": [
+  "police",
+  "officer",
+  "cop",
+  "adult"
+ ],
+ "name": "Officer",
+ "role": "Police officer in a dark uniform and peaked cap",
+ "scale": 1.02,
+ "build": 1.08,
+ "look": {
+  "skin": "#8A5A3E",
+  "hair": {
+   "style": "short",
+   "color": "#1A1412"
+  },
+  "accessories": [
+   "police_cap"
+  ],
+  "outfits": {
+   "default": {
+    "top": {
+     "style": "shirt",
+     "color": "#1A2238",
+     "trim": "#D9AE4A"
+    },
+    "pants": "#1A2238",
+    "shoes": "#111111"
+   }
+  }
+ }
+}

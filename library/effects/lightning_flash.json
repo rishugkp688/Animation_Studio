@@ -1,0 +1,13 @@
+{
+ "type": "flash",
+ "desc": "A white flash that lights the whole set for a moment (storm, camera flash)",
+ "tags": [
+  "flash",
+  "lightning",
+  "storm",
+  "photo"
+ ],
+ "color": "#E6EEFF",
+ "power": 3000,
+ "pulses": 2
+}

@@ -1,0 +1,38 @@
+{
+ "id": "bush_round",
+ "category": "nature",
+ "desc": "Round garden bush with flowers",
+ "tags": [
+  "bush",
+  "garden",
+  "hedge"
+ ],
+ "hold": null,
+ "solid": true,
+ "surface": null,
+ "attach": null,
+ "grip": null,
+ "points": {},
+ "seats": [],
+ "variants": {},
+ "bbox": [
+  [
+   -0.7389,
+   -0.6313,
+   -0.0787
+  ],
+  [
+   0.692,
+   0.6611,
+   0.9471
+  ]
+ ],
+ "size": [
+  1.4309,
+  1.2924,
+  1.0259
+ ],
+ "polys": 3344,
+ "builder": "outdoor.bush_round",
+ "fingerprint": "c6687ac46473"
+}

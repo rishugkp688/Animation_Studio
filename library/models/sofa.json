@@ -1,0 +1,63 @@
+{
+ "id": "sofa",
+ "category": "furniture",
+ "desc": "Three-seat sofa with cushions",
+ "tags": [
+  "sofa",
+  "couch",
+  "living room",
+  "seat"
+ ],
+ "hold": null,
+ "solid": true,
+ "surface": null,
+ "attach": null,
+ "grip": null,
+ "points": {},
+ "seats": [
+  [
+   -0.55,
+   -0.06,
+   0.47,
+   0,
+   "chair"
+  ],
+  [
+   0.0,
+   -0.06,
+   0.47,
+   0,
+   "chair"
+  ],
+  [
+   0.55,
+   -0.06,
+   0.47,
+   0,
+   "chair"
+  ]
+ ],
+ "variants": {
+  "color": "#4F6E8A"
+ },
+ "bbox": [
+  [
+   -1.01,
+   -0.425,
+   0.0
+  ],
+  [
+   1.01,
+   0.43,
+   0.93
+  ]
+ ],
+ "size": [
+  2.02,
+  0.855,
+  0.93
+ ],
+ "polys": 1462,
+ "builder": "furniture.sofa",
+ "fingerprint": "28d762853916"
+}

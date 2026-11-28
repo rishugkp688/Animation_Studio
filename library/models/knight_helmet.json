@@ -1,0 +1,46 @@
+{
+ "id": "knight_helmet",
+ "category": "accessory",
+ "desc": "Steel knight helmet with a visor slit and a red plume",
+ "tags": [
+  "knight",
+  "helmet",
+  "armor",
+  "medieval"
+ ],
+ "hold": null,
+ "solid": false,
+ "surface": null,
+ "attach": {
+  "anchor": "head_top",
+  "at": [
+   0,
+   0,
+   -0.43
+  ]
+ },
+ "grip": null,
+ "points": {},
+ "seats": [],
+ "variants": {},
+ "bbox": [
+  [
+   -0.25,
+   -0.265,
+   0.0
+  ],
+  [
+   0.25,
+   0.3125,
+   0.6477
+  ]
+ ],
+ "size": [
+  0.5,
+  0.5775,
+  0.6477
+ ],
+ "polys": 574,
+ "builder": "accessory.knight_helmet",
+ "fingerprint": "458da2f70093"
+}

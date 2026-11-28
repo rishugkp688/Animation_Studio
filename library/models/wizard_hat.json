@@ -1,0 +1,48 @@
+{
+ "id": "wizard_hat",
+ "category": "accessory",
+ "desc": "Tall pointed wizard hat with stars",
+ "tags": [
+  "wizard",
+  "magic",
+  "hat",
+  "mage"
+ ],
+ "hold": null,
+ "solid": false,
+ "surface": null,
+ "attach": {
+  "anchor": "head_top",
+  "at": [
+   0,
+   0,
+   -0.08
+  ]
+ },
+ "grip": null,
+ "points": {},
+ "seats": [],
+ "variants": {
+  "color": "#3B3F8F"
+ },
+ "bbox": [
+  [
+   -0.36,
+   -0.36,
+   -0.0036
+  ],
+  [
+   0.36,
+   0.36,
+   0.6085
+  ]
+ ],
+ "size": [
+  0.72,
+  0.72,
+  0.612
+ ],
+ "polys": 570,
+ "builder": "accessory.wizard_hat",
+ "fingerprint": "6bee2a80c69e"
+}

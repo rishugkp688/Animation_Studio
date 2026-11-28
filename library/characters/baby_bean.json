@@ -1,0 +1,29 @@
+{
+ "desc": "Toddler in a soft romper",
+ "tags": [
+  "baby",
+  "toddler",
+  "child"
+ ],
+ "name": "Baby",
+ "role": "Toddler in a soft romper",
+ "scale": 0.55,
+ "look": {
+  "skin": "#F0C8A8",
+  "hair": {
+   "style": "messy",
+   "color": "#C9883E"
+  },
+  "outfits": {
+   "default": {
+    "top": {
+     "style": "tee",
+     "color": "#9CC4DA",
+     "trim": "#FFFFFF"
+    },
+    "pants": "#9CC4DA",
+    "shoes": "#F2EEE6"
+   }
+  }
+ }
+}

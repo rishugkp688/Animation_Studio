@@ -1,0 +1,53 @@
+{
+ "id": "dragon",
+ "category": "creature",
+ "desc": "Blocky green dragon, sitting tall with wings half open",
+ "tags": [
+  "dragon",
+  "fantasy",
+  "monster",
+  "beast"
+ ],
+ "hold": null,
+ "solid": true,
+ "surface": null,
+ "attach": null,
+ "grip": null,
+ "points": {
+  "mouth": [
+   0,
+   -1.05,
+   2.25
+  ],
+  "eyes": [
+   0,
+   -0.85,
+   2.45
+  ]
+ },
+ "seats": [],
+ "variants": {
+  "scales": "#3F8A4A",
+  "belly": "#E8C26A"
+ },
+ "bbox": [
+  [
+   -1.9281,
+   -1.175,
+   -0.015
+  ],
+  [
+   1.9281,
+   1.657,
+   2.8087
+  ]
+ ],
+ "size": [
+  3.8563,
+  2.832,
+  2.8237
+ ],
+ "polys": 2846,
+ "builder": "creature.dragon",
+ "fingerprint": "6684fba33f0f"
+}

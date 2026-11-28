@@ -1,0 +1,35 @@
+{
+ "desc": "Pirate captain with a bicorne and a beard",
+ "tags": [
+  "pirate",
+  "captain",
+  "sea",
+  "adventure"
+ ],
+ "name": "Pirate",
+ "role": "Pirate captain with a bicorne and a beard",
+ "scale": 1.02,
+ "build": 1.1,
+ "look": {
+  "skin": "#C98E68",
+  "hair": {
+   "style": "wavy",
+   "color": "#2B1A12"
+  },
+  "beard": "#2B1A12",
+  "accessories": [
+   "pirate_hat"
+  ],
+  "outfits": {
+   "default": {
+    "top": {
+     "style": "shirt",
+     "color": "#F2E6C9",
+     "trim": "#7A2430"
+    },
+    "pants": "#2A2A30",
+    "shoes": "#3A2418"
+   }
+  }
+ }
+}

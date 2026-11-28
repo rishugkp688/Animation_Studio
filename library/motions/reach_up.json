@@ -1,0 +1,45 @@
+{
+ "desc": "Reach up high for something (\"at\": the shelf point)",
+ "tags": [
+  "shelf",
+  "reach",
+  "short"
+ ],
+ "dur": 1.4,
+ "blend_in": 0.2,
+ "blend_out": 0.3,
+ "keys": [
+  {
+   "u": 0.0,
+   "aim_r": 0.0
+  },
+  {
+   "u": 0.35,
+   "aim_r": 1.0,
+   "lean": [
+    -0.04,
+    0
+   ]
+  },
+  {
+   "u": 0.75,
+   "aim_r": 1.0,
+   "aim_r_offset": [
+    0,
+    0,
+    0.03
+   ]
+  },
+  {
+   "u": 1.0,
+   "aim_r": 0.2
+  }
+ ],
+ "contacts": [
+  [
+   "arm_r",
+   "set",
+   0.06
+  ]
+ ]
+}

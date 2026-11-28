@@ -1,0 +1,420 @@
+{
+ "title": "Soup Test",
+ "logline": "Library test scene: Mom hands her daughter the soup pot and the girl carries it to the table.",
+ "theme": "Being trusted with something heavy.",
+ "audience": "Engine test (legibility with the sound off).",
+ "style": "roblox-r6",
+ "look": "cinematic",
+ "fps": 24,
+ "narrator": null,
+ "cast": {
+  "mom": {
+   "preset": "mom_warm",
+   "name": "Mom"
+  },
+  "ada": {
+   "preset": "girl_ada",
+   "name": "Ada"
+  }
+ },
+ "voices": {},
+ "lines": [],
+ "beats": [],
+ "setups": [],
+ "music": [],
+ "props": {
+  "pot": {
+   "model": "soup_pot"
+  },
+  "spoon": {
+   "model": "wooden_spoon"
+  }
+ },
+ "scenes": [
+  {
+   "id": "sc1",
+   "set": "kitchen_warm",
+   "time": "evening",
+   "ambience": "kitchen",
+   "cast": {
+    "mom": {
+     "at": [
+      0.9,
+      1.4
+     ],
+     "yaw": 180
+    },
+    "ada": "door_in"
+   },
+   "props": {
+    "pot": "stove.burner_fl",
+    "spoon": {
+     "held_by": "mom",
+     "hands": "r",
+     "point": "down",
+     "ready": [
+      -1.3,
+      -0.1,
+      0.0
+     ]
+    }
+   },
+   "start_expr": {
+    "mom": "calm",
+    "ada": "neutral"
+   },
+   "start_look": {
+    "mom": "pot",
+    "ada": "mom"
+   },
+   "shots": [
+    {
+     "id": "sh01",
+     "dur": 3.4,
+     "show": "In a warm kitchen at sunset, Mom stirs a steaming pot of soup on the stove.",
+     "cam": {
+      "size": "fs",
+      "on": "mom",
+      "side": -40,
+      "height": "slight_high",
+      "move": "push"
+     },
+     "act": [
+      {
+       "who": "mom",
+       "t": 0.0,
+       "do": "fx",
+       "kind": "steam",
+       "at": "pot.steam",
+       "dur": 24.0
+      },
+      {
+       "who": "mom",
+       "t": 0.0,
+       "do": "stir",
+       "at": "pot.soup",
+       "hand": "r",
+       "radius": 0.05,
+       "lift": 0.32,
+       "dur": 6.35,
+       "prop": "pot",
+       "blend_in": 0.01
+      }
+     ]
+    },
+    {
+     "id": "sh02",
+     "dur": 3.0,
+     "show": "A girl comes into the kitchen, drawn by the smell.",
+     "cam": {
+      "size": "ms",
+      "on": "ada",
+      "side": 25,
+      "move": "track"
+     },
+     "act": [
+      {
+       "who": "ada",
+       "t": 0.0,
+       "do": "walk",
+       "to": [
+        1.6,
+        -1.75
+       ],
+       "direct": true,
+       "look": "pot",
+       "expr": "hopeful"
+      },
+      {
+       "who": "ada",
+       "t": "+0.0",
+       "do": "walk",
+       "to": [
+        1.6,
+        -0.35
+       ],
+       "direct": true,
+       "face": 180
+      },
+      {
+       "who": "ada",
+       "t": "+0.0",
+       "do": "sniff",
+       "dur": 1.2,
+       "expr": "peaceful"
+      }
+     ]
+    },
+    {
+     "id": "sh03",
+     "dur": 2.0,
+     "show": "Mom sets down the spoon and lifts the hot pot off the stove.",
+     "cam": {
+      "size": "insert",
+      "at": "pot.top",
+      "yaw": 105,
+      "dist": 1.0,
+      "height": "high",
+      "move": "push",
+      "lens": 40
+     },
+     "act": [
+      {
+       "who": "mom",
+       "t": 0.0,
+       "do": "put_down",
+       "prop": "spoon",
+       "on": {
+        "on": "stove.surface",
+        "at": [
+         0.2,
+         -0.3
+        ]
+       },
+       "yaw": 0,
+       "reach_lift": 0.35,
+       "let_go": 0.5
+      },
+      {
+       "who": "mom",
+       "t": 0.6,
+       "do": "pick_up",
+       "prop": "pot",
+       "spot": "chest",
+       "expr": "determined"
+      }
+     ]
+    },
+    {
+     "id": "sh04",
+     "dur": 3.0,
+     "show": "Mom steps back from the stove with the pot and turns to the girl.",
+     "cam": {
+      "size": "ms",
+      "on": "mom",
+      "side": -40,
+      "move": "drift"
+     },
+     "act": [
+      {
+       "who": "mom",
+       "t": 0.0,
+       "do": "walk",
+       "to": [
+        0.9,
+        1.0
+       ],
+       "backward": true,
+       "direct": true,
+       "dur": 0.8
+      },
+      {
+       "who": "mom",
+       "t": "+0.1",
+       "do": "walk",
+       "to": [
+        1.35,
+        1.04
+       ],
+       "direct": true,
+       "face": 0,
+       "look": "ada",
+       "expr": "tender"
+      },
+      {
+       "who": "ada",
+       "t": 1.9,
+       "do": "walk",
+       "to": [
+        1.35,
+        0.23
+       ],
+       "direct": true,
+       "face": 180,
+       "look": "pot",
+       "expr": "happy"
+      }
+     ]
+    },
+    {
+     "id": "sh05",
+     "dur": 3.2,
+     "show": "Mom hands the pot to the girl.",
+     "cam": {
+      "size": "two",
+      "on": [
+       "mom",
+       "ada"
+      ],
+      "side": -25,
+      "height": "high",
+      "move": "drift"
+     },
+     "act": [
+      {
+       "who": "mom",
+       "t": 0.7,
+       "do": "give",
+       "prop": "pot",
+       "to": "ada",
+       "expr": "tender",
+       "spot": "chest"
+      },
+      {
+       "who": "ada",
+       "t": 0.4,
+       "look": "pot",
+       "expr": "surprise"
+      },
+      {
+       "who": "ada",
+       "t": 1.9,
+       "look": "mom",
+       "expr": "determined"
+      }
+     ]
+    },
+    {
+     "id": "sh06",
+     "dur": 2.2,
+     "show": "She holds the heavy pot carefully, proud to be trusted.",
+     "cam": {
+      "size": "ms",
+      "on": "ada",
+      "side": 65,
+      "height": "slight_high",
+      "move": "push"
+     },
+     "act": [
+      {
+       "who": "ada",
+       "t": 0.2,
+       "look": "mom",
+       "expr": "determined"
+      },
+      {
+       "who": "ada",
+       "t": 1.2,
+       "look": "mom",
+       "expr": "happy"
+      }
+     ]
+    },
+    {
+     "id": "sh07",
+     "dur": 5.0,
+     "show": "She carries the pot to the table and sets it down.",
+     "cam": {
+      "size": "ws",
+      "on": "ada",
+      "side": 20,
+      "height": "slight_high",
+      "move": "track"
+     },
+     "act": [
+      {
+       "who": "ada",
+       "t": 0.1,
+       "do": "walk",
+       "to": [
+        0.0,
+        0.38
+       ],
+       "direct": true,
+       "face": 0,
+       "look": "table.centre",
+       "expr": "determined",
+       "speed": 0.8
+      },
+      {
+       "who": "ada",
+       "t": "+0.05",
+       "do": "walk",
+       "to": [
+        0.0,
+        0.06
+       ],
+       "direct": true,
+       "face": 0,
+       "dur": 0.8
+      },
+      {
+       "who": "ada",
+       "t": "+0.05",
+       "do": "put_down",
+       "prop": "pot",
+       "on": {
+        "on": "table.surface",
+        "at": [
+         -0.1,
+         0.27
+        ]
+       },
+       "let_go": 1.0
+      },
+      {
+       "who": "ada",
+       "t": "+0.1",
+       "do": "walk",
+       "to": [
+        0.0,
+        0.42
+       ],
+       "backward": true,
+       "direct": true,
+       "dur": 0.8,
+       "look": "mom"
+      },
+      {
+       "who": "mom",
+       "t": 1.6,
+       "do": "walk",
+       "to": [
+        1.25,
+        0.4
+       ],
+       "direct": true,
+       "face": "ada",
+       "look": "ada"
+      }
+     ]
+    },
+    {
+     "id": "sh08",
+     "dur": 2.6,
+     "show": "The girl beams; Mom is proud of her.",
+     "cam": {
+      "size": "two",
+      "on": [
+       "ada",
+       "mom"
+      ],
+      "side": -15,
+      "move": "push"
+     },
+     "act": [
+      {
+       "who": "ada",
+       "t": 0.0,
+       "look": "mom",
+       "expr": "joy"
+      },
+      {
+       "who": "ada",
+       "t": 0.4,
+       "do": "cheer",
+       "dur": 1.6
+      },
+      {
+       "who": "mom",
+       "t": 0.3,
+       "expr": "joy",
+       "do": "clap",
+       "dur": 1.8
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

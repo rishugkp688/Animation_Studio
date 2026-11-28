@@ -1,0 +1,296 @@
+{
+ "duration": 61.58000000000001,
+ "shots": 25,
+ "errors": [],
+ "warns": [
+  {
+   "rule": "camera.solve",
+   "severity": "warn",
+   "shot": "sh01",
+   "msg": "camera adjusted by +24 deg, +0 deg up, distance x0.72 to clear the view",
+   "t0": 0.0,
+   "t1": 0.0,
+   "count": 1
+  },
+  {
+   "rule": "camera.solve",
+   "severity": "warn",
+   "shot": "sh02",
+   "msg": "camera adjusted by +0 deg, +0 deg up, distance x0.85 to clear the view",
+   "t0": 4.03,
+   "t1": 4.03,
+   "count": 1
+  },
+  {
+   "rule": "camera.solve",
+   "severity": "warn",
+   "shot": "sh04",
+   "msg": "camera outside the set's camera bounds",
+   "t0": 10.06,
+   "t1": 10.06,
+   "count": 1
+  },
+  {
+   "rule": "camera.solve",
+   "severity": "warn",
+   "shot": "sh05",
+   "msg": "camera outside the set's camera bounds",
+   "t0": 12.46,
+   "t1": 12.46,
+   "count": 1
+  },
+  {
+   "rule": "camera.solve",
+   "severity": "warn",
+   "shot": "sh06",
+   "msg": "camera adjusted by -50 deg, +20 deg up, distance x0.72 to clear the view",
+   "t0": 14.36,
+   "t1": 14.36,
+   "count": 1
+  },
+  {
+   "rule": "camera.solve",
+   "severity": "warn",
+   "shot": "sh08",
+   "msg": "camera adjusted by +0 deg, +20 deg up, distance x1.0 to clear the view",
+   "t0": 19.76,
+   "t1": 19.76,
+   "count": 1
+  },
+  {
+   "rule": "camera.solve",
+   "severity": "warn",
+   "shot": "sh09",
+   "msg": "milo face out of frame at t=27.12",
+   "t0": 24.16,
+   "t1": 24.16,
+   "count": 1
+  },
+  {
+   "rule": "camera.solve",
+   "severity": "warn",
+   "shot": "sh11",
+   "msg": "camera adjusted by +0 deg, +10 deg up, distance x1.0 to clear the view",
+   "t0": 28.96,
+   "t1": 28.96,
+   "count": 1
+  }
+ ],
+ "cameras": {
+  "sh01": {
+   "size": "ecu",
+   "side": 34,
+   "report": [
+    "camera adjusted by +24 deg, +0 deg up, distance x0.72 to clear the view"
+   ],
+   "hide": [
+    "console",
+    "vase",
+    "wainscot_front"
+   ]
+  },
+  "sh02": {
+   "size": "ws",
+   "side": 35,
+   "report": [
+    "camera adjusted by +0 deg, +0 deg up, distance x0.85 to clear the view"
+   ],
+   "hide": []
+  },
+  "sh03": {
+   "size": "insert",
+   "side": 0.0,
+   "report": [],
+   "hide": []
+  },
+  "sh04": {
+   "size": "ms",
+   "side": 6,
+   "report": [
+    "camera outside the set's camera bounds"
+   ],
+   "hide": [
+    "console",
+    "crown_front",
+    "vase",
+    "wainscot_front",
+    "wall_front.0",
+    "wall_front.1",
+    "wall_front.2",
+    "wall_front.3"
+   ]
+  },
+  "sh05": {
+   "size": "cu",
+   "side": 0,
+   "report": [
+    "camera outside the set's camera bounds"
+   ],
+   "hide": [
+    "console",
+    "crown_front",
+    "vase",
+    "wainscot_front",
+    "wall_front.0",
+    "wall_front.1",
+    "wall_front.2",
+    "wall_front.3"
+   ]
+  },
+  "sh06": {
+   "size": "ws",
+   "side": 0,
+   "report": [
+    "camera adjusted by -50 deg, +20 deg up, distance x0.72 to clear the view"
+   ],
+   "hide": []
+  },
+  "sh07": {
+   "size": "mcu",
+   "side": 20,
+   "report": [],
+   "hide": []
+  },
+  "sh08": {
+   "size": "fs",
+   "side": -40,
+   "report": [
+    "camera adjusted by +0 deg, +20 deg up, distance x1.0 to clear the view"
+   ],
+   "hide": [
+    "trim_l.crown",
+    "trim_l.skirt0",
+    "trim_l.skirt1",
+    "trim_r.crown",
+    "trim_r.skirt0",
+    "wall_left.0",
+    "wall_left.1",
+    "wall_left.2",
+    "wall_right.0"
+   ]
+  },
+  "sh09": {
+   "size": "ws",
+   "side": 16,
+   "report": [
+    "milo face out of frame at t=27.12"
+   ],
+   "hide": []
+  },
+  "sh10": {
+   "size": "insert",
+   "side": 0.0,
+   "report": [],
+   "hide": []
+  },
+  "sh11": {
+   "size": "ms",
+   "side": 15,
+   "report": [
+    "camera adjusted by +0 deg, +10 deg up, distance x1.0 to clear the view"
+   ],
+   "hide": []
+  },
+  "sh12": {
+   "size": "cu",
+   "side": 10,
+   "report": [],
+   "hide": []
+  },
+  "sh13": {
+   "size": "ecu",
+   "side": -5,
+   "report": [],
+   "hide": []
+  },
+  "sh14": {
+   "size": "cu",
+   "side": 15,
+   "report": [],
+   "hide": []
+  },
+  "sh15": {
+   "size": "cu",
+   "side": -15,
+   "report": [],
+   "hide": []
+  },
+  "sh16": {
+   "size": "mcu",
+   "side": 20,
+   "report": [],
+   "hide": []
+  },
+  "sh17": {
+   "size": "ecu",
+   "side": -10,
+   "report": [],
+   "hide": []
+  },
+  "sh18": {
+   "size": "two",
+   "side": 0,
+   "report": [],
+   "hide": [
+    "trim_l.crown",
+    "trim_l.skirt0",
+    "trim_l.skirt1",
+    "wall_left.0",
+    "wall_left.1",
+    "wall_left.2"
+   ]
+  },
+  "sh19": {
+   "size": "ecu",
+   "side": 0,
+   "report": [],
+   "hide": []
+  },
+  "sh20": {
+   "size": "ecu",
+   "side": 0,
+   "report": [],
+   "hide": []
+  },
+  "sh21": {
+   "size": "insert",
+   "side": 0.0,
+   "report": [],
+   "hide": []
+  },
+  "sh22": {
+   "size": "ws",
+   "side": 60,
+   "report": [],
+   "hide": []
+  },
+  "sh23": {
+   "size": "two",
+   "side": 20,
+   "report": [],
+   "hide": [
+    "trim_l.crown",
+    "trim_l.skirt0",
+    "trim_l.skirt1",
+    "wall_front.0",
+    "wall_left.0",
+    "wall_left.1",
+    "wall_left.2"
+   ]
+  },
+  "sh24": {
+   "size": "mcu",
+   "side": 20,
+   "report": [],
+   "hide": []
+  },
+  "sh25": {
+   "size": "ws",
+   "side": -20,
+   "report": [],
+   "hide": [
+    "ceiling"
+   ]
+  }
+ }
+}

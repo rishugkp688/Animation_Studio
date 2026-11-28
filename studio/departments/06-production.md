@@ -13,7 +13,7 @@ The studio laptop is a GTX 1650 (4 GB). Budget per 60 s episode, measured on One
 | Sound (ambience, foley, score, mix) | ~30 s |
 | Final render (1080x1920) | measure one frame with `--stills`, then multiply |
 
-Keep a 60 s episode to 3–5 locations, 2–4 leads plus a few extras, 20–28 shots. Each new
+Keep an episode (50–100 s) to 3–5 locations, 2–4 leads plus a few extras, 18 or more shots a minute. Each new
 set costs a design pass; reuse the library first.
 
 ## Production manager: tracking
@@ -21,7 +21,8 @@ set costs a design pass; reuse the library first.
 `python3 scripts/studio.py status SLUG` shows each stage's last result and marks a stage
 **stale**, naming the cause, when anything it was built from changed: the screenplay (voice
 only looks at lines, voices and narrator), the engine code that stage runs (its kit modules
-in `studio.KIT_FILES`, `studio.py`, `video_audit.py`), configuration (`studio/quality-bar.json`), assets (fonts, voice takes),
+in `studio.KIT_FILES`, `studio.py`, `video_audit.py`), configuration (`studio/quality-bar.json`), assets (fonts, voice takes, the library items the film
+uses, plus the model builders for render),
 tools (Blender, FFmpeg, the audio venvs' packages) or an upstream artifact (timing, plan,
 frame manifest, mix, storyboard, movie). Staleness flows downstream. It also shows both
 reviews, the retrospective, and `DONE`. Reports live in `renders/SLUG/reports/`
@@ -45,13 +46,19 @@ is engine changes per film: it should fall until a film needs only a screenplay.
 | `rig.py` | true R6 body (1 stud = 0.33 m), forward kinematics, part boxes, key points | anywhere |
 | `acting.py` | `Performer`: walk (planted feet), turn, sit, stand, crouch, gestures, looks, talk, blinks, expressions, counters | anywhere |
 | `sets.py` | the set library as data: geometry, marks, seats, lights, time of day | anywhere |
+| `props.py`, `sets_coast.py`, `sets_library.py` | set dressing (furniture, shelves, practicals, cottages, boats); the coastal sets; sets dressed with library models | anywhere |
+| `library.py` | reads `library/` (models, motion clips, effects, cast presets); `place_model`, `resolve_cast`, clips as gestures | anywhere |
+| `handling.py` | props in hands: pick up, carry, hand over, put down, use; the `handle`/`stir` gestures | anywhere |
+| `hair.py` | hair as layered tapered locks (geometry only) | anywhere |
 | `geom.py` | oriented boxes, overlap depth, ray tests, navigation (A*) around furniture | anywhere |
 | `camera.py` | 9:16 shot sizes in studs, angle search around blocked faces, moves, wild walls | anywhere |
 | `layout.py` | compiles the screenplay into a timed plan: placements, actions, shots, music cues | anywhere |
 | `qc.py` | per-frame collision, foot, framing and cut checks | anywhere |
 | `story.py` | the story gate | anywhere |
+| `catalog.py`, `shotreport.py`, `repair.py` | the catalog and schema; the text shot report; bounded staging repair | anywhere |
 | `faces.py` | draws the eye/mouth/extras atlases and face details | Blender's Python (PIL) |
 | `blender_build.py` | builds characters, sets, lights, cameras, counters, FX; renders | Blender |
+| `fx_build.py`, `library_build.py`, `set_tour.py` | library effects; building, measuring and previewing library models; establishing stills of a set | Blender |
 | `voice.py` | Qwen3-TTS / Kokoro takes, pitch and tempo, levels, mouth envelopes | `.audio-tools/venv` |
 | `align.py`, `listen.py` | word timing; intelligibility through the mix | `.audio-tools/asr` |
 | `sound.py` | ambience, foley from animation events, score, ducking, −14 LUFS master | `.audio-tools/venv` |
@@ -62,7 +69,9 @@ is engine changes per film: it should fall until a film needs only a screenplay.
 
 | Need | Where |
 | --- | --- |
-| A new gesture | `GESTURES` in `scripts/kit/acting.py`: a function returning arm/neck targets, optional lean, and the contacts it intends |
+| A recognisable object, a new motion, an effect or a cast member | the libraries first: `library/README.md` (a builder in `library/builders/`, a clip in `library/motions/`, a preset in `library/effects/` or `library/characters/`) |
+| A new gesture that must compute its pose (aim at a moving target) | `GESTURES` in `scripts/kit/acting.py`: a function returning arm/neck targets, optional lean, and the contacts it intends |
+| A new kind of effect | a function in `scripts/kit/fx_build.py` and its name in `library.EFFECT_TYPES` |
 | A new expression | `EXPRESSIONS` in `acting.py` (combine existing eyes/mouths) or draw a new cell in `faces.py` |
 | A new hair style or outfit | `build_hair` / `build_outfit` in `scripts/kit/blender_build.py` |
 | A new set | A function in `scripts/kit/sets.py` added to `LIBRARY` (see [02-design](02-design.md)) |
@@ -70,8 +79,7 @@ is engine changes per film: it should fall until a film needs only a screenplay.
 | A new camera size or move | `scripts/kit/camera.py` |
 | A new QC rule | `scripts/kit/qc.py` (pure Python, runs without Blender) |
 
-Rules: the pure-Python modules (`mathx`, `rig`, `acting`, `sets`, `geom`, `camera`,
-`layout`, `qc`, `story`) must not import `bpy`; they run in tests and in Blender alike.
+Rules: the pure-Python modules (every module above that runs "anywhere") must not import `bpy`; they run in tests and in Blender alike.
 Add a test in `tests/test_kit.py` for any new engine behaviour (and in `tests/test_studio.py`
 for pipeline behaviour) and run `python3 tests/test_kit.py && python3 tests/test_studio.py`.
 Every finished film is added to `FILMS` in `test_kit.py` so it stays a regression fixture.

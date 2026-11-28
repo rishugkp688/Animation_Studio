@@ -1,0 +1,89 @@
+{
+ "id": "dining_table",
+ "category": "furniture",
+ "desc": "Wooden dining table with turned legs (0.86 m: R6 actors can sit at it)",
+ "tags": [
+  "table",
+  "dining",
+  "kitchen",
+  "dinner"
+ ],
+ "hold": null,
+ "solid": true,
+ "surface": 0.91,
+ "attach": null,
+ "grip": null,
+ "points": {
+  "centre": [
+   0,
+   0,
+   0.91
+  ]
+ },
+ "seats": [],
+ "collide": [
+  [
+   0,
+   0,
+   0.82,
+   1.5,
+   0.95,
+   0.18
+  ],
+  [
+   -0.65,
+   -0.375,
+   0.365,
+   0.09,
+   0.09,
+   0.73
+  ],
+  [
+   -0.65,
+   0.375,
+   0.365,
+   0.09,
+   0.09,
+   0.73
+  ],
+  [
+   0.65,
+   -0.375,
+   0.365,
+   0.09,
+   0.09,
+   0.73
+  ],
+  [
+   0.65,
+   0.375,
+   0.365,
+   0.09,
+   0.09,
+   0.73
+  ]
+ ],
+ "variants": {
+  "wood": "#8A5B3C"
+ },
+ "bbox": [
+  [
+   -0.75,
+   -0.475,
+   -0.0025
+  ],
+  [
+   0.75,
+   0.475,
+   0.91
+  ]
+ ],
+ "size": [
+  1.5,
+  0.95,
+  0.9125
+ ],
+ "polys": 1132,
+ "builder": "furniture.dining_table",
+ "fingerprint": "2290ff87f5b4"
+}

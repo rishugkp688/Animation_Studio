@@ -1,0 +1,52 @@
+{
+ "id": "apple",
+ "category": "kitchen",
+ "desc": "Red apple with a leaf",
+ "tags": [
+  "apple",
+  "fruit",
+  "food"
+ ],
+ "hold": "upright",
+ "solid": false,
+ "surface": null,
+ "attach": null,
+ "grip": {
+  "one": [
+   0,
+   0,
+   0.04
+  ]
+ },
+ "points": {
+  "top": [
+   0,
+   0,
+   0.09
+  ]
+ },
+ "seats": [],
+ "variants": {
+  "color": "#C9302C"
+ },
+ "bbox": [
+  [
+   -0.05,
+   -0.05,
+   0.0
+  ],
+  [
+   0.05,
+   0.05,
+   0.1042
+  ]
+ ],
+ "size": [
+  0.1,
+  0.1,
+  0.1042
+ ],
+ "polys": 1330,
+ "builder": "kitchen.apple",
+ "fingerprint": "8d5419994389"
+}

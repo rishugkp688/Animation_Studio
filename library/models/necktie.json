@@ -1,0 +1,48 @@
+{
+ "id": "necktie",
+ "category": "accessory",
+ "desc": "Red necktie",
+ "tags": [
+  "tie",
+  "office",
+  "suit",
+  "formal"
+ ],
+ "hold": null,
+ "solid": false,
+ "surface": null,
+ "attach": {
+  "anchor": "chest",
+  "at": [
+   0,
+   -0.008,
+   0.14
+  ]
+ },
+ "grip": null,
+ "points": {},
+ "seats": [],
+ "variants": {
+  "color": "#B3262E"
+ },
+ "bbox": [
+  [
+   -0.0497,
+   -0.01,
+   -0.3688
+  ],
+  [
+   0.0497,
+   0.01,
+   0.0
+  ]
+ ],
+ "size": [
+  0.0994,
+  0.02,
+  0.3688
+ ],
+ "polys": 125,
+ "builder": "accessory.necktie",
+ "fingerprint": "010b54cbda1a"
+}

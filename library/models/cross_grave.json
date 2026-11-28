@@ -1,0 +1,39 @@
+{
+ "id": "cross_grave",
+ "category": "outdoor",
+ "desc": "Old iron cross grave marker",
+ "tags": [
+  "grave",
+  "cross",
+  "cemetery",
+  "horror"
+ ],
+ "hold": null,
+ "solid": true,
+ "surface": null,
+ "attach": null,
+ "grip": null,
+ "points": {},
+ "seats": [],
+ "variants": {},
+ "bbox": [
+  [
+   -0.3528,
+   -0.5697,
+   -0.064
+  ],
+  [
+   0.3871,
+   0.3615,
+   1.1
+  ]
+ ],
+ "size": [
+  0.7399,
+  0.9312,
+  1.164
+ ],
+ "polys": 2156,
+ "builder": "outdoor.cross_grave",
+ "fingerprint": "992e325597cb"
+}

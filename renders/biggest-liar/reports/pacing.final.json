@@ -1,0 +1,162 @@
+{
+ "movie": "/home/rishabh/D/Codes/Roblox/renders/biggest-liar/final/biggest-liar-final-clean.mp4",
+ "width": 1080,
+ "height": 1920,
+ "fps": 24.0,
+ "duration": 68.041667,
+ "has_audio": true,
+ "shots": 26,
+ "cuts_per_minute": 22.0,
+ "median_shot_s": 2.62,
+ "longest_shot_s": 4.42,
+ "mean_motion": 2.912,
+ "static_shot_ratio": 0.0,
+ "frozen_spans": [],
+ "frozen_seconds": 0,
+ "first_second_motion": 1.675,
+ "flash_frames": [],
+ "black_frames_s": [],
+ "shot_list": [
+  {
+   "start": 0.0,
+   "length": 3.62,
+   "motion": 2.144
+  },
+  {
+   "start": 3.62,
+   "length": 2.08,
+   "motion": 1.408
+  },
+  {
+   "start": 5.71,
+   "length": 2.88,
+   "motion": 0.624
+  },
+  {
+   "start": 8.58,
+   "length": 2.17,
+   "motion": 3.004
+  },
+  {
+   "start": 10.75,
+   "length": 3.29,
+   "motion": 0.884
+  },
+  {
+   "start": 14.04,
+   "length": 2.58,
+   "motion": 1.929
+  },
+  {
+   "start": 16.62,
+   "length": 1.62,
+   "motion": 6.448
+  },
+  {
+   "start": 18.25,
+   "length": 3.17,
+   "motion": 0.746
+  },
+  {
+   "start": 21.42,
+   "length": 2.92,
+   "motion": 1.198
+  },
+  {
+   "start": 24.33,
+   "length": 2.0,
+   "motion": 1.334
+  },
+  {
+   "start": 26.33,
+   "length": 3.12,
+   "motion": 5.152
+  },
+  {
+   "start": 29.46,
+   "length": 2.33,
+   "motion": 2.915
+  },
+  {
+   "start": 31.79,
+   "length": 2.79,
+   "motion": 4.363
+  },
+  {
+   "start": 34.58,
+   "length": 2.0,
+   "motion": 1.366
+  },
+  {
+   "start": 36.58,
+   "length": 1.5,
+   "motion": 1.878
+  },
+  {
+   "start": 38.08,
+   "length": 2.29,
+   "motion": 1.832
+  },
+  {
+   "start": 40.38,
+   "length": 4.42,
+   "motion": 0.601
+  },
+  {
+   "start": 44.79,
+   "length": 2.21,
+   "motion": 1.123
+  },
+  {
+   "start": 47.0,
+   "length": 2.12,
+   "motion": 6.056
+  },
+  {
+   "start": 49.12,
+   "length": 3.12,
+   "motion": 2.47
+  },
+  {
+   "start": 52.25,
+   "length": 2.12,
+   "motion": 0.682
+  },
+  {
+   "start": 54.38,
+   "length": 2.75,
+   "motion": 1.077
+  },
+  {
+   "start": 57.12,
+   "length": 1.88,
+   "motion": 2.447
+  },
+  {
+   "start": 59.0,
+   "length": 3.29,
+   "motion": 1.111
+  },
+  {
+   "start": 62.29,
+   "length": 3.08,
+   "motion": 1.305
+  },
+  {
+   "start": 65.38,
+   "length": 2.67,
+   "motion": 1.172
+  }
+ ],
+ "silent_gaps": [],
+ "lufs": -14.1,
+ "peak_dbfs": -1.4,
+ "hard": [],
+ "artistic": [
+  {
+   "code": "duration",
+   "msg": "duration 68.0s is outside the 45-65s target"
+  }
+ ],
+ "excused": []
+}

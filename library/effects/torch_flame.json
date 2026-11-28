@@ -1,0 +1,16 @@
+{
+ "type": "flame",
+ "desc": "A small flame on a torch tip",
+ "tags": [
+  "torch",
+  "flame",
+  "dungeon"
+ ],
+ "color": "#FF9A3A",
+ "core": "#FFF0B0",
+ "height": 0.24,
+ "radius": 0.06,
+ "tongues": 4,
+ "light": 30,
+ "flicker": 0.3
+}

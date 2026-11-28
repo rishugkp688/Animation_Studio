@@ -1,0 +1,46 @@
+{
+ "id": "street_sign",
+ "category": "outdoor",
+ "desc": "Street name sign on a pole",
+ "tags": [
+  "sign",
+  "street",
+  "road"
+ ],
+ "hold": null,
+ "solid": true,
+ "surface": null,
+ "attach": null,
+ "grip": null,
+ "points": {
+  "sign": [
+   0,
+   0,
+   2.3
+  ]
+ },
+ "seats": [],
+ "variants": {
+  "color": "#2E6B3E"
+ },
+ "bbox": [
+  [
+   -0.05,
+   -0.05,
+   0.0
+  ],
+  [
+   0.65,
+   0.65,
+   2.56
+  ]
+ ],
+ "size": [
+  0.7,
+  0.7,
+  2.56
+ ],
+ "polys": 216,
+ "builder": "outdoor.street_sign",
+ "fingerprint": "d399f3f4dc7e"
+}

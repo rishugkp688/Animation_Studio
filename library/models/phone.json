@@ -1,0 +1,53 @@
+{
+ "id": "phone",
+ "category": "home",
+ "desc": "Smartphone with a lit screen",
+ "tags": [
+  "phone",
+  "call",
+  "text",
+  "screen"
+ ],
+ "hold": "tool",
+ "solid": false,
+ "surface": null,
+ "attach": null,
+ "grip": {
+  "one": [
+   0,
+   0,
+   0.0
+  ]
+ },
+ "points": {
+  "screen": [
+   0,
+   -0.006,
+   0.08
+  ]
+ },
+ "seats": [],
+ "variants": {
+  "case": "#2B2D35"
+ },
+ "bbox": [
+  [
+   -0.0425,
+   -0.0088,
+   -0.015
+  ],
+  [
+   0.0425,
+   0.006,
+   0.155
+  ]
+ ],
+ "size": [
+  0.085,
+  0.0148,
+  0.17
+ ],
+ "polys": 258,
+ "builder": "home.phone",
+ "fingerprint": "3747600b8daf"
+}

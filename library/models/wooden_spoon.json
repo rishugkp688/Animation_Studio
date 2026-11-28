@@ -1,0 +1,50 @@
+{
+ "id": "wooden_spoon",
+ "category": "kitchen",
+ "desc": "Wooden cooking spoon",
+ "tags": [
+  "spoon",
+  "cooking",
+  "stir"
+ ],
+ "hold": "tool",
+ "solid": false,
+ "surface": null,
+ "attach": null,
+ "grip": {
+  "one": [
+   0,
+   0,
+   0.0
+  ]
+ },
+ "points": {
+  "tip": [
+   0,
+   0,
+   0.36
+  ]
+ },
+ "seats": [],
+ "variants": {},
+ "bbox": [
+  [
+   -0.03,
+   -0.014,
+   -0.07
+  ],
+  [
+   0.03,
+   0.014,
+   0.354
+  ]
+ ],
+ "size": [
+  0.06,
+  0.028,
+  0.424
+ ],
+ "polys": 350,
+ "builder": "kitchen.wooden_spoon",
+ "fingerprint": "567995fc179e"
+}

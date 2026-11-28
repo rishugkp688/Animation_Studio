@@ -221,11 +221,34 @@ wood, vinyl), `reverb` (IR seconds, wet for dialogue), `times` (sky gradient col
 strength, sun elevation/azimuth/colour/power), and `default_time`. Helpers:
 `box(x0, y0, z0, x1, y1, z1)`, `wall_with_openings(axis, fixed, a0, a1, height, thickness,
 openings=[(start, end, bottom, top)], cut=...)` which builds the solid pieces around doors
-and windows, and dressing functions `tree`, `bush`, `window`, `door`, `chair`.
+and windows, and dressing functions `tree`, `bush`, `window`, `door`, `chair`. Two more
+shapes: `prism` (gable roofs, bunting; QC treats it as its box) and `fog` (a soft-edged
+volume, ignored by QC; static, so use it for mist that stays put).
 
 The same element list feeds the Blender build, collision QC, navigation and the camera
 solver. That is why a set must be honest: if something collides it is `solid`; if it is
 dressing it is not.
+
+**Dressing a set (`props.py`).** First sets looked bland for three reasons the reference
+reels don't have: flat painted surfaces, almost nothing at eye level, and no light source in
+the frame. `props.py` fixes all three. It has furniture (`table`, `armchair`, `bed`,
+`dresser`, `bookcase`, `counter`, `bench`), crowded `shelf`s (dishes, jars, books, tins,
+bottles, mixed), room `trim` and ceiling `beams`, and practicals that put a light in the
+frame and in the set's named lights (`pendant`, `table_lamp`, `lantern`, `candle`,
+`street_lamp`, `wood_stove`, `fireplace`). It also has clutter (`crate`, `barrel`,
+`rope_coil`, `mug`, `teapot`, `wall_clock`, `picture`, `plant`, `coat_rack`) and outdoor
+pieces (`cottage` with pitched roof, door, lit windows, shutters and flower boxes; `fence`,
+`bunting`, `sea`, `pier`, `boat`, `rocks`, `cliff`, `meadow`, `pine`, `lighthouse`).
+
+Materials with a visible pattern are listed in `sets.MATERIAL_KINDS`: `planks`, `floor_wood`,
+`tile`, `tile_floor`, `shingle`, `stone`, `cobble`, `rock`, `brick`, and `rug:#field:#accent`.
+Walls (`wall`, `plaster`, `wallpaper`, `planks`, `stone`, `brick`) darken towards the floor.
+`clearglass` lets the sky through, and `window_storm`/`window_dusk` are backdrops. The
+coastal sets in `sets_coast.py` are the worked example.
+
+To look at a set before a film uses it, render establishing views with the cinematic grade
+and Ada for scale. Judge them as stills. The camera solver frames people, not places, so a
+board is a poor test of a set.
 
 ## 7. The camera solver for 9:16 (`camera.py`)
 
@@ -315,18 +338,27 @@ Results are merged into frame ranges (rule, shot, message) with the maximum dept
 - `kit/repair.py`: bounded deterministic staging repair (`studio.py repair`).
 - `kit/catalog.py`: the catalog and screenplay schema, read from the engine (`studio.py catalog`,
   `studio.py schema`); the story gate validates against the schema first.
+- `kit/library.py`: reads `library/` without Blender (models, motion clips, effects, cast
+  presets), `place_model` for sets, `resolve_cast`, clips registered as gestures (§13b).
+- `kit/handling.py`: props in hands (`PropTrack`, spots, the `handle` and `stir` gestures).
+- `kit/sets_library.py`: sets dressed with library models (`kitchen_warm`).
+- `kit/hair.py`: hair as layered tapered locks (geometry; `blender_build.py` makes the mesh).
+- Blender-side: `kit/fx_build.py` (library effects), `kit/library_build.py` (builds, measures
+  and previews library models, motion pose strips and cast line-ups), `kit/set_tour.py`
+  (establishing stills of a set before a film uses it).
 
-Tests, no Blender needed. `python3 tests/test_kit.py` (39 tests, ~2.5 min): stance feet stay
+Tests, no Blender needed. `python3 tests/test_kit.py` (about 90 tests, ~3.5 min): stance feet stay
 planted while walking; feet never sink; every expression resolves; OBB overlap depth; sets
 are R6 scale; gestures can target set points; sound and captions follow the screenplay's
 narrator and speakers (no hard-coded cast); every set declares its sound; duration limits
-come from the quality bar; a `hold` must say why; font fallback; and for **both films**
-(One Hug Left, Three Words): story gate passes, no layout errors, close-up eye line,
+come from the quality bar; a `hold` must say why; font fallback; and for **every film in `FILMS`**
+(One Hug Left, Three Words, Biggest Liar, The Last Slice, Off My Rocks): story gate passes, no layout errors, close-up eye line,
 narrator, duration within the limit; the style seam (`06-style-seam.md`); unknown names list
-the valid ones; catalog and schema (both films validate); the shot report flags a hidden face;
+the valid ones; catalog and schema (every film validates); the shot report flags a hidden face;
 repair is bounded, mechanical, exact to undo and fixes a start mark inside furniture; hug
 defaults by height (Three Words passes with every hug value removed); a route to a blocked
-point beside the actor is never empty. `python3 tests/test_studio.py` (46 tests): the
+point beside the actor is never empty; every library model, clip, effect and preset is valid,
+props are gripped, handed over and put down, and soup-test has no layout errors. `python3 tests/test_studio.py` (46 tests): the
 pipeline's gates, including invalid frames, mixes and frozen picture that must stop
 delivery (`05-gates-reviews-retros.md` lists them), a board cannot be approved before layout
 passes, and headless Blender gets the null audio driver. Add a test for every new behaviour;
@@ -433,6 +465,24 @@ If the code is gone, rebuild in this order; each step has a test before the next
 12. Write one screenplay with the method, run `make --preset preview` (it stops for the
     storyboard review), review, iterate, then `--preset final`; fill the retrospective.
 
+## 13b. The libraries (added 2026-11-29)
+
+Boxes generated per film could not make objects people recognise, nor let characters do what the
+narration says. The studio now keeps libraries (`library/`, see its README): models built once in
+Blender from `library/builders` and described in `library/models/<id>.json` (size, grips, points,
+solid, surfaces, seats, collision boxes, wearable anchors); motion clips as keyframe data that
+register as gestures; effect presets built by `kit/fx_build.py`; cast presets resolved by
+`kit/library.resolve_cast`. `kit/handling.py` holds props: a held prop is placed from the holder's
+*base* pose and the arms aim at its grips (no recursion); R6 arms are rigid, so a carry spot is a
+direction on the circle the fists can reach. QC adds `prop.grip` and `prop.collision`.
+
+Lessons from the test scene (`episodes/soup-test/notes.md`): an aimed raised arm comes out of
+`aim_euler` with Y near 180 deg and an Euler lerp to a hand-keyed pose swings it through the body,
+so new gestures (props, clips) blend arms by direction (`dir_blend`), while the hand-tuned old
+gestures keep the Euler blend their hugs were tuned with; props lifted off a surface arc over its
+edge; a hand-over keeps the prop's facing; tools are laid flat; short moves near furniture need
+`"direct": true`. Judge each shot's `"show"` sentence on lit stills (`studio.py legibility`).
+
 ## 14. Open problems and the best next improvements
 
 - **First-second motion** is below the bar (0.65 vs 1.0): open the hook on movement.
@@ -441,9 +491,10 @@ If the code is gone, rebuild in this order; each step has a test before the next
 - **The tightest Grandpa ECU sits off-centre.**
 - **Storyboards have no faces** (Workbench ignores the face shader): draw a simple face in
   board mode or use Eevee at low samples for boards.
-- **Only 4 sets**: add classroom, bedroom, kitchen, street, park, bus stop.
-- **Gestures with props** (giving an object, holding a letter) need a prop-attach system
-  (parent a prop to a hand point with a declared contact).
+- **14 sets**: still missing a classroom, a street, a park and a bus stop.
+- **Props**: picking up from the floor needs a kneel/lean in the base pose (only crouch exists);
+  climbing stairs and carrying on the back are not done; prop-to-prop collisions are not checked.
+- **Creatures** are static models; animated rigs (a dog that walks, a dragon that flies) are next.
 - **Nobody has listened by ear or watched on a phone.** The creator must do it before posting.
 - Longer films (2–3 min, episodes): the plan already handles any number of scenes; budget
   render time (~75 min per minute at final) and keep one set per 20–30 s.

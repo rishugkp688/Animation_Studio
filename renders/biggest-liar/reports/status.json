@@ -1,0 +1,242 @@
+{
+ "story": {
+  "ok": true,
+  "at": "2026-11-28 01:42:51",
+  "t": 1795810371.6,
+  "seconds": 8.1,
+  "inputs": {
+   "screenplay": "1cd40fe3fe2d",
+   "voice.timing": "076f8d6d9147",
+   "config.quality_bar": "dc12a957f223",
+   "engine.kit": "d5d8f4c89686",
+   "engine.studio": "5085c3c80296"
+  },
+  "facts": {
+   "locations": 3,
+   "scenes": 4,
+   "shots": 26,
+   "beats": 7,
+   "shot_sizes": [
+    "cu",
+    "fs",
+    "mcu",
+    "ms",
+    "two",
+    "ws"
+   ],
+   "lead_expressions": [
+    "calm",
+    "determined",
+    "happy",
+    "hurt",
+    "joy",
+    "neutral",
+    "sad",
+    "scared",
+    "shock",
+    "smirk",
+    "teary",
+    "teary_smile",
+    "worried"
+   ],
+   "duration": 68.03,
+   "shots_per_minute": 22.9,
+   "longest_shot": 4.39,
+   "words_per_minute": 108.5
+  },
+  "n_errors": 0,
+  "n_warns": 1
+ },
+ "voice": {
+  "ok": true,
+  "at": "2026-11-27 22:49:24",
+  "t": 1795799964.5,
+  "seconds": 104.1,
+  "inputs": {
+   "screenplay.lines_and_voices": "3373450a085a",
+   "tools.tts": "dddde31a800c",
+   "engine.kit": "2048398eed5d"
+  },
+  "lines": 21,
+  "unclear": []
+ },
+ "layout": {
+  "ok": true,
+  "at": "2026-11-28 01:43:19",
+  "t": 1795810399.9,
+  "seconds": 28.3,
+  "inputs": {
+   "screenplay": "1cd40fe3fe2d",
+   "voice.timing": "076f8d6d9147",
+   "engine.kit": "d50978e24047",
+   "engine.studio": "5085c3c80296"
+  },
+  "errors": 0,
+  "error_rules": [],
+  "warns": 10
+ },
+ "board": {
+  "ok": true,
+  "at": "2026-11-28 01:43:54",
+  "t": 1795810434.4,
+  "seconds": 34.3,
+  "inputs": {
+   "screenplay": "1cd40fe3fe2d",
+   "voice.timing": "076f8d6d9147",
+   "assets.fonts": "04a01412a140",
+   "tools.blender": "2002a4b8ca13",
+   "engine.kit": "607431e72201",
+   "engine.studio": "5085c3c80296"
+  },
+  "sheet": "/home/rishabh/D/Codes/Roblox/renders/biggest-liar/board/storyboard.jpg",
+  "layout_current": true
+ },
+ "review.board": {
+  "ok": true,
+  "at": "2026-11-28 01:44:08",
+  "t": 1795810448.5,
+  "seconds": 0.0,
+  "inputs": {
+   "board.sheet": "89029a24acee"
+  },
+  "verdict": "approve"
+ },
+ "sound.preview": {
+  "ok": true,
+  "at": "2026-11-28 01:47:58",
+  "t": 1795810678.9,
+  "seconds": 192.2,
+  "inputs": {
+   "screenplay": "1cd40fe3fe2d",
+   "render.plan": "41047bd20aae",
+   "assets.voice_takes": "cd4e3598b267",
+   "tools.audio": "dddde31a800c",
+   "tools.asr": "172ed25f3205",
+   "engine.kit": "3ad8472877a2"
+  },
+  "worst_line_match": 0.8
+ },
+ "render.preview": {
+  "ok": true,
+  "at": "2026-11-28 01:44:46",
+  "t": 1795810486.6,
+  "seconds": 37.9,
+  "inputs": {
+   "screenplay": "1cd40fe3fe2d",
+   "voice.timing": "076f8d6d9147",
+   "assets.fonts": "04a01412a140",
+   "tools.blender": "2002a4b8ca13",
+   "engine.kit": "607431e72201"
+  },
+  "frames": 1633,
+  "expected": 1633,
+  "partial": null,
+  "render_seconds": 21.6,
+  "unreviewed": null,
+  "problems": []
+ },
+ "deliver.preview": {
+  "ok": true,
+  "at": "2026-11-28 01:48:25",
+  "t": 1795810705.4,
+  "seconds": 26.4,
+  "inputs": {
+   "screenplay": "1cd40fe3fe2d",
+   "render.plan": "41047bd20aae",
+   "render.frames": "aa61d5e670e1",
+   "sound.mix": "cb874245586a",
+   "config.quality_bar": "dc12a957f223",
+   "engine.audit": "adce23550a94",
+   "assets.fonts": "04a01412a140",
+   "tools.ffmpeg": "2a8f31104295",
+   "engine.kit": "ff2bb562e2e2",
+   "engine.studio": "5085c3c80296"
+  },
+  "movie": "/home/rishabh/D/Codes/Roblox/renders/biggest-liar/preview/biggest-liar-preview.mp4",
+  "failed": [],
+  "hard": [],
+  "artistic": [
+   "duration"
+  ]
+ },
+ "review.picture.preview": {
+  "ok": true,
+  "at": "2026-11-28 01:48:46",
+  "t": 1795810726.3,
+  "seconds": 0.0,
+  "inputs": {
+   "deliver.movie": "b362beaad46c",
+   "deliver.sheet": "707fc5c3a21c"
+  },
+  "verdict": "approve"
+ },
+ "render.final": {
+  "ok": true,
+  "at": "2026-11-28 02:33:08",
+  "t": 1795813388.1,
+  "seconds": 2428.2,
+  "inputs": {
+   "screenplay": "1cd40fe3fe2d",
+   "voice.timing": "076f8d6d9147",
+   "assets.fonts": "04a01412a140",
+   "tools.blender": "2002a4b8ca13",
+   "engine.kit": "607431e72201"
+  },
+  "frames": 1633,
+  "expected": 1633,
+  "partial": null,
+  "render_seconds": 2412.6,
+  "unreviewed": null,
+  "problems": []
+ },
+ "sound.final": {
+  "ok": true,
+  "at": "2026-11-28 02:34:40",
+  "t": 1795813480.4,
+  "seconds": 92.2,
+  "inputs": {
+   "screenplay": "1cd40fe3fe2d",
+   "render.plan": "41047bd20aae",
+   "assets.voice_takes": "cd4e3598b267",
+   "tools.audio": "dddde31a800c",
+   "tools.asr": "172ed25f3205",
+   "engine.kit": "3ad8472877a2"
+  },
+  "worst_line_match": 0.8
+ },
+ "deliver.final": {
+  "ok": true,
+  "at": "2026-11-28 02:36:29",
+  "t": 1795813589.4,
+  "seconds": 108.9,
+  "inputs": {
+   "screenplay": "1cd40fe3fe2d",
+   "render.plan": "41047bd20aae",
+   "render.frames": "a897cb16a2e0",
+   "sound.mix": "cb874245586a",
+   "config.quality_bar": "dc12a957f223",
+   "engine.audit": "adce23550a94",
+   "assets.fonts": "04a01412a140",
+   "tools.ffmpeg": "2a8f31104295",
+   "engine.kit": "ff2bb562e2e2",
+   "engine.studio": "5085c3c80296"
+  },
+  "movie": "/home/rishabh/D/Codes/Roblox/renders/biggest-liar/final/biggest-liar-final.mp4",
+  "failed": [],
+  "hard": [],
+  "artistic": [
+   "duration"
+  ]
+ },
+ "review.picture.final": {
+  "ok": true,
+  "at": "2026-11-28 02:36:54",
+  "t": 1795813614.0,
+  "seconds": 0.0,
+  "inputs": {
+   "deliver.movie": "556c9e2cfb57",
+   "deliver.sheet": "7f2eab325cd8"
+  },
+  "verdict": "approve"
+ }
+}

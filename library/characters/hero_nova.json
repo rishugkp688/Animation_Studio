@@ -1,0 +1,36 @@
+{
+ "desc": "Superhero in a red cape and domino mask with a star emblem",
+ "tags": [
+  "superhero",
+  "hero",
+  "cape",
+  "powers"
+ ],
+ "name": "Hero",
+ "role": "Superhero in a red cape and domino mask with a star emblem",
+ "scale": 1.0,
+ "build": 1.08,
+ "look": {
+  "skin": "#D9A27A",
+  "hair": {
+   "style": "swept",
+   "color": "#2B211D"
+  },
+  "accessories": [
+   "cape",
+   "domino_mask",
+   "hero_emblem"
+  ],
+  "outfits": {
+   "default": {
+    "top": {
+     "style": "tee",
+     "color": "#2F5DA8",
+     "trim": "#2F5DA8"
+    },
+    "pants": "#2F5DA8",
+    "shoes": "#C2263A"
+   }
+  }
+ }
+}

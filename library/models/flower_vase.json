@@ -1,0 +1,58 @@
+{
+ "id": "flower_vase",
+ "category": "home",
+ "desc": "Vase of tulips",
+ "tags": [
+  "flowers",
+  "vase",
+  "gift",
+  "love"
+ ],
+ "hold": "upright",
+ "solid": false,
+ "surface": null,
+ "attach": null,
+ "grip": {
+  "two": [
+   [
+    -0.07,
+    0,
+    0.12
+   ],
+   [
+    0.07,
+    0,
+    0.12
+   ]
+  ]
+ },
+ "points": {
+  "flowers": [
+   0,
+   0,
+   0.45
+  ]
+ },
+ "seats": [],
+ "variants": {},
+ "bbox": [
+  [
+   -0.0826,
+   -0.07,
+   -0.0037
+  ],
+  [
+   0.07,
+   0.07,
+   0.458
+  ]
+ ],
+ "size": [
+  0.1526,
+  0.14,
+  0.4618
+ ],
+ "polys": 3846,
+ "builder": "home.flower_vase",
+ "fingerprint": "3e670dd4318e"
+}

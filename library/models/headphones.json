@@ -1,0 +1,48 @@
+{
+ "id": "headphones",
+ "category": "accessory",
+ "desc": "Over-ear headphones",
+ "tags": [
+  "headphones",
+  "music",
+  "teen"
+ ],
+ "hold": null,
+ "solid": false,
+ "surface": null,
+ "attach": {
+  "anchor": "head_top",
+  "at": [
+   0,
+   0,
+   -0.2
+  ]
+ },
+ "grip": null,
+ "points": {},
+ "seats": [],
+ "variants": {
+  "color": "#2B2D35",
+  "accent": "#E8435A"
+ },
+ "bbox": [
+  [
+   -0.266,
+   -0.075,
+   -0.095
+  ],
+  [
+   0.266,
+   0.263,
+   0.263
+  ]
+ ],
+ "size": [
+  0.532,
+  0.338,
+  0.358
+ ],
+ "polys": 1602,
+ "builder": "accessory.headphones",
+ "fingerprint": "a65a92443898"
+}

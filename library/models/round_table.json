@@ -1,0 +1,44 @@
+{
+ "id": "round_table",
+ "category": "furniture",
+ "desc": "Small round caf\u00e9 table",
+ "tags": [
+  "table",
+  "cafe",
+  "round"
+ ],
+ "hold": null,
+ "solid": true,
+ "surface": 0.82,
+ "attach": null,
+ "grip": null,
+ "points": {
+  "centre": [
+   0,
+   0,
+   0.82
+  ]
+ },
+ "seats": [],
+ "variants": {},
+ "bbox": [
+  [
+   -0.42,
+   -0.42,
+   0.0
+  ],
+  [
+   0.42,
+   0.42,
+   0.82
+  ]
+ ],
+ "size": [
+  0.84,
+  0.84,
+  0.82
+ ],
+ "polys": 544,
+ "builder": "furniture.round_table",
+ "fingerprint": "34b220f3da68"
+}

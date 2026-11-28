@@ -1,0 +1,73 @@
+{
+ "id": "soup_pot",
+ "category": "kitchen",
+ "desc": "Enamel soup pot with two loop handles, full of golden soup",
+ "tags": [
+  "pot",
+  "cooking",
+  "soup",
+  "stew"
+ ],
+ "hold": "upright",
+ "solid": false,
+ "surface": null,
+ "attach": null,
+ "grip": {
+  "two": [
+   [
+    -0.225,
+    0,
+    0.165
+   ],
+   [
+    0.225,
+    0,
+    0.165
+   ]
+  ]
+ },
+ "points": {
+  "top": [
+   0,
+   0,
+   0.21
+  ],
+  "steam": [
+   0,
+   0,
+   0.2
+  ],
+  "soup": [
+   0,
+   0,
+   0.17
+  ]
+ },
+ "seats": [],
+ "collide": null,
+ "variants": {
+  "color": "#B8392B",
+  "soup": "#E0A23A",
+  "lid": false
+ },
+ "bbox": [
+  [
+   -0.2319,
+   -0.179,
+   0.0
+  ],
+  [
+   0.2319,
+   0.179,
+   0.207
+  ]
+ ],
+ "size": [
+  0.4638,
+  0.358,
+  0.207
+ ],
+ "polys": 1330,
+ "builder": "kitchen.soup_pot",
+ "fingerprint": "d2baf689fe96"
+}

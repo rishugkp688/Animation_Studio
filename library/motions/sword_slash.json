@@ -1,0 +1,57 @@
+{
+ "desc": "Raise the sword overhead and slash down and across (hold a sword in the right hand)",
+ "tags": [
+  "sword",
+  "fight",
+  "knight"
+ ],
+ "dur": 1.0,
+ "blend_in": 0.1,
+ "blend_out": 0.3,
+ "keys": [
+  {
+   "u": 0.0,
+   "arm_r": [
+    -0.8,
+    -0.1,
+    0.0
+   ]
+  },
+  {
+   "u": 0.35,
+   "arm_r": [
+    -3.0,
+    -0.25,
+    0.3
+   ],
+   "lean": [
+    -0.1,
+    0.05
+   ]
+  },
+  {
+   "u": 0.6,
+   "arm_r": [
+    -0.9,
+    0.0,
+    0.7
+   ],
+   "lean": [
+    0.2,
+    -0.08
+   ]
+  },
+  {
+   "u": 1.0,
+   "arm_r": [
+    -0.7,
+    -0.05,
+    0.4
+   ],
+   "lean": [
+    0.05,
+    0
+   ]
+  }
+ ]
+}

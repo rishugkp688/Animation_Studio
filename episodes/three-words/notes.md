@@ -34,3 +34,9 @@ Open notes for the next pass:
 - The hook opens on a slow push: first-second motion 0.74 < 1.0. Start Sam already running.
 - sh22 the final hug is small in the wide; consider an MS before the pull-out.
 - Nobody has listened to the mix by ear or watched it on a phone yet.
+
+## 2026-11-28: engine motion fixes
+
+The walk's opening turn now takes longer for bigger turns (a 180 used to take 0.35 s). Ava turns
+round more naturally at the start of her walk to the door in sh10, so at the old camera key
+moment the door hid her face. `sh10.cam.key` = 0.4 (one field) clears it; the layout gate passes.

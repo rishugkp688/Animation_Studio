@@ -1,0 +1,54 @@
+{
+ "id": "park_bench",
+ "category": "outdoor",
+ "desc": "Park bench with iron ends and wooden slats",
+ "tags": [
+  "bench",
+  "park",
+  "seat",
+  "wait"
+ ],
+ "hold": null,
+ "solid": true,
+ "surface": null,
+ "attach": null,
+ "grip": null,
+ "points": {},
+ "seats": [
+  [
+   -0.45,
+   -0.02,
+   0.46,
+   0,
+   "chair"
+  ],
+  [
+   0.45,
+   -0.02,
+   0.46,
+   0,
+   "chair"
+  ]
+ ],
+ "variants": {},
+ "bbox": [
+  [
+   -0.9,
+   -0.275,
+   -0.003
+  ],
+  [
+   0.9,
+   0.2665,
+   0.9007
+  ]
+ ],
+ "size": [
+  1.8,
+  0.5415,
+  0.9036
+ ],
+ "polys": 918,
+ "builder": "outdoor.park_bench",
+ "fingerprint": "1b8038d84e53"
+}

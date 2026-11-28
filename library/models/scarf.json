@@ -1,0 +1,48 @@
+{
+ "id": "scarf",
+ "category": "accessory",
+ "desc": "Striped knitted scarf with a hanging end",
+ "tags": [
+  "scarf",
+  "winter",
+  "cold"
+ ],
+ "hold": null,
+ "solid": false,
+ "surface": null,
+ "attach": {
+  "anchor": "neck",
+  "at": [
+   0,
+   0,
+   -0.02
+  ]
+ },
+ "grip": null,
+ "points": {},
+ "seats": [],
+ "variants": {
+  "color": "#C2263A",
+  "stripe": "#F2EEE6"
+ },
+ "bbox": [
+  [
+   -0.2357,
+   -0.1537,
+   -0.324
+  ],
+  [
+   0.2357,
+   0.1538,
+   0.045
+  ]
+ ],
+ "size": [
+  0.4715,
+  0.3075,
+  0.369
+ ],
+ "polys": 1614,
+ "builder": "accessory.scarf",
+ "fingerprint": "394f6916ec29"
+}

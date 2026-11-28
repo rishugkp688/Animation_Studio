@@ -31,7 +31,7 @@ command for the picture review. Exit codes: 2 = a gate failed, 3 = waiting for a
 | 4 | Episode tests used one film; the foot-slide filter did nothing. | The episode tests run on **both** films (One Hug Left and Three Words). The `feet.slide` exclusion was removed: at `step=3` that rule never fires, because it needs consecutive frames. Foot sliding is covered by `test_walk_keeps_stance_feet_planted` and by the layout gate, which checks every frame. `layout --quick` is now informational only: it is not recorded as the gate, because it skips the foot-slide check. |
 | 5 | `make` skipped the storyboard. | `make` builds the board when it is not current and stops at the board review checkpoint. A full `render` also refuses to start without a current, approved board review, unless `--unreviewed "why"` is passed, which is logged as a manual intervention. |
 | 6 | Font paths were hard-coded to Arch's `/usr/share/fonts/TTF`. | `kit/fonts.py` finds fonts: first `BLOCKY_FONT_BOLD` / `_REGULAR` / `_EXTRABOLD` (and `BLOCKY_FONT_FAMILY`), then Fira Sans, Noto Sans or DejaVu Sans in the usual Arch, Debian/Ubuntu and Fedora folders, then `fc-match`. The storyboard sheet, 3D counters/props and burned-in captions all use it, and captions name the family that was found. |
-| 7 | Three places disagreed on film length (docs 45–65 s, story gate 30–78 s, pacing bar 30–75 s). | `studio/quality-bar.json` → `duration_s` is the one source: **target 45–65 s** (outside it the story gate and pacing audit warn, and the picture review must justify the length), **limit 30–78 s** (outside it the story gate fails). |
+| 7 | Three places disagreed on film length (docs 45–65 s, story gate 30–78 s, pacing bar 30–75 s). | `studio/quality-bar.json` → `duration_s` is the one source: **target** (outside it the story gate and pacing audit warn, and the picture review must justify the length) and **limit** (outside it the story gate fails); 45–65 / 30–78 s then, 50–100 / 30–105 s since Nov 2026. |
 
 ## Visual review checkpoints
 
@@ -92,7 +92,7 @@ The cross-film ledger is [studio/generalization.md](../studio/generalization.md)
 ## Tests
 
 ```sh
-python3 tests/test_kit.py      # engine, both films as fixtures (~2.5 min)
+python3 tests/test_kit.py      # engine, libraries, every film in FILMS as a fixture (~3.5 min)
 python3 tests/test_studio.py   # pipeline, 46 tests (~20 s; the delivery tests need ffmpeg)
 ```
 
@@ -109,8 +109,8 @@ including negative cases where an invalid artifact must stop delivery:
   delivery for the freeze, **passes** the same film once the shot declares a `hold`, and
   refuses a missing frame (before encoding), a mix made for another plan, and a failed sound
   gate.
-- **Staleness:** voice timing, engine code (not caches; only the modules a stage runs, and every kit module must be assigned to a stage), quality bar, voice takes and line
-  text each make the right stage stale. A camera change does not make voice stale. Staleness
+- **Staleness:** voice timing, engine code (not caches; only the modules a stage runs, and every kit module must be assigned to a stage), quality bar, voice takes, line
+  text and the library items a film uses (not unrelated ones) each make the right stage stale. A camera change does not make voice stale. Staleness
   propagates downstream, and pre-change stamps count as stale.
 - **Reviews and make:** no review blocks a full render (exit 3); a one-line review is
   refused; approval is void once the sheet changes; `revise` never approves; picture approval
@@ -122,7 +122,7 @@ including negative cases where an invalid artifact must stop delivery:
 `test_kit.py` adds: the duration target and limit come from the quality bar; a `hold` must
 say why; font fallback order and override; captions use the font found; and five checks per
 film (story gate, layout errors at every 3rd frame, close-up eye line, narrator, duration
-limit) for both films.
+limit) for every film in `FILMS`.
 
 ## Backward compatibility
 

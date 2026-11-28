@@ -1,0 +1,31 @@
+{
+ "desc": "Primary-school teacher with glasses and a cardigan",
+ "tags": [
+  "teacher",
+  "school",
+  "adult",
+  "woman"
+ ],
+ "name": "Teacher",
+ "role": "Primary-school teacher with glasses and a cardigan",
+ "scale": 0.95,
+ "look": {
+  "skin": "#F0C8A8",
+  "hair": {
+   "style": "long",
+   "color": "#2B211D"
+  },
+  "glasses": "#7A2430",
+  "outfits": {
+   "default": {
+    "top": {
+     "style": "cardigan",
+     "color": "#4E7A5A",
+     "trim": "#F4EEE4"
+    },
+    "pants": "#3A3F4A",
+    "shoes": "#4A3328"
+   }
+  }
+ }
+}

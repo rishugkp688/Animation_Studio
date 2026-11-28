@@ -142,12 +142,12 @@ def split_stage(stage):
 # The kit modules each stage actually runs (imports followed by hand; tests/test_studio.py
 # checks every kit module is listed somewhere). A change elsewhere in the kit does not make
 # the stage stale, so editing the story gate never asks for a 75-minute re-render.
-_LAYOUT = ["__init__.py", "mathx.py", "rig.py", "acting.py", "sets.py", "geom.py", "camera.py", "layout.py"]
+_LAYOUT = ["__init__.py", "mathx.py", "rig.py", "acting.py", "sets.py", "sets_coast.py", "props.py", "geom.py", "camera.py", "layout.py", "library.py", "handling.py", "sets_library.py"]
 KIT_FILES = {
     "story": _LAYOUT + ["story.py", "catalog.py"],
     "voice": ["voice.py", "align.py"],
     "layout": _LAYOUT + ["qc.py", "shotreport.py"],
-    "render": _LAYOUT + ["faces.py", "fonts.py", "blender_build.py"],
+    "render": _LAYOUT + ["faces.py", "fonts.py", "hair.py", "blender_build.py", "fx_build.py", "library_build.py", "set_tour.py"],
     "sound": ["sound.py", "listen.py"],
     "deliver": ["captions.py", "fonts.py"],
     # Not a stage: `repair` proposes screenplay edits, which the layout gate then validates.
@@ -161,6 +161,43 @@ UPSTREAM = {
     "render": ["layout", "review.board"], "sound": ["render.{p}", "voice"], "deliver": ["render.{p}", "sound.{p}"],
     "review.picture": ["deliver.{p}"],
 }
+
+
+LIBRARY_DIR = ROOT / "library"
+
+
+def library_files(sp, builders=False):
+    """The library items a screenplay uses (models in its sets, props, worn accessories, cast
+    presets, motion clips, effects), so editing one makes the film stale and adding an unrelated
+    item does not. `builders` adds the model builder sources, which Blender builds from."""
+    from kit import library as lib, sets as setlib
+    sp = lib.resolve_cast(json.loads(json.dumps(sp)))
+    used = {"models": set(), "motions": set(), "effects": set(), "characters": set()}
+    for c in sp.get("cast", {}).values():
+        if c.get("preset"):
+            used["characters"].add(c["preset"])
+        for acc in c.get("look", {}).get("accessories", []):
+            used["models"].add(acc if isinstance(acc, str) else acc.get("model"))
+    for pr in sp.get("props", {}).values():
+        if isinstance(pr, dict) and pr.get("model"):
+            used["models"].add(pr["model"])
+    clips, effects = set(lib.motions()), lib.effects()
+    for sc in sp.get("scenes", []):
+        try:
+            used["models"] |= {e["model"] for e in setlib.load(sc["set"]).elements if e.get("model")}
+        except Exception:
+            pass            # an unknown set fails its own gate
+        for sh in sc.get("shots", []):
+            for a in sh.get("act", []):
+                if a.get("do") in clips:
+                    used["motions"].add(a["do"])
+                if a.get("do") == "fx" and a.get("kind") in effects:
+                    used["effects"].add(a["kind"])
+                    used["effects"] |= set(effects[a["kind"]].get("parts", []))
+    files = [LIBRARY_DIR / kind / f"{i}.json" for kind, ids in sorted(used.items()) for i in sorted(x for x in ids if x)]
+    if builders:
+        files.append(LIBRARY_DIR / "builders")
+    return files
 
 
 def stage_inputs(slug, stage):
@@ -178,6 +215,12 @@ def stage_inputs(slug, stage):
     if kind in ("story", "layout", "board", "deliver"):     # stages whose logic lives in studio.py
         eng["engine.studio"] = fingerprint(Path(__file__))
     timing = {"voice.timing": fingerprint(e / "voice/timing.json")}
+    if kind in ("story", "layout", "board", "render"):
+        sp_now = json.loads(sp_path.read_text()) if sp_path.exists() else {}
+        try:
+            eng["assets.library"] = fingerprint(*library_files(sp_now, builders=kind in ("board", "render")))
+        except Exception as ex:          # a screenplay the gates will reject still gets a fingerprint
+            eng["assets.library"] = f"unreadable:{type(ex).__name__}"
     if kind == "story":
         return {"screenplay": fingerprint(sp_path), **timing, "config.quality_bar": fingerprint(QUALITY_PATH), **eng}
     if kind == "voice":
@@ -292,12 +335,23 @@ def frame_files(out):
     return sorted((out / "frames").glob("f_*.png"))
 
 
+def _render_code():
+    return fingerprint(*[KIT / f for f in KIT_FILES["render"]])
+
+
+def frame_key(out):
+    """What a rendered frame depends on: the built plan (which carries a hash of the whole
+    screenplay) and the render code. A camera, a glance or the hair changing makes frames stale."""
+    return hashlib.sha1((fingerprint(out / "plan.json") + _render_code()).encode()).hexdigest()[:12]
+
+
 def predicted_plan_hash(slug):
-    """The fingerprint plan.json will have after the next build (same compile, same bytes as
-    blender_build.py writes). Used to keep frames that are already rendered from that plan."""
+    """The frame key the next build will have (same compile, same bytes as blender_build.py
+    writes for plan.json, same render code). Used to keep frames already rendered from it."""
     from kit.layout import compile_plan
     sp, timing = load(slug)
-    return hashlib.sha1(json.dumps(compile_plan(sp, timing).summary(), indent=1).encode()).hexdigest()[:12]
+    plan_fp = hashlib.sha1(json.dumps(compile_plan(sp, timing).summary(), indent=1).encode()).hexdigest()[:12]
+    return hashlib.sha1((plan_fp + _render_code()).encode()).hexdigest()[:12]
 
 
 def prune_frames(out, keep_plan=None, frame_range=None):
@@ -346,7 +400,7 @@ def record_frames(out, since):
     d = out / "frames"
     mp = d / FRAME_MANIFEST
     man = json.loads(mp.read_text()) if mp.exists() else {"frames": {}}
-    h = fingerprint(out / "plan.json")
+    h = frame_key(out)
     for f in frame_files(out):
         if f.stat().st_mtime >= since:
             man["frames"][f.stem[2:]] = _entry(f, h)
@@ -365,7 +419,7 @@ def adopt_legacy_frames(out):
     built = (out / "plan.json").stat().st_mtime
     if not files or any(f.stat().st_mtime < built for f in files):
         return False
-    h = fingerprint(out / "plan.json")
+    h = frame_key(out)
     (d / FRAME_MANIFEST).write_text(json.dumps({"plan": h, "adopted": True, "frames": {f.stem[2:]: _entry(f, h) for f in files}}, indent=0))
     return True
 
@@ -376,7 +430,7 @@ def check_frames(out, n_frames):
     adopt_legacy_frames(out)
     mp = out / "frames" / FRAME_MANIFEST
     man = json.loads(mp.read_text()) if mp.exists() else {"frames": {}}
-    h = fingerprint(out / "plan.json")
+    h = frame_key(out)
     have = {f.stem[2:]: f for f in frame_files(out)}
     want = {f"{i:04d}" for i in range(1, n_frames + 1)}
     problems = []
@@ -588,6 +642,51 @@ def blender_build(slug, preset, extra):
     if r.returncode:
         sys.exit("blender build failed")
     return out
+
+
+def cmd_legibility(a):
+    """Legibility check: one lit still per shot at its key moment (preview quality, the real look,
+    not Workbench), each captioned with the shot's "show" sentence: what a muted viewer must
+    understand. A reviewer that can see images judges every picture against its sentence (pass,
+    weak, fail) and restages the weak and failed shots. Shots without a "show" are listed."""
+    begin()
+    from kit.layout import compile_plan
+    sp, timing = load(a.slug)
+    plan = compile_plan(sp, timing, solve_cameras=False)
+    frames = [plan.frame(sh["t0"] + (sh["t1"] - sh["t0"]) * sh["cam"].get("key", 0.6)) for sh in plan.shots]
+    missing = [sh["id"] for sh in plan.shots if not sh["spec"].get("show")]
+    out = blender_build(a.slug, "preview", ["--stills", ",".join(map(str, frames))])
+    stills = out / "stills"
+    regular, _ = fonts.require("regular")
+    bold, _ = fonts.require("bold")
+    shots = [dict(id=sh["id"], show=sh["spec"].get("show", "(no show sentence)"), f=f) for sh, f in zip(plan.shots, frames)]
+    sheet = out_dir(a.slug, "preview") / "legibility.jpg"
+    sheet.unlink(missing_ok=True)
+    script = f"""
+import json, textwrap
+from PIL import Image, ImageDraw, ImageFont
+shots = {json.dumps(shots)}
+W, H, cols = 270, 480, 4
+rows = (len(shots) + cols - 1) // cols
+sheet = Image.new('RGB', (cols * W, rows * (H + 78)), (18, 18, 22))
+d = ImageDraw.Draw(sheet)
+font, small = ImageFont.truetype({bold!r}, 15), ImageFont.truetype({regular!r}, 13)
+for i, s in enumerate(shots):
+    x, y = (i % cols) * W, (i // cols) * (H + 78)
+    sheet.paste(Image.open('{stills}/%04d.png' % s['f']).convert('RGB').resize((W, H)), (x, y))
+    d.text((x + 6, y + H + 4), s['id'], fill=(255, 214, 110), font=font)
+    d.text((x + 6, y + H + 22), "\\n".join(textwrap.wrap(s['show'], 38)[:3]), fill=(230, 230, 230), font=small)
+sheet.save('{sheet}', quality=88)
+"""
+    r = run([BLENDER, "-b", "--factory-startup", "--python-exit-code", "1", "--python-expr", script], capture_output=True, text=True)
+    if r.returncode:
+        print(r.stdout[-1500:], r.stderr[-800:])
+    ok = sheet.exists()
+    gate(ok, "legibility", f"legibility sheet: {sheet}")
+    if missing:
+        print(f"NOTE [legibility] shots without a \"show\" sentence: {', '.join(missing)}")
+    print(f"CHECKPOINT [legibility] look at {sheet}: for every shot, would a viewer with the sound off understand its sentence? "
+          f"Write pass / weak / fail per shot in episodes/{a.slug}/notes.md and restage the weak and failed shots.")
 
 
 def cmd_board(a):
@@ -853,7 +952,8 @@ def cmd_deliver(a):
     mp = mix_problems(a.slug, a.preset)
     gate(not mp, "deliver", "; ".join(mp) or "mix present and current")
     ass = out / "captions.ass"
-    ass.write_text(captions.build(plan, sp.get("narrator"), sp.get("cast"), font=fonts.require("bold")[1]))
+    cap_style = sp.get("captions", "word" if sp.get("look") == "cinematic" else "chunks")
+    ass.write_text(captions.build(plan, sp.get("narrator"), sp.get("cast"), font=fonts.require("bold")[1], style=cap_style))
     movie = out / f"{a.slug}-{a.preset}.mp4"
     mix = out / "sound/mix.wav"
     encode(out / "frames", mix, movie, plan["fps"], ass, crf=17 if a.preset == "final" else 20)
@@ -1044,7 +1144,7 @@ def main():
     p.add_argument("slug")
     p.add_argument("--quick", action="store_true", help="every 2nd frame, no foot-slide check; informational, not recorded as the gate")
     p = sub.add_parser("catalog", help="what a screenplay can use: sets, actions, expressions, camera, sound, looks, voices")
-    p.add_argument("section", nargs="?", choices=["sets", "actions", "expressions", "camera", "sound", "looks", "voices"])
+    p.add_argument("section", nargs="?", choices=["sets", "actions", "expressions", "camera", "sound", "looks", "voices", "library"])
     p.add_argument("--json", action="store_true")
     p = sub.add_parser("schema", help="print the screenplay JSON Schema, or validate SLUG against it")
     p.add_argument("slug", nargs="?")
@@ -1058,6 +1158,8 @@ def main():
     p = sub.add_parser("board")
     p.add_argument("slug")
     p.add_argument("--animatic", action="store_true")
+    p = sub.add_parser("legibility", help="one lit still per shot captioned with its \"show\" sentence, to judge with the sound off")
+    p.add_argument("slug")
     p = sub.add_parser("review")
     p.add_argument("slug")
     p.add_argument("kind", choices=["board", "picture"])

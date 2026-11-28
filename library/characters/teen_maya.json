@@ -1,0 +1,39 @@
+{
+ "desc": "Sixteen-year-old with headphones and a bob",
+ "tags": [
+  "teen",
+  "girl",
+  "student",
+  "music"
+ ],
+ "name": "Teen",
+ "role": "Sixteen-year-old with headphones and a bob",
+ "scale": 0.93,
+ "look": {
+  "skin": "#C98E68",
+  "hair": {
+   "style": "bob",
+   "color": "#1F1A18"
+  },
+  "accessories": [
+   {
+    "model": "headphones",
+    "variant": {
+     "accent": "#5BC8C0"
+    }
+   }
+  ],
+  "outfits": {
+   "default": {
+    "top": {
+     "style": "tee",
+     "color": "#2F2F38",
+     "trim": "#5BC8C0"
+    },
+    "pants": "#3A4F7A",
+    "shoes": "#F1F1F1"
+   }
+  }
+ },
+ "voice_hint": "kokoro af_nicole"
+}

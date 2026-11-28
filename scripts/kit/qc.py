@@ -18,7 +18,7 @@ import math
 
 from . import mathx as mx
 from .camera import project
-from .geom import element_obb, overlap_depth, aabb_overlap, segment_hits_obb, point_in_obb
+from .geom import element_obb, overlap_depth, aabb_overlap
 from .rig import part_boxes
 
 BODY_TOL = 0.025     # metres of penetration ignored (bevels, rounding)
@@ -119,6 +119,7 @@ def run(plan, step=1, window=None, shot_checks=True):
     n_frames = int(plan.duration * fps)
     f0, f1 = (0, n_frames) if window is None else (max(0, int(window[0] * fps)), min(n_frames, int(window[1] * fps) + 1))
     prev_feet = {}
+    prev_scene = None
     for f in range(f0, f1, step):
         t = f / fps
         shot = plan.shot_at(t)
@@ -182,6 +183,10 @@ def run(plan, step=1, window=None, shot_checks=True):
                     if d > 0.2 and not _allowed(p, t, arm, cid, other, d):
                         rep.add("collision.self", "warn", shot["id"] if shot else None, t, f"{cid}.{arm} inside own {other}", depth=round(d, 3))
         # ---- feet
+        scene_now = shot["scene"] if shot else None
+        if scene_now != prev_scene:
+            prev_feet.clear()      # a new scene re-places everyone; a cut between scenes is not a slide
+            prev_scene = scene_now
         for cid, (pose, boxes) in poses.items():
             if pose["sit"] > 0 or pose["posture"] == "crouch":
                 prev_feet.pop(cid, None)
@@ -202,9 +207,79 @@ def run(plan, step=1, window=None, shot_checks=True):
                             rep.add("feet.slide", "error", shot["id"] if shot else None, t, f"{cid} {side} foot slides", depth=round(dxy, 3))
             prev_feet[cid] = (corners, dict(pose["feet_planted"]))
 
+        # ---- props: hands on the grips, nothing through people or furniture
+        _prop_checks(plan, rep, t, shot, poses, solids)
+
     if shot_checks:
         _shot_checks(plan, rep)
     return rep
+
+
+PROP_TOL = 0.025       # metres a prop may sink into furniture or a person
+PROP_HOLDER_TOL = 0.05  # into the holder's own torso (a carried pot rests against the belly)
+
+
+def _prop_checks(plan, rep, t, shot, poses, solids):
+    from . import handling as H
+    sid = shot["id"] if shot else None
+    for pid, tr in plan.stage.props.items():
+        where = tr.where(t)
+        if where is None:
+            continue
+        box = tr.obb(t)
+        if box is None:
+            continue
+        st = tr.state_at(t)
+        holder = st["who"] if st and st["kind"] == "held" else None
+        # hands on the grips once the hold has settled
+        if holder and holder in poses and tr.hold != "tool" and tr.settled(t):
+            pose, _ = poses[holder]
+            grips = tr.grip_world(t)
+            hands = st.get("hands", "two")
+            sides = ("r", "l") if hands == "two" and len(grips) == 2 else ((hands if hands in ("r", "l") else "r"),)
+            fists = [H.fist_world(plan.stage.performers[holder], pose["mats"], sd) for sd in sides]
+            if len(fists) == 2:
+                miss = max(min(mx.v_len(mx.v_sub(f, g)) for g in grips) for f in fists)
+                miss -= H.FIST_IN * plan.stage.performers[holder].body.s
+            else:
+                miss = mx.v_len(mx.v_sub(fists[0], grips[0]))
+            if miss > H.GRIP_TOL:
+                rep.add("prop.grip", "error", sid, t, f"{holder}'s hand is {miss:.2f} m off {pid}'s grip (out of reach: move closer or change the spot)",
+                        depth=round(miss, 3))
+        bb = box.aabb()
+        # furniture (a prop resting on a top touches it: that is depth ~0, inside the tolerance)
+        for e, sb, sbb in solids.get(where, []):
+            if not aabb_overlap(bb, sbb):
+                continue
+            d = overlap_depth(box, sb)
+            if d > PROP_TOL:
+                rep.add("prop.collision", "error", sid, t, f"prop {pid} inside '{e['name']}'", depth=round(d, 3))
+        # people
+        for cid, (pose, boxes) in poses.items():
+            if pose["where"] != where:
+                continue
+            for pname, pb in boxes.items():
+                if not aabb_overlap(bb, pb.aabb()):
+                    continue
+                d = overlap_depth(box, pb)
+                if d <= PROP_TOL:
+                    continue
+                if cid == holder and pname.startswith("arm_"):
+                    continue
+                if cid == holder and d <= PROP_HOLDER_TOL:
+                    continue
+                if pname.startswith("arm_") and _handling(plan.stage.performers[cid], pid, t):
+                    continue
+                rep.add("prop.collision", "error", sid, t, f"prop {pid} inside {cid}.{pname}", depth=round(d, 3))
+
+
+def _handling(perf, pid, t):
+    """True while this performer's hands are reaching for or holding the prop."""
+    for (g0, g1, name, gp) in perf.gestures:
+        # holding it, or any gesture that names it (stirring the pot, knocking on the box)
+        if gp.get("prop") == pid and g0 - 0.1 <= t <= g1 + 0.5:
+            return True
+    return False
 
 
 def _shot_checks(plan, rep):

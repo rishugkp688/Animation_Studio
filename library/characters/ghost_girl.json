@@ -1,0 +1,35 @@
+{
+ "desc": "A ghost girl: pale, translucent, glowing, with a halo",
+ "tags": [
+  "ghost",
+  "spirit",
+  "dead",
+  "horror",
+  "angel"
+ ],
+ "name": "Ghost",
+ "role": "A ghost girl: pale, translucent, glowing, with a halo",
+ "scale": 0.84,
+ "look": {
+  "skin": "#DCE8FF",
+  "hair": {
+   "style": "long",
+   "color": "#B8C6E8"
+  },
+  "ghost": true,
+  "accessories": [
+   "halo"
+  ],
+  "outfits": {
+   "default": {
+    "top": {
+     "style": "gown",
+     "color": "#E8EEFF",
+     "trim": "#C8D4F2"
+    },
+    "pants": "#E8EEFF",
+    "shoes": "#E8EEFF"
+   }
+  }
+ }
+}

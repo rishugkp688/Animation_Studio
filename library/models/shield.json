@@ -1,0 +1,53 @@
+{
+ "id": "shield",
+ "category": "fantasy",
+ "desc": "Round wooden shield with an iron rim and a painted crest",
+ "tags": [
+  "shield",
+  "knight",
+  "defend"
+ ],
+ "hold": "upright",
+ "solid": false,
+ "surface": null,
+ "attach": null,
+ "grip": {
+  "one": [
+   0,
+   0.05,
+   0.0
+  ]
+ },
+ "points": {
+  "crest": [
+   0,
+   -0.08,
+   0.0
+  ]
+ },
+ "seats": [],
+ "variants": {
+  "color": "#2F5466",
+  "crest": "#D9AE4A"
+ },
+ "bbox": [
+  [
+   -0.35,
+   -0.072,
+   -0.35
+  ],
+  [
+   0.35,
+   0.03,
+   0.35
+  ]
+ ],
+ "size": [
+  0.7,
+  0.102,
+  0.7
+ ],
+ "polys": 2402,
+ "builder": "fantasy.shield",
+ "fingerprint": "29574fbe3a91"
+}

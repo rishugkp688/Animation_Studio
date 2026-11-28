@@ -1,0 +1,15 @@
+{
+ "type": "glow",
+ "desc": "A warm golden aura around a person (hero moment, blessing)",
+ "tags": [
+  "aura",
+  "hero",
+  "power",
+  "holy"
+ ],
+ "color": "#FFD86A",
+ "radius": 0.6,
+ "light": 60,
+ "pulse": 0.8,
+ "soft": true
+}

@@ -1,0 +1,47 @@
+{
+ "id": "hard_hat",
+ "category": "accessory",
+ "desc": "Yellow construction hard hat",
+ "tags": [
+  "hard hat",
+  "builder",
+  "worker",
+  "construction"
+ ],
+ "hold": null,
+ "solid": false,
+ "surface": null,
+ "attach": {
+  "anchor": "head_top",
+  "at": [
+   0,
+   0,
+   -0.12
+  ]
+ },
+ "grip": null,
+ "points": {},
+ "seats": [],
+ "collide": null,
+ "variants": {},
+ "bbox": [
+  [
+   -0.2806,
+   -0.2806,
+   0.0
+  ],
+  [
+   0.2806,
+   0.2806,
+   0.23
+  ]
+ ],
+ "size": [
+  0.5612,
+  0.5612,
+  0.23
+ ],
+ "polys": 454,
+ "builder": "accessory.hard_hat",
+ "fingerprint": "70f60f95692b"
+}

@@ -1,0 +1,55 @@
+{
+ "id": "milk_bottle",
+ "category": "kitchen",
+ "desc": "Glass milk bottle",
+ "tags": [
+  "milk",
+  "bottle",
+  "drink"
+ ],
+ "hold": "upright",
+ "solid": false,
+ "surface": null,
+ "attach": null,
+ "grip": {
+  "one": [
+   0,
+   0,
+   0.09
+  ]
+ },
+ "points": {
+  "top": [
+   0,
+   0,
+   0.24
+  ],
+  "spout": [
+   0,
+   0,
+   0.24
+  ]
+ },
+ "seats": [],
+ "variants": {},
+ "bbox": [
+  [
+   -0.05,
+   -0.05,
+   0.0
+  ],
+  [
+   0.05,
+   0.05,
+   0.24
+  ]
+ ],
+ "size": [
+  0.1,
+  0.1,
+  0.24
+ ],
+ "polys": 320,
+ "builder": "kitchen.milk_bottle",
+ "fingerprint": "0aa162567f23"
+}

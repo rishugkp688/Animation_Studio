@@ -1,0 +1,23 @@
+{
+ "type": "puffs",
+ "desc": "A burst of dust where something lands or a foot stamps",
+ "tags": [
+  "dust",
+  "impact",
+  "land",
+  "old"
+ ],
+ "color": "#C9B08A",
+ "opacity": 0.5,
+ "count": 12,
+ "life": 0.9,
+ "rise": 0.12,
+ "spread": 0.45,
+ "drift": 0.0,
+ "size": [
+  0.06,
+  0.22
+ ],
+ "glow": 0.0,
+ "burst": true
+}

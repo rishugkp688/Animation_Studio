@@ -1,0 +1,65 @@
+{
+ "id": "backpack",
+ "category": "school",
+ "desc": "School backpack with a front pocket",
+ "tags": [
+  "backpack",
+  "school",
+  "bag"
+ ],
+ "hold": "upright",
+ "solid": false,
+ "surface": null,
+ "attach": {
+  "anchor": "back",
+  "at": [
+   0,
+   0.1,
+   -0.27
+  ],
+  "rot": [
+   0,
+   0,
+   180
+  ]
+ },
+ "grip": {
+  "one": [
+   0,
+   0.05,
+   0.42
+  ]
+ },
+ "points": {
+  "top": [
+   0,
+   0,
+   0.44
+  ]
+ },
+ "seats": [],
+ "variants": {
+  "color": "#3C7AC9",
+  "trim": "#F2C94C"
+ },
+ "bbox": [
+  [
+   -0.16,
+   -0.134,
+   0.0
+  ],
+  [
+   0.16,
+   0.138,
+   0.4683
+  ]
+ ],
+ "size": [
+  0.32,
+  0.272,
+  0.4683
+ ],
+ "polys": 592,
+ "builder": "home.backpack",
+ "fingerprint": "3110c2fa4275"
+}

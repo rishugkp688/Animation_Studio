@@ -1,0 +1,40 @@
+{
+ "desc": "Villain with little horns, black and crimson",
+ "tags": [
+  "villain",
+  "bad guy",
+  "evil",
+  "horns"
+ ],
+ "name": "Villain",
+ "role": "Villain with little horns, black and crimson",
+ "scale": 1.03,
+ "build": 1.05,
+ "look": {
+  "skin": "#D8C8C0",
+  "hair": {
+   "style": "swept",
+   "color": "#111111"
+  },
+  "accessories": [
+   "devil_horns",
+   {
+    "model": "cape",
+    "variant": {
+     "color": "#1A1A1E"
+    }
+   }
+  ],
+  "outfits": {
+   "default": {
+    "top": {
+     "style": "shirt",
+     "color": "#1A1A1E",
+     "trim": "#B3162A"
+    },
+    "pants": "#1A1A1E",
+    "shoes": "#B3162A"
+   }
+  }
+ }
+}

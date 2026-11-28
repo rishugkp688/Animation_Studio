@@ -1,0 +1,91 @@
+{
+ "id": "stove",
+ "category": "kitchen",
+ "desc": "Enamel kitchen stove with four burners, knobs and an oven door with a window",
+ "tags": [
+  "stove",
+  "cooker",
+  "oven",
+  "kitchen"
+ ],
+ "hold": null,
+ "solid": true,
+ "surface": 0.94,
+ "attach": null,
+ "grip": null,
+ "points": {
+  "burner_fl": [
+   -0.17,
+   -0.12,
+   0.94
+  ],
+  "burner_fr": [
+   0.17,
+   -0.12,
+   0.94
+  ],
+  "burner_bl": [
+   -0.17,
+   0.12,
+   0.94
+  ],
+  "burner_br": [
+   0.17,
+   0.12,
+   0.94
+  ],
+  "oven": [
+   0,
+   -0.33,
+   0.45
+  ],
+  "knobs": [
+   0,
+   -0.34,
+   0.83
+  ]
+ },
+ "seats": [],
+ "collide": [
+  [
+   0,
+   -0.01,
+   0.46,
+   0.77,
+   0.72,
+   0.92
+  ],
+  [
+   0,
+   0.305,
+   1.0,
+   0.77,
+   0.06,
+   0.12
+  ]
+ ],
+ "variants": {
+  "color": "#E9E2D2",
+  "trim": "#2A2624"
+ },
+ "bbox": [
+  [
+   -0.385,
+   -0.407,
+   0.0
+  ],
+  [
+   0.385,
+   0.335,
+   1.06
+  ]
+ ],
+ "size": [
+  0.77,
+  0.742,
+  1.06
+ ],
+ "polys": 10410,
+ "builder": "kitchen.stove",
+ "fingerprint": "86781c96ca2e"
+}

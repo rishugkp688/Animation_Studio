@@ -1,0 +1,53 @@
+{
+ "id": "robot_buddy",
+ "category": "creature",
+ "desc": "Small round robot with a screen face and antenna",
+ "tags": [
+  "robot",
+  "tech",
+  "companion",
+  "future"
+ ],
+ "hold": null,
+ "solid": true,
+ "surface": null,
+ "attach": null,
+ "grip": null,
+ "points": {
+  "face": [
+   0,
+   -0.24,
+   0.85
+  ],
+  "antenna": [
+   0,
+   0,
+   1.25
+  ]
+ },
+ "seats": [],
+ "variants": {
+  "color": "#E9ECEE",
+  "accent": "#3C9AD9"
+ },
+ "bbox": [
+  [
+   -0.3365,
+   -0.216,
+   0.0
+  ],
+  [
+   0.3365,
+   0.2,
+   1.25
+  ]
+ ],
+ "size": [
+  0.6729,
+  0.416,
+  1.25
+ ],
+ "polys": 2684,
+ "builder": "creature.robot_buddy",
+ "fingerprint": "be56e4f396f1"
+}

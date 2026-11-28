@@ -1,0 +1,50 @@
+{
+ "id": "alarm_clock",
+ "category": "home",
+ "desc": "Twin-bell alarm clock",
+ "tags": [
+  "clock",
+  "time",
+  "morning"
+ ],
+ "hold": "upright",
+ "solid": false,
+ "surface": null,
+ "attach": null,
+ "grip": {
+  "one": [
+   0,
+   0,
+   0.08
+  ]
+ },
+ "points": {
+  "face": [
+   0,
+   -0.04,
+   0.09
+  ]
+ },
+ "seats": [],
+ "variants": {},
+ "bbox": [
+  [
+   -0.086,
+   -0.01,
+   -0.0027
+  ],
+  [
+   0.086,
+   0.06,
+   0.1823
+  ]
+ ],
+ "size": [
+  0.172,
+  0.07,
+  0.185
+ ],
+ "polys": 600,
+ "builder": "home.alarm_clock",
+ "fingerprint": "859e1f811264"
+}

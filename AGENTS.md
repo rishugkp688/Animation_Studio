@@ -1,6 +1,6 @@
 # Blocky Studio — Roblox-style story shorts
 
-We make short, original, emotional vertical films (45–65 s target, set in `studio/quality-bar.json`; 1080x1920, 24 fps) in the
+We make short, original, emotional vertical films (50–100 s target, limit 105 s, set in `studio/quality-bar.json`; 1080x1920, 24 fps) in the
 Roblox R6 style for Instagram Reels, on Linux with Blender's Python API. The creator uses
 local Codex in VS Code on a GTX 1650 (4 GB). Everything runs locally; no stage calls a
 language model, so re-rendering costs nothing.
@@ -25,6 +25,7 @@ python3 scripts/studio.py new SLUG --title "Title"     # producer
 python3 scripts/studio.py story SLUG                   # writer + story editor gate
 python3 scripts/studio.py voice SLUG                   # casting and recording (offline TTS)
 python3 scripts/studio.py board SLUG                   # storyboard sheet (Workbench, seconds)
+python3 scripts/studio.py legibility SLUG              # lit still per shot under its "show" sentence (sound-off check)
 python3 scripts/studio.py layout SLUG                  # layout + animation QC on every frame; writes reports/shots.txt
 python3 scripts/studio.py repair SLUG [--apply|--undo]  # propose small mechanical fixes for layout errors
 python3 scripts/studio.py review SLUG board --verdict approve|revise --saw "..."   # CHECKPOINT: look at the sheet
@@ -46,9 +47,23 @@ disposition in the picture review. A shot may freeze on purpose with `"hold": "w
 
 When asked for "a story", write a real one: follow the [story method](studio/departments/01-story.md)
 (world rule in the first line, the hero as the exception, a person who seems wrong, a turn, a
-reveal, a costly choice, a button line that echoes a plant). Three or more locations, 20–28
-shots, six or more expressions on the lead, dialogue used sparingly. Then read it as the
+reveal, a costly choice, a button line that echoes a plant). Three or more locations, 18 or
+more shots a minute (about 15–30 shots), six or more expressions on the lead, dialogue used sparingly. Then read it as the
 director against the critique checklist before building anything.
+
+## The libraries (`library/`)
+
+Recognisable things come from libraries made once and reused by every film, never from boxes
+generated per film: 121 **models** (props, furniture, outdoor, vehicles, creatures, wearable
+accessories), 30 **motion clips** (knock, cower, cheer, punch, power_blast...), 27 **effects**
+(steam, fire, sparks, confetti, magic, beams, fog banks) and 20 **cast presets**. Sets place
+models (`kit/library.place_model`), scenes put props on surfaces, actors `pick_up`, `give`,
+`put_down`, `drink`, `pour`... (`kit/handling.py`), and effects follow props or people.
+`studio.py catalog library` lists everything; [library/README.md](library/README.md) explains
+how to use them and how to add one item (build it, render it, look at it, then commit). If a film
+needs something simple, build it on the fly in the set; if it must be recognisable, add it to the
+library first. Every shot should say what a muted viewer must understand (`"show"`); check it with
+`studio.py legibility SLUG`. Worked example: [episodes/soup-test](episodes/soup-test/notes.md).
 
 ## The engine (`scripts/kit/`)
 
@@ -58,7 +73,9 @@ scenes, shots, actions and cameras. [Worked example: One Hug Left](episodes/one-
 
 - `rig.py` true R6 proportions and forward kinematics; `acting.py` planted-foot walking,
   sitting, gestures that aim at real targets, eyes-lead-head looks, blinks, lip-sync, idle life.
-- `sets.py` the location library as data (geometry, marks, seats, lights, times of day).
+- `sets.py` the location library as data (geometry, marks, seats, lights, times of day);
+  `sets_coast.py` the coastal village; `props.py` set dressing (furniture, crowded shelves,
+  practical lights, cottages, boats, rocks); `set_tour.py` renders establishing stills of a set.
 - `camera.py` shot sizes for 9:16, angle search around blocked faces, wild-wall hiding.
 - `qc.py` per-frame collision, foot, framing and continuity checks; `story.py` the story gate.
 - `blender_build.py` builds characters, faces, sets, lights, cameras, counters and FX in Blender.
@@ -87,7 +104,7 @@ needs the creator's explicit go-ahead.
 
 ## Repository
 
-Only the studio lives here: `scripts/studio.py`, `scripts/kit/`, `scripts/video_audit.py`,
+Only the studio lives here: `scripts/studio.py`, `scripts/kit/`, `scripts/video_audit.py`, `library/`,
 `studio/`, `tests/`, and `episodes/` + `renders/` per film. The reference reels
 are in `guides/` (videos git-ignored). `archive/legacy-films/` holds cuts of films made before
 the studio, for comparison only; their builders were removed and must not be revived.

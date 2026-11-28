@@ -1,0 +1,76 @@
+{
+ "desc": "Hand to the face, head drops: embarrassed, exasperated",
+ "tags": [
+  "embarrassed",
+  "comedy",
+  "oops"
+ ],
+ "dur": 1.6,
+ "blend_in": 0.2,
+ "blend_out": 0.3,
+ "keys": [
+  {
+   "u": 0.0,
+   "neck": [
+    0,
+    0,
+    0.0
+   ]
+  },
+  {
+   "u": 0.25,
+   "aim_r": 1.0,
+   "aim_r_offset": [
+    0,
+    0,
+    0.02
+   ],
+   "neck": [
+    0.28,
+    0,
+    0.1
+   ]
+  },
+  {
+   "u": 0.8,
+   "aim_r": 1.0,
+   "aim_r_offset": [
+    0,
+    0,
+    0.04
+   ],
+   "neck": [
+    0.34,
+    0,
+    0.12
+   ]
+  },
+  {
+   "u": 1.0,
+   "aim_r": 1.0,
+   "neck": [
+    0.3,
+    0,
+    0.1
+   ]
+  }
+ ],
+ "contacts": [
+  [
+   "arm_*",
+   "self:head",
+   0.12
+  ],
+  [
+   "arm_*",
+   "self:torso",
+   0.12
+  ],
+  [
+   "arm_r",
+   "self:arm_l",
+   0.12
+  ]
+ ],
+ "self_target": "face"
+}

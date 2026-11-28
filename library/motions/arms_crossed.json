@@ -1,0 +1,57 @@
+{
+ "desc": "Arms folded across the chest: closed, stubborn, cold",
+ "tags": [
+  "stubborn",
+  "angry",
+  "cold",
+  "waiting"
+ ],
+ "dur": 1.6,
+ "blend_in": 0.35,
+ "blend_out": 0.3,
+ "keys": [
+  {
+   "u": 0.0,
+   "arm_r": [
+    -1.35,
+    0.0,
+    0.85
+   ],
+   "arm_l": [
+    -1.25,
+    0.0,
+    -0.85
+   ]
+  },
+  {
+   "u": 1.0,
+   "arm_r": [
+    -1.35,
+    0.0,
+    0.85
+   ],
+   "arm_l": [
+    -1.25,
+    0.0,
+    -0.85
+   ]
+  }
+ ],
+ "contacts": [
+  [
+   "arm_*",
+   "self:head",
+   0.12
+  ],
+  [
+   "arm_*",
+   "self:torso",
+   0.12
+  ],
+  [
+   "arm_r",
+   "self:arm_l",
+   0.12
+  ]
+ ]
+}

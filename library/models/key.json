@@ -1,0 +1,50 @@
+{
+ "id": "key",
+ "category": "home",
+ "desc": "Old brass key",
+ "tags": [
+  "key",
+  "door",
+  "secret"
+ ],
+ "hold": "tool",
+ "solid": false,
+ "surface": null,
+ "attach": null,
+ "grip": {
+  "one": [
+   0,
+   0,
+   0.0
+  ]
+ },
+ "points": {
+  "tip": [
+   0,
+   0,
+   0.14
+  ]
+ },
+ "seats": [],
+ "variants": {},
+ "bbox": [
+  [
+   -0.038,
+   -0.008,
+   -0.058
+  ],
+  [
+   0.038,
+   0.0245,
+   0.14
+  ]
+ ],
+ "size": [
+  0.076,
+  0.0325,
+  0.198
+ ],
+ "polys": 1850,
+ "builder": "home.key",
+ "fingerprint": "1cbbd1a03fc3"
+}

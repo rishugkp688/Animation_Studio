@@ -1,0 +1,56 @@
+{
+ "id": "lantern_hand",
+ "category": "home",
+ "desc": "Hand lantern with a warm flame",
+ "tags": [
+  "lantern",
+  "light",
+  "night",
+  "carry"
+ ],
+ "hold": "upright",
+ "solid": false,
+ "surface": null,
+ "attach": null,
+ "grip": {
+  "one": [
+   0,
+   0,
+   0.33
+  ]
+ },
+ "points": {
+  "flame": [
+   0,
+   0,
+   0.15
+  ],
+  "top": [
+   0,
+   0,
+   0.36
+  ]
+ },
+ "seats": [],
+ "variants": {},
+ "bbox": [
+  [
+   -0.075,
+   -0.075,
+   0.0
+  ],
+  [
+   0.075,
+   0.075,
+   0.327
+  ]
+ ],
+ "size": [
+  0.15,
+  0.15,
+  0.327
+ ],
+ "polys": 2824,
+ "builder": "home.lantern_hand",
+ "fingerprint": "ef0b04ea6d34"
+}

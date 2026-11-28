@@ -1,0 +1,66 @@
+{
+ "id": "wooden_chair",
+ "category": "furniture",
+ "desc": "Ladder-back wooden chair",
+ "tags": [
+  "chair",
+  "seat",
+  "kitchen"
+ ],
+ "hold": null,
+ "solid": true,
+ "surface": null,
+ "attach": null,
+ "grip": null,
+ "points": {},
+ "seats": [
+  [
+   0,
+   0.0,
+   0.46,
+   0,
+   "chair"
+  ]
+ ],
+ "collide": [
+  [
+   0,
+   0,
+   0.22,
+   0.48,
+   0.46,
+   0.44
+  ],
+  [
+   0,
+   0.19,
+   0.74,
+   0.46,
+   0.06,
+   0.58
+  ]
+ ],
+ "variants": {
+  "wood": "#8A5B3C"
+ },
+ "bbox": [
+  [
+   -0.24,
+   -0.23,
+   0.0
+  ],
+  [
+   0.24,
+   0.23,
+   1.058
+  ]
+ ],
+ "size": [
+  0.48,
+  0.46,
+  1.058
+ ],
+ "polys": 1212,
+ "builder": "furniture.wooden_chair",
+ "fingerprint": "e1a1ee3981e8"
+}

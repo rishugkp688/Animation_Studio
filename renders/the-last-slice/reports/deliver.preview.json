@@ -1,0 +1,55 @@
+{
+ "movie": "/home/rishabh/D/Codes/Roblox/renders/the-last-slice/preview/the-last-slice-preview.mp4",
+ "clean": "/home/rishabh/D/Codes/Roblox/renders/the-last-slice/preview/the-last-slice-preview-clean.mp4",
+ "tech": {
+  "codec": "h264",
+  "pix_fmt": "yuv420p",
+  "size": [
+   540,
+   960
+  ],
+  "fps": "24/1",
+  "duration": 61.583333,
+  "audio": true,
+  "decode_errors": "",
+  "lufs": -14.2,
+  "true_peak": -1.3
+ },
+ "checks": {
+  "h264 yuv420p": true,
+  "dimensions": true,
+  "24 fps": true,
+  "audio stream": true,
+  "decodes to the end": true,
+  "loudness -14 +-1.5 LUFS": true,
+  "true peak <= -1 dBTP": true,
+  "duration matches plan": true,
+  "no hard pacing failures": true
+ },
+ "pacing": {
+  "movie": "/home/rishabh/D/Codes/Roblox/renders/the-last-slice/preview/the-last-slice-preview-clean.mp4",
+  "width": 540,
+  "height": 960,
+  "fps": 24.0,
+  "duration": 61.583333,
+  "has_audio": true,
+  "shots": 25,
+  "cuts_per_minute": 23.4,
+  "median_shot_s": 2.29,
+  "longest_shot_s": 5.25,
+  "mean_motion": 2.83,
+  "static_shot_ratio": 0.04,
+  "frozen_spans": [],
+  "frozen_seconds": 0,
+  "first_second_motion": 4.372,
+  "flash_frames": [],
+  "black_frames_s": [],
+  "silent_gaps": [],
+  "lufs": -14.2,
+  "peak_dbfs": -1.3,
+  "hard": [],
+  "artistic": [],
+  "excused": []
+ },
+ "sheet": "/home/rishabh/D/Codes/Roblox/renders/the-last-slice/preview/frames.jpg"
+}

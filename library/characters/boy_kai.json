@@ -1,0 +1,31 @@
+{
+ "desc": "Ten-year-old boy in a blue hoodie with spiky hair",
+ "tags": [
+  "boy",
+  "child",
+  "kid",
+  "hero"
+ ],
+ "name": "Boy",
+ "role": "Ten-year-old boy in a blue hoodie with spiky hair",
+ "scale": 0.82,
+ "look": {
+  "skin": "#E9BE95",
+  "hair": {
+   "style": "spiky",
+   "color": "#2B211D"
+  },
+  "outfits": {
+   "default": {
+    "top": {
+     "style": "hoodie",
+     "color": "#3D72D9",
+     "trim": "#E9EEF7"
+    },
+    "pants": "#24272E",
+    "shoes": "#F1F1F1"
+   }
+  }
+ },
+ "voice_hint": "qwen3 aiden, pitch +2.5"
+}

@@ -1,0 +1,49 @@
+{
+ "id": "armchair",
+ "category": "furniture",
+ "desc": "Overstuffed armchair with a knitted throw",
+ "tags": [
+  "armchair",
+  "sofa",
+  "seat",
+  "cosy"
+ ],
+ "hold": null,
+ "solid": true,
+ "surface": null,
+ "attach": null,
+ "grip": null,
+ "points": {},
+ "seats": [
+  [
+   0,
+   -0.05,
+   0.47,
+   0,
+   "chair"
+  ]
+ ],
+ "variants": {
+  "color": "#7A4E6B"
+ },
+ "bbox": [
+  [
+   -0.43,
+   -0.41,
+   0.0
+  ],
+  [
+   0.43,
+   0.41,
+   1.0467
+  ]
+ ],
+ "size": [
+  0.86,
+  0.82,
+  1.0467
+ ],
+ "polys": 928,
+ "builder": "furniture.armchair",
+ "fingerprint": "cf7796588b17"
+}

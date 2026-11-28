@@ -1,0 +1,58 @@
+{
+ "id": "baby_bundle",
+ "category": "home",
+ "desc": "Swaddled baby in a blanket",
+ "tags": [
+  "baby",
+  "newborn",
+  "carry",
+  "family"
+ ],
+ "hold": "upright",
+ "solid": false,
+ "surface": null,
+ "attach": null,
+ "grip": {
+  "two": [
+   [
+    -0.13,
+    0.0,
+    0.09
+   ],
+   [
+    0.13,
+    0.0,
+    0.09
+   ]
+  ]
+ },
+ "points": {
+  "face": [
+   0.15,
+   -0.06,
+   0.13
+  ]
+ },
+ "seats": [],
+ "variants": {},
+ "bbox": [
+  [
+   -0.192,
+   -0.111,
+   -0.002
+  ],
+  [
+   0.245,
+   0.108,
+   0.202
+  ]
+ ],
+ "size": [
+  0.437,
+  0.219,
+  0.204
+ ],
+ "polys": 1734,
+ "builder": "home.baby_bundle",
+ "fingerprint": "5435fb91e3fb"
+}

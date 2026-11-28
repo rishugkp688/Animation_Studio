@@ -1,0 +1,52 @@
+{
+ "id": "torch",
+ "category": "fantasy",
+ "desc": "Burning wooden torch",
+ "tags": [
+  "torch",
+  "fire",
+  "dungeon",
+  "night",
+  "mob"
+ ],
+ "hold": "tool",
+ "solid": false,
+ "surface": null,
+ "attach": null,
+ "grip": {
+  "one": [
+   0,
+   0,
+   0.0
+  ]
+ },
+ "points": {
+  "flame": [
+   0,
+   0,
+   0.5
+  ]
+ },
+ "seats": [],
+ "variants": {},
+ "bbox": [
+  [
+   -0.0525,
+   -0.0499,
+   -0.18
+  ],
+  [
+   0.0525,
+   0.0499,
+   0.6
+  ]
+ ],
+ "size": [
+  0.105,
+  0.0999,
+  0.78
+ ],
+ "polys": 348,
+ "builder": "fantasy.torch",
+ "fingerprint": "db18a925afd8"
+}

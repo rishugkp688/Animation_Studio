@@ -1,0 +1,41 @@
+{
+ "id": "car",
+ "category": "vehicle",
+ "desc": "Rounded little hatchback car",
+ "tags": [
+  "car",
+  "drive",
+  "road",
+  "street"
+ ],
+ "hold": null,
+ "solid": true,
+ "surface": null,
+ "attach": null,
+ "grip": null,
+ "points": {},
+ "seats": [],
+ "variants": {
+  "color": "#3C7AC9"
+ },
+ "bbox": [
+  [
+   -0.915,
+   -1.84,
+   0.0
+  ],
+  [
+   0.915,
+   1.822,
+   1.35
+  ]
+ ],
+ "size": [
+  1.83,
+  3.662,
+  1.35
+ ],
+ "polys": 3642,
+ "builder": "outdoor.car",
+ "fingerprint": "4f80c6854b29"
+}

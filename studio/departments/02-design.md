@@ -11,8 +11,8 @@
 - **Clothes are blocks and trims**: hoodie (pocket, strings, hood), cardigan (inner shirt,
   buttons), shirt (placket, collar, belt), sweater, tee (print), hospital gown. Sleeves end
   in skin-coloured hands; legs end in shoes with soles.
-- **Hair is chunky geometry**: `spiky`, `short`, `bob`, `long`, `pigtails`, `bun`,
-  `bald_sides`. Fringes must stop above the brows (the eyes carry the acting).
+- **Hair is chunky geometry** (layered locks, `kit/hair.py`): `messy`, `swept`, `spiky`, `short`,
+  `long`, `wavy`, `bob`, `pigtails`, `bun`, `bald_sides`. Fringes must stop above the brows (the eyes carry the acting).
 - **Overhead counters** (when the story has a visible rule) are white with an ink outline,
   face the camera and keep their screen size readable in wide shots.
 
@@ -28,13 +28,19 @@
   "badge": true}
 ```
 
+`"accessories": ["chef_hat", "apron"]` in a look puts wearable library models on the body (hats,
+helmets, masks, capes, scarves, halos...); `"ghost": true` makes a translucent spirit. A cast
+entry can start from a library preset and override any key:
+`"mom": {"preset": "mom_warm", "name": "Mum", "look": {"hair": {"color": "#111111"}}}`
+(20 presets: `studio.py catalog library`).
+
 Change outfits per scene with `"wardrobe": {"grandpa": "gown"}` on the scene. Give every
 lead one strong colour that no one else in the film wears (Kai is the only blue hoodie),
 so a viewer can find them in any wide shot.
 
 ## Sets
 
-A set is data in `scripts/kit/sets.py`: geometry elements, `marks` (named standing
+A set is data in `scripts/kit/sets.py` (and `sets_coast.py`, `sets_library.py`): geometry elements, `marks` (named standing
 spots with a facing), `seats`, `points` (things to look at), lights, walkable `bounds`,
 and `times` (sky, sun, exposure per time of day). The same data drives the Blender
 build, the walking routes, the collision checks and the camera solver.
@@ -53,11 +59,19 @@ Rules for a new set:
    (IR seconds, wet) so footsteps and dialogue sound right there.
 6. **Light motivated by the place**: a window, a lamp, ceiling panels. Interiors use
    area lights at 60–150 W; night scenes need a key light near the action or faces go black.
-7. Add the function to `LIBRARY`, render an occupied wide and a close-up with
-   `blender_build.py --stills`, and look at them at phone size before writing scenes there.
+7. **Recognisable objects come from the model library** (`library/`): place them with
+   `place_model(s, "stove", "stove", x, y, yaw=...)`, which adds honest collision boxes and
+   named points (`stove.burner_fl`, `table.surface`) that props can be put on. Simple dressing
+   (boxes, shelves of clutter) can still be made in the set; anything a viewer must name goes
+   into the library first ([library/README.md](../../library/README.md)).
+8. Add the function to `LIBRARY`, render an occupied wide and a close-up with
+   `blender_build.py --stills` (or `set_tour.py`), and look at them at phone size before
+   writing scenes there.
 
-Library today: `school_gate` (morning or afternoon exterior), `grandpa_living` (afternoon interior),
-`hospital_room` (night), `hospital_corridor` (night).
+Sets today (`studio.py catalog sets` lists their times, marks, seats and points): `school_gate`,
+`grandpa_living`, `hospital_room`, `hospital_corridor`, `house_hall`, `house_living`,
+`house_kitchen`, the coast (`harbour`, `lighthouse_point`, `keeper_room`, `tower_stair`,
+`lamp_room`, `ada_bedroom`) and `kitchen_warm` (dressed from the model library).
 
 ## Lighting
 

@@ -1,0 +1,20 @@
+{
+ "type": "sparks",
+ "desc": "Twinkling golden sparkles around a point (magic, a wish granted)",
+ "tags": [
+  "sparkle",
+  "magic",
+  "wish",
+  "glitter"
+ ],
+ "color": "#FFE9A3",
+ "count": 30,
+ "speed": 0.5,
+ "gravity": -0.2,
+ "life": 1.4,
+ "size": 0.014,
+ "glow": 10,
+ "cone": 180,
+ "twinkle": true,
+ "rate": true
+}

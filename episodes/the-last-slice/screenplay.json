@@ -1,0 +1,1150 @@
+{
+ "title": "The Last Slice",
+ "look": "cinematic",
+ "logline": "At two in the morning a boy runs a perfect heist on the last slice of birthday cake, only to find his dad already at the table, and then his mom.",
+ "theme": "The best plans are the ones the whole family secretly shares.",
+ "audience": "Instagram Reels / TikTok, phone in hand.",
+ "style": "roblox-r6",
+ "fps": 24,
+ "narrator": "milo",
+ "cast": {
+  "milo": {
+   "name": "Milo",
+   "role": "lead, age 9, narrator, heist mastermind",
+   "scale": 0.76,
+   "look": {
+    "skin": "#E9BE95",
+    "hair": {
+     "style": "messy",
+     "color": "#3B2418"
+    },
+    "outfits": {
+     "default": {
+      "top": {
+       "style": "tee",
+       "color": "#3B5BA5",
+       "trim": "#E9EEF7"
+      },
+      "pants": "#2C3E50",
+      "shoes": "#F1F1F1"
+     }
+    },
+    "freckles": true
+   },
+   "badge": false
+  },
+  "dad": {
+   "name": "Dad",
+   "role": "already at the table",
+   "scale": 1.0,
+   "build": 1.04,
+   "look": {
+    "skin": "#C98E68",
+    "hair": {
+     "style": "swept",
+     "color": "#1F1A18"
+    },
+    "outfits": {
+     "default": {
+      "top": {
+       "style": "cardigan",
+       "color": "#6B4E3D",
+       "trim": "#D9D1C2"
+      },
+      "pants": "#3A3F4A",
+      "shoes": "#2A2A2A"
+     }
+    },
+    "beard": "#1F1A18"
+   },
+   "badge": false
+  },
+  "mom": {
+   "name": "Mom",
+   "role": "the light switch",
+   "scale": 0.97,
+   "look": {
+    "skin": "#E9BE95",
+    "hair": {
+     "style": "bun",
+     "color": "#5B3A26"
+    },
+    "outfits": {
+     "default": {
+      "top": {
+       "style": "cardigan",
+       "color": "#8E6BB5",
+       "trim": "#F4EEE4"
+      },
+      "pants": "#4A4F5E",
+      "shoes": "#E8D8E8"
+     }
+    }
+   },
+   "badge": false
+  }
+ },
+ "voices": {
+  "milo": {
+   "engine": "qwen3",
+   "speaker": "aiden",
+   "seed": 211,
+   "instruct": "A young man telling the story of a childhood midnight heist: playful, conspiratorial, hushed and close to the microphone, like sharing a secret."
+  },
+  "milo_child": {
+   "engine": "qwen3",
+   "speaker": "aiden",
+   "seed": 307,
+   "pitch": 2.5,
+   "instruct": "A nine-year-old boy whispering in the dark kitchen, indignant, catching his dad red-handed."
+  },
+  "dad": {
+   "engine": "qwen3",
+   "speaker": "ryan",
+   "seed": 131,
+   "instruct": "A father caught eating cake at night, whispering, guilty and sheepish, trying to sound innocent."
+  },
+  "mom": {
+   "engine": "kokoro",
+   "speaker": "af_sarah",
+   "speed": 0.9
+  }
+ },
+ "lines": [
+  {
+   "id": "n01",
+   "who": "milo",
+   "kind": "vo",
+   "text": "Two in the morning. One slice of birthday cake left."
+  },
+  {
+   "id": "n02",
+   "who": "milo",
+   "kind": "vo",
+   "text": "And I had a plan."
+  },
+  {
+   "id": "n03",
+   "who": "milo",
+   "kind": "vo",
+   "text": "Rule one: never step on the creaky board."
+  },
+  {
+   "id": "n04",
+   "who": "milo",
+   "kind": "vo",
+   "text": "Rule two: stay in the shadows."
+  },
+  {
+   "id": "n05",
+   "who": "milo",
+   "kind": "vo",
+   "text": "Rule three: never, ever get caught."
+  },
+  {
+   "id": "n06",
+   "who": "milo",
+   "kind": "vo",
+   "text": "There it was."
+  },
+  {
+   "id": "d01",
+   "who": "dad",
+   "kind": "dialogue",
+   "text": "This isn't what it looks like."
+  },
+  {
+   "id": "m01",
+   "who": "milo",
+   "voice": "milo_child",
+   "kind": "dialogue",
+   "text": "You're eating my cake."
+  },
+  {
+   "id": "d02",
+   "who": "dad",
+   "kind": "dialogue",
+   "text": "Split it?"
+  },
+  {
+   "id": "m02",
+   "who": "milo",
+   "voice": "milo_child",
+   "kind": "dialogue",
+   "text": "Deal."
+  },
+  {
+   "id": "u01",
+   "who": "mom",
+   "kind": "dialogue",
+   "text": "Two in the morning?"
+  },
+  {
+   "id": "u02",
+   "who": "mom",
+   "kind": "dialogue",
+   "text": "Scoot over."
+  },
+  {
+   "id": "n07",
+   "who": "milo",
+   "kind": "vo",
+   "text": "Turns out, everyone in my house had the same plan."
+  }
+ ],
+ "beats": [
+  {
+   "id": "hook",
+   "purpose": "2 a.m., eyes open in the dark: a heist is on.",
+   "emotion": 2
+  },
+  {
+   "id": "wound",
+   "purpose": "The plan: three rules, a creaky board, a sleeping house. Tension.",
+   "emotion": 1
+  },
+  {
+   "id": "mystery",
+   "purpose": "Crossing the moonlit living room: shadows, hiding, almost there.",
+   "emotion": 0
+  },
+  {
+   "id": "turn",
+   "purpose": "The cake, in a shaft of moonlight; he reaches; someone is already there.",
+   "emotion": -2
+  },
+  {
+   "id": "reveal",
+   "purpose": "Dad, mid-bite. A standoff, then a deal.",
+   "emotion": 3
+  },
+  {
+   "id": "choice",
+   "purpose": "The creak; the light snaps on: Mom. Frozen guilt.",
+   "emotion": -3
+  },
+  {
+   "id": "button",
+   "purpose": "Mom pulls up a chair. Everyone had the same plan.",
+   "emotion": 5
+  }
+ ],
+ "setups": [
+  {
+   "id": "creak",
+   "setup": "sh03",
+   "payoff": "sh19",
+   "note": "The creaky board Milo steps over is the one that gives Mom away."
+  },
+  {
+   "id": "two_am",
+   "setup": "sh01",
+   "payoff": "sh22",
+   "note": "'Two in the morning' opens the heist and is Mom's verdict."
+  },
+  {
+   "id": "plan",
+   "setup": "sh02",
+   "payoff": "sh25",
+   "note": "'I had a plan' becomes 'everyone had the same plan'."
+  },
+  {
+   "id": "shadows",
+   "setup": "sh06",
+   "payoff": "sh21",
+   "note": "Rule two, stay in the shadows, ends with the light switched on."
+  }
+ ],
+ "music": [
+  {
+   "at": "sh01",
+   "mood": "sneak"
+  },
+  {
+   "at": "sh09",
+   "mood": "hush"
+  },
+  {
+   "at": "sh12",
+   "mood": "sparse"
+  },
+  {
+   "at": "sh18",
+   "mood": "warm"
+  },
+  {
+   "at": "sh19",
+   "mood": "hush"
+  },
+  {
+   "at": "sh24",
+   "mood": "resolve",
+   "offset": 0.4
+  },
+  {
+   "at": "sh25",
+   "mood": "outro",
+   "offset": 0.6
+  }
+ ],
+ "scenes": [
+  {
+   "id": "sc1",
+   "set": "house_hall",
+   "time": "night",
+   "beat": "hook",
+   "ambience": "house_night",
+   "cast": {
+    "milo": {
+     "at": [
+      -2.6,
+      0.45
+     ],
+     "yaw": 0
+    }
+   },
+   "start_expr": {
+    "milo": "sleepy"
+   },
+   "shots": [
+    {
+     "id": "sh01",
+     "beat": "hook",
+     "lines": [
+      "n01"
+     ],
+     "pad": 0.3,
+     "cam": {
+      "size": "ecu",
+      "on": "milo",
+      "relative": "face",
+      "side": 10,
+      "move": "push_fast",
+      "height": "eye"
+     },
+     "act": [
+      {
+       "who": "milo",
+       "t": 0.0,
+       "expr": "sleepy",
+       "look": [
+        -1.2,
+        0.6,
+        1.4
+       ]
+      },
+      {
+       "who": "milo",
+       "t": 0.35,
+       "expr": "determined",
+       "look": [
+        -2.6,
+        -2.0,
+        1.0
+       ]
+      }
+     ]
+    },
+    {
+     "id": "sh02",
+     "beat": "hook",
+     "lines": [
+      {
+       "id": "n02",
+       "at": 0.5
+      }
+     ],
+     "pad": 0.3,
+     "min": 2.6,
+     "cam": {
+      "size": "ws",
+      "on": "milo",
+      "side": 35,
+      "move": "pull",
+      "height": "slight_high",
+      "lens": 22
+     },
+     "act": [
+      {
+       "who": "milo",
+       "t": 0.2,
+       "do": "walk",
+       "to": [
+        -1.75,
+        0.0
+       ],
+       "dur": 2.2,
+       "expr": "smirk"
+      }
+     ]
+    },
+    {
+     "id": "sh03",
+     "beat": "wound",
+     "lines": [
+      "n03"
+     ],
+     "pad": 0.3,
+     "min": 2.6,
+     "cam": {
+      "size": "insert",
+      "at": "creak",
+      "yaw": -60,
+      "dist": 1.1,
+      "height": "high"
+     },
+     "act": [
+      {
+       "who": "milo",
+       "t": 0.2,
+       "do": "walk",
+       "to": [
+        -0.55,
+        0.0
+       ],
+       "dur": 2.4,
+       "look": "creak"
+      }
+     ]
+    },
+    {
+     "id": "sh04",
+     "beat": "wound",
+     "dur": 2.4,
+     "cam": {
+      "size": "ms",
+      "on": "milo",
+      "side": -30,
+      "move": "push",
+      "height": "eye"
+     },
+     "act": [
+      {
+       "who": "milo",
+       "t": 0.0,
+       "do": "walk",
+       "to": [
+        0.6,
+        -0.25
+       ],
+       "dur": 1.6,
+       "face": 0,
+       "look": "parents_door"
+      },
+      {
+       "who": "milo",
+       "t": "+0.0",
+       "expr": "scared"
+      }
+     ]
+    },
+    {
+     "id": "sh05",
+     "beat": "wound",
+     "dur": 1.9,
+     "cam": {
+      "size": "cu",
+      "on": "milo",
+      "relative": "body",
+      "side": 0,
+      "move": "drift",
+      "key": 0.3
+     },
+     "act": [
+      {
+       "who": "milo",
+       "t": 0.0,
+       "expr": "scared",
+       "look": "parents_door"
+      },
+      {
+       "who": "milo",
+       "t": 1.0,
+       "expr": "smirk",
+       "look": [
+        4.0,
+        0.0,
+        1.0
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sc2",
+   "set": "house_living",
+   "time": "night",
+   "beat": "mystery",
+   "ambience": "house_night",
+   "cast": {
+    "milo": {
+     "at": [
+      -2.6,
+      -1.0
+     ],
+     "yaw": 90
+    }
+   },
+   "start_expr": {
+    "milo": "determined"
+   },
+   "shots": [
+    {
+     "id": "sh06",
+     "beat": "mystery",
+     "lines": [
+      {
+       "id": "n04",
+       "at": 0.5
+      }
+     ],
+     "pad": 0.3,
+     "min": 3.2,
+     "cam": {
+      "size": "ws",
+      "on": "milo",
+      "side": 50,
+      "move": "push",
+      "height": "high",
+      "lens": 20
+     },
+     "act": [
+      {
+       "who": "milo",
+       "t": 0.0,
+       "do": "walk",
+       "to": [
+        -2.2,
+        1.8
+       ],
+       "dur": 2.9,
+       "face": 0,
+       "expr": "determined"
+      }
+     ]
+    },
+    {
+     "id": "sh07",
+     "beat": "mystery",
+     "dur": 2.2,
+     "cam": {
+      "size": "mcu",
+      "on": "milo",
+      "relative": "face",
+      "side": 20,
+      "move": "drift",
+      "height": "eye"
+     },
+     "act": [
+      {
+       "who": "milo",
+       "t": 0.0,
+       "do": "look_around",
+       "dur": 1.6,
+       "expr": "worried"
+      }
+     ]
+    },
+    {
+     "id": "sh08",
+     "beat": "mystery",
+     "lines": [
+      {
+       "id": "n05",
+       "at": 0.4
+      }
+     ],
+     "pad": 0.3,
+     "min": 4.4,
+     "cam": {
+      "size": "fs",
+      "on": "milo",
+      "side": -40,
+      "move": "track",
+      "height": "slight_low"
+     },
+     "act": [
+      {
+       "who": "milo",
+       "t": 0.1,
+       "do": "walk",
+       "to": [
+        2.1,
+        1.85
+       ],
+       "dur": 3.6,
+       "expr": "smirk"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sc3",
+   "set": "house_kitchen",
+   "time": "night",
+   "beat": "turn",
+   "ambience": "house_night",
+   "cast": {
+    "milo": {
+     "at": [
+      -2.3,
+      -0.85
+     ],
+     "yaw": 90
+    },
+    "dad": "chair_n"
+   },
+   "start_expr": {
+    "milo": "determined",
+    "dad": "neutral"
+   },
+   "start_look": {
+    "dad": "cake"
+   },
+   "shots": [
+    {
+     "id": "sh09",
+     "beat": "turn",
+     "lines": [
+      {
+       "id": "n06",
+       "at": 1.6
+      }
+     ],
+     "pad": 0.4,
+     "min": 3.0,
+     "cam": {
+      "size": "ws",
+      "on": "milo",
+      "side": 40,
+      "move": "push",
+      "height": "slight_high",
+      "lens": 22
+     },
+     "act": [
+      {
+       "who": "milo",
+       "t": 0.0,
+       "do": "walk",
+       "to": [
+        0.88,
+        -1.45
+       ],
+       "dur": 3.0,
+       "face": "dad",
+       "look": "cake"
+      },
+      {
+       "who": "dad",
+       "t": 0.0,
+       "do": "head_down",
+       "dur": 40,
+       "amount": 0.25
+      }
+     ]
+    },
+    {
+     "id": "sh10",
+     "beat": "turn",
+     "dur": 1.8,
+     "cam": {
+      "size": "insert",
+      "at": "cake",
+      "yaw": 0,
+      "dist": 0.55,
+      "height": "slight_high",
+      "move": "push"
+     },
+     "act": [
+      {
+       "who": "milo",
+       "t": 0.0,
+       "look": "cake",
+       "expr": "joy"
+      }
+     ]
+    },
+    {
+     "id": "sh11",
+     "beat": "turn",
+     "dur": 2.6,
+     "cam": {
+      "size": "ms",
+      "on": "milo",
+      "side": 15,
+      "move": "push",
+      "height": "eye",
+      "key": 0.85
+     },
+     "act": [
+      {
+       "who": "milo",
+       "t": 0.2,
+       "do": "reach",
+       "to": "cake",
+       "dur": 2.4,
+       "expr": "joy"
+      },
+      {
+       "who": "milo",
+       "t": 1.5,
+       "look": "dad",
+       "expr": "shock"
+      }
+     ]
+    },
+    {
+     "id": "sh12",
+     "beat": "reveal",
+     "dur": 1.7,
+     "cam": {
+      "size": "cu",
+      "on": "dad",
+      "relative": "face",
+      "side": 10,
+      "move": "push_fast"
+     },
+     "act": [
+      {
+       "who": "dad",
+       "t": 0.0,
+       "do": "release"
+      },
+      {
+       "who": "dad",
+       "t": 0.05,
+       "look": "milo",
+       "expr": "shock"
+      }
+     ]
+    },
+    {
+     "id": "sh13",
+     "beat": "reveal",
+     "dur": 1.2,
+     "cam": {
+      "size": "ecu",
+      "on": "milo",
+      "relative": "face",
+      "side": -5,
+      "move": "push_fast"
+     },
+     "act": [
+      {
+       "who": "milo",
+       "t": 0.0,
+       "look": "dad",
+       "expr": "shock"
+      }
+     ]
+    },
+    {
+     "id": "sh14",
+     "beat": "reveal",
+     "lines": [
+      {
+       "id": "d01",
+       "at": 0.4
+      }
+     ],
+     "pad": 0.4,
+     "cam": {
+      "size": "cu",
+      "on": "dad",
+      "relative": "face",
+      "side": 15,
+      "move": "drift"
+     },
+     "act": [
+      {
+       "who": "dad",
+       "t": 0.0,
+       "look": "milo",
+       "expr": "shy"
+      }
+     ]
+    },
+    {
+     "id": "sh15",
+     "beat": "reveal",
+     "lines": [
+      {
+       "id": "m01",
+       "at": 0.3
+      }
+     ],
+     "pad": 0.4,
+     "cam": {
+      "size": "cu",
+      "on": "milo",
+      "relative": "face",
+      "side": -15,
+      "move": "push"
+     },
+     "act": [
+      {
+       "who": "milo",
+       "t": 0.0,
+       "look": "dad",
+       "expr": "grumpy"
+      }
+     ]
+    },
+    {
+     "id": "sh16",
+     "beat": "reveal",
+     "lines": [
+      {
+       "id": "d02",
+       "at": 0.5
+      }
+     ],
+     "pad": 0.5,
+     "cam": {
+      "size": "mcu",
+      "on": "dad",
+      "relative": "face",
+      "side": 20,
+      "move": "drift"
+     },
+     "act": [
+      {
+       "who": "dad",
+       "t": 0.0,
+       "look": "milo",
+       "expr": "hopeful"
+      },
+      {
+       "who": "dad",
+       "t": 0.3,
+       "do": "shrug",
+       "dur": 1.0
+      }
+     ]
+    },
+    {
+     "id": "sh17",
+     "beat": "reveal",
+     "lines": [
+      {
+       "id": "m02",
+       "at": 0.9
+      }
+     ],
+     "pad": 0.4,
+     "cam": {
+      "size": "ecu",
+      "on": "milo",
+      "relative": "face",
+      "side": -10,
+      "move": "push"
+     },
+     "act": [
+      {
+       "who": "milo",
+       "t": 0.0,
+       "look": "dad",
+       "expr": "smirk"
+      }
+     ]
+    },
+    {
+     "id": "sh18",
+     "beat": "reveal",
+     "dur": 2.4,
+     "cam": {
+      "size": "two",
+      "on": [
+       "milo",
+       "dad"
+      ],
+      "side": 0,
+      "move": "push",
+      "height": "slight_high"
+     },
+     "act": [
+      {
+       "who": "milo",
+       "t": 0.0,
+       "expr": "happy",
+       "look": "cake"
+      },
+      {
+       "who": "milo",
+       "t": 0.2,
+       "do": "lean_forward",
+       "dur": 2.0,
+       "amount": 0.2
+      },
+      {
+       "who": "dad",
+       "t": 0.3,
+       "do": "lean_forward",
+       "dur": 2.0,
+       "amount": 0.12,
+       "expr": "joy"
+      }
+     ]
+    },
+    {
+     "id": "sh19",
+     "beat": "choice",
+     "dur": 1.6,
+     "cam": {
+      "size": "ecu",
+      "on": "milo",
+      "relative": "face",
+      "side": 0,
+      "move": "static"
+     },
+     "act": [
+      {
+       "who": "milo",
+       "t": 0.1,
+       "do": "sfx",
+       "kind": "creak"
+      },
+      {
+       "who": "milo",
+       "t": 0.5,
+       "look": "door_in",
+       "expr": "scared"
+      }
+     ]
+    },
+    {
+     "id": "sh20",
+     "beat": "choice",
+     "dur": 1.2,
+     "cam": {
+      "size": "ecu",
+      "on": "dad",
+      "relative": "face",
+      "side": 0,
+      "move": "static"
+     },
+     "act": [
+      {
+       "who": "dad",
+       "t": 0.1,
+       "look": "door_in",
+       "expr": "scared"
+      }
+     ]
+    },
+    {
+     "id": "sh21",
+     "beat": "choice",
+     "dur": 1.1,
+     "lights": {
+      "ceiling": 1
+     },
+     "cam": {
+      "size": "insert",
+      "at": "switch",
+      "yaw": 90,
+      "dist": 0.5,
+      "height": "eye"
+     },
+     "act": [
+      {
+       "who": "milo",
+       "t": 0.25,
+       "do": "sfx",
+       "kind": "click"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sc4",
+   "set": "house_kitchen",
+   "time": "night",
+   "beat": "choice",
+   "ambience": "house_night",
+   "lights": {
+    "ceiling": 1
+   },
+   "cast": {
+    "milo": {
+     "at": [
+      0.88,
+      -1.45
+     ],
+     "yaw": 202.6
+    },
+    "dad": "chair_n",
+    "mom": {
+     "at": [
+      -2.2,
+      -0.85
+     ],
+     "yaw": 90
+    }
+   },
+   "start_expr": {
+    "milo": "scared",
+    "dad": "scared",
+    "mom": "grumpy"
+   },
+   "start_look": {
+    "milo": "mom",
+    "dad": "mom",
+    "mom": "dad"
+   },
+   "shots": [
+    {
+     "id": "sh22",
+     "beat": "choice",
+     "lines": [
+      {
+       "id": "u01",
+       "at": 0.6
+      }
+     ],
+     "pad": 0.6,
+     "cam": {
+      "size": "ws",
+      "on": "mom",
+      "side": 60,
+      "move": "push",
+      "height": "eye",
+      "lens": 24
+     },
+     "act": [
+      {
+       "who": "mom",
+       "t": 0.0,
+       "do": "hands_behind",
+       "dur": 40,
+       "expr": "grumpy"
+      }
+     ]
+    },
+    {
+     "id": "sh23",
+     "beat": "choice",
+     "dur": 2.2,
+     "cam": {
+      "size": "two",
+      "on": [
+       "milo",
+       "dad"
+      ],
+      "side": 20,
+      "move": "push",
+      "height": "eye"
+     },
+     "act": [
+      {
+       "who": "milo",
+       "t": 0.2,
+       "do": "point",
+       "at": "dad.head",
+       "dur": 1.6,
+       "expr": "shy"
+      },
+      {
+       "who": "dad",
+       "t": 0.25,
+       "do": "shrug",
+       "dur": 1.4,
+       "expr": "shy"
+      }
+     ]
+    },
+    {
+     "id": "sh24",
+     "beat": "button",
+     "lines": [
+      {
+       "id": "u02",
+       "at": 0.9
+      }
+     ],
+     "pad": 0.5,
+     "cam": {
+      "size": "mcu",
+      "on": "mom",
+      "relative": "face",
+      "side": 20,
+      "move": "push"
+     },
+     "act": [
+      {
+       "who": "mom",
+       "t": 0.0,
+       "do": "release"
+      },
+      {
+       "who": "mom",
+       "t": 0.0,
+       "look": "dad",
+       "expr": "grumpy"
+      },
+      {
+       "who": "mom",
+       "t": 0.6,
+       "expr": "smirk"
+      }
+     ]
+    },
+    {
+     "id": "sh25",
+     "beat": "button",
+     "lines": [
+      {
+       "id": "n07",
+       "at": 1.0
+      }
+     ],
+     "pad": 1.2,
+     "cam": {
+      "size": "ws",
+      "on": "dad",
+      "relative": "body",
+      "side": -20,
+      "move": "pull",
+      "height": "high",
+      "lens": 22,
+      "key": 0.8
+     },
+     "act": [
+      {
+       "who": "mom",
+       "t": 0.0,
+       "do": "walk",
+       "to": [
+        -1.55,
+        -0.25
+       ],
+       "face": "dad",
+       "dur": 1.8,
+       "expr": "happy"
+      },
+      {
+       "who": "milo",
+       "t": 0.4,
+       "look": "mom",
+       "expr": "joy"
+      },
+      {
+       "who": "dad",
+       "t": 0.4,
+       "look": "mom",
+       "expr": "joy"
+      },
+      {
+       "who": "mom",
+       "t": "+0.2",
+       "look": "cake"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

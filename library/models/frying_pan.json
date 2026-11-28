@@ -1,0 +1,50 @@
+{
+ "id": "frying_pan",
+ "category": "kitchen",
+ "desc": "Cast-iron frying pan with a long handle",
+ "tags": [
+  "pan",
+  "cooking",
+  "weapon"
+ ],
+ "hold": "tool",
+ "solid": false,
+ "surface": null,
+ "attach": null,
+ "grip": {
+  "one": [
+   0,
+   0,
+   0.0
+  ]
+ },
+ "points": {
+  "top": [
+   0,
+   0,
+   0.32
+  ]
+ },
+ "seats": [],
+ "variants": {},
+ "bbox": [
+  [
+   -0.156,
+   -0.045,
+   -0.08
+  ],
+  [
+   0.156,
+   0.02,
+   0.496
+  ]
+ ],
+ "size": [
+  0.312,
+  0.065,
+  0.576
+ ],
+ "polys": 434,
+ "builder": "kitchen.frying_pan",
+ "fingerprint": "e74de372b5b9"
+}

@@ -1,0 +1,45 @@
+{
+ "id": "tree_oak",
+ "category": "nature",
+ "desc": "Broad oak tree with a lumpy crown",
+ "tags": [
+  "tree",
+  "oak",
+  "park",
+  "forest"
+ ],
+ "hold": null,
+ "solid": true,
+ "surface": null,
+ "attach": null,
+ "grip": null,
+ "points": {
+  "crown": [
+   0,
+   0,
+   3.6
+  ]
+ },
+ "seats": [],
+ "variants": {},
+ "bbox": [
+  [
+   -1.8588,
+   -1.4992,
+   0.0
+  ],
+  [
+   2.0492,
+   1.4848,
+   4.65
+  ]
+ ],
+ "size": [
+  3.908,
+  2.984,
+  4.65
+ ],
+ "polys": 1964,
+ "builder": "outdoor.tree_oak",
+ "fingerprint": "3e072cff8a08"
+}

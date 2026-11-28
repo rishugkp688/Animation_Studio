@@ -1,0 +1,57 @@
+{
+ "worst": 1.0,
+ "lines": {
+  "n01": {
+   "match": 1.0,
+   "heard": "Two in the morning, one slice of birthday cake left."
+  },
+  "n02": {
+   "match": 1.0,
+   "heard": "And I had a plan."
+  },
+  "n03": {
+   "match": 1.0,
+   "heard": "Rule 1. Never step on the creaky board."
+  },
+  "n04": {
+   "match": 1.0,
+   "heard": "Rule two, stay in the shadows."
+  },
+  "n05": {
+   "match": 1.0,
+   "heard": "Rule 3. Never ever get caught."
+  },
+  "n06": {
+   "match": 1.0,
+   "heard": "There it was."
+  },
+  "d01": {
+   "match": 1.0,
+   "heard": "This isn't what it looks like."
+  },
+  "m01": {
+   "match": 1.0,
+   "heard": "You're eating my cake!"
+  },
+  "d02": {
+   "match": 1.0,
+   "heard": "Split it!"
+  },
+  "m02": {
+   "match": 1.0,
+   "heard": "Deal."
+  },
+  "u01": {
+   "match": 1.0,
+   "heard": "2 in the morning."
+  },
+  "u02": {
+   "match": 1.0,
+   "heard": "Scoot over"
+  },
+  "n07": {
+   "match": 1.0,
+   "heard": "Turns out, everyone in my house had the same plan."
+  }
+ }
+}

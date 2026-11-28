@@ -1,0 +1,69 @@
+[
+ {
+  "kind": "board",
+  "preset": null,
+  "verdict": "approve",
+  "reviewer": "Claude (Opus 5.5), director; viewed storyboard.jpg, shots.txt and 25 cinematic preview stills (one per shot)",
+  "at": "2026-11-28 05:24:05",
+  "saw": "Board plus a still per shot rendered with the cinematic look. Hallway at night in moonlit blue: ECU of Milo's eyes with warm bedroom light behind (sh01), wide of him creeping out (sh02), low insert of his foot passing the creaky board with shallow focus (sh03), freeze at the parents' door then a sly smirk (sh04-05). Living room: crossing to behind the sofa, peeking, sneaking on (sh06-08). Kitchen: wide of the moonlit table, the cake slice insert with bokeh (sh10), Milo reaching, Dad caught mid-bite, standoff close-ups trading shock and grimaces (sh12-17), both leaning in over the cake (sh18), teeth-clenched ECUs at the creak (sh19-20), the switch (sh21: mostly set, intended insert), warm light: Mom at the door (sh22), mutual blame (sh23), Mom's smirk (sh24), Dad facing camera with Mom at the table end (sh25). Accepted: sh18 is dark and small; sh25 keeps Milo off screen (over his shoulder) so Dad and Mom read.",
+  "notes": {},
+  "required": [],
+  "artifacts": {
+   "storyboard.jpg": "bfa70aea3331"
+  }
+ },
+ {
+  "kind": "board",
+  "preset": null,
+  "verdict": "approve",
+  "reviewer": "Claude (Opus 5.5), director; viewed storyboard.jpg, shots.txt and per-shot cinematic stills",
+  "at": "2026-11-28 05:38:07",
+  "saw": "Only sh01 changed since the approved board: the delivery check measured too little motion in the first second, so the ECU now pushes in fast and Milo's eyes snap from his bed toward the dark hallway at 0.35 s, sleepy to determined. Rest as approved: moonlit hallway creep, creaky-board insert, parents' door freeze, sofa, cake insert, Dad caught, standoff close-ups, creak, light switch, Mom, blame, smirk, final wide.",
+  "notes": {},
+  "required": [],
+  "artifacts": {
+   "storyboard.jpg": "57b4bfcacf3e"
+  }
+ },
+ {
+  "kind": "board",
+  "preset": null,
+  "verdict": "approve",
+  "reviewer": "Claude (Opus 5.5), director; viewed storyboard.jpg, shots.txt and per-shot cinematic stills",
+  "at": "2026-11-28 05:42:04",
+  "saw": "Re-recorded after an engine fix (frame fingerprints now cover the whole screenplay and render code), which made the board stale; staging and cameras are unchanged from the approved board with the faster sh01 hook push and eye snap: moonlit hallway creep, creaky-board insert, parents' door freeze, sofa, cake insert, Dad caught, standoff close-ups, creak, light switch, Mom, blame, smirk, final wide.",
+  "notes": {},
+  "required": [],
+  "artifacts": {
+   "storyboard.jpg": "57b4bfcacf3e"
+  }
+ },
+ {
+  "kind": "picture",
+  "preset": "preview",
+  "verdict": "approve",
+  "reviewer": "Claude (Opus 5.5), director; viewed frames.jpg and frames pulled from the mp4; did NOT listen by ear (ASR listening gate only)",
+  "at": "2026-11-28 05:55:27",
+  "saw": "Viewed frames.jpg and frames from the mp4 at 0.1, 0.5, 1.0, 9.0, 30.5, 46.0, 50.5, 59.5 s. Hook: ECU, Milo's eyes closed against the warm bedroom glow, then snap to the hallway and set determined as the camera pushes (the first-second motion note is gone). Moonlit blue hallway with the foot passing the creaky board in shallow focus; cake insert with bokeh; standoff close-ups with shock and clenched-teeth grimaces; the light-switch cut to warm kitchen light with Mom in the doorway; final wide with Dad facing camera, Mom at the table end, cake in the middle. One-word italic captions read clearly. Accepted: at the creak (sh19) Milo turns to the door so the ECU shows mostly hair for a moment; the switch insert is a plain plate on the wall (1.1 s, carried by the click). Sound: every line understood through the mix (1.00); not checked by ear.",
+  "notes": {},
+  "required": [],
+  "artifacts": {
+   "the-last-slice-preview.mp4": "29b986a0a27a",
+   "frames.jpg": "702b848a12f5"
+  }
+ },
+ {
+  "kind": "picture",
+  "preset": "final",
+  "verdict": "approve",
+  "reviewer": "director",
+  "at": "2026-11-28 06:55:47",
+  "saw": "Viewed final frames.jpg and frames pulled from the final mp4 at 0.5, 18.5, 19.3, 20.0, 20.6, 21.4, 40 and 58 s; matches the approved preview at full resolution. Hook ECU with warm bedroom glow and the 'in' caption; moonlit hallway, creaky-board foot insert, cake insert with bokeh; living-room sofa shot where Milo, crouched, starts nearly black (about 0.5 s of sofa silhouette and window stars) before he rises into the moonlight at 20.6 s, accepted as the hiding beat; Dad's grin close-up at the dark table; warm lights-on wide at the end with Mom seated and the cake centred. Hair reads as layered locks at 1080p; one-word captions clean. Accepted from preview: the creak ECU that is mostly hair, and the plain switch plate insert. Sound: every line understood through the mix (1.00); not checked by ear.",
+  "notes": {},
+  "required": [],
+  "artifacts": {
+   "the-last-slice-final.mp4": "0774709afc9a",
+   "frames.jpg": "ff22a6a8752a"
+  }
+ }
+]

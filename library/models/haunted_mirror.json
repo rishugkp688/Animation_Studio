@@ -1,0 +1,46 @@
+{
+ "id": "haunted_mirror",
+ "category": "horror",
+ "desc": "Tall standing mirror in a carved black frame, its glass faintly glowing",
+ "tags": [
+  "mirror",
+  "haunted",
+  "magic",
+  "horror",
+  "reflection"
+ ],
+ "hold": null,
+ "solid": true,
+ "surface": null,
+ "attach": null,
+ "grip": null,
+ "points": {
+  "glass": [
+   0,
+   -0.06,
+   1.1
+  ]
+ },
+ "seats": [],
+ "variants": {},
+ "bbox": [
+  [
+   -0.45,
+   -0.1,
+   -0.03
+  ],
+  [
+   0.45,
+   0.3682,
+   2.12
+  ]
+ ],
+ "size": [
+  0.9,
+  0.4682,
+  2.15
+ ],
+ "polys": 788,
+ "builder": "fantasy.haunted_mirror",
+ "fingerprint": "6b8b7e489560"
+}

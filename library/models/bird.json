@@ -1,0 +1,53 @@
+{
+ "id": "bird",
+ "category": "creature",
+ "desc": "Little round songbird",
+ "tags": [
+  "bird",
+  "robin",
+  "spring",
+  "messenger"
+ ],
+ "hold": "upright",
+ "solid": false,
+ "surface": null,
+ "attach": null,
+ "grip": {
+  "one": [
+   0,
+   0,
+   0.03
+  ]
+ },
+ "points": {
+  "head": [
+   0,
+   -0.04,
+   0.1
+  ]
+ },
+ "seats": [],
+ "variants": {
+  "color": "#C2563A"
+ },
+ "bbox": [
+  [
+   -0.0605,
+   -0.105,
+   -0.01
+  ],
+  [
+   0.0605,
+   0.1223,
+   0.15
+  ]
+ ],
+ "size": [
+  0.121,
+  0.2273,
+  0.16
+ ],
+ "polys": 2450,
+ "builder": "creature.bird",
+ "fingerprint": "aeb9ae4e4b62"
+}

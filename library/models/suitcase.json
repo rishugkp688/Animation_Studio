@@ -1,0 +1,50 @@
+{
+ "id": "suitcase",
+ "category": "home",
+ "desc": "Travel suitcase with stickers",
+ "tags": [
+  "suitcase",
+  "travel",
+  "leave"
+ ],
+ "hold": "upright",
+ "solid": false,
+ "surface": null,
+ "attach": null,
+ "grip": {
+  "one": [
+   0,
+   0,
+   0.58
+  ]
+ },
+ "points": {
+  "top": [
+   0,
+   0,
+   0.6
+  ]
+ },
+ "seats": [],
+ "variants": {},
+ "bbox": [
+  [
+   -0.23,
+   -0.105,
+   0.0
+  ],
+  [
+   0.23,
+   0.105,
+   0.6183
+  ]
+ ],
+ "size": [
+  0.46,
+  0.21,
+  0.6183
+ ],
+ "polys": 524,
+ "builder": "home.suitcase",
+ "fingerprint": "0955c153bbfe"
+}

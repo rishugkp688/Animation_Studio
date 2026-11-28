@@ -1,0 +1,58 @@
+{
+ "desc": "Wipe the forehead with the back of the hand: phew",
+ "tags": [
+  "relief",
+  "tired",
+  "hot",
+  "work"
+ ],
+ "dur": 1.4,
+ "blend_in": 0.2,
+ "blend_out": 0.3,
+ "keys": [
+  {
+   "u": 0.0,
+   "aim_r": 0.0
+  },
+  {
+   "u": 0.3,
+   "aim_r": 1.0,
+   "aim_r_offset": [
+    -0.06,
+    0,
+    0.12
+   ]
+  },
+  {
+   "u": 0.6,
+   "aim_r": 1.0,
+   "aim_r_offset": [
+    0.1,
+    0,
+    0.12
+   ]
+  },
+  {
+   "u": 1.0,
+   "aim_r": 0.0
+  }
+ ],
+ "contacts": [
+  [
+   "arm_*",
+   "self:head",
+   0.12
+  ],
+  [
+   "arm_*",
+   "self:torso",
+   0.12
+  ],
+  [
+   "arm_r",
+   "self:arm_l",
+   0.12
+  ]
+ ],
+ "self_target": "head"
+}

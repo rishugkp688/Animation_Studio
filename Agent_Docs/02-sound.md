@@ -232,7 +232,8 @@ stereo buffer at time t. A fixed RNG seed (7) makes every mix reproducible.
 
 The animation engine emits events while it solves the motion: a `step` at the exact
 moment each foot lands, `run_step`, `shuffle` (turn in place), `sit`, `cloth` (0.3 s into
-a hug), `badge` (a counter changes), and FX such as `ripple`. Each event carries the time,
+a hug), `badge` (a counter changes), `pickup` / `handover` / `putdown` (props), the screenplay's
+`sfx` actions, and FX such as `ripple`. Each event carries the time,
 the actor, the actor's scale and the floor surface of the set. Sound therefore lands on the
 frame by construction. `sound/cues.json` lists every cue with its frame for review.
 
@@ -245,7 +246,13 @@ frame by construction. `sound/cues.json` lists every cue with its frame for revi
 | sit | `sit_sound()` | 0.5 |
 | badge (the screenplay's `narrator`) | `chime("reveal")` | 0.75 |
 | badge (everyone else) | `chime("tick")` | 0.4 |
-| ripple fx | `ripple()` | 0.7 |
+| pickup / handover (props) | `cloth(0.5)` / `cloth(0.6)` | 0.4 / 0.45 |
+| putdown (props) | `set_down()`: a soft tap and a short low knock | 0.6 |
+| `sfx` kinds | `SFX` in `sound.py` (`creak`, `click`, `door`, `thunder`, `lever`, `match`, ...) | per kind |
+| fx `ripple` / `lightning_flash`, `lightning_bolt` / `explosion` | `FX_SOUNDS`: `ripple()` / `thunder()` | 0.7 / 0.9 / 1.0 |
+
+Other library effects (steam, fire, magic...) are silent for now; add them to `FX_SOUNDS`.
+`studio.py catalog sound` lists the `sfx` kinds and effect sounds.
 
 The whole fx stem gets a short room (0.5 s IR, 12 % wet).
 

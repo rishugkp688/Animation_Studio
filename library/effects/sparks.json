@@ -1,0 +1,18 @@
+{
+ "type": "sparks",
+ "desc": "Bright hot sparks spraying and falling (welding, a short circuit, a blade strike)",
+ "tags": [
+  "sparks",
+  "electric",
+  "metal",
+  "impact"
+ ],
+ "color": "#FFD27A",
+ "count": 40,
+ "speed": 2.2,
+ "gravity": 6.0,
+ "life": 0.7,
+ "size": 0.012,
+ "glow": 12,
+ "cone": 70
+}

@@ -1,0 +1,57 @@
+{
+ "desc": "Superhero flight pose: right fist up and forward, left arm back, body tipped forward",
+ "tags": [
+  "superhero",
+  "fly",
+  "hero"
+ ],
+ "dur": 1.5,
+ "blend_in": 0.3,
+ "blend_out": 0.3,
+ "keys": [
+  {
+   "u": 0.0,
+   "arm_r": [
+    -2.9,
+    -0.1,
+    0.0
+   ],
+   "arm_l": [
+    0.35,
+    0.15,
+    0.0
+   ],
+   "lean": [
+    0.35,
+    0
+   ],
+   "neck": [
+    -0.35,
+    0,
+    0
+   ]
+  },
+  {
+   "u": 1.0,
+   "arm_r": [
+    -2.95,
+    -0.1,
+    0.0
+   ],
+   "arm_l": [
+    0.4,
+    0.15,
+    0.0
+   ],
+   "lean": [
+    0.35,
+    0
+   ],
+   "neck": [
+    -0.35,
+    0,
+    0
+   ]
+  }
+ ]
+}

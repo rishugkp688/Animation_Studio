@@ -1,0 +1,31 @@
+{
+ "desc": "Bright ten-year-old girl in a yellow hoodie, pigtails",
+ "tags": [
+  "girl",
+  "child",
+  "kid",
+  "hero"
+ ],
+ "name": "Girl",
+ "role": "Bright ten-year-old girl in a yellow hoodie, pigtails",
+ "scale": 0.86,
+ "look": {
+  "skin": "#E9BE95",
+  "hair": {
+   "style": "pigtails",
+   "color": "#6B3A1E"
+  },
+  "outfits": {
+   "default": {
+    "top": {
+     "style": "hoodie",
+     "color": "#E0B83A",
+     "trim": "#F4EEE4"
+    },
+    "pants": "#2C3E50",
+    "shoes": "#C23B30"
+   }
+  }
+ },
+ "voice_hint": "kokoro af_heart, speed 1.0"
+}

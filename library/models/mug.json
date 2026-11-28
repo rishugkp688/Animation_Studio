@@ -1,0 +1,65 @@
+{
+ "id": "mug",
+ "category": "kitchen",
+ "desc": "Mug with handle",
+ "tags": [
+  "mug",
+  "cup",
+  "drink",
+  "coffee",
+  "tea"
+ ],
+ "hold": "upright",
+ "solid": false,
+ "surface": null,
+ "attach": null,
+ "grip": {
+  "one": [
+   0.085,
+   0,
+   0.06
+  ]
+ },
+ "points": {
+  "top": [
+   0,
+   0,
+   0.12
+  ],
+  "steam": [
+   0,
+   0,
+   0.115
+  ],
+  "lip": [
+   0,
+   -0.05,
+   0.12
+  ]
+ },
+ "seats": [],
+ "variants": {
+  "color": "#D9654B",
+  "drink": "#5A3420"
+ },
+ "bbox": [
+  [
+   -0.052,
+   -0.052,
+   0.0
+  ],
+  [
+   0.094,
+   0.052,
+   0.118
+  ]
+ ],
+ "size": [
+  0.146,
+  0.104,
+  0.118
+ ],
+ "polys": 506,
+ "builder": "kitchen.mug",
+ "fingerprint": "af939cecd779"
+}

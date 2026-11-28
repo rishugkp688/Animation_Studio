@@ -100,7 +100,6 @@ class Solver:
     def solve(self, shot):
         cam = dict(shot["cam"])
         set_ = self.plan.sets[shot["set"]]
-        t0, t1 = shot["t0"], shot["t1"]
         size = cam.get("size", "mcu")
         subjects = cam.get("on", [])
         if isinstance(subjects, str):
@@ -148,9 +147,7 @@ class Solver:
 
     def _place(self, cam, set_, shot, size, subjects, side_deg, dist_scale, move):
         t0, t1 = shot["t0"], shot["t1"]
-        tm = (t0 + t1) / 2
         lens = cam.get("lens", LENS.get(size, 40))
-        keys = []
         perf = self.plan.stage.performers
 
         def frame_at(t, side, dscale, lens_):
@@ -165,7 +162,6 @@ class Solver:
                 loc = mx.v_add(p, mx.v_scale(dirv, d))
                 return loc, p, lens_
             fr = self._subject_frame(subjects, t)
-            H = perf[subjects[0]].body.height
             if size == "ots":
                 fg, bg = subjects[0], subjects[1]
                 a = perf[fg].pose(t)["points"]
@@ -273,7 +269,6 @@ class Solver:
     def _validate(self, sol, set_, shot, subjects, cam):
         problems = []
         solids = self.solids(set_)
-        times = [shot["t0"] + 0.05, (shot["t0"] + shot["t1"]) / 2, shot["t1"] - 0.05]
         fr = sol["frames"]
         samples = []
         for i in range(7):

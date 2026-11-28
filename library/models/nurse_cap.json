@@ -1,0 +1,46 @@
+{
+ "id": "nurse_cap",
+ "category": "accessory",
+ "desc": "White nurse cap with a red cross",
+ "tags": [
+  "nurse",
+  "hospital",
+  "medic",
+  "hat"
+ ],
+ "hold": null,
+ "solid": false,
+ "surface": null,
+ "attach": {
+  "anchor": "head_top",
+  "at": [
+   0,
+   -0.04,
+   -0.02
+  ]
+ },
+ "grip": null,
+ "points": {},
+ "seats": [],
+ "variants": {},
+ "bbox": [
+  [
+   -0.13,
+   -0.08,
+   0.0
+  ],
+  [
+   0.13,
+   0.07,
+   0.09
+  ]
+ ],
+ "size": [
+  0.26,
+  0.15,
+  0.09
+ ],
+ "polys": 66,
+ "builder": "accessory.nurse_cap",
+ "fingerprint": "1e257e0c0745"
+}

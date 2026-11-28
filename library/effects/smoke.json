@@ -1,0 +1,21 @@
+{
+ "type": "puffs",
+ "desc": "Grey smoke rising and spreading (chimneys, burnt food, a fire)",
+ "tags": [
+  "smoke",
+  "fire",
+  "burn"
+ ],
+ "color": "#6E6A66",
+ "opacity": 0.55,
+ "count": 18,
+ "life": 3.0,
+ "rise": 0.9,
+ "spread": 0.12,
+ "drift": 0.15,
+ "size": [
+  0.08,
+  0.45
+ ],
+ "glow": 0.0
+}

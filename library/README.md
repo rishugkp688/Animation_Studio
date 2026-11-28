@@ -1,0 +1,99 @@
+# The studio libraries
+
+Films are made from things people recognise in a fraction of a second: a soup pot, a gravestone,
+a crib, a dragon. Boxes and cylinders generated per film could not do that, so the studio keeps
+four libraries that every film draws from and that grow one item at a time.
+
+| Library | What | Where | How a film uses it |
+| --- | --- | --- | --- |
+| Models | 121 in 12 categories: kitchen, home, furniture, outdoor, nature, vehicle, fantasy, horror, creature, accessory, school, hero | `builders/*.py` → `models/<id>.json`, `previews/<id>.png` | sets place them (`place_model`), scenes put props on surfaces, actors pick them up |
+| Motions | 30 keyframed R6 clips (knock, cower, cheer, clap, punch, power_blast, kneel...) | `motions/<id>.json` | any action: `{"who": "ada", "do": "cheer", "dur": 1.6}`; `"mirror": true` uses the other hand |
+| Effects | 27 presets (steam, smoke, fire, sparks, confetti, magic_orb, power_blast, fog_bank, hearts...) | `effects/<id>.json`, built by `scripts/kit/fx_build.py` | `{"do": "fx", "kind": "steam", "at": "pot.steam", "dur": 8}` |
+| Characters | 20 cast presets (mom, dad, grandparents, kids, teen, chef, nurse, officer, knight, wizard, witch, pirate, hero, villain, ghost...) | `characters/<id>.json` | cast entry `{"preset": "mom_warm", "name": "Mom"}` (any key overrides) |
+
+`python3 scripts/studio.py catalog library` lists everything with a one-line description. The
+contact sheets `previews/sheet_<category>.jpg` show every model with its size.
+
+## Using models in a film
+
+**In a set** (`scripts/kit/sets_library.py` is the worked example):
+
+```python
+from .library import place_model
+place_model(s, "stove", "stove", 1.2, 1.96, yaw=0)            # solid: adds honest collision boxes
+place_model(s, "kettle", "kettle", -2.3, 2.0, z=0.92, yaw=-20)  # on a worktop
+place_model(s, "jar2", "jar", -2.45, 2.15, z=0.92, variant={"fill": "#E0A23A"})
+```
+
+A placed model's named points become set points: `stove.burner_fl`, `stove.surface`,
+`table.surface`, `chair_w.seat` (a real seat), `kettle.spout`. Solid models collide through boxes
+the model declares (a table is its top and four legs, not one block), so people stand at it.
+
+**As a prop** that moves (screenplay):
+
+```json
+"props": {"pot": {"model": "soup_pot"}, "spoon": {"model": "wooden_spoon"}},
+"scenes": [{ "props": {"pot": "stove.burner_fl",
+                       "spoon": {"held_by": "mom", "hands": "r", "point": "down", "ready": [-1.3, -0.1, 0]}}, ...
+```
+
+| Action | What happens |
+| --- | --- |
+| `pick_up` (prop, spot, hands) | arms reach for the grips, the prop is lifted in an arc to the spot |
+| `put_down` (prop, on, let_go, yaw) | the prop is lowered onto a surface point; tools are laid flat |
+| `give` (prop, to, spot) | both reach to a point between them, the prop changes hands without spinning |
+| `hold` (prop, spot, dur, tilt) | move the held prop to a spot for a while |
+| `drink`, `eat`, `pour`, `show`, `read`, `offer`, `call`, `hug_prop` | spot + tilt presets |
+| `stir` (at, prop, hand) | the hand circles over a point (the spoon in that hand follows) |
+
+A prop a scene does not mention is off stage in that scene, so list a carried prop again in the
+next scene (`{"held_by": "ada", "spot": "chest"}`). A scene that names an undeclared prop, a spot
+the hold cannot take (`mouth` is one-handed) or a tool `point` other than `up`, `along`, `back`,
+`down` is a compile error that names the problem. Pick-ups, hand-overs and put-downs make their
+own foley.
+
+Spots: `carry`, `chest`, `out`, `read`, `up`, `low`, `pour` (two hands) and `carry`, `low`, `out`,
+`up`, `read`, `mouth`, `ear`, `pour` (one hand). R6 arms are rigid, so a spot is a *direction*:
+the arm's length decides the distance. A child's `carry` is lower than an adult's table; use
+`chest` when a child carries something to a table.
+
+Props are QC'd like bodies: `prop.grip` (a hand more than 7.5 cm off its grip once held: out of
+reach) and `prop.collision` (through furniture or a person; the holder's arms are allowed, a
+carried pot may rest 5 cm into the holder's belly). Effects anchored to a prop point follow it.
+
+## Adding to a library (the library builder's job)
+
+One item at a time, made once, used by every later film:
+
+1. **Model**: add a function to the right `builders/<category>.py` with `@model(...)`: id,
+   category, description, tags, and what layout needs (`grip` + `hold`, `points`, `solid`,
+   `surface`, `seats`, `collide`, `attach` for wearables). Model it with `builders/mk.py` (lathe,
+   tube, extrude, bevelled boxes, blobs; materials are the set material specs). Conventions:
+   metres, origin at the footprint centre on the floor, front faces -Y, hand props about 1.3x
+   real size so they read on a phone.
+2. Build, measure and look:
+   `blender -b --factory-startup -P scripts/kit/library_build.py -- --only ID --sheet`
+   writes `models/ID.json` and `previews/ID.png`. Look at the picture. Would a stranger name it?
+   If not, fix it and build again. Add `--scale` to stand a child beside it.
+3. **Motion**: add `motions/<id>.json` (keys at normalised time `u` with `arm_r`/`arm_l` Euler
+   radians, `neck`, `lean` [forward, sideways], `crouch`, `aim_r`/`aim_l` weights that point an arm
+   at the action's `at` target, optional `loop`, `contacts`). Render the key poses:
+   `blender -b --factory-startup -P scripts/kit/library_build.py -- --poses` and look at
+   `previews/motion_<id>.jpg`.
+4. **Effect**: add `effects/<id>.json` naming one of the types in `kit/library.EFFECT_TYPES`
+   (puffs, flame, sparks, glow, beam, fog_move, ring, flash, symbols, combo) with its settings.
+   A genuinely new kind of effect is a new function in `scripts/kit/fx_build.py`.
+5. **Character**: add `characters/<id>.json`: a cast entry (scale, build, look with hair,
+   outfits, accessories, `ghost: true` for spirits) plus a description and a voice hint.
+6. Run `python3 tests/test_kit.py` (the `Library` and `Handling` tests check every item).
+
+Models from free CC0 packs (Kenney, Quaternius, Poly Haven) or bought ones can join the same way:
+write a builder that imports the file and declares the same description; the JSON is still
+measured from the real geometry. Never edit a model inside a film's `.blend`.
+
+## The legibility check
+
+Every shot can say what a muted viewer must understand (`"show": "Mom hands the pot to the
+girl."`). Render the key frame of each shot (`blender_build.py --stills`), put the sentence under
+each picture and judge each one honestly: pass, weak or fail, then restage the weak and failed
+shots. `episodes/soup-test` was made this way (see its notes).

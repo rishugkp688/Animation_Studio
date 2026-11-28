@@ -1,0 +1,50 @@
+{
+ "id": "cauldron",
+ "category": "fantasy",
+ "desc": "Black iron cauldron on legs, brimming with green brew",
+ "tags": [
+  "cauldron",
+  "witch",
+  "potion",
+  "magic"
+ ],
+ "hold": null,
+ "solid": true,
+ "surface": null,
+ "attach": null,
+ "grip": null,
+ "points": {
+  "brew": [
+   0,
+   0,
+   0.55
+  ],
+  "steam": [
+   0,
+   0,
+   0.58
+  ]
+ },
+ "seats": [],
+ "variants": {},
+ "bbox": [
+  [
+   -0.372,
+   -0.37,
+   -0.0141
+  ],
+  [
+   0.372,
+   0.37,
+   0.6
+  ]
+ ],
+ "size": [
+  0.744,
+  0.74,
+  0.6141
+ ],
+ "polys": 6074,
+ "builder": "fantasy.cauldron",
+ "fingerprint": "6f8064a82fac"
+}

@@ -1,0 +1,46 @@
+{
+ "id": "viking_helmet",
+ "category": "accessory",
+ "desc": "Horned viking helmet",
+ "tags": [
+  "viking",
+  "helmet",
+  "horns",
+  "warrior"
+ ],
+ "hold": null,
+ "solid": false,
+ "surface": null,
+ "attach": {
+  "anchor": "head_top",
+  "at": [
+   0,
+   0,
+   -0.14
+  ]
+ },
+ "grip": null,
+ "points": {},
+ "seats": [],
+ "variants": {},
+ "bbox": [
+  [
+   -0.387,
+   -0.258,
+   0.0
+  ],
+  [
+   0.387,
+   0.258,
+   0.3629
+  ]
+ ],
+ "size": [
+  0.7739,
+  0.516,
+  0.3629
+ ],
+ "polys": 2260,
+ "builder": "accessory.viking_helmet",
+ "fingerprint": "953a1006d1b8"
+}

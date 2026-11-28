@@ -1,0 +1,39 @@
+{
+ "id": "bookcase",
+ "category": "furniture",
+ "desc": "Tall bookcase stuffed with books and trinkets",
+ "tags": [
+  "bookcase",
+  "shelves",
+  "books",
+  "library"
+ ],
+ "hold": null,
+ "solid": true,
+ "surface": null,
+ "attach": null,
+ "grip": null,
+ "points": {},
+ "seats": [],
+ "variants": {},
+ "bbox": [
+  [
+   -0.52,
+   -0.18,
+   0.0
+  ],
+  [
+   0.52,
+   0.18,
+   1.95
+  ]
+ ],
+ "size": [
+  1.04,
+  0.36,
+  1.95
+ ],
+ "polys": 4400,
+ "builder": "furniture.bookcase",
+ "fingerprint": "e8ed54adb797"
+}

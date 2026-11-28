@@ -175,6 +175,124 @@ def sit_sound():
     return (np.sin(2 * math.pi * 85 * t) * np.exp(-t / 0.06) * 0.5 + fft_filter(noise(n, "pink"), lo=200, hi=2500) * np.exp(-t / 0.12) * 0.3)
 
 
+def creak():
+    """A floorboard: a slow, pitch-wandering wooden groan."""
+    n = int(0.75 * RATE)
+    t = t_axis(n)
+    f = 140 + 55 * np.sin(2 * math.pi * 1.6 * t) + 30 * t
+    ph = np.cumsum(2 * math.pi * f / RATE)
+    saw = sum(np.sin(k * ph) / k for k in range(1, 9))
+    grain = (np.abs(np.sin(2 * math.pi * 31 * t)) > 0.7).astype(float) * 0.6 + 0.4
+    env = np.sin(np.pi * np.clip(t / 0.75, 0, 1)) ** 1.5
+    return fft_filter(saw * grain, lo=120, hi=2200) * env * 0.5
+
+
+def click():
+    """A wall light switch."""
+    n = int(0.12 * RATE)
+    t = t_axis(n)
+    return (fft_filter(noise(n), lo=1800, hi=9000) * np.exp(-t / 0.006) * 0.8
+            + np.sin(2 * math.pi * 900 * t) * np.exp(-t / 0.01) * 0.3)
+
+
+def door():
+    """An interior door opening: latch, then a short hinge creak."""
+    n = int(0.9 * RATE)
+    t = t_axis(n)
+    latch = fft_filter(noise(n), lo=900, hi=5000) * np.exp(-t / 0.02) * 0.6
+    f = 520 + 180 * np.sin(2 * math.pi * 2.2 * t)
+    hinge = np.sin(np.cumsum(2 * math.pi * f / RATE)) * np.clip((t - 0.12) / 0.1, 0, 1) * np.exp(-np.clip(t - 0.12, 0, None) / 0.35) * 0.25
+    return latch + hinge
+
+
+def thunder():
+    """A close crack, then a long rolling rumble."""
+    n = int(3.2 * RATE)
+    t = t_axis(n)
+    crack = fft_filter(noise(n), lo=600, hi=7000) * np.exp(-t / 0.08) * 0.5
+    roll = fft_filter(noise(n, "brown"), hi=180) * (np.clip(t / 0.15, 0, 1) * np.exp(-t / 1.1)) * 3.0
+    flutter = 1 + 0.5 * np.sin(2 * math.pi * 3.1 * t) * np.sin(2 * math.pi * 0.7 * t)
+    return (crack + roll * flutter) * 0.6
+
+
+def lever():
+    """A heavy iron lever: a ratchet, then a clank."""
+    n = int(0.7 * RATE)
+    t = t_axis(n)
+    out = np.zeros(n)
+    for k, t0 in enumerate((0.0, 0.07, 0.14, 0.21)):
+        m = int(0.03 * RATE)
+        i = int(t0 * RATE)
+        out[i:i + m] += fft_filter(noise(m), lo=1500, hi=6000) * np.exp(-t_axis(m) / 0.006) * 0.4
+    i = int(0.32 * RATE)
+    tt = t[: n - i]
+    clank = sum(np.sin(2 * math.pi * f * tt) * a for f, a in ((420, 0.5), (1130, 0.3), (2310, 0.15))) * np.exp(-tt / 0.18)
+    out[i:] += clank * 0.6 + fft_filter(noise(n - i), lo=800, hi=5000) * np.exp(-tt / 0.02) * 0.4
+    return out
+
+
+def match():
+    """A match struck on the box, then the flare."""
+    n = int(0.9 * RATE)
+    t = t_axis(n)
+    scratch = fft_filter(noise(n), lo=2000, hi=9000) * np.clip(1 - t / 0.12, 0, 1) * 0.5
+    flare = fft_filter(noise(n, "pink"), lo=200, hi=3000) * np.clip((t - 0.1) / 0.05, 0, 1) * np.exp(-np.clip(t - 0.1, 0, None) / 0.3) * 0.5
+    return scratch + flare
+
+
+def set_down():
+    """Something solid set on a table or worktop: a soft tap and a low, short body knock."""
+    n = int(0.3 * RATE)
+    t = t_axis(n)
+    tap = fft_filter(noise(n), lo=400, hi=3000) * np.exp(-t / 0.012) * 0.5
+    body = np.sin(2 * math.pi * 130 * t) * np.exp(-t / 0.05) * 0.6
+    return tap + body
+
+
+SFX = {"creak": (creak, 0.9), "click": (click, 0.8), "door": (door, 0.6),
+       "thunder": (thunder, 1.0), "lever": (lever, 0.8), "match": (match, 0.7),
+       # prop handling events from kit/layout.py
+       "pickup": (lambda: cloth(0.5), 0.4), "handover": (lambda: cloth(0.6), 0.45), "putdown": (set_down, 0.6)}   # kind -> (generator, gain)
+# library effects that make a sound when they start (the rest are silent)
+FX_SOUNDS = {"ripple": (ripple, 0.7), "lightning_flash": (thunder, 0.9), "lightning_bolt": (thunder, 0.9), "explosion": (thunder, 1.0)}
+
+
+def _waves(n, r, period=5.5, gain=0.06, crash=False):
+    """Sea against stone: slow swells of filtered noise, each with a wash; `crash` makes them break."""
+    t = t_axis(n)
+    out = np.zeros((2, n))
+    swell = 0.5 + 0.5 * np.sin(2 * math.pi * t / period + r.uniform(0, 6)) ** 2
+    for c in range(2):
+        wash = fft_filter(noise(n, "pink"), lo=150, hi=2500 if crash else 1400)
+        out[c] += wash * swell ** (3 if crash else 2) * gain
+        out[c] += fft_filter(noise(n, "brown"), hi=120) * gain * 0.8
+    return out
+
+
+def _wind(n, r, gain=0.04, howl=False):
+    gust = np.clip(fft_filter(r.random(n), hi=0.4) * 6 - 2.4, 0.15, 1.6)
+    out = np.zeros((2, n))
+    for c in range(2):
+        w = fft_filter(noise(n, "pink"), lo=200, hi=1200)
+        out[c] += w * gust * gain
+        if howl:
+            f = 340 + 90 * fft_filter(r.random(n), hi=0.3) * 4
+            tone = np.sin(np.cumsum(2 * math.pi * f / RATE)) * fft_filter(noise(n), lo=300, hi=600) * 4
+            out[c] += tone * gust * gain * 0.5
+    return out
+
+
+def _rain(n, r, gain=0.05, lo=900, hi=9000, drops=0):
+    out = np.zeros((2, n))
+    for c in range(2):
+        out[c] += fft_filter(noise(n), lo=lo, hi=hi) * gain
+    for k in range(int(n / RATE * drops)):
+        m = int(0.02 * RATE)
+        drop = fft_filter(noise(m), lo=2500, hi=8000) * np.exp(-t_axis(m) / 0.003) * r.uniform(0.02, 0.06)
+        place(out, drop, r.uniform(0, max(0.05, n / RATE - 0.05)), pan=r.uniform(-0.9, 0.9))
+    return out
+
+
 # ------------------------------------------------------------------ ambience
 def ambience(kind, n, seed=0):
     r = np.random.default_rng(seed)
@@ -215,6 +333,69 @@ def ambience(kind, n, seed=0):
             beep = np.sin(2 * math.pi * 987.8 * tt) * np.minimum(1, tt / 0.004) * np.clip((0.11 - tt) / 0.02, 0, 1) * 0.06
             place(out, beep, k * period + 0.2, pan=0.5)
             k += 1
+    elif kind == "house_night":
+        # A sleeping house: low fridge hum, a slow clock, crickets beyond the window.
+        hum = sum(np.sin(2 * math.pi * f * t) * a for f, a in ((50, 0.012), (100, 0.008), (150, 0.003)))
+        out += hum
+        for c in range(2):
+            out[c] += fft_filter(noise(n, "brown"), hi=300) * 0.03
+        for k in range(int(n / RATE)):
+            m = int(0.03 * RATE)
+            tick = fft_filter(noise(m), lo=2500) * np.exp(-t_axis(m) / 0.004) * 0.025
+            place(out, tick, k + 0.5, pan=0.5)
+        for k in range(int(n / RATE * 1.4)):
+            t0 = r.uniform(0, max(0.1, n / RATE - 0.4))
+            m = int(0.22 * RATE)
+            tt = t_axis(m)
+            chirp = np.sin(2 * math.pi * 4400 * tt) * (np.sin(2 * math.pi * 30 * tt) > 0) * np.sin(np.pi * tt / 0.22) * 0.006
+            place(out, chirp, t0, pan=r.uniform(-0.9, -0.3))
+    elif kind == "harbour":
+        # Water lapping at the quay wall, a light sea wind, gulls, a halyard ticking on a mast.
+        out += _waves(n, r, period=5.0, gain=0.05)
+        out += _wind(n, r, gain=0.015)
+        for k in range(int(n / RATE * 0.25)):
+            t0 = r.uniform(0, max(0.1, n / RATE - 1.0))
+            m = int(0.6 * RATE)
+            tt = t_axis(m)
+            f = r.uniform(1300, 1700) * (1 - 0.35 * tt / 0.6)
+            cry = np.sin(np.cumsum(2 * math.pi * f / RATE)) * np.sin(np.pi * np.clip(tt / 0.6, 0, 1)) ** 2 * 0.025
+            for j in range(int(r.integers(2, 4))):
+                place(out, cry, t0 + j * 0.45, pan=r.uniform(-0.8, 0.8), gain=0.8 ** j)
+        for k in range(int(n / RATE / 2.3)):
+            m = int(0.04 * RATE)
+            tick = np.sin(2 * math.pi * 2100 * t_axis(m)) * np.exp(-t_axis(m) / 0.008) * 0.01
+            place(out, tick, k * 2.3 + r.uniform(0, 0.4), pan=0.6)
+    elif kind == "storm":
+        # Outdoors in the storm: hard rain, gusting wind, waves breaking on rock, distant rumbles.
+        out += _rain(n, r, gain=0.04, drops=20)
+        out += _wind(n, r, gain=0.035)
+        out += _waves(n, r, period=4.0, gain=0.05, crash=True)
+        for k in range(int(n / RATE / 7)):
+            m = int(2.5 * RATE)
+            tt = t_axis(m)
+            rum = fft_filter(noise(m, "brown"), hi=90) * np.sin(np.pi * tt / 2.5) ** 2 * 0.6
+            place(out, rum, r.uniform(0, max(0.1, n / RATE - 2.5)), pan=r.uniform(-0.5, 0.5))
+    elif kind == "storm_inside":
+        # A stone cottage in the storm: muffled rain on the roof, wind at the window, the stove ticking.
+        out += _rain(n, r, gain=0.025, lo=150, hi=1800)
+        out += _wind(n, r, gain=0.018, howl=True)
+        for k in range(int(n / RATE * 3)):
+            m = int(0.015 * RATE)
+            pop = fft_filter(noise(m), lo=1000, hi=6000) * np.exp(-t_axis(m) / 0.003) * r.uniform(0.01, 0.04)
+            place(out, pop, r.uniform(0, max(0.05, n / RATE - 0.05)), pan=0.4)
+    elif kind == "tower":
+        # The bottom of the lighthouse: wind howling in the slit window, drips, a hollow stone room.
+        out += _wind(n, r, gain=0.025, howl=True)
+        out += _rain(n, r, gain=0.01, lo=200, hi=1500)
+        for k in range(int(n / RATE * 0.8)):
+            m = int(0.25 * RATE)
+            tt = t_axis(m)
+            drip = np.sin(2 * math.pi * (1800 - 900 * tt / 0.25) * tt) * np.exp(-tt / 0.03) * 0.03
+            place(out, drip, r.uniform(0, max(0.1, n / RATE - 0.3)), pan=r.uniform(-0.6, 0.6))
+    elif kind == "lamp_room":
+        # The glass room at the top: rain rattling the panes, the wind all round.
+        out += _rain(n, r, gain=0.02, lo=1200, hi=7000, drops=60)
+        out += _wind(n, r, gain=0.025, howl=True)
     elif kind == "corridor":
         buzz = np.sign(np.sin(2 * math.pi * 120 * t)) * 0.004 + np.sin(2 * math.pi * 120 * t) * 0.008
         out += buzz
@@ -285,6 +466,7 @@ PROG = {
     "drive": [["A2", "E3", "A3", "C5"], ["F2", "C3", "F3", "A4"], ["C3", "G3", "C4", "E5"], ["G2", "D3", "G3", "B4"]],
     "resolve": [["C3", "G3", "E4", "G4", "D5"], ["F2", "C3", "A3", "E5"]],
     "outro": [["F2", "C3", "A3", "C5"], ["C3", "G3", "E4", "G5"]],
+    "sneak": [["D2", "A2", "D3", "F3"], ["D2", "A2", "C3", "F3"], ["A#1", "F2", "A#2", "D3"], ["A1", "E2", "A2", "C#3"]],
 }
 STYLE = {  # (beats per chord, bpm, arpeggio pattern, piano vel, pad gain, level dB)
     "warm": (4, 76, "arp", 0.5, 0.05, -2),
@@ -296,6 +478,7 @@ STYLE = {  # (beats per chord, bpm, arpeggio pattern, piano vel, pad gain, level
     "drive": (2, 96, "eighths", 0.6, 0.08, 0),
     "resolve": (6, 62, "block", 0.65, 0.14, 1),
     "outro": (6, 60, "arp_slow", 0.4, 0.07, -3),
+    "sneak": (4, 104, "tiptoe", 0.5, 0.0, -3),   # staccato low plucks on the beat: a tiptoe
 }
 
 
@@ -335,6 +518,10 @@ def score(cues, total):
                 for m in chord:
                     place(out, piano(m, span, vel * 0.7) * g, t + 0.012 * (m % 3), pan=(m % 7) / 7 - 0.5)
                 place(out, piano(chord[-1] + 12, beat, vel * 0.5) * g, t + 2 * beat)
+            elif pat == "tiptoe":
+                for k in range(int(span / beat)):
+                    m = chord[k % len(chord)] + (12 if k % 4 == 3 else 0)
+                    place(out, piano(m, beat * 0.22, vel * (1.0 if k % 2 == 0 else 0.75)) * g, t + k * beat, pan=-0.3 if k % 2 else 0.3)
             elif pat == "eighths":
                 for k in range(int(span / (beat / 2))):
                     place(out, piano(chord[(k % 3) + 1], beat * 0.45, vel * (0.9 if k % 2 == 0 else 0.7)) * g, t + k * beat / 2, pan=0.2 * ((k % 2) * 2 - 1))
@@ -408,14 +595,18 @@ def main():
         elif k == "badge":
             hero = e["who"] == plan.get("narrator")   # the lead's counter gets the bright shimmer
             sig, g = chime("reveal" if hero else "tick"), 0.75 if hero else 0.4
+        elif k in SFX:
+            fn, g = SFX[k]
+            sig = fn()
         else:
             continue
         place(fx, sig, e["t"], g, pan)
         cues.append(dict(kind=k, who=e["who"], t=e["t"], frame=round(e["t"] * fps) + 1))
     for f in plan["fx"]:
-        if f["kind"] == "ripple":
-            place(fx, ripple(), f["t"], 0.7)
-            cues.append(dict(kind="ripple", t=f["t"], frame=round(f["t"] * fps) + 1))
+        if f["kind"] in FX_SOUNDS:
+            fn, g = FX_SOUNDS[f["kind"]]
+            place(fx, fn(), f["t"], g)
+            cues.append(dict(kind=f["kind"], t=f["t"], frame=round(f["t"] * fps) + 1))
     fx = convolve_stereo(fx, reverb_ir(0.5), 0.12)
 
     # Score, ducked under speech.

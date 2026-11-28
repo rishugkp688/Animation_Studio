@@ -1,0 +1,23 @@
+{
+ "type": "puffs",
+ "desc": "Glowing violet mist swirling up (spells, potions, portals)",
+ "tags": [
+  "magic",
+  "spell",
+  "potion",
+  "mist"
+ ],
+ "color": "#B48CFF",
+ "opacity": 0.45,
+ "count": 16,
+ "life": 2.0,
+ "rise": 0.5,
+ "spread": 0.15,
+ "drift": 0.08,
+ "size": [
+  0.05,
+  0.25
+ ],
+ "glow": 2.5,
+ "swirl": 1.5
+}

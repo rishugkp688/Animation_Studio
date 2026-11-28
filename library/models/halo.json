@@ -1,0 +1,46 @@
+{
+ "id": "halo",
+ "category": "accessory",
+ "desc": "Floating golden halo",
+ "tags": [
+  "halo",
+  "angel",
+  "heaven",
+  "ghost"
+ ],
+ "hold": null,
+ "solid": false,
+ "surface": null,
+ "attach": {
+  "anchor": "head_top",
+  "at": [
+   0,
+   0,
+   0.12
+  ]
+ },
+ "grip": null,
+ "points": {},
+ "seats": [],
+ "variants": {},
+ "bbox": [
+  [
+   -0.178,
+   -0.178,
+   -0.018
+  ],
+  [
+   0.178,
+   0.178,
+   0.018
+  ]
+ ],
+ "size": [
+  0.356,
+  0.356,
+  0.036
+ ],
+ "polys": 1920,
+ "builder": "accessory.halo",
+ "fingerprint": "ca3bf4309ae9"
+}

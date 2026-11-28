@@ -1,0 +1,113 @@
+SHOT REPORT the-last-slice
+Measured from the plan at each shot's key moment (the storyboard frame).
+It cannot judge lighting, composition or emotion: look at the storyboard if you can.
+
+25 shots, 1 flagged.
+
+sh01  ecu  on milo  [hook]  0.0-4.0s  side 34  push_fast
+    says  milo: "Two in the morning. One slice of birthday cake left."
+    milo       centre 0.50,0.55     fills 90% (height 90%), face front, determined
+
+sh02  ws   on milo  [hook]  4.0-6.6s  side 35  pull
+    says  milo: "And I had a plan."
+    milo       centre 0.50,0.55     fills 26% (height 45%), face profile, smirk
+
+sh03  insert on   [wound]  6.6-10.1s  side 0  drift
+    says  milo: "Rule one: never step on the creaky board."
+    milo       face off screen      fills 40% (height 40%), face back of head, smirk
+
+sh04  ms   on milo  [wound]  10.1-12.5s  side 6  push
+    milo       centre 0.50,0.72     fills 82% (height 81%), face front, smirk
+
+sh05  cu   on milo  [wound]  12.5-14.4s  side 0  drift
+    milo       centre 0.50,0.60     fills 77% (height 77%), face front, scared
+
+sh06  ws   on milo  [mystery]  14.4-17.6s  side 0  push
+    says  milo: "Rule two: stay in the shadows."
+    milo       centre 0.50,0.61     fills 32% (height 43%), face front, determined
+
+sh07  mcu  on milo  [mystery]  17.6-19.8s  side 20  drift
+    milo       centre 0.50,0.66     fills 80% (height 80%), face front, worried
+
+sh08  fs   on milo  [mystery]  19.8-24.2s  side -40  track
+    says  milo: "Rule three: never, ever get caught."
+    milo       centre 0.50,0.72     fills 49% (height 64%), face three-quarter, smirk
+
+sh09  ws   on milo  [turn]  24.2-27.2s  side 16  push
+    says  milo: "There it was."
+    milo       centre 0.50,0.50     fills 18% (height 37%), face three-quarter, determined
+    off screen: dad
+
+sh10  insert on   [turn]  27.2-29.0s  side 0  push
+    dad        face off screen      fills 100% (height 100%), face front, neutral
+    off screen: milo
+
+sh11  ms   on milo  [turn]  29.0-31.6s  side 15  push
+    milo       centre 0.50,0.74     fills 84% (height 84%), face front, shock
+    off screen: dad
+
+sh12  cu   on dad  [reveal]  31.6-33.3s  side 10  push_fast
+    dad        centre 0.50,0.59     fills 77% (height 77%), face front, shock
+    off screen: milo
+
+sh13  ecu  on milo  [reveal]  33.3-34.5s  side -5  push_fast
+    milo       centre 0.50,0.55     fills 77% (height 77%), face front, shock
+    off screen: dad
+
+sh14  cu   on dad  [reveal]  34.5-37.6s  side 15  drift
+    says  dad: "This isn't what it looks like."
+    dad        centre 0.50,0.60     fills 79% (height 79%), face front, shy
+    off screen: milo
+
+sh15  cu   on milo  [reveal]  37.6-39.6s  side -15  push
+    says  milo: "You're eating my cake."
+    milo       centre 0.50,0.60     fills 77% (height 77%), face front, grumpy
+    off screen: dad
+
+sh16  mcu  on dad  [reveal]  39.6-41.5s  side 20  drift
+    says  dad: "Split it?"
+    dad        centre 0.50,0.66     fills 80% (height 80%), face front, hopeful
+    off screen: milo
+
+sh17  ecu  on milo  [reveal]  41.5-43.2s  side -10  push
+    says  milo: "Deal."
+    milo       centre 0.50,0.55     fills 78% (height 78%), face front, smirk
+    off screen: dad
+
+sh18  two  on milo+dad  [reveal]  43.2-45.6s  side 0  push
+    dad        left 0.21,0.66       fills 10% (height 27%), face profile, joy
+    milo       right 0.78,0.60      fills 4% (height 25%), face three-quarter, happy
+
+sh19  ecu  on milo  [choice]  45.6-47.2s  side 0  static
+    milo       centre 0.50,0.55     fills 79% (height 79%), face front, scared
+    off screen: dad
+
+sh20  ecu  on dad  [choice]  47.2-48.4s  side 0  static
+    dad        centre 0.50,0.55     fills 80% (height 80%), face front, scared
+    off screen: milo
+
+sh21  insert on   [choice]  48.4-49.5s  side 0  drift
+    off screen: milo, dad
+    !  mostly set: actors fill 0% of the frame
+
+sh22  ws   on mom  [choice]  49.5-51.8s  side 60  push
+    says  mom: "Two in the morning?"
+    mom        centre 0.50,0.50     fills 17% (height 40%), face front, grumpy
+    dad        face off screen      fills 3% (height 75%), face profile, scared
+    off screen: milo
+
+sh23  two  on milo+dad  [choice]  51.8-54.0s  side 20  push
+    dad        left 0.23,0.66       fills 7% (height 20%), face front, shy
+    milo       right 0.80,0.61      fills 4% (height 23%), face three-quarter, shy
+    mom        face off screen      fills 4% (height 43%), face back of head, grumpy
+
+sh24  mcu  on mom  [button]  54.0-56.4s  side 20  push
+    says  mom: "Scoot over."
+    mom        centre 0.50,0.66     fills 72% (height 79%), face front, smirk
+    off screen: milo, dad
+
+sh25  ws   on dad  [button]  56.4-61.6s  side -20  pull
+    says  milo: "Turns out, everyone in my house had the same plan."
+    dad        centre 0.50,0.49     fills 14% (height 30%), face three-quarter, joy
+    mom        left 0.10,0.33       fills 11% (height 43%), face profile, happy
+    off screen: milo

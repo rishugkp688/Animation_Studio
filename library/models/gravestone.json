@@ -1,0 +1,54 @@
+{
+ "id": "gravestone",
+ "category": "outdoor",
+ "desc": "Weathered arched headstone with a carved cross and flowers at its foot",
+ "tags": [
+  "grave",
+  "tombstone",
+  "cemetery",
+  "death",
+  "memorial"
+ ],
+ "hold": null,
+ "solid": true,
+ "surface": null,
+ "attach": null,
+ "grip": null,
+ "points": {
+  "face": [
+   0,
+   -0.08,
+   0.6
+  ],
+  "flowers": [
+   0,
+   -0.25,
+   0.1
+  ]
+ },
+ "seats": [],
+ "collide": null,
+ "variants": {
+  "flowers": true
+ },
+ "bbox": [
+  [
+   -0.39,
+   -0.275,
+   0.0
+  ],
+  [
+   0.39,
+   0.15,
+   1.0287
+  ]
+ ],
+ "size": [
+  0.78,
+  0.425,
+  1.0287
+ ],
+ "polys": 2645,
+ "builder": "outdoor.gravestone",
+ "fingerprint": "5eaf4276b5c4"
+}

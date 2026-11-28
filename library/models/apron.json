@@ -1,0 +1,49 @@
+{
+ "id": "apron",
+ "category": "accessory",
+ "desc": "Kitchen apron with a pocket and neck strap",
+ "tags": [
+  "apron",
+  "cook",
+  "chef",
+  "baker"
+ ],
+ "hold": null,
+ "solid": false,
+ "surface": null,
+ "attach": {
+  "anchor": "waist_front",
+  "at": [
+   0,
+   -0.006,
+   -0.04
+  ]
+ },
+ "grip": null,
+ "points": {},
+ "seats": [],
+ "variants": {
+  "color": "#F2EEE6",
+  "trim": "#C9553F"
+ },
+ "bbox": [
+  [
+   -0.3217,
+   -0.0122,
+   0.0
+  ],
+  [
+   0.3217,
+   0.108,
+   0.6878
+  ]
+ ],
+ "size": [
+  0.6434,
+  0.1202,
+  0.6878
+ ],
+ "polys": 466,
+ "builder": "accessory.apron",
+ "fingerprint": "6d7eaab5e854"
+}

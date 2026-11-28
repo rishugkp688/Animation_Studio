@@ -1,0 +1,46 @@
+{
+ "id": "stool",
+ "category": "furniture",
+ "desc": "Three-legged wooden stool",
+ "tags": [
+  "stool",
+  "seat"
+ ],
+ "hold": null,
+ "solid": true,
+ "surface": null,
+ "attach": null,
+ "grip": null,
+ "points": {},
+ "seats": [
+  [
+   0,
+   0,
+   0.5,
+   0,
+   "chair"
+  ]
+ ],
+ "collide": null,
+ "variants": {},
+ "bbox": [
+  [
+   -0.19,
+   -0.19,
+   -0.0026
+  ],
+  [
+   0.19,
+   0.19,
+   0.505
+  ]
+ ],
+ "size": [
+  0.38,
+  0.38,
+  0.5076
+ ],
+ "polys": 1994,
+ "builder": "furniture.stool",
+ "fingerprint": "0a2c7159d66d"
+}

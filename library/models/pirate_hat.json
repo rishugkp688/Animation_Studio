@@ -1,0 +1,47 @@
+{
+ "id": "pirate_hat",
+ "category": "accessory",
+ "desc": "Black pirate captain's bicorne with a skull and crossbones",
+ "tags": [
+  "pirate",
+  "captain",
+  "hat",
+  "sea"
+ ],
+ "hold": null,
+ "solid": false,
+ "surface": null,
+ "attach": {
+  "anchor": "head_top",
+  "at": [
+   0,
+   0,
+   -0.1
+  ]
+ },
+ "grip": null,
+ "points": {},
+ "seats": [],
+ "collide": null,
+ "variants": {},
+ "bbox": [
+  [
+   -0.3409,
+   -0.2314,
+   0.0
+  ],
+  [
+   0.3479,
+   0.2314,
+   0.272
+  ]
+ ],
+ "size": [
+  0.6888,
+  0.4629,
+  0.272
+ ],
+ "polys": 1789,
+ "builder": "accessory.pirate_hat",
+ "fingerprint": "28804292b94c"
+}

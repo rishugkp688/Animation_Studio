@@ -39,7 +39,20 @@ Timing: `"t": 1.2` (seconds into the shot), `"t": "line:n04+0.3"`, `"t": "end:g0
 | `ruffle`, `hold_hand`, `point`, `reach`, `offer`, `wave` | `with`/`at`/`to`, `hand` | |
 | `hands_face`, `sob`, `head_down`, `nod`, `shake_head`, `shrug`, `flinch`, `hand_chest`, `think`, `look_around`, `lean_forward`, `hands_behind`, `blocked_hug`, `crouch` | `dur`, `amount` | |
 | `badge` | `text`, `sfx` | Changes an overhead counter with a pop, sparkle and chime. |
-| `fx` | `kind`: `ripple` (invisible wall), `at` | |
+| `fx` | `kind`: a library effect (`steam`, `smoke`, `fire`, `sparks`, `confetti`, `magic_orb`, `power_blast`, `fog_bank`, `hearts`...) or `ripple` (invisible wall) / `sparkle`; `at` (a point, actor anchor or prop point such as `pot.steam`: the effect follows it), `to` (beams), `dur`, `scale`, `color`, `opts`, `wait` | List: `studio.py catalog library`. |
+| library clips | any id in `library/motions` (`knock`, `cower`, `cheer`, `clap`, `punch`, `power_blast`, `kneel`, `salute`...); `dur`, `at` (where an aiming clip points), `mirror: true` (the other hand) | A looping clip (clap, dance) repeats while `dur` lasts. |
+| `pick_up` | `prop`, `spot`, `hands` (`two`, `r`, `l`), `reach`, `lift`, `crouch` | The arms reach for the model's grips; the prop is lifted off in an arc. |
+| `put_down` | `prop`, `on` (a set point such as `table.surface`, `{"on": ..., "at": [dx, dy]}` or `[x, y, z]`), `dur`, `let_go`, `yaw` | Tools are laid flat. Step back before `let_go` ends. |
+| `give` | `prop`, `to`, `spot`, `to_hands`, `reach`, `swap` | Both reach to a point between them; the prop does not spin. |
+| `hold`, `drink`, `eat`, `pour`, `show`, `read`, `offer`, `call`, `hug_prop` | `prop`, `spot`, `tilt`, `dur` | Spot + tilt presets. `offer`/`show` without a `prop` are the gestures. |
+| `stir` | `at`, `prop`, `hand`, `radius`, `lift`, `dur` | The hand circles over a point; a tool in that hand follows. |
+
+Props are declared once (`"props": {"pot": {"model": "soup_pot"}}`) and placed per scene
+(`"props": {"pot": "stove.burner_fl", "spoon": {"held_by": "mom", "hands": "r", "point": "down"}}`);
+a prop a scene does not mention is off stage. Spots: two hands `carry`, `chest`, `out`, `read`,
+`up`, `low`, `pour`; one hand `carry`, `low`, `out`, `up`, `read`, `mouth`, `ear`, `pour`. A tool
+(`hold: tool` in its model: spoon, sword, wand) follows the fist and takes `point` (`up`, `along`,
+`back`, `down`) instead of a spot. Details: [library/README.md](../../library/README.md).
 
 ## Camera vocabulary (`cam` on each shot)
 
@@ -83,6 +96,8 @@ Evaluates every frame exactly as it will render and fails on:
 | `feet.slide` / `feet.sink` | Planted foot moves or sinks | Do not teleport mid-shot; walking handles itself |
 | `camera.solve` (error) | A close shot's face is blocked or out of frame | Change `side`, `height`, `size`, or restage |
 | `film.variety` | Fewer than 3 shot sizes | Vary sizes |
+| `prop.grip` | A hand is more than 7.5 cm off a held prop's grip | Move the holder closer or change the `spot` (a child's `carry` is lower than a table: use `chest`) |
+| `prop.collision` | A prop is inside furniture or a person (the holder's arms are allowed) | Restage the walk, raise the spot, or put it down somewhere clear |
 
 Warnings (`collision.self` corners of an arm inside its own torso, adjusted cameras,
 `cut.axis`) are listed for the director.

@@ -1,0 +1,45 @@
+{
+ "id": "lamp_post",
+ "category": "outdoor",
+ "desc": "Victorian street lamp, lit",
+ "tags": [
+  "lamp",
+  "street",
+  "night",
+  "light"
+ ],
+ "hold": null,
+ "solid": true,
+ "surface": null,
+ "attach": null,
+ "grip": null,
+ "points": {
+  "light": [
+   0,
+   0,
+   3.05
+  ]
+ },
+ "seats": [],
+ "variants": {},
+ "bbox": [
+  [
+   -0.2,
+   -0.2,
+   0.0
+  ],
+  [
+   0.2,
+   0.2,
+   3.43
+  ]
+ ],
+ "size": [
+  0.4,
+  0.4,
+  3.43
+ ],
+ "polys": 540,
+ "builder": "outdoor.lamp_post",
+ "fingerprint": "1758f9da0811"
+}

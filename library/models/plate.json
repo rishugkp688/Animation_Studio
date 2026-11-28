@@ -1,0 +1,60 @@
+{
+ "id": "plate",
+ "category": "kitchen",
+ "desc": "Dinner plate",
+ "tags": [
+  "plate",
+  "dish",
+  "food"
+ ],
+ "hold": "upright",
+ "solid": false,
+ "surface": null,
+ "attach": null,
+ "grip": {
+  "two": [
+   [
+    -0.14,
+    0,
+    0.012
+   ],
+   [
+    0.14,
+    0,
+    0.012
+   ]
+  ]
+ },
+ "points": {
+  "top": [
+   0,
+   0,
+   0.02
+  ]
+ },
+ "seats": [],
+ "variants": {
+  "color": "#F4F0E8",
+  "rim": "#7FA3B8"
+ },
+ "bbox": [
+  [
+   -0.14,
+   -0.14,
+   0.0
+  ],
+  [
+   0.14,
+   0.14,
+   0.022
+  ]
+ ],
+ "size": [
+  0.28,
+  0.28,
+  0.022
+ ],
+ "polys": 480,
+ "builder": "kitchen.plate",
+ "fingerprint": "c5be8b6e6480"
+}

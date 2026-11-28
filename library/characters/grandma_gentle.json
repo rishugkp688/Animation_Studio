@@ -1,0 +1,33 @@
+{
+ "desc": "Gentle grandmother with glasses and a cardigan",
+ "tags": [
+  "grandmother",
+  "elderly",
+  "woman",
+  "family"
+ ],
+ "name": "Grandma",
+ "role": "Gentle grandmother with glasses and a cardigan",
+ "scale": 0.92,
+ "look": {
+  "skin": "#E8BFA0",
+  "hair": {
+   "style": "bun",
+   "color": "#DADAD6"
+  },
+  "glasses": "#8A6A4A",
+  "wrinkles": true,
+  "outfits": {
+   "default": {
+    "top": {
+     "style": "cardigan",
+     "color": "#8E6BB5",
+     "trim": "#F2E6D8"
+    },
+    "pants": "#5B5463",
+    "shoes": "#6E4A3A"
+   }
+  }
+ },
+ "voice_hint": "kokoro bf_emma, speed 0.85"
+}

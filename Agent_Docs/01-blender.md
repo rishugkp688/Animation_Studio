@@ -88,14 +88,18 @@ read screenplay + voice timing
 → bpy.ops.wm.read_factory_settings(use_empty=True)       # empty scene, no default cube
 → fps, frame range, fonts
 → draw face atlases (PIL) and photo textures into renders/SLUG/<preset>/textures/
-→ build every set into its own collection "SET <id>" (meshes, materials, lights)
-→ build every character into "CAST" (empties as joints, box parts, head, hair, outfits)
+→ build every set into its own collection "SET <id>" (meshes, materials, lights; "model" elements are
+  library models, built once from library/builders and instanced); weather, fog and beams
+→ build every character into "CAST" (empties as joints, box parts, head, hair, outfits,
+  worn library accessories, the ghost material for spirits)
 → bake every performer for every frame (root, pelvis, neck, arms, legs, face channels)
 → outfit visibility per scene, overhead counters (badges) per value
 → one camera per shot in "CAMERAS", baked per frame, with timeline markers to switch
 → wild-wall hide keys per shot
 → counters follow heads and face the camera
-→ FX (ripples, sparkles)
+→ FX (ripples, sparkles), then library effects (kit/fx_build.py: steam, fire, sparks, beams,
+  fog banks... each following its anchor)
+→ props people hold: one library model each, transform and visibility baked from its PropTrack
 → world gradient + sun keyed per shot (time of day)
 → render settings for the preset → save episode.blend → write plan.json
 → optional: --stills F,F,F (single frames) or --render [--frames A-B] (animation)

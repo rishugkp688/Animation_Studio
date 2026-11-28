@@ -1,0 +1,22 @@
+{
+ "type": "puffs",
+ "desc": "Cold breath: a small puff from the mouth (put it at \"who.face\")",
+ "tags": [
+  "breath",
+  "cold",
+  "winter"
+ ],
+ "color": "#EAF2FF",
+ "opacity": 0.35,
+ "count": 6,
+ "life": 1.0,
+ "rise": 0.05,
+ "spread": 0.03,
+ "drift": 0.0,
+ "size": [
+  0.02,
+  0.09
+ ],
+ "glow": 0.2,
+ "forward": 0.25
+}

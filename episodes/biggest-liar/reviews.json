@@ -1,0 +1,77 @@
+[
+ {
+  "kind": "board",
+  "preset": null,
+  "verdict": "approve",
+  "reviewer": "Claude (Opus 5.5), director; viewed storyboard.jpg and shots.txt",
+  "at": "2026-11-28 00:51:09",
+  "saw": "Viewed the 26-tile sheet (Workbench, no face textures, as for One Hug Left) and shots.txt. Story reads mute: sh01 Jay's 56 at the gate, sh03 Maya's 0 in close-up, sh04 Dad's 4011, sh06 Maya walks past Dad's open arms in a two-shot, sh09/sh12 Dad's counter 4011->4012 at home, sh13 he walks the night corridor in uniform, sh16 he slumps on the chairs beside her, sh18 asleep, sh20 Maya stands to face the nurse with her new 1 sparkling, sh23 three counters in one frame (881, 1, 4013), sh26 she holds his hand at the gate, Dad facing camera. Accepted: sh05/sh24 Jay points at Dad behind camera so his arm crosses his torso (reads as pointing at us; mirrors on purpose); sh21 low angle shows the 1 over her head more than her eyes; sh20 Maya is in profile on her lie, nurse three-quarter. Length 68 s is above target; answered in picture review.",
+  "notes": {},
+  "required": [],
+  "artifacts": {
+   "storyboard.jpg": "fb728ae075f9"
+  }
+ },
+ {
+  "kind": "board",
+  "preset": null,
+  "verdict": "approve",
+  "reviewer": "Claude (Opus 5.5), director; viewed storyboard.jpg and shots.txt",
+  "at": "2026-11-28 01:28:33",
+  "saw": "Second board after the preview picture review. Changed: sh20 is now a medium shot on Maya standing up to the nurse, face toward camera, her new 1 sparkling over her head (the preview had her back to camera on the lie); sh21 is a three-quarter close-up of her looking up at the nurse, shock to determined (the preview showed the back of her head). Rest unchanged from the first approved board: hook on Jay's 56, Maya's 0, Dad's 4011, walk-past two-shot, 4012 at home, night corridor, slump, asleep, three counters in sh23, hand-hold at the gate with Dad facing camera. shots.txt has no flags.",
+  "notes": {},
+  "required": [],
+  "artifacts": {
+   "storyboard.jpg": "bf50fe0d31c1"
+  }
+ },
+ {
+  "kind": "board",
+  "preset": null,
+  "verdict": "approve",
+  "reviewer": "Claude (Opus 5.5), director; viewed storyboard.jpg (sh26 tile enlarged) and shots.txt",
+  "at": "2026-11-28 01:44:08",
+  "saw": "Third board; only sh26 changed. In the preview Dad looked back at Jay (who stands behind them in the yard), so the last image of the film was the back of his head. Now Dad looks ahead down the street, face to camera, crying-smile, while Maya holds his hand and looks up at him; 4013 over him, 1 over her. shots.txt: dad face front, maya three-quarter, no flags. All other shots as approved in the second board.",
+  "notes": {},
+  "required": [],
+  "artifacts": {
+   "storyboard.jpg": "89029a24acee"
+  }
+ },
+ {
+  "kind": "picture",
+  "preset": "preview",
+  "verdict": "approve",
+  "reviewer": "Claude (Opus 5.5), director; viewed frames.jpg and frames pulled from the mp4 at phone size; did NOT listen by ear (ASR listening gate only)",
+  "at": "2026-11-28 01:48:46",
+  "saw": "Watched as stills: frames.jpg (24 samples) plus frames extracted from the delivered mp4 at 1.8, 15.5, 38.0, 51.8, 53.6, 58.5, 64.8, 66.6 s. Faces render and act: Maya's proud smirk on 0 (sh03), Jay's open-mouthed taunt (sh05), Dad's warm face under 4011, Maya worried at home, Dad grinning eyes-closed on 'Not even a little' as 4013 sparkles, Maya's tear on 'every single one', the nurse's glasses and stern look, Maya facing camera as her 0 becomes 1 with a sparkle, three-quarter look up at the nurse, three counters (881, 1, 4013) in the corridor wide, the hand-hold at the gate. Captions are word-timed and legible. Accepted: in the last frame Dad's head is bowed (reads as crying with his eyes down rather than to camera); sh11 Dad walks away to the door (back view on purpose); Jay's pointing arm crosses his body in sh05/sh24 (points at Dad behind camera, mirrored on purpose). Sound: listening gate understood every line through the mix (worst 0.80 only on 'dad's' heard as 'dad is'); not checked by ear.",
+  "notes": {
+   "duration": "68 s, 3 s over the 45-65 s target and inside the 78 s limit. Speech is 39 s; the rest is wordless reaction beats the story needs (walk-past, slump, asleep, the look at her new 1, three counters, the hand-hold). Pads were trimmed once already; cutting more would remove a beat."
+  },
+  "required": [
+   "duration"
+  ],
+  "artifacts": {
+   "biggest-liar-preview.mp4": "b362beaad46c",
+   "frames.jpg": "707fc5c3a21c"
+  }
+ },
+ {
+  "kind": "picture",
+  "preset": "final",
+  "verdict": "approve",
+  "reviewer": "Claude (Opus 5.5), director; viewed final frames.jpg and frames pulled from the final mp4; did NOT listen by ear (ASR listening gate only)",
+  "at": "2026-11-28 02:36:53",
+  "saw": "Final 1080x1920 cut, same plan as the approved preview. Viewed frames.jpg (24 samples) and frames from the mp4 at 1.8, 6.5, 38.0, 43.5, 51.8, 58.5, 64.8, 66.6 s. Sharp faces and counters: Jay's 56 at the gate, Maya neutral on 'Mine says zero', Dad grinning eyes-closed as 4013 sparkles, Maya's tear on 'so I wouldn't worry', her 1 sparkling as she faces the nurse, three counters (881, 1, 4013) in the corridor, the hand-hold at the gate; in the last frame Dad's face is visible, crying and smiling, Maya holding his hand. Captions word-timed and legible. Accepted as in the preview review: Dad walks away in sh11, Jay's pointing arm crosses his body (sh05/sh24). Delivery QC passed on the file; listening gate understood every line (worst 0.80, 'dad's' heard as 'dad is'); not checked by ear.",
+  "notes": {
+   "duration": "68 s, 3 s over the 45-65 s target, inside the 78 s limit. Speech is 39 s; the rest is the wordless reaction beats the story needs (walk-past, slump, asleep, the look at her new 1, three counters, hand-hold). Pads were trimmed once; cutting more removes a beat."
+  },
+  "required": [
+   "duration"
+  ],
+  "artifacts": {
+   "biggest-liar-final.mp4": "556c9e2cfb57",
+   "frames.jpg": "7f2eab325cd8"
+  }
+ }
+]

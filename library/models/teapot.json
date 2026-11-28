@@ -1,0 +1,63 @@
+{
+ "id": "teapot",
+ "category": "kitchen",
+ "desc": "Round china teapot",
+ "tags": [
+  "teapot",
+  "tea",
+  "pour"
+ ],
+ "hold": "upright",
+ "solid": false,
+ "surface": null,
+ "attach": null,
+ "grip": {
+  "one": [
+   0.15,
+   0,
+   0.11
+  ]
+ },
+ "points": {
+  "spout": [
+   -0.19,
+   0,
+   0.17
+  ],
+  "top": [
+   0,
+   0,
+   0.22
+  ],
+  "steam": [
+   -0.19,
+   0,
+   0.18
+  ]
+ },
+ "seats": [],
+ "variants": {
+  "color": "#F1ECE2",
+  "flower": "#C2476B"
+ },
+ "bbox": [
+  [
+   -0.203,
+   -0.1252,
+   0.0
+  ],
+  [
+   0.1844,
+   0.12,
+   0.223
+  ]
+ ],
+ "size": [
+  0.3874,
+  0.2452,
+  0.223
+ ],
+ "polys": 3432,
+ "builder": "kitchen.teapot",
+ "fingerprint": "bcb1eaaf759f"
+}

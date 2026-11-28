@@ -1,0 +1,46 @@
+{
+ "id": "chef_hat",
+ "category": "accessory",
+ "desc": "Tall pleated white chef's toque",
+ "tags": [
+  "chef",
+  "cook",
+  "hat",
+  "kitchen"
+ ],
+ "hold": null,
+ "solid": false,
+ "surface": null,
+ "attach": {
+  "anchor": "head_top",
+  "at": [
+   0,
+   0,
+   -0.07
+  ]
+ },
+ "grip": null,
+ "points": {},
+ "seats": [],
+ "variants": {},
+ "bbox": [
+  [
+   -0.25,
+   -0.2427,
+   0.0
+  ],
+  [
+   0.25,
+   0.2427,
+   0.3675
+  ]
+ ],
+ "size": [
+  0.5,
+  0.4853,
+  0.3675
+ ],
+ "polys": 3920,
+ "builder": "accessory.chef_hat",
+ "fingerprint": "a80fe166bd27"
+}

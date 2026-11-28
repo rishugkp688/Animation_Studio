@@ -1,0 +1,51 @@
+{
+ "id": "letter",
+ "category": "home",
+ "desc": "Sealed envelope with a red wax heart",
+ "tags": [
+  "letter",
+  "envelope",
+  "mail",
+  "note"
+ ],
+ "hold": "tool",
+ "solid": false,
+ "surface": null,
+ "attach": null,
+ "grip": {
+  "one": [
+   0.0,
+   0,
+   0.0
+  ]
+ },
+ "points": {
+  "seal": [
+   0,
+   -0.004,
+   0.0
+  ]
+ },
+ "seats": [],
+ "variants": {},
+ "bbox": [
+  [
+   -0.12,
+   -0.01,
+   -0.02
+  ],
+  [
+   0.12,
+   0.003,
+   0.14
+  ]
+ ],
+ "size": [
+  0.24,
+  0.013,
+  0.16
+ ],
+ "polys": 655,
+ "builder": "home.letter",
+ "fingerprint": "85907d3a53c5"
+}

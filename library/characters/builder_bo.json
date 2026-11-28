@@ -1,0 +1,34 @@
+{
+ "desc": "Construction worker in a hard hat and hi-vis",
+ "tags": [
+  "builder",
+  "worker",
+  "construction",
+  "adult"
+ ],
+ "name": "Builder",
+ "role": "Construction worker in a hard hat and hi-vis",
+ "scale": 1.02,
+ "build": 1.12,
+ "look": {
+  "skin": "#A86E4E",
+  "hair": {
+   "style": "short",
+   "color": "#1A1412"
+  },
+  "accessories": [
+   "hard_hat"
+  ],
+  "outfits": {
+   "default": {
+    "top": {
+     "style": "tee",
+     "color": "#F28C1A",
+     "trim": "#F2E44A"
+    },
+    "pants": "#3E4F72",
+    "shoes": "#5A3A28"
+   }
+  }
+ }
+}

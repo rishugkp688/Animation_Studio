@@ -1,0 +1,138 @@
+SHOT REPORT biggest-liar
+Measured from the plan at each shot's key moment (the storyboard frame).
+It cannot judge lighting, composition or emotion: look at the storyboard if you can.
+
+26 shots, 0 flagged.
+
+sh01  fs   on jay  [hook]  0.0-3.7s  side -40  push
+    says  maya: "Where I live, your number counts every lie you've ever told."
+    jay        centre 0.50,0.66     fills 39% (height 57%), face three-quarter, smirk
+    jay_mom    face off screen      fills 18% (height 100%), face back of head, smirk
+    maya       left 0.32,0.64       fills 3% (height 20%), face front, face blocked by gate_post_l, neutral
+    off screen: dad
+
+sh02  mcu  on jay_mom  [hook]  3.7-5.8s  side 40  drift
+    says  maya: "Most people have a few hundred."
+    jay_mom    centre 0.50,0.66     fills 76% (height 86%), face three-quarter, smirk
+    off screen: maya, dad, jay
+
+sh03  cu   on maya  [wound]  5.8-8.6s  side 0  push
+    says  maya: "Mine says zero. I've never told one."
+    maya       centre 0.50,0.59     fills 76% (height 76%), face front, smirk
+    off screen: dad, jay, jay_mom
+
+sh04  fs   on dad  [wound]  8.6-10.8s  side 20  push
+    says  maya: "Then there's my dad."
+    dad        centre 0.50,0.71     fills 53% (height 66%), face three-quarter, happy
+    off screen: maya, jay, jay_mom
+
+sh05  mcu  on jay  [wound]  10.8-14.1s  side 20  push
+    says  jay: "Your dad's the biggest liar in town!"
+    jay        centre 0.50,0.66     fills 49% (height 79%), face front, smirk
+    off screen: maya, dad, jay_mom
+
+sh06  two  on dad+maya  [wound]  14.1-16.7s  side 20  pull
+    says  maya: "So I walked right past him."
+    dad        right 0.79,0.65      fills 7% (height 26%), face profile, joy
+    maya       left 0.24,0.62       fills 4% (height 17%), face three-quarter, sad
+    off screen: jay, jay_mom
+
+sh07  cu   on dad  [wound]  16.7-18.3s  side -15  push
+    dad        centre 0.50,0.60     fills 78% (height 78%), face front, tender
+    off screen: maya, jay, jay_mom
+
+sh08  ws   on maya  [mystery]  18.3-21.4s  side 28  push
+    says  maya: "Did you eat, Dad?"
+    off screen: dad
+
+sh09  mcu  on dad  [mystery]  21.4-24.4s  side -20  drift
+    says  dad: "I already ate, bug."
+    dad        centre 0.50,0.66     fills 80% (height 80%), face front, happy
+    maya       face off screen      fills 58% (height 77%), face back of head, worried
+
+sh10  cu   on maya  [mystery]  24.4-26.4s  side 0  push
+    says  maya: "He said that every night."
+    maya       centre 0.50,0.60     fills 82% (height 82%), face front, worried
+    off screen: dad
+
+sh11  ms   on dad  [mystery]  26.4-29.5s  side 10  drift
+    says  maya: "One night, there was no one to watch me."
+    dad        centre 0.50,0.71     fills 86% (height 88%), face three-quarter, calm
+    maya       left 0.02,0.83       fills 11% (height 35%), face front, worried
+
+sh12  mcu  on dad  [turn]  29.5-31.8s  side -20  push
+    says  dad: "Get your jacket, bug."
+    dad        centre 0.50,0.66     fills 79% (height 79%), face front, tender
+    off screen: maya
+
+sh13  ws   on dad  [turn]  31.8-34.6s  side 0  track
+    says  maya: "Dad cleaned the hospital. All night."
+    dad        centre 0.50,0.50     fills 14% (height 44%), face profile, sleepy
+    off screen: maya, nurse
+
+sh14  mcu  on maya  [turn]  34.6-36.6s  side -15  push
+    says  maya: "Are you tired, Dad?"
+    maya       centre 0.50,0.66     fills 79% (height 79%), face front, worried
+    off screen: dad, nurse
+
+sh15  mcu  on dad  [reveal]  36.6-38.1s  side 15  push
+    says  dad: "Not even a little."
+    dad        centre 0.50,0.66     fills 80% (height 79%), face front, happy
+    off screen: maya, nurse
+
+sh16  two  on maya+dad  [reveal]  38.1-40.4s  side 0  push
+    dad        right 0.80,0.66      fills 11% (height 29%), face three-quarter, sleepy
+    maya       left 0.20,0.63       fills 8% (height 21%), face three-quarter, worried
+    off screen: nurse
+
+sh17  cu   on maya  [reveal]  40.4-44.8s  side -12  push
+    says  maya: "4,000 lies."
+    says  maya: "Every single one, so I wouldn't worry."
+    maya       centre 0.50,0.60     fills 78% (height 78%), face front, teary
+    off screen: dad, nurse
+
+sh18  ws   on dad  [choice]  44.8-47.0s  side 15  push
+    dad        centre 0.50,0.46     fills 18% (height 35%), face profile, eyes_closed
+    maya       face off screen      fills 3% (height 21%), face profile, scared
+    off screen: nurse
+
+sh19  mcu  on nurse  [choice]  47.0-49.2s  side -8  push
+    says  nurse: "Is he asleep on shift?"
+    nurse      centre 0.50,0.65     fills 79% (height 79%), face front, grumpy
+    off screen: maya, dad
+
+sh20  ms   on maya  [choice]  49.2-52.3s  side -20  push
+    says  maya: "No, miss. He's not asleep."
+    maya       centre 0.50,0.73     fills 84% (height 84%), face front, determined
+    off screen: dad, nurse
+
+sh21  cu   on maya  [choice]  52.3-54.4s  side -55  push
+    maya       centre 0.50,0.59     fills 77% (height 77%), face three-quarter, shock
+    off screen: dad, nurse
+
+sh22  mcu  on nurse  [choice]  54.4-57.1s  side 37  drift
+    says  nurse: "Then I didn't see a thing."
+    nurse      centre 0.50,0.66     fills 80% (height 80%), face front, tender
+    maya       face off screen      fills 47% (height 61%), face back of head, determined
+    off screen: dad
+
+sh23  ws   on maya  [choice]  57.1-59.0s  side -2  pull
+    dad        face off screen      fills 58% (height 77%), face back of head, eyes_closed
+    maya       centre 0.50,0.50     fills 16% (height 34%), face front, teary_smile
+    nurse      centre 0.41,0.60     fills 8% (height 24%), face profile, smirk
+
+sh24  mcu  on jay  [button]  59.0-62.3s  side 20  push
+    says  jay: "Your dad's the biggest liar in town!"
+    jay        centre 0.50,0.66     fills 79% (height 79%), face front, smirk
+    off screen: maya, dad
+
+sh25  two  on maya+dad  [button]  62.3-65.4s  side 0  push
+    says  maya: "I know. I want to be just like him."
+    dad        left 0.21,0.67       fills 21% (height 39%), face profile, teary_smile
+    maya       right 0.78,0.62      fills 14% (height 29%), face three-quarter, happy
+    jay        left 0.28,0.64       fills 4% (height 18%), face profile, face blocked by dad's torso, smirk
+
+sh26  ws   on maya+dad  [button]  65.4-68.0s  side 10  pull
+    dad        left 0.18,0.57       fills 25% (height 45%), face front, cry_smile
+    maya       right 0.79,0.51      fills 18% (height 35%), face three-quarter, joy
+    jay        left 0.25,0.57       fills 4% (height 16%), face profile, face blocked by dad's head, smirk

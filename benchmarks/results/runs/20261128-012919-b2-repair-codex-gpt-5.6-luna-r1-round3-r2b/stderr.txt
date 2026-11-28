@@ -1,0 +1,3 @@
+Reading additional input from stdin...
+2026-11-27T20:12:31.386835Z ERROR codex_core::tools::router: error=write_stdin failed: Unknown process id 17264
+2026-11-27T20:15:47.681705Z ERROR codex_core::tools::router: error=write_stdin failed: Unknown process id 76204

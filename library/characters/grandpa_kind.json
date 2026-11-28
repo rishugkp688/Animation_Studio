@@ -1,0 +1,35 @@
+{
+ "desc": "Kind grandfather with a moustache and a knitted vest",
+ "tags": [
+  "grandfather",
+  "elderly",
+  "man",
+  "family"
+ ],
+ "name": "Grandpa",
+ "role": "Kind grandfather with a moustache and a knitted vest",
+ "scale": 0.98,
+ "build": 1.06,
+ "look": {
+  "skin": "#E3B48F",
+  "hair": {
+   "style": "bald_sides",
+   "color": "#D4D4D2"
+  },
+  "glasses": "#3B3B3B",
+  "mustache": "#D4D4D2",
+  "wrinkles": true,
+  "outfits": {
+   "default": {
+    "top": {
+     "style": "cardigan",
+     "color": "#7B5A44",
+     "trim": "#D9D1C2"
+    },
+    "pants": "#4B4F58",
+    "shoes": "#3A2A22"
+   }
+  }
+ },
+ "voice_hint": "qwen3, old warm voice"
+}

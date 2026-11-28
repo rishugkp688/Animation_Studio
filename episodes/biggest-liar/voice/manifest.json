@@ -1,0 +1,149 @@
+{
+ "n01": {
+  "key": "990b296064c0",
+  "voice": "maya",
+  "engine": "kokoro",
+  "speaker": "af_heart",
+  "text": "Where I live, your number counts every lie you've ever told."
+ },
+ "n02": {
+  "key": "c88b95cbc943",
+  "voice": "maya",
+  "engine": "kokoro",
+  "speaker": "af_heart",
+  "text": "Most people have a few hundred."
+ },
+ "n03": {
+  "key": "095a4f45a1c1",
+  "voice": "maya",
+  "engine": "kokoro",
+  "speaker": "af_heart",
+  "text": "Mine says zero. I've never told one."
+ },
+ "n04": {
+  "key": "7cde1f5a54e6",
+  "voice": "maya",
+  "engine": "kokoro",
+  "speaker": "af_heart",
+  "text": "Then there's my dad."
+ },
+ "j01": {
+  "key": "1746218851c0",
+  "voice": "jay",
+  "engine": "qwen3",
+  "speaker": "aiden",
+  "text": "Your dad's the biggest liar in town!"
+ },
+ "n05": {
+  "key": "289c1b608dcd",
+  "voice": "maya",
+  "engine": "kokoro",
+  "speaker": "af_heart",
+  "text": "So I walked right past him."
+ },
+ "m01": {
+  "key": "0c059cbec533",
+  "voice": "maya_child",
+  "engine": "kokoro",
+  "speaker": "af_sky",
+  "text": "Did you eat, Dad?"
+ },
+ "d01": {
+  "key": "6ff38013ae01",
+  "voice": "dad",
+  "engine": "qwen3",
+  "speaker": "ryan",
+  "text": "I already ate, bug."
+ },
+ "n06": {
+  "key": "f1d52d47609a",
+  "voice": "maya",
+  "engine": "kokoro",
+  "speaker": "af_heart",
+  "text": "He said that every night."
+ },
+ "n07": {
+  "key": "66ea9def566f",
+  "voice": "maya",
+  "engine": "kokoro",
+  "speaker": "af_heart",
+  "text": "One night, there was no one to watch me."
+ },
+ "d02": {
+  "key": "31fe3886c9e5",
+  "voice": "dad",
+  "engine": "qwen3",
+  "speaker": "ryan",
+  "text": "Get your jacket, bug."
+ },
+ "n08": {
+  "key": "ebbcaa866ddf",
+  "voice": "maya",
+  "engine": "kokoro",
+  "speaker": "af_heart",
+  "text": "Dad cleaned the hospital. All night."
+ },
+ "m02": {
+  "key": "b1c1559ee8ab",
+  "voice": "maya_child",
+  "engine": "kokoro",
+  "speaker": "af_sky",
+  "text": "Are you tired, Dad?"
+ },
+ "d03": {
+  "key": "4230197a7b91",
+  "voice": "dad",
+  "engine": "qwen3",
+  "speaker": "ryan",
+  "text": "Not even a little."
+ },
+ "n09": {
+  "key": "9bd66861fbb8",
+  "voice": "maya",
+  "engine": "kokoro",
+  "speaker": "af_heart",
+  "text": "4,000 lies."
+ },
+ "n10": {
+  "key": "812a41fc5fbf",
+  "voice": "maya",
+  "engine": "kokoro",
+  "speaker": "af_heart",
+  "text": "Every single one, so I wouldn't worry."
+ },
+ "u01": {
+  "key": "2ff2553d24d8",
+  "voice": "nurse",
+  "engine": "kokoro",
+  "speaker": "af_sarah",
+  "text": "Is he asleep on shift?"
+ },
+ "m03": {
+  "key": "983c119196aa",
+  "voice": "maya_child",
+  "engine": "kokoro",
+  "speaker": "af_sky",
+  "text": "No, miss. He's not asleep."
+ },
+ "u02": {
+  "key": "6047ec4177d8",
+  "voice": "nurse",
+  "engine": "kokoro",
+  "speaker": "af_sarah",
+  "text": "Then I didn't see a thing."
+ },
+ "j02": {
+  "key": "1746218851c0",
+  "voice": "jay",
+  "engine": "qwen3",
+  "speaker": "aiden",
+  "text": "Your dad's the biggest liar in town!"
+ },
+ "m04": {
+  "key": "3651213912b2",
+  "voice": "maya_child",
+  "engine": "kokoro",
+  "speaker": "af_sky",
+  "text": "I know. I want to be just like him."
+ }
+}

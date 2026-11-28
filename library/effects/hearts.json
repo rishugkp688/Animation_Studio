@@ -1,0 +1,17 @@
+{
+ "type": "symbols",
+ "desc": "Little red hearts floating up (love, a crush)",
+ "tags": [
+  "love",
+  "hearts",
+  "crush",
+  "romance"
+ ],
+ "color": "#FF4A6A",
+ "shape": "heart",
+ "count": 6,
+ "life": 1.6,
+ "rise": 0.5,
+ "size": 0.08,
+ "glow": 2.0
+}

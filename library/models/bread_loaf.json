@@ -1,0 +1,57 @@
+{
+ "id": "bread_loaf",
+ "category": "kitchen",
+ "desc": "Crusty bread loaf with scored top",
+ "tags": [
+  "bread",
+  "food",
+  "bakery"
+ ],
+ "hold": "upright",
+ "solid": false,
+ "surface": null,
+ "attach": null,
+ "grip": {
+  "two": [
+   [
+    -0.12,
+    0,
+    0.05
+   ],
+   [
+    0.12,
+    0,
+    0.05
+   ]
+  ]
+ },
+ "points": {
+  "top": [
+   0,
+   0,
+   0.1
+  ]
+ },
+ "seats": [],
+ "variants": {},
+ "bbox": [
+  [
+   -0.1306,
+   -0.0767,
+   -0.0049
+  ],
+  [
+   0.1261,
+   0.0786,
+   0.1078
+  ]
+ ],
+ "size": [
+  0.2567,
+  0.1553,
+  0.1128
+ ],
+ "polys": 1328,
+ "builder": "kitchen.bread_loaf",
+ "fingerprint": "d7fd17f638f4"
+}

@@ -1,0 +1,28 @@
+[
+ {
+  "kind": "board",
+  "preset": null,
+  "verdict": "approve",
+  "reviewer": "Claude (Opus 5.5), director; viewed storyboard.jpg, shots.txt and cinematic preview stills of all 39 key frames",
+  "at": "2026-11-28 16:26:47",
+  "saw": "Viewed the Workbench storyboard and cinematic preview stills of every shot's key frame. Hook sh01: Ada small in storm rain facing the dark tower. World sh02-06: dusk harbour with bunting and lamp, Ada MS, mooring insert with cut rope, Mrs. Pell at her fence (sh06 over her shoulder as she waves at the empty garden). Wound sh07-09: Brand on the headland with the lighthouse beam sweeping behind, ECU grumpy, MS point with Ada flinching (camera on the side away from the arm so his face reads). Bedroom sh10 night-light; Mom offers soup sh11; sh12-14 second 'Off my rocks', Ada keeps walking, Brand walks into the striped tower. Lamp room sh15-16 Brand at the lever, face lit. Cottage sh17 Brand behind the table beside the hanging lantern pointing at the stove, sh18 glowing stove window insert, sh19 tea insert with his groping hand, sh20 Ada worried CU. Turn sh21-24: storm harbour from behind Mom; Ada runs into the dark cottage; two-shot with Brand in the armchair; the fog reads as a pale wall advancing over the harbour lamps. Choice sh25-31: worm-angle stair, hand on the rail, ECU counting, lamp room in rain through the glass (fixed: a disc-shaped rail had hidden every head above 1 m; lamp room enlarged so cameras fit inside), Brand under the beam at his door. Reveal sh32-35 Mom relieved, kids run from Brand, dawn bench two-shot, Ada teary smile. Button sh36-39 Ada on the rocks in the keeper's coat, points (face clear), kid flinches and keeps coming, Ada smiles. Accepted: sh24 Mom is a dark silhouette (the fog is the subject); sh15 MCU crops Brand's head at the left edge; faces read small in sh02 and sh33.",
+  "notes": {},
+  "required": [],
+  "artifacts": {
+   "storyboard.jpg": "f54f23803ebf"
+  }
+ },
+ {
+  "kind": "board",
+  "preset": null,
+  "verdict": "approve",
+  "reviewer": "Claude (Opus 5.5), director; viewed storyboard.jpg, the preview movie (frames.jpg and frames pulled across 0-103 s) and new stills of sh29",
+  "at": "2026-11-28 20:33:45",
+  "saw": "Re-review after preview fixes. The preview movie read well end to end: storm hook, dusk harbour with bunting and lamps, mooring insert, Mrs. Pell waving over her shoulder, Brand on the headland under the sweeping beam, the 'Off my rocks' points with faces clear, night-light bedroom, soup at Mom's door, the tower walk, lamp room lever and lit lens, the warm cottage with stove glow and the tea spill insert, the storm cottage two-shot, the fog as a pale wall over the harbour, the near-black stair with her eyes closed counting, the lens lighting her face gold, Brand under the beam in the rain, Mom relieved, kids fleeing, dawn bench, teary smile, Ada on the rocks in the keeper's coat, the kid who keeps coming, the final smile. Changed since: sh29 is now shot from her right (a blurred lens ring had covered her as the camera tracked): she walks in and stands at the lever, face lit, lever in frame. Three lines re-recorded for clarity (n09 respelt so ASR hears Ada not Anna; n17 'alone, in the dark'; n20 'I grabbed the rail'); timing moved by 0.2 s. Accepted as before: sh24 Mom silhouetted (the fog is the subject); sh15 crops Brand's head at the frame edge.",
+  "notes": {},
+  "required": [],
+  "artifacts": {
+   "storyboard.jpg": "e149d74aab23"
+  }
+ }
+]

@@ -1,0 +1,21 @@
+{
+ "run": "20261127-225913-b3-brief-commandcode-deepseek_deepseek-v4.1-flash-r1-round3",
+ "task": "b3-brief",
+ "kind": "creative",
+ "harness": "commandcode",
+ "harness_version": "1.93.4",
+ "model": "deepseek/deepseek-v4.1-flash",
+ "effort": "harness default",
+ "vision": true,
+ "mode": "operator",
+ "rep": 1,
+ "commit": "refs/bench/round3-20261127",
+ "tree": "1f3579dd9a0cbd6d8595759ca4dca3c47d5935fa",
+ "frozen_from": "given commit refs/bench/round3-20261127",
+ "task_hash": "16ea74592055",
+ "workspace": "/home/rishabh/D/Codes/Roblox-bench/20261127-225913-b3-brief-commandcode-deepseek_deepseek-v4.1-flash-r1-round3",
+ "started": "2026-11-27 22:59:14",
+ "timeout_min": 75,
+ "human_interventions": 0,
+ "interventions_note": "headless run; no human input possible"
+}

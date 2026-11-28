@@ -1,0 +1,52 @@
+{
+ "id": "jar",
+ "category": "kitchen",
+ "desc": "Glass preserve jar with a gingham lid",
+ "tags": [
+  "jar",
+  "jam",
+  "food"
+ ],
+ "hold": "upright",
+ "solid": false,
+ "surface": null,
+ "attach": null,
+ "grip": {
+  "one": [
+   0,
+   0,
+   0.07
+  ]
+ },
+ "points": {
+  "top": [
+   0,
+   0,
+   0.16
+  ]
+ },
+ "seats": [],
+ "variants": {
+  "fill": "#B5333A"
+ },
+ "bbox": [
+  [
+   -0.07,
+   -0.07,
+   0.0
+  ],
+  [
+   0.07,
+   0.07,
+   0.15
+  ]
+ ],
+ "size": [
+  0.14,
+  0.14,
+  0.15
+ ],
+ "polys": 480,
+ "builder": "kitchen.jar",
+ "fingerprint": "88f22dc4985b"
+}

@@ -1,0 +1,49 @@
+{
+ "id": "domino_mask",
+ "category": "accessory",
+ "desc": "Superhero domino eye mask",
+ "tags": [
+  "mask",
+  "superhero",
+  "hero",
+  "secret identity"
+ ],
+ "hold": null,
+ "solid": false,
+ "surface": null,
+ "attach": {
+  "anchor": "face",
+  "at": [
+   0,
+   0,
+   0.0
+  ]
+ },
+ "grip": null,
+ "points": {},
+ "seats": [],
+ "collide": null,
+ "variants": {
+  "color": "#1A1A1E"
+ },
+ "bbox": [
+  [
+   -0.2299,
+   -0.0306,
+   -0.0598
+  ],
+  [
+   0.2299,
+   0.1502,
+   0.0698
+  ]
+ ],
+ "size": [
+  0.4598,
+  0.1809,
+  0.1296
+ ],
+ "polys": 1254,
+ "builder": "accessory.domino_mask",
+ "fingerprint": "16cf604ad768"
+}

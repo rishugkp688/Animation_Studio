@@ -1,0 +1,46 @@
+{
+ "id": "devil_horns",
+ "category": "accessory",
+ "desc": "Little red horns",
+ "tags": [
+  "horns",
+  "devil",
+  "villain",
+  "demon"
+ ],
+ "hold": null,
+ "solid": false,
+ "surface": null,
+ "attach": {
+  "anchor": "head_top",
+  "at": [
+   0,
+   0,
+   -0.04
+  ]
+ },
+ "grip": null,
+ "points": {},
+ "seats": [],
+ "variants": {},
+ "bbox": [
+  [
+   -0.1675,
+   -0.065,
+   -0.0155
+  ],
+  [
+   0.1675,
+   0.005,
+   0.173
+  ]
+ ],
+ "size": [
+  0.3351,
+  0.07,
+  0.1885
+ ],
+ "polys": 292,
+ "builder": "accessory.devil_horns",
+ "fingerprint": "f34ab94c80a6"
+}

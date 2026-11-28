@@ -1,0 +1,49 @@
+{
+ "id": "beanie",
+ "category": "accessory",
+ "desc": "Knitted beanie with a pom-pom",
+ "tags": [
+  "beanie",
+  "winter",
+  "hat",
+  "cold"
+ ],
+ "hold": null,
+ "solid": false,
+ "surface": null,
+ "attach": {
+  "anchor": "head_top",
+  "at": [
+   0,
+   0,
+   -0.12
+  ]
+ },
+ "grip": null,
+ "points": {},
+ "seats": [],
+ "variants": {
+  "color": "#3C7AC9",
+  "pom": "#F2EEE6"
+ },
+ "bbox": [
+  [
+   -0.24,
+   -0.24,
+   0.0
+  ],
+  [
+   0.24,
+   0.24,
+   0.2919
+  ]
+ ],
+ "size": [
+  0.48,
+  0.48,
+  0.2919
+ ],
+ "polys": 800,
+ "builder": "accessory.beanie",
+ "fingerprint": "467c21285736"
+}

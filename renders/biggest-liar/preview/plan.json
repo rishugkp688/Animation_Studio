@@ -1,0 +1,2306 @@
+{
+ "title": "Biggest Liar",
+ "narrator": "maya",
+ "fps": 24,
+ "duration": 68.0346,
+ "frames": 1633,
+ "scratch_timing": false,
+ "shots": [
+  {
+   "id": "sh01",
+   "scene": "sc1",
+   "set": "school_gate",
+   "time": "afternoon",
+   "beat": "hook",
+   "t0": 0.0,
+   "t1": 3.6713,
+   "f0": 1,
+   "f1": 88,
+   "size": "fs",
+   "ambience": "schoolyard",
+   "reverb": [
+    0.6,
+    0.06
+   ],
+   "subjects": [
+    "jay"
+   ]
+  },
+  {
+   "id": "sh02",
+   "scene": "sc1",
+   "set": "school_gate",
+   "time": "afternoon",
+   "beat": "hook",
+   "t0": 3.6713,
+   "t1": 5.7513,
+   "f0": 89,
+   "f1": 138,
+   "size": "mcu",
+   "ambience": "schoolyard",
+   "reverb": [
+    0.6,
+    0.06
+   ],
+   "subjects": [
+    "jay_mom"
+   ]
+  },
+  {
+   "id": "sh03",
+   "scene": "sc1",
+   "set": "school_gate",
+   "time": "afternoon",
+   "beat": "wound",
+   "t0": 5.7513,
+   "t1": 8.6113,
+   "f0": 139,
+   "f1": 207,
+   "size": "cu",
+   "ambience": "schoolyard",
+   "reverb": [
+    0.6,
+    0.06
+   ],
+   "subjects": [
+    "maya"
+   ]
+  },
+  {
+   "id": "sh04",
+   "scene": "sc1",
+   "set": "school_gate",
+   "time": "afternoon",
+   "beat": "wound",
+   "t0": 8.6113,
+   "t1": 10.8113,
+   "f0": 208,
+   "f1": 259,
+   "size": "fs",
+   "ambience": "schoolyard",
+   "reverb": [
+    0.6,
+    0.06
+   ],
+   "subjects": [
+    "dad"
+   ]
+  },
+  {
+   "id": "sh05",
+   "scene": "sc1",
+   "set": "school_gate",
+   "time": "afternoon",
+   "beat": "wound",
+   "t0": 10.8113,
+   "t1": 14.0813,
+   "f0": 260,
+   "f1": 338,
+   "size": "mcu",
+   "ambience": "schoolyard",
+   "reverb": [
+    0.6,
+    0.06
+   ],
+   "subjects": [
+    "jay"
+   ]
+  },
+  {
+   "id": "sh06",
+   "scene": "sc1",
+   "set": "school_gate",
+   "time": "afternoon",
+   "beat": "wound",
+   "t0": 14.0813,
+   "t1": 16.6813,
+   "f0": 339,
+   "f1": 400,
+   "size": "two",
+   "ambience": "schoolyard",
+   "reverb": [
+    0.6,
+    0.06
+   ],
+   "subjects": [
+    "dad",
+    "maya"
+   ]
+  },
+  {
+   "id": "sh07",
+   "scene": "sc1",
+   "set": "school_gate",
+   "time": "afternoon",
+   "beat": "wound",
+   "t0": 16.6813,
+   "t1": 18.2813,
+   "f0": 401,
+   "f1": 439,
+   "size": "cu",
+   "ambience": "schoolyard",
+   "reverb": [
+    0.6,
+    0.06
+   ],
+   "subjects": [
+    "dad"
+   ]
+  },
+  {
+   "id": "sh08",
+   "scene": "sc2",
+   "set": "grandpa_living",
+   "time": "afternoon",
+   "beat": "mystery",
+   "t0": 18.2813,
+   "t1": 21.4513,
+   "f0": 440,
+   "f1": 515,
+   "size": "ws",
+   "ambience": "living_room",
+   "reverb": [
+    0.5,
+    0.1
+   ],
+   "subjects": [
+    "maya"
+   ]
+  },
+  {
+   "id": "sh09",
+   "scene": "sc2",
+   "set": "grandpa_living",
+   "time": "afternoon",
+   "beat": "mystery",
+   "t0": 21.4513,
+   "t1": 24.3613,
+   "f0": 516,
+   "f1": 585,
+   "size": "mcu",
+   "ambience": "living_room",
+   "reverb": [
+    0.5,
+    0.1
+   ],
+   "subjects": [
+    "dad"
+   ]
+  },
+  {
+   "id": "sh10",
+   "scene": "sc2",
+   "set": "grandpa_living",
+   "time": "afternoon",
+   "beat": "mystery",
+   "t0": 24.3613,
+   "t1": 26.3813,
+   "f0": 586,
+   "f1": 633,
+   "size": "cu",
+   "ambience": "living_room",
+   "reverb": [
+    0.5,
+    0.1
+   ],
+   "subjects": [
+    "maya"
+   ]
+  },
+  {
+   "id": "sh11",
+   "scene": "sc2",
+   "set": "grandpa_living",
+   "time": "afternoon",
+   "beat": "mystery",
+   "t0": 26.3813,
+   "t1": 29.4813,
+   "f0": 634,
+   "f1": 708,
+   "size": "ms",
+   "ambience": "living_room",
+   "reverb": [
+    0.5,
+    0.1
+   ],
+   "subjects": [
+    "dad"
+   ]
+  },
+  {
+   "id": "sh12",
+   "scene": "sc2",
+   "set": "grandpa_living",
+   "time": "afternoon",
+   "beat": "turn",
+   "t0": 29.4813,
+   "t1": 31.8213,
+   "f0": 709,
+   "f1": 764,
+   "size": "mcu",
+   "ambience": "living_room",
+   "reverb": [
+    0.5,
+    0.1
+   ],
+   "subjects": [
+    "dad"
+   ]
+  },
+  {
+   "id": "sh13",
+   "scene": "sc3",
+   "set": "hospital_corridor",
+   "time": "night",
+   "beat": "turn",
+   "t0": 31.8213,
+   "t1": 34.6213,
+   "f0": 765,
+   "f1": 831,
+   "size": "ws",
+   "ambience": "corridor",
+   "reverb": [
+    1.6,
+    0.18
+   ],
+   "subjects": [
+    "dad"
+   ]
+  },
+  {
+   "id": "sh14",
+   "scene": "sc3",
+   "set": "hospital_corridor",
+   "time": "night",
+   "beat": "turn",
+   "t0": 34.6213,
+   "t1": 36.6213,
+   "f0": 832,
+   "f1": 879,
+   "size": "mcu",
+   "ambience": "corridor",
+   "reverb": [
+    1.6,
+    0.18
+   ],
+   "subjects": [
+    "maya"
+   ]
+  },
+  {
+   "id": "sh15",
+   "scene": "sc3",
+   "set": "hospital_corridor",
+   "time": "night",
+   "beat": "reveal",
+   "t0": 36.6213,
+   "t1": 38.1313,
+   "f0": 880,
+   "f1": 915,
+   "size": "mcu",
+   "ambience": "corridor",
+   "reverb": [
+    1.6,
+    0.18
+   ],
+   "subjects": [
+    "dad"
+   ]
+  },
+  {
+   "id": "sh16",
+   "scene": "sc3",
+   "set": "hospital_corridor",
+   "time": "night",
+   "beat": "reveal",
+   "t0": 38.1313,
+   "t1": 40.4313,
+   "f0": 916,
+   "f1": 970,
+   "size": "two",
+   "ambience": "corridor",
+   "reverb": [
+    1.6,
+    0.18
+   ],
+   "subjects": [
+    "maya",
+    "dad"
+   ]
+  },
+  {
+   "id": "sh17",
+   "scene": "sc3",
+   "set": "hospital_corridor",
+   "time": "night",
+   "beat": "reveal",
+   "t0": 40.4313,
+   "t1": 44.8213,
+   "f0": 971,
+   "f1": 1076,
+   "size": "cu",
+   "ambience": "corridor",
+   "reverb": [
+    1.6,
+    0.18
+   ],
+   "subjects": [
+    "maya"
+   ]
+  },
+  {
+   "id": "sh18",
+   "scene": "sc3",
+   "set": "hospital_corridor",
+   "time": "night",
+   "beat": "choice",
+   "t0": 44.8213,
+   "t1": 47.0213,
+   "f0": 1077,
+   "f1": 1129,
+   "size": "ws",
+   "ambience": "corridor",
+   "reverb": [
+    1.6,
+    0.18
+   ],
+   "subjects": [
+    "dad"
+   ]
+  },
+  {
+   "id": "sh19",
+   "scene": "sc3",
+   "set": "hospital_corridor",
+   "time": "night",
+   "beat": "choice",
+   "t0": 47.0213,
+   "t1": 49.1646,
+   "f0": 1130,
+   "f1": 1180,
+   "size": "mcu",
+   "ambience": "corridor",
+   "reverb": [
+    1.6,
+    0.18
+   ],
+   "subjects": [
+    "nurse"
+   ]
+  },
+  {
+   "id": "sh20",
+   "scene": "sc3",
+   "set": "hospital_corridor",
+   "time": "night",
+   "beat": "choice",
+   "t0": 49.1646,
+   "t1": 52.3046,
+   "f0": 1181,
+   "f1": 1255,
+   "size": "ms",
+   "ambience": "corridor",
+   "reverb": [
+    1.6,
+    0.18
+   ],
+   "subjects": [
+    "maya"
+   ]
+  },
+  {
+   "id": "sh21",
+   "scene": "sc3",
+   "set": "hospital_corridor",
+   "time": "night",
+   "beat": "choice",
+   "t0": 52.3046,
+   "t1": 54.4046,
+   "f0": 1256,
+   "f1": 1306,
+   "size": "cu",
+   "ambience": "corridor",
+   "reverb": [
+    1.6,
+    0.18
+   ],
+   "subjects": [
+    "maya"
+   ]
+  },
+  {
+   "id": "sh22",
+   "scene": "sc3",
+   "set": "hospital_corridor",
+   "time": "night",
+   "beat": "choice",
+   "t0": 54.4046,
+   "t1": 57.1546,
+   "f0": 1307,
+   "f1": 1372,
+   "size": "mcu",
+   "ambience": "corridor",
+   "reverb": [
+    1.6,
+    0.18
+   ],
+   "subjects": [
+    "nurse"
+   ]
+  },
+  {
+   "id": "sh23",
+   "scene": "sc3",
+   "set": "hospital_corridor",
+   "time": "night",
+   "beat": "choice",
+   "t0": 57.1546,
+   "t1": 59.0546,
+   "f0": 1373,
+   "f1": 1417,
+   "size": "ws",
+   "ambience": "corridor",
+   "reverb": [
+    1.6,
+    0.18
+   ],
+   "subjects": [
+    "maya"
+   ]
+  },
+  {
+   "id": "sh24",
+   "scene": "sc4",
+   "set": "school_gate",
+   "time": "morning",
+   "beat": "button",
+   "t0": 59.0546,
+   "t1": 62.3246,
+   "f0": 1418,
+   "f1": 1496,
+   "size": "mcu",
+   "ambience": "schoolyard",
+   "reverb": [
+    0.6,
+    0.06
+   ],
+   "subjects": [
+    "jay"
+   ]
+  },
+  {
+   "id": "sh25",
+   "scene": "sc4",
+   "set": "school_gate",
+   "time": "morning",
+   "beat": "button",
+   "t0": 62.3246,
+   "t1": 65.4346,
+   "f0": 1497,
+   "f1": 1570,
+   "size": "two",
+   "ambience": "schoolyard",
+   "reverb": [
+    0.6,
+    0.06
+   ],
+   "subjects": [
+    "maya",
+    "dad"
+   ]
+  },
+  {
+   "id": "sh26",
+   "scene": "sc4",
+   "set": "school_gate",
+   "time": "morning",
+   "beat": "button",
+   "t0": 65.4346,
+   "t1": 68.0346,
+   "f0": 1571,
+   "f1": 1633,
+   "size": "ws",
+   "ambience": "schoolyard",
+   "reverb": [
+    0.6,
+    0.06
+   ],
+   "subjects": [
+    "maya",
+    "dad"
+   ]
+  }
+ ],
+ "lines": [
+  {
+   "id": "n01",
+   "who": "maya",
+   "kind": "vo",
+   "text": "Where I live, your number counts every lie you've ever told.",
+   "t0": 0.25,
+   "t1": 3.4713,
+   "shot": "sh01",
+   "file": "voice/takes/n01.wav",
+   "words": [
+    {
+     "w": "Where",
+     "s": 0.25,
+     "e": 0.41
+    },
+    {
+     "w": "I",
+     "s": 0.41,
+     "e": 0.59
+    },
+    {
+     "w": "live,",
+     "s": 0.59,
+     "e": 0.83
+    },
+    {
+     "w": "your",
+     "s": 1.15,
+     "e": 1.31
+    },
+    {
+     "w": "number",
+     "s": 1.31,
+     "e": 1.49
+    },
+    {
+     "w": "counts",
+     "s": 1.49,
+     "e": 1.89
+    },
+    {
+     "w": "every",
+     "s": 1.89,
+     "e": 2.29
+    },
+    {
+     "w": "lie",
+     "s": 2.29,
+     "e": 2.55
+    },
+    {
+     "w": "you've",
+     "s": 2.55,
+     "e": 2.79
+    },
+    {
+     "w": "ever",
+     "s": 2.79,
+     "e": 2.95
+    },
+    {
+     "w": "told.",
+     "s": 2.95,
+     "e": 3.21
+    }
+   ],
+   "gain": 0.0
+  },
+  {
+   "id": "n02",
+   "who": "maya",
+   "kind": "vo",
+   "text": "Most people have a few hundred.",
+   "t0": 3.7913,
+   "t1": 5.5013,
+   "shot": "sh02",
+   "file": "voice/takes/n02.wav",
+   "words": [
+    {
+     "w": "Most",
+     "s": 3.7913,
+     "e": 4.0713
+    },
+    {
+     "w": "people",
+     "s": 4.0713,
+     "e": 4.3713
+    },
+    {
+     "w": "have",
+     "s": 4.3713,
+     "e": 4.6513
+    },
+    {
+     "w": "a",
+     "s": 4.6513,
+     "e": 4.7713
+    },
+    {
+     "w": "few",
+     "s": 4.7713,
+     "e": 4.9113
+    },
+    {
+     "w": "hundred.",
+     "s": 4.9113,
+     "e": 5.2313
+    }
+   ],
+   "gain": 0.0
+  },
+  {
+   "id": "n03",
+   "who": "maya",
+   "kind": "vo",
+   "text": "Mine says zero. I've never told one.",
+   "t0": 5.8713,
+   "t1": 8.3113,
+   "shot": "sh03",
+   "file": "voice/takes/n03.wav",
+   "words": [
+    {
+     "w": "Mine",
+     "s": 5.8713,
+     "e": 6.1713
+    },
+    {
+     "w": "says",
+     "s": 6.1713,
+     "e": 6.4513
+    },
+    {
+     "w": "zero.",
+     "s": 6.4513,
+     "e": 6.8113
+    },
+    {
+     "w": "I've",
+     "s": 7.2713,
+     "e": 7.4113
+    },
+    {
+     "w": "never",
+     "s": 7.4113,
+     "e": 7.5913
+    },
+    {
+     "w": "told",
+     "s": 7.5913,
+     "e": 7.8513
+    },
+    {
+     "w": "one.",
+     "s": 7.8513,
+     "e": 8.1313
+    }
+   ],
+   "gain": 0.0
+  },
+  {
+   "id": "n04",
+   "who": "maya",
+   "kind": "vo",
+   "text": "Then there's my dad.",
+   "t0": 8.7313,
+   "t1": 9.9713,
+   "shot": "sh04",
+   "file": "voice/takes/n04.wav",
+   "words": [
+    {
+     "w": "Then",
+     "s": 8.7313,
+     "e": 8.9713
+    },
+    {
+     "w": "there's",
+     "s": 8.9713,
+     "e": 9.2713
+    },
+    {
+     "w": "my",
+     "s": 9.2713,
+     "e": 9.3913
+    },
+    {
+     "w": "dad.",
+     "s": 9.3913,
+     "e": 9.7313
+    }
+   ],
+   "gain": 0.0
+  },
+  {
+   "id": "j01",
+   "who": "jay",
+   "kind": "dialogue",
+   "text": "Your dad's the biggest liar in town!",
+   "t0": 10.9313,
+   "t1": 13.7813,
+   "shot": "sh05",
+   "file": "voice/takes/j01.wav",
+   "words": [
+    {
+     "w": "Your",
+     "s": 10.9313,
+     "e": 11.1513
+    },
+    {
+     "w": "dad's",
+     "s": 11.1513,
+     "e": 11.7713
+    },
+    {
+     "w": "the",
+     "s": 11.7713,
+     "e": 11.9313
+    },
+    {
+     "w": "biggest",
+     "s": 11.9313,
+     "e": 12.3113
+    },
+    {
+     "w": "liar",
+     "s": 12.3113,
+     "e": 12.7513
+    },
+    {
+     "w": "in",
+     "s": 12.7513,
+     "e": 13.1113
+    },
+    {
+     "w": "town!",
+     "s": 13.1113,
+     "e": 13.4313
+    }
+   ],
+   "gain": 0.0
+  },
+  {
+   "id": "n05",
+   "who": "maya",
+   "kind": "vo",
+   "text": "So I walked right past him.",
+   "t0": 14.4813,
+   "t1": 16.1413,
+   "shot": "sh06",
+   "file": "voice/takes/n05.wav",
+   "words": [
+    {
+     "w": "So",
+     "s": 14.4813,
+     "e": 14.6613
+    },
+    {
+     "w": "I",
+     "s": 14.6613,
+     "e": 14.8213
+    },
+    {
+     "w": "walked",
+     "s": 14.8213,
+     "e": 15.1213
+    },
+    {
+     "w": "right",
+     "s": 15.1213,
+     "e": 15.4013
+    },
+    {
+     "w": "past",
+     "s": 15.4013,
+     "e": 15.6813
+    },
+    {
+     "w": "him.",
+     "s": 15.6813,
+     "e": 15.9613
+    }
+   ],
+   "gain": 0.0
+  },
+  {
+   "id": "m01",
+   "who": "maya",
+   "kind": "dialogue",
+   "text": "Did you eat, Dad?",
+   "t0": 19.8813,
+   "t1": 21.1513,
+   "shot": "sh08",
+   "file": "voice/takes/m01.wav",
+   "words": [
+    {
+     "w": "Did",
+     "s": 19.8813,
+     "e": 20.0813
+    },
+    {
+     "w": "you",
+     "s": 20.0813,
+     "e": 20.2813
+    },
+    {
+     "w": "eat,",
+     "s": 20.2813,
+     "e": 20.5213
+    },
+    {
+     "w": "Dad?",
+     "s": 20.8413,
+     "e": 20.8413
+    }
+   ],
+   "gain": 0.0
+  },
+  {
+   "id": "d01",
+   "who": "dad",
+   "kind": "dialogue",
+   "text": "I already ate, bug.",
+   "t0": 21.5713,
+   "t1": 24.0113,
+   "shot": "sh09",
+   "file": "voice/takes/d01.wav",
+   "words": [
+    {
+     "w": "I",
+     "s": 21.5713,
+     "e": 21.8913
+    },
+    {
+     "w": "already",
+     "s": 21.8913,
+     "e": 22.5513
+    },
+    {
+     "w": "ate,",
+     "s": 22.5513,
+     "e": 23.1913
+    },
+    {
+     "w": "bug.",
+     "s": 23.5113,
+     "e": 23.6913
+    }
+   ],
+   "gain": 0.0
+  },
+  {
+   "id": "n06",
+   "who": "maya",
+   "kind": "vo",
+   "text": "He said that every night.",
+   "t0": 24.4813,
+   "t1": 26.0313,
+   "shot": "sh10",
+   "file": "voice/takes/n06.wav",
+   "words": [
+    {
+     "w": "He",
+     "s": 24.4813,
+     "e": 24.6613
+    },
+    {
+     "w": "said",
+     "s": 24.6613,
+     "e": 24.8613
+    },
+    {
+     "w": "that",
+     "s": 24.8613,
+     "e": 25.1413
+    },
+    {
+     "w": "every",
+     "s": 25.1413,
+     "e": 25.4413
+    },
+    {
+     "w": "night.",
+     "s": 25.4413,
+     "e": 25.7413
+    }
+   ],
+   "gain": 0.0
+  },
+  {
+   "id": "n07",
+   "who": "maya",
+   "kind": "vo",
+   "text": "One night, there was no one to watch me.",
+   "t0": 26.5013,
+   "t1": 28.6713,
+   "shot": "sh11",
+   "file": "voice/takes/n07.wav",
+   "words": [
+    {
+     "w": "One",
+     "s": 26.5013,
+     "e": 26.7413
+    },
+    {
+     "w": "night,",
+     "s": 26.7413,
+     "e": 27.0613
+    },
+    {
+     "w": "there",
+     "s": 27.3413,
+     "e": 27.4013
+    },
+    {
+     "w": "was",
+     "s": 27.4013,
+     "e": 27.5213
+    },
+    {
+     "w": "no",
+     "s": 27.5213,
+     "e": 27.7013
+    },
+    {
+     "w": "one",
+     "s": 27.7013,
+     "e": 27.8613
+    },
+    {
+     "w": "to",
+     "s": 27.8613,
+     "e": 28.0013
+    },
+    {
+     "w": "watch",
+     "s": 28.0013,
+     "e": 28.2413
+    },
+    {
+     "w": "me.",
+     "s": 28.2413,
+     "e": 28.5013
+    }
+   ],
+   "gain": 0.0
+  },
+  {
+   "id": "d02",
+   "who": "dad",
+   "kind": "dialogue",
+   "text": "Get your jacket, bug.",
+   "t0": 30.0813,
+   "t1": 31.4213,
+   "shot": "sh12",
+   "file": "voice/takes/d02.wav",
+   "words": [
+    {
+     "w": "Get",
+     "s": 30.0813,
+     "e": 30.2613
+    },
+    {
+     "w": "your",
+     "s": 30.2613,
+     "e": 30.4213
+    },
+    {
+     "w": "jacket,",
+     "s": 30.4213,
+     "e": 30.7413
+    },
+    {
+     "w": "bug.",
+     "s": 31.0613,
+     "e": 31.1413
+    }
+   ],
+   "gain": 0.0
+  },
+  {
+   "id": "n08",
+   "who": "maya",
+   "kind": "vo",
+   "text": "Dad cleaned the hospital. All night.",
+   "t0": 31.9413,
+   "t1": 34.0813,
+   "shot": "sh13",
+   "file": "voice/takes/n08.wav",
+   "words": [
+    {
+     "w": "Dad",
+     "s": 31.9413,
+     "e": 32.1813
+    },
+    {
+     "w": "cleaned",
+     "s": 32.1813,
+     "e": 32.4213
+    },
+    {
+     "w": "the",
+     "s": 32.4213,
+     "e": 32.6213
+    },
+    {
+     "w": "hospital.",
+     "s": 32.6213,
+     "e": 33.0613
+    },
+    {
+     "w": "All",
+     "s": 33.0613,
+     "e": 33.5613
+    },
+    {
+     "w": "night.",
+     "s": 33.5613,
+     "e": 33.8413
+    }
+   ],
+   "gain": 0.0
+  },
+  {
+   "id": "m02",
+   "who": "maya",
+   "kind": "dialogue",
+   "text": "Are you tired, Dad?",
+   "t0": 34.9213,
+   "t1": 36.3213,
+   "shot": "sh14",
+   "file": "voice/takes/m02.wav",
+   "words": [
+    {
+     "w": "Are",
+     "s": 34.9213,
+     "e": 35.0813
+    },
+    {
+     "w": "you",
+     "s": 35.0813,
+     "e": 35.2813
+    },
+    {
+     "w": "tired,",
+     "s": 35.2813,
+     "e": 35.6813
+    },
+    {
+     "w": "Dad?",
+     "s": 35.9413,
+     "e": 36.0213
+    }
+   ],
+   "gain": 0.0
+  },
+  {
+   "id": "d03",
+   "who": "dad",
+   "kind": "dialogue",
+   "text": "Not even a little.",
+   "t0": 36.7413,
+   "t1": 37.8313,
+   "shot": "sh15",
+   "file": "voice/takes/d03.wav",
+   "words": [
+    {
+     "w": "Not",
+     "s": 36.7413,
+     "e": 36.9813
+    },
+    {
+     "w": "even",
+     "s": 36.9813,
+     "e": 37.2213
+    },
+    {
+     "w": "a",
+     "s": 37.2213,
+     "e": 37.4213
+    },
+    {
+     "w": "little.",
+     "s": 37.4213,
+     "e": 37.6013
+    }
+   ],
+   "gain": 0.0
+  },
+  {
+   "id": "n09",
+   "who": "maya",
+   "kind": "vo",
+   "text": "4,000 lies.",
+   "t0": 40.5513,
+   "t1": 41.9013,
+   "shot": "sh17",
+   "file": "voice/takes/n09.wav",
+   "words": [
+    {
+     "w": "4,",
+     "s": 40.5513,
+     "e": 40.8513
+    },
+    {
+     "w": "000",
+     "s": 40.8513,
+     "e": 41.3113
+    },
+    {
+     "w": "lies.",
+     "s": 41.3113,
+     "e": 41.5513
+    }
+   ],
+   "gain": 0.0
+  },
+  {
+   "id": "n10",
+   "who": "maya",
+   "kind": "vo",
+   "text": "Every single one, so I wouldn't worry.",
+   "t0": 42.0413,
+   "t1": 44.2213,
+   "shot": "sh17",
+   "file": "voice/takes/n10.wav",
+   "words": [
+    {
+     "w": "Every",
+     "s": 42.0413,
+     "e": 42.3013
+    },
+    {
+     "w": "single",
+     "s": 42.3013,
+     "e": 42.6213
+    },
+    {
+     "w": "one,",
+     "s": 42.6213,
+     "e": 42.9413
+    },
+    {
+     "w": "so",
+     "s": 43.1613,
+     "e": 43.3213
+    },
+    {
+     "w": "I",
+     "s": 43.3213,
+     "e": 43.4813
+    },
+    {
+     "w": "wouldn't",
+     "s": 43.4813,
+     "e": 43.7813
+    },
+    {
+     "w": "worry.",
+     "s": 43.7813,
+     "e": 43.9813
+    }
+   ],
+   "gain": 0.0
+  },
+  {
+   "id": "u01",
+   "who": "nurse",
+   "kind": "dialogue",
+   "text": "Is he asleep on shift?",
+   "t0": 47.3213,
+   "t1": 48.8146,
+   "shot": "sh19",
+   "file": "voice/takes/u01.wav",
+   "words": [
+    {
+     "w": "Is",
+     "s": 47.3213,
+     "e": 47.4813
+    },
+    {
+     "w": "he",
+     "s": 47.4813,
+     "e": 47.6013
+    },
+    {
+     "w": "asleep",
+     "s": 47.6013,
+     "e": 47.9213
+    },
+    {
+     "w": "on",
+     "s": 47.9213,
+     "e": 48.2013
+    },
+    {
+     "w": "shift?",
+     "s": 48.2013,
+     "e": 48.4813
+    }
+   ],
+   "gain": 0.0
+  },
+  {
+   "id": "m03",
+   "who": "maya",
+   "kind": "dialogue",
+   "text": "No, miss. He's not asleep.",
+   "t0": 50.0646,
+   "t1": 51.7046,
+   "shot": "sh20",
+   "file": "voice/takes/m03.wav",
+   "words": [
+    {
+     "w": "No,",
+     "s": 50.0646,
+     "e": 50.3846
+    },
+    {
+     "w": "miss.",
+     "s": 50.3846,
+     "e": 50.6246
+    },
+    {
+     "w": "He's",
+     "s": 50.8046,
+     "e": 50.9446
+    },
+    {
+     "w": "not",
+     "s": 50.9446,
+     "e": 51.0846
+    },
+    {
+     "w": "asleep.",
+     "s": 51.0846,
+     "e": 51.3846
+    }
+   ],
+   "gain": 0.0
+  },
+  {
+   "id": "u02",
+   "who": "nurse",
+   "kind": "dialogue",
+   "text": "Then I didn't see a thing.",
+   "t0": 55.4046,
+   "t1": 56.8046,
+   "shot": "sh22",
+   "file": "voice/takes/u02.wav",
+   "words": [
+    {
+     "w": "Then",
+     "s": 55.4046,
+     "e": 55.6046
+    },
+    {
+     "w": "I",
+     "s": 55.6046,
+     "e": 55.7846
+    },
+    {
+     "w": "didn't",
+     "s": 55.7846,
+     "e": 56.0846
+    },
+    {
+     "w": "see",
+     "s": 56.0846,
+     "e": 56.1846
+    },
+    {
+     "w": "a",
+     "s": 56.1846,
+     "e": 56.3446
+    },
+    {
+     "w": "thing.",
+     "s": 56.3446,
+     "e": 56.5446
+    }
+   ],
+   "gain": 0.0
+  },
+  {
+   "id": "j02",
+   "who": "jay",
+   "kind": "dialogue",
+   "text": "Your dad's the biggest liar in town!",
+   "t0": 59.1746,
+   "t1": 62.0246,
+   "shot": "sh24",
+   "file": "voice/takes/j02.wav",
+   "words": [
+    {
+     "w": "Your",
+     "s": 59.1746,
+     "e": 59.3946
+    },
+    {
+     "w": "dad's",
+     "s": 59.3946,
+     "e": 60.0146
+    },
+    {
+     "w": "the",
+     "s": 60.0146,
+     "e": 60.1746
+    },
+    {
+     "w": "biggest",
+     "s": 60.1746,
+     "e": 60.5546
+    },
+    {
+     "w": "liar",
+     "s": 60.5546,
+     "e": 60.9946
+    },
+    {
+     "w": "in",
+     "s": 60.9946,
+     "e": 61.3546
+    },
+    {
+     "w": "town!",
+     "s": 61.3546,
+     "e": 61.6746
+    }
+   ],
+   "gain": 0.0
+  },
+  {
+   "id": "m04",
+   "who": "maya",
+   "kind": "dialogue",
+   "text": "I know. I want to be just like him.",
+   "t0": 63.0246,
+   "t1": 65.0346,
+   "shot": "sh25",
+   "file": "voice/takes/m04.wav",
+   "words": [
+    {
+     "w": "I",
+     "s": 63.0246,
+     "e": 63.1846
+    },
+    {
+     "w": "know.",
+     "s": 63.1846,
+     "e": 63.4246
+    },
+    {
+     "w": "I",
+     "s": 63.4246,
+     "e": 63.8046
+    },
+    {
+     "w": "want",
+     "s": 63.8046,
+     "e": 63.9846
+    },
+    {
+     "w": "to",
+     "s": 63.9846,
+     "e": 64.1046
+    },
+    {
+     "w": "be",
+     "s": 64.1046,
+     "e": 64.2046
+    },
+    {
+     "w": "just",
+     "s": 64.2046,
+     "e": 64.4046
+    },
+    {
+     "w": "like",
+     "s": 64.4046,
+     "e": 64.6046
+    },
+    {
+     "w": "him.",
+     "s": 64.6046,
+     "e": 64.8246
+    }
+   ],
+   "gain": 0.0
+  }
+ ],
+ "events": [
+  {
+   "t": 0.2418,
+   "kind": "run_step",
+   "who": "jay",
+   "surface": "concrete",
+   "set": "school_gate",
+   "shot": "sh01",
+   "scale": 0.78
+  },
+  {
+   "t": 0.4533,
+   "kind": "run_step",
+   "who": "jay",
+   "surface": "concrete",
+   "set": "school_gate",
+   "shot": "sh01",
+   "scale": 0.78
+  },
+  {
+   "t": 0.6577,
+   "kind": "step",
+   "who": "maya",
+   "surface": "concrete",
+   "set": "school_gate",
+   "shot": "sh01",
+   "scale": 0.76
+  },
+  {
+   "t": 0.6621,
+   "kind": "run_step",
+   "who": "jay",
+   "surface": "concrete",
+   "set": "school_gate",
+   "shot": "sh01",
+   "scale": 0.78
+  },
+  {
+   "t": 0.8709,
+   "kind": "run_step",
+   "who": "jay",
+   "surface": "concrete",
+   "set": "school_gate",
+   "shot": "sh01",
+   "scale": 0.78
+  },
+  {
+   "t": 0.995,
+   "kind": "step",
+   "who": "maya",
+   "surface": "concrete",
+   "set": "school_gate",
+   "shot": "sh01",
+   "scale": 0.76
+  },
+  {
+   "t": 1.0798,
+   "kind": "run_step",
+   "who": "jay",
+   "surface": "concrete",
+   "set": "school_gate",
+   "shot": "sh01",
+   "scale": 0.78
+  },
+  {
+   "t": 1.2886,
+   "kind": "run_step",
+   "who": "jay",
+   "surface": "concrete",
+   "set": "school_gate",
+   "shot": "sh01",
+   "scale": 0.78
+  },
+  {
+   "t": 1.3317,
+   "kind": "step",
+   "who": "maya",
+   "surface": "concrete",
+   "set": "school_gate",
+   "shot": "sh01",
+   "scale": 0.76
+  },
+  {
+   "t": 1.4974,
+   "kind": "run_step",
+   "who": "jay",
+   "surface": "concrete",
+   "set": "school_gate",
+   "shot": "sh01",
+   "scale": 0.78
+  },
+  {
+   "t": 1.6683,
+   "kind": "step",
+   "who": "maya",
+   "surface": "concrete",
+   "set": "school_gate",
+   "shot": "sh01",
+   "scale": 0.76
+  },
+  {
+   "t": 1.7089,
+   "kind": "run_step",
+   "who": "jay",
+   "surface": "concrete",
+   "set": "school_gate",
+   "shot": "sh01",
+   "scale": 0.78
+  },
+  {
+   "t": 1.9507,
+   "kind": "run_step",
+   "who": "jay",
+   "surface": "concrete",
+   "set": "school_gate",
+   "shot": "sh01",
+   "scale": 0.78
+  },
+  {
+   "t": 2.005,
+   "kind": "step",
+   "who": "maya",
+   "surface": "concrete",
+   "set": "school_gate",
+   "shot": "sh01",
+   "scale": 0.76
+  },
+  {
+   "t": 2.3423,
+   "kind": "step",
+   "who": "maya",
+   "surface": "concrete",
+   "set": "school_gate",
+   "shot": "sh01",
+   "scale": 0.76
+  },
+  {
+   "t": 2.7,
+   "kind": "step",
+   "who": "maya",
+   "surface": "concrete",
+   "set": "school_gate",
+   "shot": "sh01",
+   "scale": 0.76
+  },
+  {
+   "t": 2.7507,
+   "kind": "badge",
+   "who": "jay",
+   "surface": "concrete",
+   "set": "school_gate",
+   "shot": "sh01",
+   "scale": 0.78
+  },
+  {
+   "t": 8.9928,
+   "kind": "step",
+   "who": "dad",
+   "surface": "concrete",
+   "set": "school_gate",
+   "shot": "sh04",
+   "scale": 1.0
+  },
+  {
+   "t": 9.3758,
+   "kind": "step",
+   "who": "dad",
+   "surface": "concrete",
+   "set": "school_gate",
+   "shot": "sh04",
+   "scale": 1.0
+  },
+  {
+   "t": 9.7588,
+   "kind": "step",
+   "who": "dad",
+   "surface": "concrete",
+   "set": "school_gate",
+   "shot": "sh04",
+   "scale": 1.0
+  },
+  {
+   "t": 10.1418,
+   "kind": "step",
+   "who": "dad",
+   "surface": "concrete",
+   "set": "school_gate",
+   "shot": "sh04",
+   "scale": 1.0
+  },
+  {
+   "t": 10.5248,
+   "kind": "step",
+   "who": "dad",
+   "surface": "concrete",
+   "set": "school_gate",
+   "shot": "sh04",
+   "scale": 1.0
+  },
+  {
+   "t": 10.9063,
+   "kind": "step",
+   "who": "dad",
+   "surface": "concrete",
+   "set": "school_gate",
+   "shot": "sh05",
+   "scale": 1.0
+  },
+  {
+   "t": 14.5332,
+   "kind": "step",
+   "who": "maya",
+   "surface": "concrete",
+   "set": "school_gate",
+   "shot": "sh06",
+   "scale": 0.76
+  },
+  {
+   "t": 14.86,
+   "kind": "step",
+   "who": "maya",
+   "surface": "concrete",
+   "set": "school_gate",
+   "shot": "sh06",
+   "scale": 0.76
+  },
+  {
+   "t": 15.1859,
+   "kind": "step",
+   "who": "maya",
+   "surface": "concrete",
+   "set": "school_gate",
+   "shot": "sh06",
+   "scale": 0.76
+  },
+  {
+   "t": 15.5117,
+   "kind": "step",
+   "who": "maya",
+   "surface": "concrete",
+   "set": "school_gate",
+   "shot": "sh06",
+   "scale": 0.76
+  },
+  {
+   "t": 15.8375,
+   "kind": "step",
+   "who": "maya",
+   "surface": "concrete",
+   "set": "school_gate",
+   "shot": "sh06",
+   "scale": 0.76
+  },
+  {
+   "t": 16.1633,
+   "kind": "step",
+   "who": "maya",
+   "surface": "concrete",
+   "set": "school_gate",
+   "shot": "sh06",
+   "scale": 0.76
+  },
+  {
+   "t": 16.4892,
+   "kind": "step",
+   "who": "maya",
+   "surface": "concrete",
+   "set": "school_gate",
+   "shot": "sh06",
+   "scale": 0.76
+  },
+  {
+   "t": 16.815,
+   "kind": "step",
+   "who": "maya",
+   "surface": "concrete",
+   "set": "school_gate",
+   "shot": "sh07",
+   "scale": 0.76
+  },
+  {
+   "t": 17.1408,
+   "kind": "step",
+   "who": "maya",
+   "surface": "concrete",
+   "set": "school_gate",
+   "shot": "sh07",
+   "scale": 0.76
+  },
+  {
+   "t": 17.4667,
+   "kind": "step",
+   "who": "maya",
+   "surface": "concrete",
+   "set": "school_gate",
+   "shot": "sh07",
+   "scale": 0.76
+  },
+  {
+   "t": 17.7925,
+   "kind": "step",
+   "who": "maya",
+   "surface": "concrete",
+   "set": "school_gate",
+   "shot": "sh07",
+   "scale": 0.76
+  },
+  {
+   "t": 18.1183,
+   "kind": "step",
+   "who": "maya",
+   "surface": "concrete",
+   "set": "school_gate",
+   "shot": "sh07",
+   "scale": 0.76
+  },
+  {
+   "t": 18.4441,
+   "kind": "step",
+   "who": "maya",
+   "surface": "wood",
+   "set": "grandpa_living",
+   "shot": "sh08",
+   "scale": 0.76
+  },
+  {
+   "t": 18.6745,
+   "kind": "step",
+   "who": "dad",
+   "surface": "wood",
+   "set": "grandpa_living",
+   "shot": "sh08",
+   "scale": 1.0
+  },
+  {
+   "t": 18.77,
+   "kind": "step",
+   "who": "maya",
+   "surface": "wood",
+   "set": "grandpa_living",
+   "shot": "sh08",
+   "scale": 0.76
+  },
+  {
+   "t": 19.0808,
+   "kind": "step",
+   "who": "dad",
+   "surface": "wood",
+   "set": "grandpa_living",
+   "shot": "sh08",
+   "scale": 1.0
+  },
+  {
+   "t": 19.0958,
+   "kind": "step",
+   "who": "maya",
+   "surface": "wood",
+   "set": "grandpa_living",
+   "shot": "sh08",
+   "scale": 0.76
+  },
+  {
+   "t": 19.4216,
+   "kind": "step",
+   "who": "maya",
+   "surface": "wood",
+   "set": "grandpa_living",
+   "shot": "sh08",
+   "scale": 0.76
+  },
+  {
+   "t": 19.4871,
+   "kind": "step",
+   "who": "dad",
+   "surface": "wood",
+   "set": "grandpa_living",
+   "shot": "sh08",
+   "scale": 1.0
+  },
+  {
+   "t": 19.7474,
+   "kind": "step",
+   "who": "maya",
+   "surface": "wood",
+   "set": "grandpa_living",
+   "shot": "sh08",
+   "scale": 0.76
+  },
+  {
+   "t": 19.8934,
+   "kind": "step",
+   "who": "dad",
+   "surface": "wood",
+   "set": "grandpa_living",
+   "shot": "sh08",
+   "scale": 1.0
+  },
+  {
+   "t": 20.0733,
+   "kind": "step",
+   "who": "maya",
+   "surface": "wood",
+   "set": "grandpa_living",
+   "shot": "sh08",
+   "scale": 0.76
+  },
+  {
+   "t": 20.2997,
+   "kind": "step",
+   "who": "dad",
+   "surface": "wood",
+   "set": "grandpa_living",
+   "shot": "sh08",
+   "scale": 1.0
+  },
+  {
+   "t": 20.4001,
+   "kind": "step",
+   "who": "maya",
+   "surface": "wood",
+   "set": "grandpa_living",
+   "shot": "sh08",
+   "scale": 0.76
+  },
+  {
+   "t": 20.706,
+   "kind": "step",
+   "who": "dad",
+   "surface": "wood",
+   "set": "grandpa_living",
+   "shot": "sh08",
+   "scale": 1.0
+  },
+  {
+   "t": 20.752,
+   "kind": "step",
+   "who": "maya",
+   "surface": "wood",
+   "set": "grandpa_living",
+   "shot": "sh08",
+   "scale": 0.76
+  },
+  {
+   "t": 21.1123,
+   "kind": "step",
+   "who": "dad",
+   "surface": "wood",
+   "set": "grandpa_living",
+   "shot": "sh08",
+   "scale": 1.0
+  },
+  {
+   "t": 21.5054,
+   "kind": "step",
+   "who": "dad",
+   "surface": "wood",
+   "set": "grandpa_living",
+   "shot": "sh09",
+   "scale": 1.0
+  },
+  {
+   "t": 24.0113,
+   "kind": "badge",
+   "who": "dad",
+   "surface": "wood",
+   "set": "grandpa_living",
+   "shot": "sh09",
+   "scale": 1.0
+  },
+  {
+   "t": 26.7806,
+   "kind": "step",
+   "who": "dad",
+   "surface": "wood",
+   "set": "grandpa_living",
+   "shot": "sh11",
+   "scale": 1.0
+  },
+  {
+   "t": 27.1993,
+   "kind": "step",
+   "who": "dad",
+   "surface": "wood",
+   "set": "grandpa_living",
+   "shot": "sh11",
+   "scale": 1.0
+  },
+  {
+   "t": 27.618,
+   "kind": "step",
+   "who": "dad",
+   "surface": "wood",
+   "set": "grandpa_living",
+   "shot": "sh11",
+   "scale": 1.0
+  },
+  {
+   "t": 28.0366,
+   "kind": "step",
+   "who": "dad",
+   "surface": "wood",
+   "set": "grandpa_living",
+   "shot": "sh11",
+   "scale": 1.0
+  },
+  {
+   "t": 28.4553,
+   "kind": "step",
+   "who": "dad",
+   "surface": "wood",
+   "set": "grandpa_living",
+   "shot": "sh11",
+   "scale": 1.0
+  },
+  {
+   "t": 28.8739,
+   "kind": "step",
+   "who": "dad",
+   "surface": "wood",
+   "set": "grandpa_living",
+   "shot": "sh11",
+   "scale": 1.0
+  },
+  {
+   "t": 29.2733,
+   "kind": "step",
+   "who": "dad",
+   "surface": "wood",
+   "set": "grandpa_living",
+   "shot": "sh11",
+   "scale": 1.0
+  },
+  {
+   "t": 29.8063,
+   "kind": "shuffle",
+   "who": "dad",
+   "surface": "wood",
+   "set": "grandpa_living",
+   "shot": "sh12",
+   "scale": 1.0
+  },
+  {
+   "t": 32.1741,
+   "kind": "step",
+   "who": "dad",
+   "surface": "vinyl",
+   "set": "hospital_corridor",
+   "shot": "sh13",
+   "scale": 1.0
+  },
+  {
+   "t": 32.5026,
+   "kind": "step",
+   "who": "dad",
+   "surface": "vinyl",
+   "set": "hospital_corridor",
+   "shot": "sh13",
+   "scale": 1.0
+  },
+  {
+   "t": 32.8301,
+   "kind": "step",
+   "who": "dad",
+   "surface": "vinyl",
+   "set": "hospital_corridor",
+   "shot": "sh13",
+   "scale": 1.0
+  },
+  {
+   "t": 33.1576,
+   "kind": "step",
+   "who": "dad",
+   "surface": "vinyl",
+   "set": "hospital_corridor",
+   "shot": "sh13",
+   "scale": 1.0
+  },
+  {
+   "t": 33.4851,
+   "kind": "step",
+   "who": "dad",
+   "surface": "vinyl",
+   "set": "hospital_corridor",
+   "shot": "sh13",
+   "scale": 1.0
+  },
+  {
+   "t": 33.8126,
+   "kind": "step",
+   "who": "dad",
+   "surface": "vinyl",
+   "set": "hospital_corridor",
+   "shot": "sh13",
+   "scale": 1.0
+  },
+  {
+   "t": 34.1401,
+   "kind": "step",
+   "who": "dad",
+   "surface": "vinyl",
+   "set": "hospital_corridor",
+   "shot": "sh13",
+   "scale": 1.0
+  },
+  {
+   "t": 34.4685,
+   "kind": "step",
+   "who": "dad",
+   "surface": "vinyl",
+   "set": "hospital_corridor",
+   "shot": "sh13",
+   "scale": 1.0
+  },
+  {
+   "t": 34.8213,
+   "kind": "step",
+   "who": "dad",
+   "surface": "vinyl",
+   "set": "hospital_corridor",
+   "shot": "sh14",
+   "scale": 1.0
+  },
+  {
+   "t": 37.8313,
+   "kind": "badge",
+   "who": "dad",
+   "surface": "vinyl",
+   "set": "hospital_corridor",
+   "shot": "sh15",
+   "scale": 1.0
+  },
+  {
+   "t": 38.8513,
+   "kind": "sit",
+   "who": "dad",
+   "surface": "vinyl",
+   "set": "hospital_corridor",
+   "shot": "sh16",
+   "scale": 1.0
+  },
+  {
+   "t": 45.4473,
+   "kind": "step",
+   "who": "nurse",
+   "surface": "vinyl",
+   "set": "hospital_corridor",
+   "shot": "sh18",
+   "scale": 0.97
+  },
+  {
+   "t": 45.9193,
+   "kind": "step",
+   "who": "nurse",
+   "surface": "vinyl",
+   "set": "hospital_corridor",
+   "shot": "sh18",
+   "scale": 0.97
+  },
+  {
+   "t": 46.3914,
+   "kind": "step",
+   "who": "nurse",
+   "surface": "vinyl",
+   "set": "hospital_corridor",
+   "shot": "sh18",
+   "scale": 0.97
+  },
+  {
+   "t": 46.8634,
+   "kind": "step",
+   "who": "nurse",
+   "surface": "vinyl",
+   "set": "hospital_corridor",
+   "shot": "sh18",
+   "scale": 0.97
+  },
+  {
+   "t": 47.3354,
+   "kind": "step",
+   "who": "nurse",
+   "surface": "vinyl",
+   "set": "hospital_corridor",
+   "shot": "sh19",
+   "scale": 0.97
+  },
+  {
+   "t": 47.8075,
+   "kind": "step",
+   "who": "nurse",
+   "surface": "vinyl",
+   "set": "hospital_corridor",
+   "shot": "sh19",
+   "scale": 0.97
+  },
+  {
+   "t": 48.2795,
+   "kind": "step",
+   "who": "nurse",
+   "surface": "vinyl",
+   "set": "hospital_corridor",
+   "shot": "sh19",
+   "scale": 0.97
+  },
+  {
+   "t": 48.7515,
+   "kind": "step",
+   "who": "nurse",
+   "surface": "vinyl",
+   "set": "hospital_corridor",
+   "shot": "sh19",
+   "scale": 0.97
+  },
+  {
+   "t": 49.2236,
+   "kind": "step",
+   "who": "nurse",
+   "surface": "vinyl",
+   "set": "hospital_corridor",
+   "shot": "sh20",
+   "scale": 0.97
+  },
+  {
+   "t": 49.6956,
+   "kind": "step",
+   "who": "nurse",
+   "surface": "vinyl",
+   "set": "hospital_corridor",
+   "shot": "sh20",
+   "scale": 0.97
+  },
+  {
+   "t": 50.1676,
+   "kind": "step",
+   "who": "nurse",
+   "surface": "vinyl",
+   "set": "hospital_corridor",
+   "shot": "sh20",
+   "scale": 0.97
+  },
+  {
+   "t": 50.6397,
+   "kind": "step",
+   "who": "nurse",
+   "surface": "vinyl",
+   "set": "hospital_corridor",
+   "shot": "sh20",
+   "scale": 0.97
+  },
+  {
+   "t": 51.1117,
+   "kind": "step",
+   "who": "nurse",
+   "surface": "vinyl",
+   "set": "hospital_corridor",
+   "shot": "sh20",
+   "scale": 0.97
+  },
+  {
+   "t": 51.5377,
+   "kind": "step",
+   "who": "nurse",
+   "surface": "vinyl",
+   "set": "hospital_corridor",
+   "shot": "sh20",
+   "scale": 0.97
+  },
+  {
+   "t": 51.7046,
+   "kind": "badge",
+   "who": "maya",
+   "surface": "vinyl",
+   "set": "hospital_corridor",
+   "shot": "sh20",
+   "scale": 0.76
+  },
+  {
+   "t": 56.8046,
+   "kind": "badge",
+   "who": "nurse",
+   "surface": "vinyl",
+   "set": "hospital_corridor",
+   "shot": "sh22",
+   "scale": 0.97
+  },
+  {
+   "t": 57.5548,
+   "kind": "step",
+   "who": "nurse",
+   "surface": "vinyl",
+   "set": "hospital_corridor",
+   "shot": "sh23",
+   "scale": 0.97
+  },
+  {
+   "t": 57.7796,
+   "kind": "shuffle",
+   "who": "maya",
+   "surface": "vinyl",
+   "set": "hospital_corridor",
+   "shot": "sh23",
+   "scale": 0.76
+  },
+  {
+   "t": 57.9753,
+   "kind": "step",
+   "who": "nurse",
+   "surface": "vinyl",
+   "set": "hospital_corridor",
+   "shot": "sh23",
+   "scale": 0.97
+  },
+  {
+   "t": 58.3958,
+   "kind": "step",
+   "who": "nurse",
+   "surface": "vinyl",
+   "set": "hospital_corridor",
+   "shot": "sh23",
+   "scale": 0.97
+  },
+  {
+   "t": 58.8163,
+   "kind": "step",
+   "who": "nurse",
+   "surface": "vinyl",
+   "set": "hospital_corridor",
+   "shot": "sh23",
+   "scale": 0.97
+  }
+ ],
+ "fx": [],
+ "music": [
+  {
+   "at": "sh01",
+   "mood": "warm",
+   "t": 0.0
+  },
+  {
+   "at": "sh04",
+   "mood": "pensive",
+   "t": 8.6113
+  },
+  {
+   "at": "sh08",
+   "mood": "sparse",
+   "t": 18.2813
+  },
+  {
+   "at": "sh13",
+   "mood": "hush",
+   "t": 31.8213
+  },
+  {
+   "at": "sh17",
+   "mood": "swell",
+   "offset": 0.4,
+   "t": 40.8313
+  },
+  {
+   "at": "sh18",
+   "mood": "hush",
+   "t": 44.8213
+  },
+  {
+   "at": "sh22",
+   "mood": "resolve",
+   "offset": 0.5,
+   "t": 54.9046
+  },
+  {
+   "at": "sh25",
+   "mood": "outro",
+   "offset": 0.6,
+   "t": 62.9246
+  }
+ ],
+ "notes": [
+  "scene sc1 at school_gate afternoon: 0.00-18.28s",
+  "scene sc2 at grandpa_living afternoon: 18.28-31.82s",
+  "scene sc3 at hospital_corridor night: 31.82-59.05s",
+  "scene sc4 at school_gate morning: 59.05-68.03s"
+ ]
+}

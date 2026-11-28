@@ -1,0 +1,16 @@
+{
+ "type": "symbols",
+ "desc": "Sleepy Z's floating up from a sleeper",
+ "tags": [
+  "sleep",
+  "tired",
+  "night"
+ ],
+ "color": "#BFD8FF",
+ "shape": "z",
+ "count": 4,
+ "life": 2.0,
+ "rise": 0.4,
+ "size": 0.1,
+ "glow": 1.5
+}

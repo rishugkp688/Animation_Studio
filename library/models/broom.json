@@ -1,0 +1,51 @@
+{
+ "id": "broom",
+ "category": "home",
+ "desc": "Straw broom",
+ "tags": [
+  "broom",
+  "sweep",
+  "clean",
+  "witch"
+ ],
+ "hold": "tool",
+ "solid": false,
+ "surface": null,
+ "attach": null,
+ "grip": {
+  "one": [
+   0,
+   0,
+   0.0
+  ]
+ },
+ "points": {
+  "bristles": [
+   0,
+   0,
+   -0.95
+  ]
+ },
+ "seats": [],
+ "variants": {},
+ "bbox": [
+  [
+   -0.1475,
+   -0.1475,
+   -1.05
+  ],
+  [
+   0.1475,
+   0.1475,
+   0.55
+  ]
+ ],
+ "size": [
+  0.295,
+  0.295,
+  1.6
+ ],
+ "polys": 2022,
+ "builder": "home.broom",
+ "fingerprint": "79b9550caa73"
+}

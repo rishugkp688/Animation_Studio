@@ -1,0 +1,38 @@
+{
+ "id": "fire_hydrant",
+ "category": "outdoor",
+ "desc": "Red fire hydrant",
+ "tags": [
+  "hydrant",
+  "street",
+  "city"
+ ],
+ "hold": null,
+ "solid": true,
+ "surface": null,
+ "attach": null,
+ "grip": null,
+ "points": {},
+ "seats": [],
+ "variants": {},
+ "bbox": [
+  [
+   -0.15,
+   -0.15,
+   0.0
+  ],
+  [
+   0.15,
+   0.15,
+   0.76
+  ]
+ ],
+ "size": [
+  0.3,
+  0.3,
+  0.76
+ ],
+ "polys": 600,
+ "builder": "outdoor.fire_hydrant",
+ "fingerprint": "8b2c85c4a098"
+}

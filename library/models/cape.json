@@ -1,0 +1,49 @@
+{
+ "id": "cape",
+ "category": "accessory",
+ "desc": "Flowing superhero cape",
+ "tags": [
+  "cape",
+  "superhero",
+  "hero",
+  "royal",
+  "vampire"
+ ],
+ "hold": null,
+ "solid": false,
+ "surface": null,
+ "attach": {
+  "anchor": "shoulders_back",
+  "at": [
+   0,
+   0.02,
+   0.0
+  ]
+ },
+ "grip": null,
+ "points": {},
+ "seats": [],
+ "variants": {
+  "color": "#C2263A"
+ },
+ "bbox": [
+  [
+   -0.4975,
+   -0.07,
+   -0.6423
+  ],
+  [
+   0.4975,
+   0.1102,
+   0.02
+  ]
+ ],
+ "size": [
+  0.995,
+  0.1802,
+  0.6623
+ ],
+ "polys": 624,
+ "builder": "accessory.cape",
+ "fingerprint": "cacb5887626a"
+}

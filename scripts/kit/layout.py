@@ -14,9 +14,11 @@ from pathlib import Path
 
 from . import mathx as mx
 from . import sets as setlib
-from .acting import Performer, Stage, GESTURES, EXPRESSIONS
+from .acting import Performer, Stage, GESTURES
 from .camera import Solver
 from .geom import Nav, element_obb
+from . import library as lib
+from . import handling as H
 
 GREEN_ROOM = (-400.0, -400.0)
 SET_SPACING = 70.0
@@ -51,6 +53,16 @@ class Plan:
             cid, anchor = name.split(".", 1)
             if cid in self.stage.performers:
                 return self.stage.performers[cid].anchor(anchor, t)
+            if cid in self.stage.props and name not in set_.points:
+                pt = self.stage.props[cid].point(anchor, t)
+                if pt is None:
+                    raise CompileError(f"prop '{cid}' is not on stage at {t:.2f}s")
+                return pt
+        if name in self.stage.props and name not in set_.points:
+            pt = self.stage.props[name].point(None, t)
+            if pt is None:
+                raise CompileError(f"prop '{name}' is not on stage at {t:.2f}s")
+            return pt
         if name in self.stage.performers:
             return self.stage.performers[name].anchor("eyes", t)
         if name in set_.points:
@@ -84,8 +96,12 @@ class Plan:
                 events.append(dict(t=round(t, 4), kind=kind, who=cid, surface=self.sets[where].surface if where in self.sets else "wood",
                                    set=where, shot=shot["id"] if shot else None, scale=p.body.k))
         events.sort(key=lambda e: e["t"])
+        import hashlib
         return dict(
             title=self.sp.get("title"), narrator=self.sp.get("narrator"), fps=self.fps, duration=round(self.duration, 4),
+            # Everything on screen comes from the screenplay: its hash makes frames rendered from an
+            # older version stale even when no shot time, line or event moved (a camera, a glance).
+            screenplay=hashlib.sha1(json.dumps(self.sp, sort_keys=True).encode()).hexdigest()[:12],
             frames=self.frame(self.duration) - 1, scratch_timing=self.scratch_timing,
             shots=[dict(id=s["id"], scene=s["scene"], set=s["set"], time=s["time"], beat=s.get("beat"),
                         t0=round(s["t0"], 4), t1=round(s["t1"], 4), f0=self.frame(s["t0"]), f1=self.frame(s["t1"]) - 1,
@@ -112,6 +128,7 @@ def _estimate(text):
 
 
 def compile_plan(sp, timing=None, solve_cameras=True):
+    lib.resolve_cast(sp)            # cast presets from library/characters, in place
     plan = Plan(sp)
     lines_by_id = _line_lookup(sp)
     tl = (timing or {}).get("lines", {})
@@ -125,6 +142,18 @@ def compile_plan(sp, timing=None, solve_cameras=True):
             s = setlib.load(sid)
             s.offset = (len(plan.sets) * SET_SPACING, 0.0, 0.0)
             plan.sets[sid] = s
+
+    # Props: every prop the film moves, built from a library model
+    for pid, pr in sp.get("props", {}).items():
+        if not isinstance(pr, dict) or "model" not in pr:
+            raise CompileError(f"prop '{pid}' needs a library model: {{\"model\": \"soup_pot\"}} (see `studio.py catalog library`)")
+        try:
+            meta = lib.model(pr["model"])
+        except KeyError as e:
+            raise CompileError(f"prop '{pid}': {e}")
+        tr = H.PropTrack(pid, pr["model"], meta, pr.get("scale", 1.0), pr.get("variant"))
+        tr.stage = plan.stage
+        plan.stage.props[pid] = tr
 
     # Cast
     for i, (cid, c) in enumerate(sp["cast"].items()):
@@ -146,6 +175,13 @@ def compile_plan(sp, timing=None, solve_cameras=True):
             else:
                 i = list(plan.stage.performers).index(cid)
                 p.place(scene_t0, (GREEN_ROOM[0] + i * 4, GREEN_ROOM[1]), 0.0, where=None)
+        unknown = sorted(set(sc.get("props", {})) - set(plan.stage.props))
+        if unknown:
+            raise CompileError(f"scene {sc['id']}: props {unknown} are not declared in the screenplay's \"props\" "
+                               f"(declared: {sorted(plan.stage.props)})")
+        # a prop a scene does not mention is off stage for that scene
+        for pid, tr in plan.stage.props.items():
+            _place_prop(plan, set_, tr, sc.get("props", {}).get(pid), scene_t0, sc["id"])
         for k, v in sc.get("start_expr", {}).items():
             plan.stage.performers[k].face(scene_t0, v)
         for k, v in sc.get("start_look", {}).items():
@@ -216,6 +252,17 @@ def compile_plan(sp, timing=None, solve_cameras=True):
             # Expose the camera position for "look at camera" acting.
             plan.stage.points["__cam__" + shot["id"]] = shot["camera"]["frames"][0][1]
     return plan
+
+
+# Where a walk to a seat ends (and a sit starts), in front of the seat centre: the chair's own
+# clearance plus a margin for the actor's legs. 0.45 m x body scale put shins into the seat while
+# turning around in front of it, worst for children (the chair does not shrink with the actor).
+SEAT_APPROACH = (0.35, 0.20)   # metres + metres x body scale (0.55 m for an adult)
+
+
+def _seat_approach(seat, p):
+    d = SEAT_APPROACH[0] + SEAT_APPROACH[1] * p.body.k
+    return (seat["x"] + math.sin(seat["yaw"]) * d, seat["y"] - math.cos(seat["yaw"]) * d)
 
 
 def _seat_world(set_, name):
@@ -351,7 +398,7 @@ def _action(plan, set_, shot, a, line_times, last_end):
                 stop_face = math.radians(m[2])
             elif isinstance(target, str) and target in set_.seats:
                 st = _seat_world(set_, target)
-                dest = (st["x"] + math.sin(st["yaw"]) * 0.45 * p.body.k, st["y"] - math.cos(st["yaw"]) * 0.45 * p.body.k)
+                dest = _seat_approach(st, p)
                 stop_face = st["yaw"]
             else:
                 dest = set_.world(tuple(target))
@@ -373,7 +420,7 @@ def _action(plan, set_, shot, a, line_times, last_end):
             end = p.turn(t, yaw, a.get("dur", 0.55))
         elif do == "sit":
             seat = _seat_world(set_, a["seat"])
-            ap = (seat["x"] + math.sin(seat["yaw"]) * 0.45 * p.body.k, seat["y"] - math.cos(seat["yaw"]) * 0.45 * p.body.k)
+            ap = _seat_approach(seat, p)
             if math.hypot(ap[0] - p.state["pos"][0], ap[1] - p.state["pos"][1]) > 0.15:
                 path = plan.nav(set_, 1.9 * p.body.s * p.body.build).route(p.state["pos"], ap)
                 t = p.walk(t, path, end_yaw=seat["yaw"])
@@ -393,9 +440,20 @@ def _action(plan, set_, shot, a, line_times, last_end):
             if a.get("sfx", True):
                 p.events.append((t, "badge", {"text": a["text"]}))
         elif do == "fx":
-            plan.fx.append(dict(kind=a["kind"], t=round(t, 4), dur=a.get("dur", 0.8), at=a.get("at", who + ".chest"), who=who, set=set_.id,
-                                color=a.get("color")))
-            end = t
+            kind = a["kind"]
+            if kind not in ("ripple", "sparkle"):
+                try:
+                    lib.effect(kind)
+                except KeyError as e:
+                    raise CompileError(f"{shot['id']}: {e}")
+            at = a.get("at", who + ".chest")
+            for ref in (at, a.get("to")):
+                if isinstance(ref, str):
+                    plan.point(ref, set_, t)     # fail now, not in Blender, on a bad anchor
+            plan.fx.append(dict(kind=kind, t=round(t, 4), dur=a.get("dur", 0.8), at=at, who=who, set=set_.id,
+                                color=a.get("color"), to=a.get("to"), scale=a.get("scale", 1.0), shot=shot["id"],
+                                **({"opts": a["opts"]} if a.get("opts") else {})))
+            end = t if not a.get("wait") else t + a.get("dur", 0.8)
         elif do == "release":
             names = a.get("gesture")
             for i, (g0, g1, gname, gp) in enumerate(p.gestures):
@@ -405,6 +463,9 @@ def _action(plan, set_, shot, a, line_times, last_end):
             end = t
         elif do == "sfx":
             p.events.append((t, a["kind"], {}))
+        elif do in PROP_ACTIONS and (a.get("prop") or do not in GESTURES):
+            # a verb that is also a gesture ("offer", "show"...) is the prop action only with a prop
+            end = _prop_action(plan, set_, shot, p, a, t)
         elif do in GESTURES:
             dur = a.get("dur", 1.2)
             params = {k: v for k, v in a.items() if k not in ("who", "do", "t", "dur", "expr", "look", "expr_delay", "hold")}
@@ -430,6 +491,177 @@ def _action(plan, set_, shot, a, line_times, last_end):
         else:
             raise CompileError(f"{shot['id']}: unknown action '{do}'. Gestures: {sorted(GESTURES)}")
         last_end[who] = end
+
+
+# ---------------------------------------------------------------------- props in hands
+PROP_ACTIONS = H.PROP_ACTIONS
+# use actions: (spot, tilt degrees, default duration)
+USE = {"drink": ("mouth", -55, 1.6), "eat": ("mouth", 0, 1.4), "pour": ("pour", 65, 1.8), "show": ("up", 0, 1.6),
+       "read": ("read", 0, 2.0), "offer": ("out", 0, 1.4), "call": ("ear", 0, 2.0), "hug_prop": ("chest", 0, 1.6)}
+
+
+def _check_hold(where, tr, hands, spot, point):
+    """A hold the prop can actually take, named in the screenplay's words (never a silent default)."""
+    if hands not in ("two", "r", "l"):
+        raise CompileError(f"{where}: hands must be \"two\", \"r\" or \"l\", not {hands!r}")
+    if tr.hold == "tool":
+        if point not in ("up", "along", "back", "down"):
+            raise CompileError(f"{where}: {tr.id} is a tool; point must be up, along, back or down, not {point!r}")
+        return
+    spots = H.SPOTS_TWO if hands == "two" and tr.mode == "two" else H.SPOTS_ONE
+    if spot not in spots:
+        how = "with two hands" if spots is H.SPOTS_TWO else "in one hand"
+        raise CompileError(f"{where}: {tr.id} held {how} has no spot {spot!r}; spots: {sorted(spots)}")
+
+
+def _surface_point(plan, set_, spec, t):
+    """A resting place for a prop: a set point ("table.surface"), [x, y, z] in set coordinates, or
+    a point plus an offset {"on": "table.surface", "at": [dx, dy]}."""
+    if isinstance(spec, dict):
+        base = _surface_point(plan, set_, spec["on"], t)
+        dx, dy = spec.get("at", (0.0, 0.0))[:2]
+        return (base[0] + dx, base[1] + dy, base[2])
+    if isinstance(spec, (list, tuple)):
+        return set_.world(tuple(spec) if len(spec) == 3 else (spec[0], spec[1], 0.0))
+    if spec in set_.points:
+        return set_.world(set_.points[spec])
+    if spec in set_.marks:
+        m = set_.marks[spec]
+        return set_.world((m[0], m[1], 0.0))
+    raise CompileError(f"no surface or point '{spec}' in {set_.id} (points: {sorted(set_.points)[:30]})")
+
+
+def _place_prop(plan, set_, tr, spec, t, scene):
+    prev = tr.state_at(t - 1e-6)
+    if prev and prev["kind"] == "held":
+        _close_handle(plan.stage.performers[prev["who"]], tr.id, t)
+    if spec is None:
+        tr.add(t, {"kind": "off"})
+        return
+    if isinstance(spec, str):
+        spec = {"on": spec}
+    if "held_by" in spec:
+        who = spec["held_by"]
+        if who not in plan.stage.performers:
+            raise CompileError(f"scene {scene}: prop {tr.id} held by unknown '{who}'")
+        hands = spec.get("hands") or ("two" if tr.mode == "two" else "r")
+        _check_hold(f"scene {scene}: prop {tr.id}", tr, hands, spec.get("spot", "carry"), spec.get("point", "up"))
+        tr.add(t, {"kind": "held", "who": who, "hands": hands, "spot": spec.get("spot", "carry"), "point": spec.get("point", "up")})
+        extra = {"ready": spec["ready"]} if "ready" in spec else {}
+        plan.stage.performers[who].gesture(t, 1e9, "handle", prop=tr.id, hands=hands, **extra)
+        return
+    pos = _surface_point(plan, set_, spec.get("on", spec.get("at")), t)
+    if "at" in spec and "on" in spec:
+        dx, dy = spec["at"][:2]
+        pos = (pos[0] + dx, pos[1] + dy, pos[2])
+    tr.add(t, {"kind": "world", "pos": pos, "yaw": spec.get("yaw", 0.0), "set": set_.id})
+
+
+def _close_handle(p, prop, t):
+    for i, (g0, g1, gname, gp) in enumerate(p.gestures):
+        if gname == "handle" and gp.get("prop") == prop and g0 <= t < g1:
+            p.gestures[i] = (g0, t, gname, gp)
+            # the contacts the hold declared end with it
+            p.allow = [(a0, (t if (a0 == g0 and a1 >= 1e8) else a1), m, o, d) for (a0, a1, m, o, d) in p.allow]
+
+
+def _prop_action(plan, set_, shot, p, a, t):
+    pid = a.get("prop")
+    tr = plan.stage.props.get(pid)
+    if tr is None:
+        raise CompileError(f"{shot['id']}: {a['do']} needs a prop the film declares; props: {sorted(plan.stage.props)}")
+    do = a["do"]
+    st = tr.state_at(t)
+    hands = a.get("hands") or ("two" if tr.mode == "two" else "r")
+    if do == "pick_up":
+        if st is None or st["kind"] != "world":
+            raise CompileError(f"{shot['id']}: {p.id} picks up {pid}, but it is not resting anywhere at {t - shot['t0']:.2f}s")
+        _check_hold(shot["id"], tr, hands, a.get("spot", "carry"), a.get("point", "up"))
+        reach = a.get("reach", 0.45)
+        lift = a.get("lift", 0.55)
+        # low props: crouch to them (part of the base pose, so the carry follows it)
+        grips = tr.grip_world(t)
+        sh = p.anchor("shoulder_r", t)
+        crouch = a.get("crouch", bool(grips and sh and min(g[2] for g in grips) < sh[2] - 1.2 * H.FIST * p.body.s))
+        if crouch:
+            p.crouch(t, True, reach)
+        p.gesture(t, 1e9, "handle", prop=pid, hands=hands)
+        tr.add(t + reach, {"kind": "held", "who": p.id, "hands": hands, "spot": a.get("spot", "carry"), "point": a.get("point", "up")}, blend=lift)
+        if crouch:
+            p.crouch(t + reach + lift * 0.6, False, 0.45)
+        p.events.append((t + reach, "pickup", {"prop": pid}))
+        return t + reach + lift
+    if do == "put_down":
+        if st is None or st["kind"] != "held" or st["who"] != p.id:
+            raise CompileError(f"{shot['id']}: {p.id} puts down {pid}, but is not holding it")
+        pos = _surface_point(plan, set_, a.get("on"), t)
+        dur = a.get("dur", 0.7)
+        cur = tr.xf(t)
+        cur_yaw = math.degrees(math.atan2(cur[0][1][0], cur[0][0][0])) if cur else math.degrees(p.state["yaw"])
+        state = {"kind": "world", "pos": pos, "yaw": a.get("yaw", cur_yaw), "set": set_.id}   # set down as it is held
+        if tr.hold == "tool":
+            # a tool is laid down flat (its handle axis horizontal), resting on its side
+            lo, hi = tr.meta["bbox"]
+            state["lie"] = -90.0
+            state["pos"] = (pos[0], pos[1], pos[2] + (hi[1] - lo[1]) / 2 * tr.scale + 0.003)
+            # the hand goes down to where the tool will lie (a tool follows the fist, so the arm leads)
+            p.gesture(t - 0.1, t + dur, "reach", to=(pos[0], pos[1], pos[2] + a.get("reach_lift", 0.18)), dir_blend=True,
+                      hand=st.get("hands", "r") if st.get("hands") in ("r", "l") else "r")
+        tr.add(t, state, blend=dur)
+        # let_go: how long the hands stay on it after it lands (step back first, then drop the arms)
+        _close_handle(p, pid, t + dur + a.get("let_go", 0.1))
+        p.events.append((t + dur, "putdown", {"prop": pid}))
+        return t + dur + 0.3
+    if do == "give":
+        if st is None or st["kind"] != "held" or st["who"] != p.id:
+            raise CompileError(f"{shot['id']}: {p.id} gives {pid}, but is not holding it")
+        to = a.get("to")
+        if to not in plan.stage.performers:
+            raise CompileError(f"{shot['id']}: give needs \"to\": a performer in the scene")
+        q = plan.stage.performers[to]
+        reach, swap = a.get("reach", 0.6), a.get("swap", 0.6)
+        # the hand-over point: between the two chests, at the lower pair of hands
+        ca, cb = p.anchor("chest", t), q.anchor("chest", t)
+        mid = mx.v_lerp(ca, cb, 0.5)
+        lo, hi = tr.meta["bbox"]
+        gz = max(g[2] for g in (tr.grips or [(0, 0, 0)])) * tr.scale
+        hz = min(p.anchor("shoulder_r", t)[2], q.anchor("shoulder_r", t)[2]) - 0.55 * H.FIST * min(p.body.s, q.body.s)
+        pos = (mid[0], mid[1], hz - gz)
+        tr.add(t, {"kind": "world", "pos": pos, "yaw": math.degrees(p.state["yaw"]) + st.get("yaw", 0.0), "set": set_.id}, blend=reach)
+        qh = a.get("to_hands") or ("two" if tr.mode == "two" else "r")
+        _check_hold(shot["id"], tr, qh, a.get("spot", "carry"), a.get("point", "up"))
+        q.gesture(t + 0.1, 1e9, "handle", prop=pid, hands=qh, **{"with": p.id})
+        # the receiver takes it as it comes: no half-turn of the prop in the air between them
+        rel = mx.wrap(p.state["yaw"] - q.state["yaw"] + math.radians(st.get("yaw", 0.0)))
+        rel = math.degrees(round(rel / math.pi) * math.pi) if tr.mode == "two" else math.degrees(rel)
+        tr.add(t + reach + 0.15, {"kind": "held", "who": to, "hands": qh, "spot": a.get("spot", "carry"), "point": a.get("point", "up"),
+                                  "yaw": rel}, blend=swap)
+        _close_handle(p, pid, t + reach + 0.3)
+        for x, y in ((p, q), (q, p)):
+            x.allow.append((t, t + reach + swap + 0.3, "arm_*", y.id + ":arm_*", 0.25))
+        p.events.append((t + reach, "handover", {"prop": pid, "to": to}))
+        return t + reach + swap + 0.15
+    # holding spots and uses (drink, pour, show, read, offer, call, hug_prop, eat)
+    if st is None or st["kind"] != "held" or st["who"] != p.id:
+        raise CompileError(f"{shot['id']}: {p.id} {do}s {pid}, but is not holding it")
+    if do == "hold":
+        spot, tilt, dur = a.get("spot", "carry"), a.get("tilt", 0.0), a.get("dur")
+    else:
+        spot, tilt, dur0 = USE[do]
+        dur = a.get("dur", dur0)
+        tilt = a.get("tilt", tilt)
+    _check_hold(shot["id"], tr, st.get("hands", hands), spot, st.get("point", "up"))
+    blend = a.get("blend", 0.45)
+    back = dict(st)
+    tr.add(t, dict(st, spot=spot), blend=blend)
+    if tilt:
+        tr.tilt(t + blend * 0.6, tilt, blend)
+    if dur:
+        if tilt:
+            tr.tilt(t + dur - blend, 0.0, blend)
+        tr.add(t + dur, back, blend=blend)
+        return t + dur + blend
+    return t + blend
 
 
 # Hug contact by relative height, from the 14 hugs in One Hug Left and Three Words (every one

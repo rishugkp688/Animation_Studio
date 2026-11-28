@@ -1,0 +1,33 @@
+{
+ "desc": "Hospital nurse in blue scrubs",
+ "tags": [
+  "nurse",
+  "hospital",
+  "medic",
+  "adult"
+ ],
+ "name": "Nurse",
+ "role": "Hospital nurse in blue scrubs",
+ "scale": 0.95,
+ "look": {
+  "skin": "#B97A57",
+  "hair": {
+   "style": "bun",
+   "color": "#1F1A18"
+  },
+  "accessories": [
+   "nurse_cap"
+  ],
+  "outfits": {
+   "default": {
+    "top": {
+     "style": "tee",
+     "color": "#5FA8C9",
+     "trim": "#FFFFFF"
+    },
+    "pants": "#5FA8C9",
+    "shoes": "#F2EEE6"
+   }
+  }
+ }
+}

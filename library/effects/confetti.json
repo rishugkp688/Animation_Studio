@@ -1,0 +1,19 @@
+{
+ "type": "sparks",
+ "desc": "Colourful confetti bursting and fluttering down",
+ "tags": [
+  "confetti",
+  "party",
+  "celebrate",
+  "birthday"
+ ],
+ "color": "multi",
+ "count": 70,
+ "speed": 2.6,
+ "gravity": 1.6,
+ "life": 2.6,
+ "size": 0.025,
+ "glow": 0.4,
+ "cone": 50,
+ "flutter": true
+}

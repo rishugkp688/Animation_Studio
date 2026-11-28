@@ -1,0 +1,18 @@
+{
+ "type": "beam",
+ "desc": "A jagged lightning bolt to a target (\"to\")",
+ "tags": [
+  "lightning",
+  "storm",
+  "magic",
+  "electric"
+ ],
+ "color": "#BFD8FF",
+ "core": "#FFFFFF",
+ "radius": 0.03,
+ "grow": 0.05,
+ "light": 400,
+ "jitter": 0.18,
+ "segments": 10,
+ "flicker": true
+}

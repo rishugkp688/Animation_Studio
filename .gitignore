@@ -24,3 +24,8 @@ renders/**/dev/
 renders/**/*.wav
 *.blend1
 *.blend2
+
+# Library preview scratch (re-made by kit/library_build.py)
+library/previews/_tex/
+library/previews/_pose_*.png
+library/previews/_cast_*.png

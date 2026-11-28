@@ -1,0 +1,47 @@
+{
+ "id": "crystal_cluster",
+ "category": "fantasy",
+ "desc": "Cluster of glowing magic crystals on a rock",
+ "tags": [
+  "crystal",
+  "magic",
+  "cave",
+  "glow"
+ ],
+ "hold": null,
+ "solid": false,
+ "surface": null,
+ "attach": null,
+ "grip": null,
+ "points": {
+  "glow": [
+   0,
+   0,
+   0.3
+  ]
+ },
+ "seats": [],
+ "variants": {
+  "color": "#7FE0FF"
+ },
+ "bbox": [
+  [
+   -0.3012,
+   -0.2403,
+   -0.0641
+  ],
+  [
+   0.2994,
+   0.2459,
+   0.58
+  ]
+ ],
+ "size": [
+  0.6005,
+  0.4862,
+  0.6441
+ ],
+ "polys": 170,
+ "builder": "fantasy.crystal_cluster",
+ "fingerprint": "f2735f022423"
+}

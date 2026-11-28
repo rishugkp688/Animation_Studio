@@ -174,6 +174,12 @@ def aim_euler(direction):
     return (a, b, 0.0)
 
 
+def limb_dir(euler):
+    """Direction of a limb's local -Z axis (parent space) for an XYZ Euler: the inverse of aim_euler."""
+    a, b, _ = euler
+    return (-math.cos(a) * math.sin(b), math.sin(a), -math.cos(a) * math.cos(b))
+
+
 def to_local(m, p):
     """World point to the local space of a rigid (unscaled) matrix."""
     d = v_sub(p, (m[0][3], m[1][3], m[2][3]))

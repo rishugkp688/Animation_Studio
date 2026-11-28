@@ -1,0 +1,48 @@
+{
+ "id": "rowboat",
+ "category": "vehicle",
+ "desc": "Wooden rowboat with oars",
+ "tags": [
+  "boat",
+  "rowboat",
+  "sea",
+  "lake",
+  "fishing"
+ ],
+ "hold": null,
+ "solid": true,
+ "surface": null,
+ "attach": null,
+ "grip": null,
+ "points": {},
+ "seats": [
+  [
+   0,
+   0.05,
+   0.3,
+   0,
+   "chair"
+  ]
+ ],
+ "variants": {},
+ "bbox": [
+  [
+   -1.0971,
+   -1.352,
+   0.0
+  ],
+  [
+   1.0971,
+   1.352,
+   0.4686
+  ]
+ ],
+ "size": [
+  2.1942,
+  2.704,
+  0.4686
+ ],
+ "polys": 698,
+ "builder": "outdoor.rowboat",
+ "fingerprint": "035abdd0eb57"
+}

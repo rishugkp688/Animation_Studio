@@ -1,0 +1,16 @@
+{
+ "type": "flame",
+ "desc": "A tiny candle flame with a soft light",
+ "tags": [
+  "candle",
+  "flame",
+  "night"
+ ],
+ "color": "#FFB050",
+ "core": "#FFF4C8",
+ "height": 0.05,
+ "radius": 0.012,
+ "tongues": 2,
+ "light": 4,
+ "flicker": 0.15
+}

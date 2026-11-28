@@ -1,0 +1,46 @@
+{
+ "id": "top_hat",
+ "category": "accessory",
+ "desc": "Black silk top hat",
+ "tags": [
+  "top hat",
+  "gentleman",
+  "magician",
+  "hat"
+ ],
+ "hold": null,
+ "solid": false,
+ "surface": null,
+ "attach": {
+  "anchor": "head_top",
+  "at": [
+   0,
+   0,
+   -0.06
+  ]
+ },
+ "grip": null,
+ "points": {},
+ "seats": [],
+ "variants": {},
+ "bbox": [
+  [
+   -0.32,
+   -0.32,
+   0.0
+  ],
+  [
+   0.32,
+   0.32,
+   0.31
+  ]
+ ],
+ "size": [
+  0.64,
+  0.64,
+  0.31
+ ],
+ "polys": 544,
+ "builder": "accessory.top_hat",
+ "fingerprint": "7c6e68372f14"
+}

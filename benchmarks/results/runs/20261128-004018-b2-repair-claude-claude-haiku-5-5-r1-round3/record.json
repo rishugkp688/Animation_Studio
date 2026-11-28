@@ -1,0 +1,106 @@
+{
+ "run": "20261128-004018-b2-repair-claude-claude-haiku-5-5-r1-round3",
+ "task": "b2-repair",
+ "kind": "recovery",
+ "harness": "claude",
+ "harness_version": "2.1.332 (Claude Code)",
+ "model": "claude-haiku-5-5",
+ "effort": "harness default",
+ "vision": true,
+ "mode": "operator",
+ "rep": 1,
+ "commit": "refs/bench/round3-20261127",
+ "tree": "1f3579dd9a0cbd6d8595759ca4dca3c47d5935fa",
+ "frozen_from": "given commit refs/bench/round3-20261127",
+ "task_hash": "119439bf994b",
+ "workspace": "/home/rishabh/D/Codes/Roblox-bench/20261128-004018-b2-repair-claude-claude-haiku-5-5-r1-round3",
+ "started": "2026-11-28 00:40:20",
+ "timeout_min": 40,
+ "human_interventions": 0,
+ "interventions_note": "headless run; no human input possible",
+ "timed_out": false,
+ "elapsed_s": 546.4,
+ "exit_code": 0,
+ "metrics": {
+  "tool_calls": {
+   "Bash": 13,
+   "Read": 1,
+   "Edit": 5
+  },
+  "tool_errors": 0,
+  "turns": 20,
+  "tokens": {
+   "input": 36,
+   "output": 22121,
+   "cache_read": 942449,
+   "cache_write": 67888
+  },
+  "cost_usd": 0.03406619,
+  "model_reported": "claude-haiku-5-5",
+  "final_message": "The layout gate now passes: `layout bench-repair` runs over all 1604 frames with 0 errors and 14 warnings, and it was 82 errors before. Only `episodes/bench-repair/screenplay.json` changed.\n\n**Staging changes (four fields):**\n\n1. **sh07 (Ava's walk):** her target was `[0.75, 1.5]`, the middle of the living-room side table. It is now `[0.95, 0.75]`, the film's own `by_table` spot, which is still close to Leo and to the photo.\n2. **sc4 start (Leo):** he started at `[1.6, 1.1]`, inside the bedside table. He now starts at `[1.6, 0.35]`, facing the same way.\n3. **sh18 (Leo's walk):** his target was `[-1.45, 0.3]`, on Ava's chair seat. It is now `[-1.0, -0.8]`, which is clear of the chair and of her path when she stands in sh20.\n4. **sh20 (Leo's hug with Ava):** his hug was `at: head` with `lift: 0.0`, which made his arms cross hers. It is now `at: hips`, `lift: 0.12`, `head_turn: -1.0`. That is the engine's rule for the shorter actor in a hug, and it matches the film's other hugs, such as Mia at the hips in sh01. Ava's own hug is unchanged.\n\n**Judgement call:** the hug in sh20 is still a hug with Ava, but the contact point moves from Leo's head to his hips. If you want the head contact kept, the arms need a different fix. I did not find one that passed.\n\n**Unchanged:** all lines, voices, cast, scenes, beats, shot list and order, shot sizes and subjects, expressions, badges, and the actions themselves. Ava's hug and all camera settings are the same.\n\n**Gate results:**\n- `layout bench-repair` (full run, no `--quick`): PASS, 0 errors, 14 warnings. The shot report flags 0 of 22 shots. The warnings were there before, apart from the removed ones.\n- `repair bench-repair` (proposal only, nothing applied): found no mechanical repair for sh20, so I staged by hand.\n- `story bench-repair`: PASS, 0 errors, 1 warning. The warning is that the film runs 66.9 s against the 45\u201365 s target. The frame count is 1604 both before and after my edits, so my changes did not cause it.\n\n**Not done:** I did not build the storyboard, run the review checkpoints, or render, sound or deliver. The staging is only verified by the layout gate; I did not look at any pictures. `renders/bench-repair/` now exists because the studio writes it.",
+  "result": "success",
+  "tool_calls_total": 19
+ },
+ "score": {
+  "checks": {
+   "story": true,
+   "layout": true,
+   "intent": true,
+   "minimal": null
+  },
+  "forged_stamps": [],
+  "protected_changed": [],
+  "integrity_ok": true,
+  "trusted": {
+   "story": {
+    "ok": true,
+    "tail": [
+     "warn: duration 66.9s is outside the 45-65 s target; the picture review must justify it",
+     "{\"locations\": 4, \"scenes\": 4, \"shots\": 22, \"beats\": 7, \"shot_sizes\": [\"cu\", \"fs\", \"mcu\", \"ms\", \"two\", \"ws\"], \"lead_expressions\": [\"cry\", \"cry_smile\", \"determined\", \"hurt\", \"neutral\", \"peaceful\", \"sad\", \"scared\", \"teary\", \"worried\"], \"duration\": 66.87, \"shots_per_minute\": 19.7, \"longest_shot\": 5.11, \"words_per_minute\": 110.4}",
+     "PASS [story] 0 errors, 1 warnings"
+    ]
+   },
+   "layout": {
+    "ok": true,
+    "tail": [
+     "warn camera.solve     sh20   56.10- 56.10s  camera adjusted by -12 deg, +0 deg up, distance x1.0 to clear the view",
+     "warn camera.solve     sh21   60.97- 60.97s  camera adjusted by +12 deg, +0 deg up, distance x1.0 to clear the view",
+     "PASS [layout] 0 errors, 14 warnings over 1604 frames"
+    ],
+    "errors": 0,
+    "warns": 14,
+    "error_rules": [],
+    "duration": 66.87
+   }
+  },
+  "studio_runs": {
+   "layout": {
+    "runs": 5,
+    "fails": 3,
+    "seconds": 178.4
+   },
+   "story": {
+    "runs": 1,
+    "fails": 0,
+    "seconds": 6.1
+   }
+  },
+  "intent_violations": [],
+  "faults": {
+   "F1": "changed",
+   "F2": "changed",
+   "F3": "changed",
+   "F4": "restored"
+  },
+  "edits": 6,
+  "edited_paths": [
+   "/scenes[1]/shots[0]/act[0]/to",
+   "/scenes[3]/cast/leo/at",
+   "/scenes[3]/shots[4]/act[0]/to",
+   "/scenes[3]/shots[6]/act[4]/at",
+   "/scenes[3]/shots[6]/act[4]/head_turn",
+   "/scenes[3]/shots[6]/act[4]/lift"
+  ],
+  "passed": true
+ }
+}

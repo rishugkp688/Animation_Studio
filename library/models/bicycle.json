@@ -1,0 +1,39 @@
+{
+ "id": "bicycle",
+ "category": "vehicle",
+ "desc": "Red city bicycle with a front basket",
+ "tags": [
+  "bicycle",
+  "bike",
+  "ride",
+  "street"
+ ],
+ "hold": null,
+ "solid": true,
+ "surface": null,
+ "attach": null,
+ "grip": null,
+ "points": {},
+ "seats": [],
+ "variants": {},
+ "bbox": [
+  [
+   -0.254,
+   -0.872,
+   -0.022
+  ],
+  [
+   0.254,
+   0.872,
+   0.9315
+  ]
+ ],
+ "size": [
+  0.508,
+  1.744,
+  0.9535
+ ],
+ "polys": 8450,
+ "builder": "outdoor.bicycle",
+ "fingerprint": "baf4d6154cbb"
+}

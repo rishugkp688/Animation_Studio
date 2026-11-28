@@ -1,0 +1,166 @@
+{
+ "story": {
+  "ok": true,
+  "at": "2026-11-28 20:31:35",
+  "t": 1795878095.8,
+  "seconds": 1.5,
+  "inputs": {
+   "screenplay": "da93cc6fc8f2",
+   "voice.timing": "1db159bd3f5a",
+   "config.quality_bar": "34389ad8e311",
+   "engine.kit": "ebb39466460c",
+   "engine.studio": "5542fd31d254"
+  },
+  "facts": {
+   "locations": 6,
+   "scenes": 18,
+   "shots": 39,
+   "beats": 8,
+   "shot_sizes": [
+    "cu",
+    "ecu",
+    "ews",
+    "insert",
+    "mcu",
+    "ms",
+    "two",
+    "ws"
+   ],
+   "lead_expressions": [
+    "angry",
+    "calm",
+    "determined",
+    "eyes_closed",
+    "happy",
+    "hopeful",
+    "joy",
+    "neutral",
+    "scared",
+    "shy",
+    "smirk",
+    "surprise",
+    "teary",
+    "teary_smile",
+    "worried"
+   ],
+   "duration": 103.46,
+   "shots_per_minute": 22.6,
+   "longest_shot": 5.35,
+   "words_per_minute": 142.7
+  },
+  "n_errors": 0,
+  "n_warns": 1
+ },
+ "voice": {
+  "ok": true,
+  "at": "2026-11-28 20:31:24",
+  "t": 1795878084.4,
+  "seconds": 61.0,
+  "inputs": {
+   "screenplay.lines_and_voices": "a5adb1a996f9",
+   "tools.tts": "dddde31a800c",
+   "engine.kit": "652321c3e70c"
+  },
+  "lines": 34,
+  "unclear": []
+ },
+ "layout": {
+  "ok": true,
+  "at": "2026-11-28 20:32:01",
+  "t": 1795878121.0,
+  "seconds": 25.2,
+  "inputs": {
+   "screenplay": "da93cc6fc8f2",
+   "voice.timing": "1db159bd3f5a",
+   "engine.kit": "0555745c404f",
+   "engine.studio": "5542fd31d254"
+  },
+  "errors": 0,
+  "error_rules": [],
+  "warns": 27
+ },
+ "board": {
+  "ok": true,
+  "at": "2026-11-28 20:32:45",
+  "t": 1795878165.9,
+  "seconds": 44.7,
+  "inputs": {
+   "screenplay": "da93cc6fc8f2",
+   "voice.timing": "1db159bd3f5a",
+   "assets.fonts": "04a01412a140",
+   "tools.blender": "2002a4b8ca13",
+   "engine.kit": "1f5cd6297f45",
+   "engine.studio": "5542fd31d254"
+  },
+  "sheet": "/home/rishabh/D/Codes/Roblox/renders/off-my-rocks/board/storyboard.jpg",
+  "layout_current": true
+ },
+ "review.board": {
+  "ok": true,
+  "at": "2026-11-28 20:33:45",
+  "t": 1795878225.9,
+  "seconds": 0.0,
+  "inputs": {
+   "board.sheet": "e149d74aab23"
+  },
+  "verdict": "approve"
+ },
+ "render.preview": {
+  "ok": true,
+  "at": "2026-11-28 20:23:54",
+  "t": 1795877634.9,
+  "seconds": 3530.9,
+  "inputs": {
+   "screenplay": "3d5cfb47deb1",
+   "voice.timing": "8cf69bc89974",
+   "assets.fonts": "04a01412a140",
+   "tools.blender": "2002a4b8ca13",
+   "engine.kit": "1f5cd6297f45"
+  },
+  "frames": 2478,
+  "expected": 2478,
+  "partial": null,
+  "render_seconds": 3519.7,
+  "unreviewed": null,
+  "problems": []
+ },
+ "sound.preview": {
+  "ok": true,
+  "at": "2026-11-28 20:28:15",
+  "t": 1795877895.4,
+  "seconds": 100.8,
+  "inputs": {
+   "screenplay": "3d5cfb47deb1",
+   "render.plan": "2a6c4f027968",
+   "assets.voice_takes": "0699f74f35b1",
+   "tools.audio": "dddde31a800c",
+   "tools.asr": "172ed25f3205",
+   "engine.kit": "249342ff9822"
+  },
+  "worst_line_match": 0.8
+ },
+ "deliver.preview": {
+  "ok": true,
+  "at": "2026-11-28 20:26:02",
+  "t": 1795877762.3,
+  "seconds": 34.8,
+  "inputs": {
+   "screenplay": "3d5cfb47deb1",
+   "render.plan": "2a6c4f027968",
+   "render.frames": "1b7e7478a4b4",
+   "sound.mix": "85c0d3b39546",
+   "config.quality_bar": "34389ad8e311",
+   "engine.audit": "adce23550a94",
+   "assets.fonts": "04a01412a140",
+   "tools.ffmpeg": "2a8f31104295",
+   "engine.kit": "7565918f7400",
+   "engine.studio": "5542fd31d254"
+  },
+  "movie": "/home/rishabh/D/Codes/Roblox/renders/off-my-rocks/preview/off-my-rocks-preview.mp4",
+  "failed": [],
+  "hard": [],
+  "artistic": [
+   "duration"
+  ]
+ }
+}

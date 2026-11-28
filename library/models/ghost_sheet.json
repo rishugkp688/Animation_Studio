@@ -1,0 +1,47 @@
+{
+ "id": "ghost_sheet",
+ "category": "creature",
+ "desc": "Floating sheet ghost with hollow eyes",
+ "tags": [
+  "ghost",
+  "spirit",
+  "haunted",
+  "halloween",
+  "horror"
+ ],
+ "hold": null,
+ "solid": false,
+ "surface": null,
+ "attach": null,
+ "grip": null,
+ "points": {
+  "eyes": [
+   0,
+   -0.3,
+   1.25
+  ]
+ },
+ "seats": [],
+ "collide": null,
+ "variants": {},
+ "bbox": [
+  [
+   -0.51,
+   -0.4894,
+   0.446
+  ],
+  [
+   0.51,
+   0.4894,
+   1.62
+  ]
+ ],
+ "size": [
+  1.02,
+  0.9789,
+  1.174
+ ],
+ "polys": 5568,
+ "builder": "creature.ghost_sheet",
+ "fingerprint": "9d9d4711efc6"
+}

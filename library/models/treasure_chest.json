@@ -1,0 +1,58 @@
+{
+ "id": "treasure_chest",
+ "category": "fantasy",
+ "desc": "Treasure chest overflowing with gold coins",
+ "tags": [
+  "treasure",
+  "chest",
+  "gold",
+  "pirate"
+ ],
+ "hold": "upright",
+ "solid": true,
+ "surface": null,
+ "attach": null,
+ "grip": {
+  "two": [
+   [
+    -0.38,
+    0,
+    0.3
+   ],
+   [
+    0.38,
+    0,
+    0.3
+   ]
+  ]
+ },
+ "points": {
+  "gold": [
+   0,
+   0,
+   0.5
+  ]
+ },
+ "seats": [],
+ "variants": {},
+ "bbox": [
+  [
+   -0.4047,
+   -0.252,
+   0.0
+  ],
+  [
+   0.4047,
+   0.3432,
+   0.7584
+  ]
+ ],
+ "size": [
+  0.8093,
+  0.5952,
+  0.7584
+ ],
+ "polys": 2488,
+ "builder": "fantasy.treasure_chest",
+ "fingerprint": "0fec36ffbadd"
+}

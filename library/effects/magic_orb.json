@@ -1,0 +1,14 @@
+{
+ "type": "glow",
+ "desc": "A pulsing ball of magic light that lights its surroundings",
+ "tags": [
+  "magic",
+  "orb",
+  "light",
+  "wizard"
+ ],
+ "color": "#8FD8FF",
+ "radius": 0.09,
+ "light": 40,
+ "pulse": 1.6
+}

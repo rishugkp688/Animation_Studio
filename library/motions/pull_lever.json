@@ -1,0 +1,65 @@
+{
+ "desc": "Grab a lever and pull it down (\"at\": the lever handle)",
+ "tags": [
+  "lever",
+  "machine",
+  "trap"
+ ],
+ "dur": 1.4,
+ "blend_in": 0.2,
+ "blend_out": 0.3,
+ "keys": [
+  {
+   "u": 0.0,
+   "aim_r": 0.0
+  },
+  {
+   "u": 0.3,
+   "aim_r": 1.0,
+   "aim_r_offset": [
+    0,
+    0,
+    0.0
+   ],
+   "lean": [
+    0.05,
+    0
+   ]
+  },
+  {
+   "u": 0.7,
+   "aim_r": 1.0,
+   "aim_r_offset": [
+    0,
+    -0.05,
+    -0.35
+   ],
+   "lean": [
+    0.12,
+    0
+   ],
+   "crouch": 0.2
+  },
+  {
+   "u": 1.0,
+   "aim_r": 0.6,
+   "aim_r_offset": [
+    0,
+    -0.05,
+    -0.35
+   ],
+   "lean": [
+    0.04,
+    0
+   ],
+   "crouch": 0.0
+  }
+ ],
+ "contacts": [
+  [
+   "arm_r",
+   "set",
+   0.06
+  ]
+ ]
+}

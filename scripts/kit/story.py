@@ -10,6 +10,7 @@ import re
 from pathlib import Path
 
 from .acting import EXPRESSIONS, GESTURES
+from .handling import PROP_ACTIONS
 from .sets import LIBRARY
 
 QUALITY_BAR = Path(__file__).resolve().parents[2] / "studio/quality-bar.json"
@@ -69,7 +70,7 @@ def lint(sp, timing=None, plan=None, bar=None):
     emo = [b.get("emotion", 0) for b in beats]
     facts["beats"] = len(beats)
     if len(beats) < 5:
-        errors.append("fewer than 5 beats: a 45-75 s short needs hook, setup, turn, climax and button")
+        errors.append("fewer than 5 beats: a short needs hook, setup, turn, climax and button")
     if max(emo) - min(emo) < 4:
         errors.append("emotional range across beats is under 4 points: nothing changes for the audience")
     signs = [1 if e > 0 else -1 if e < 0 else 0 for e in emo]
@@ -111,14 +112,14 @@ def lint(sp, timing=None, plan=None, bar=None):
             acts = sh.get("act", [])
             for a in acts:
                 do = a.get("do")
-                verbs = MOVES | set(GESTURES) | {"look", "face", "expr", "badge", "fx", "sfx", "release"}
+                verbs = MOVES | set(GESTURES) | set(PROP_ACTIONS) | {"look", "face", "expr", "badge", "fx", "sfx", "release"}
                 if do and do not in verbs:
                     errors.append(f"{sh['id']}: unknown action '{do}' (valid: {', '.join(sorted(verbs))})")
                 if "expr" in a and a["expr"] not in EXPRESSIONS:
                     errors.append(f"{sh['id']}: unknown expression '{a['expr']}' (valid: {', '.join(sorted(EXPRESSIONS))})")
                 if a.get("who") == lead and "expr" in a:
                     lead_exprs.add(a["expr"])
-            moving = any(a.get("do") in MOVES | set(GESTURES) for a in acts)
+            moving = any(a.get("do") in MOVES | set(GESTURES) | set(PROP_ACTIONS) for a in acts)
             if not moving and cam.get("move", "drift") in ("static",):
                 static += 1
             if not acts and not sh.get("lines"):
@@ -146,20 +147,21 @@ def lint(sp, timing=None, plan=None, bar=None):
             errors.append(f"duration {dur:.1f}s is outside {lo}-{hi} s")
         elif not t_lo <= dur <= t_hi:
             warns.append(f"duration {dur:.1f}s is outside the {t_lo}-{t_hi} s target; the picture review must justify it")
-        if per_min < 18:
-            errors.append(f"{per_min:.1f} shots/min; reference reels cut 18-40 times a minute")
-        if longest > 6.0:
+        sb = bar["story"]
+        if per_min < sb["min_shots_per_minute"]:
+            errors.append(f"{per_min:.1f} shots/min; reference reels cut {sb['min_shots_per_minute']}-40 times a minute")
+        if longest > sb["max_longest_shot_s"]:
             warns.append(f"longest shot {longest:.1f}s; hold only if the moment earns it")
-        if facts["words_per_minute"] > 165:
+        if facts["words_per_minute"] > sb["max_words_per_minute"]:
             errors.append(f"{facts['words_per_minute']} words/min is too dense; leave room for the picture")
         first = plan.shots[0]
         first_line = min((l["t0"] for l in plan.lines), default=99)
-        if first_line > 0.6:
-            errors.append("no line starts in the first 0.6 s: the hook must speak or show the rule immediately")
-        if first["t1"] - first["t0"] > 4.5:
-            warns.append("hook shot is longer than 4.5 s")
-        if facts["locations"] * 60 / dur < 2.5 and dur > 40:
-            warns.append("fewer than 2.5 locations per minute; consider another place to move the story")
+        if first_line > sb["first_line_by_s"]:
+            errors.append(f"no line starts in the first {sb['first_line_by_s']} s: the hook must speak or show the rule immediately")
+        if first["t1"] - first["t0"] > sb["hook_seconds"]:
+            warns.append(f"hook shot is longer than {sb['hook_seconds']} s")
+        if facts["locations"] * 60 / dur < sb["min_scenes_per_minute"] and dur > 40:
+            warns.append(f"fewer than {sb['min_scenes_per_minute']} locations per minute; consider another place to move the story")
     if timing:
         for lid, info in timing.get("lines", {}).items():
             if info.get("match", 1) < 0.8:

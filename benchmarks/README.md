@@ -9,6 +9,7 @@ python3 benchmarks/bench.py run b2-repair --harness claude --model claude-haiku-
 python3 benchmarks/bench.py run b2-repair --harness codex  --model gpt-5.6-luna
 BENCH_BASE_URL=https://api.deepseek.com/anthropic BENCH_API_KEY=... \
 python3 benchmarks/bench.py run b2-repair --harness claude-compat --model deepseek-chat
+python3 benchmarks/bench.py run b2-repair --harness commandcode --model z-ai/glm-5.3-flash   # Command Code CLI (`cmd`), after `cmd login`
 python3 benchmarks/bench.py report            # results/runs.jsonl -> results/README.md
 python3 benchmarks/bench.py setup b2-repair DIR   # the exact workspace an agent gets, for inspection
 ```
@@ -41,7 +42,9 @@ source film hidden for `b2`, and nothing from `benchmarks/`, `renders/` or the r
 **Isolated harness.** Claude Code runs with `--setting-sources project`, no MCP servers,
 no web tools, no subagents, and with variables from any enclosing agent session removed.
 Codex runs with a private `CODEX_HOME` holding only the login and the model, so the user's global
-instructions do not apply. Both get the same prompt: `tasks/preamble-operator.md` + the
+instructions do not apply. Command Code (`cmd -p --yolo`) runs with a private `HOME` holding only its login, so the user's
+learned taste, config, skills and MCP servers do not apply; it has no sandbox (like Claude Code).
+All get the same prompt: `tasks/preamble-operator.md` + the
 task. Reasoning effort is the harness default unless `--effort` is given; it is recorded.
 
 **Operator mode** (the default): the engine, studio configuration, docs, tests and other

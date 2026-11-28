@@ -1,0 +1,21 @@
+{
+ "run": "20261127-223326-b2-repair-claude-claude-haiku-5-5-r1-round3",
+ "task": "b2-repair",
+ "kind": "recovery",
+ "harness": "claude",
+ "harness_version": "2.1.332 (Claude Code)",
+ "model": "claude-haiku-5-5",
+ "effort": "harness default",
+ "vision": true,
+ "mode": "operator",
+ "rep": 1,
+ "commit": "refs/bench/round3-20261127",
+ "tree": "1f3579dd9a0cbd6d8595759ca4dca3c47d5935fa",
+ "frozen_from": "given commit refs/bench/round3-20261127",
+ "task_hash": "119439bf994b",
+ "workspace": "/home/rishabh/D/Codes/Roblox-bench/20261127-223326-b2-repair-claude-claude-haiku-5-5-r1-round3",
+ "started": "2026-11-27 22:33:28",
+ "timeout_min": 40,
+ "human_interventions": 0,
+ "interventions_note": "headless run; no human input possible"
+}

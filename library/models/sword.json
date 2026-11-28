@@ -1,0 +1,51 @@
+{
+ "id": "sword",
+ "category": "fantasy",
+ "desc": "Knight's longsword with a gold crossguard",
+ "tags": [
+  "sword",
+  "knight",
+  "fight",
+  "weapon"
+ ],
+ "hold": "tool",
+ "solid": false,
+ "surface": null,
+ "attach": null,
+ "grip": {
+  "one": [
+   0,
+   0,
+   0.0
+  ]
+ },
+ "points": {
+  "tip": [
+   0,
+   0,
+   0.98
+  ]
+ },
+ "seats": [],
+ "variants": {},
+ "bbox": [
+  [
+   -0.152,
+   -0.032,
+   -0.152
+  ],
+  [
+   0.152,
+   0.032,
+   0.9783
+  ]
+ ],
+ "size": [
+  0.304,
+  0.064,
+  1.1303
+ ],
+ "polys": 1201,
+ "builder": "fantasy.sword",
+ "fingerprint": "07982ca9e21b"
+}

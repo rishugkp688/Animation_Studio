@@ -5,6 +5,7 @@
 
 import json
 import math
+import re
 import sys
 import unittest
 from pathlib import Path
@@ -20,7 +21,7 @@ from kit.camera import project  # noqa: E402
 from kit import qc, story, sets, fonts, captions  # noqa: E402
 
 EP = ROOT / "episodes/one-hug-left"
-FILMS = ["one-hug-left", "three-words"]   # every finished film is a regression fixture
+FILMS = ["one-hug-left", "three-words", "biggest-liar", "the-last-slice", "off-my-rocks"]   # every finished film is a regression fixture
 
 
 class Locomotion(unittest.TestCase):
@@ -140,6 +141,18 @@ class ThreeWords(EpisodeChecks, unittest.TestCase):
     slug = "three-words"
 
 
+class BiggestLiar(EpisodeChecks, unittest.TestCase):
+    slug = "biggest-liar"
+
+
+class TheLastSlice(EpisodeChecks, unittest.TestCase):
+    slug = "the-last-slice"
+
+
+class OffMyRocks(EpisodeChecks, unittest.TestCase):
+    slug = "off-my-rocks"
+
+
 class Generality(unittest.TestCase):
     """Nothing in the engine may depend on one episode's cast or sets."""
 
@@ -160,6 +173,15 @@ class Generality(unittest.TestCase):
         tints = captions.speaker_tints(plan, sp["cast"])
         self.assertEqual(list(tints)[0], "kai")
         self.assertIn("grandpa", tints)
+
+    def test_a_camera_only_change_changes_the_plan_fingerprint(self):
+        """Rendered frames are kept by plan fingerprint; a change that moves no shot, line or
+        event (a camera side, a glance) must still change it, or stale frames are delivered."""
+        sp = json.loads((EP / "screenplay.json").read_text())
+        a = compile_plan(sp, load_timing(EP), solve_cameras=False).summary()
+        sp["scenes"][0]["shots"][0]["cam"]["side"] = sp["scenes"][0]["shots"][0]["cam"].get("side", 0) + 15
+        b = compile_plan(sp, load_timing(EP), solve_cameras=False).summary()
+        self.assertNotEqual(json.dumps(a, indent=1), json.dumps(b, indent=1))
 
     def test_every_library_set_declares_sound(self):
         for sid in sets.LIBRARY:
@@ -190,6 +212,23 @@ class StoryGate(unittest.TestCase):
         self.assertFalse([e for e in long_["errors"] if "duration" in e])
         too_long = story.lint(self.sp, self.timing, self.plan, self.bar_with([d - 20, d - 10], [d - 30, d - 5]))
         self.assertTrue([e for e in too_long["errors"] if "duration" in e])
+
+    def test_prop_verbs_are_known_actions(self):
+        # a film that picks things up must not fail the story gate on "unknown action 'pick_up'"
+        from kit.handling import PROP_ACTIONS
+        sp = json.loads(json.dumps(self.sp))
+        acts = sp["scenes"][0]["shots"][0].setdefault("act", [])
+        acts += [{"who": acts[0]["who"] if acts else "x", "t": 0.0, "do": do, "prop": "p"} for do in PROP_ACTIONS]
+        errs = story.lint(sp, self.timing, self.plan)["errors"]
+        self.assertFalse([e for e in errs if "unknown action" in e], errs)
+
+    def test_story_limits_come_from_the_quality_bar(self):
+        # the bar's "story" block is the one source: tighten it and the gate follows
+        wpm = story.lint(self.sp, self.timing, self.plan)["facts"]["words_per_minute"]
+        bar = self.bar_with(*[self.bar["duration_s"][k] for k in ("target", "limit")])
+        self.assertFalse([e for e in story.lint(self.sp, self.timing, self.plan, bar)["errors"] if "words/min" in e])
+        bar["story"]["max_words_per_minute"] = wpm - 1
+        self.assertTrue([e for e in story.lint(self.sp, self.timing, self.plan, bar)["errors"] if "words/min" in e])
 
     def test_hold_must_say_why(self):
         sp = json.loads(json.dumps(self.sp))
@@ -232,7 +271,7 @@ class Fonts(unittest.TestCase):
 # implementation may reach it only through these names: dimensions, posed geometry, named
 # points and the expression/gesture vocabulary. Raw tables, atlas layouts and stud constants
 # stay inside the style modules.
-STYLE_MODULES = {"rig", "acting", "faces", "blender_build"}
+STYLE_MODULES = {"rig", "acting", "faces", "hair", "blender_build", "set_tour", "library_build", "fx_build"}
 SEAM = {
     "rig": {"Body", "part_boxes", "points", "joint_matrices", "OBB"},
     "acting": {"Performer", "Stage", "EXPRESSIONS", "GESTURES"},
@@ -415,6 +454,420 @@ class HugDefaults(unittest.TestCase):
                             a.pop(k, None)
         plan = compile_plan(sp, load_timing(ROOT / "episodes/three-words"), solve_cameras=False)
         errs = [i for i in qc.run(plan, step=2, shot_checks=False).merged() if i["severity"] == "error"]
+        self.assertEqual(errs, [])
+
+
+class Hair(unittest.TestCase):
+    """Layered-lock hair (kit/hair.py): every style builds, clears the eyes, and sits outside the head."""
+
+    def test_every_style_builds_a_closed_mesh(self):
+        from kit import hair
+        for style in hair.STYLES:
+            v, f, _ = hair.build(style, 0.3, 0.565, seed=3)
+            self.assertGreater(len(f), 200, style)
+            self.assertTrue(all(max(face) < len(v) for face in f), style)
+
+    def test_the_fringe_never_covers_the_eyes(self):
+        from kit import hair
+        from kit.rig import HEAD_RADIUS, HEAD_HEIGHT
+        s, cv = 0.3, 0.565
+        R, H = HEAD_RADIUS * s, HEAD_HEIGHT * s
+        eye_z = (cv - 0.5) * H
+        for style in hair.STYLES:
+            v, _, _ = hair.build(style, s, cv, seed=3)
+            # In front of the face (within 40 degrees of straight ahead) nothing hangs below the brow.
+            front = [p for p in v if p[1] < -0.6 * R and abs(math.atan2(p[0], -p[1])) < math.radians(40)]
+            low = min((p[2] for p in front), default=1.0)
+            self.assertGreater(low, eye_z + 0.12 * H, f"{style}: hair at z={low:.3f} over the eyes (eyes at {eye_z:.3f})")
+
+    def test_the_hair_shell_stays_outside_the_head(self):
+        from kit.hair import Shell
+        from kit.rig import HEAD_RADIUS, HEAD_HEIGHT
+        R, H = HEAD_RADIUS, HEAD_HEIGHT
+        bev = 0.2 * R
+        # (offsets, highest point the style covers): bald_sides' tight band starts at 0.12 H.
+        for (o_top, o_side), z_max in (((0.2, 0.08), 9.0), ((0.2, 0.035), 0.16 * H)):
+            sh = Shell(R, H, o_top * R, o_side * R)
+            for k in range(200):
+                r, z, _, _ = sh.prof(k / 199 * (sh.a1 + sh.a2 + H / 2))
+                if z > z_max:
+                    continue
+                # head: cylinder of radius R, height H, top edge bevelled by `bev`
+                inside = r < R and z < H / 2 and not (r > R - bev and z > H / 2 - bev and (r - (R - bev)) + (z - (H / 2 - bev)) > bev)
+                self.assertFalse(inside, f"offsets {o_top},{o_side}: shell point r={r:.3f} z={z:.3f} inside the head")
+
+
+class SmoothMotion(unittest.TestCase):
+    """Motion continuity fixes: no teleport into a new scene, no head whip, no leg flip mid-sit."""
+
+    def test_a_scene_placement_cuts_off_a_walk_still_running_from_the_previous_scene(self):
+        st = Stage()
+        p = st.add(Performer("a", 1.0))
+        p.place(0, (0, 0), 0.0, where="A")
+        p.walk(0.0, [(0, -20)])                       # a long walk, still going at t=3
+        p.place(3.0, (50, 50), 0.0, where="B")       # next scene starts
+        self.assertEqual(p.base(3.5)["where"], "B")
+        self.assertAlmostEqual(p.base(3.5)["root"][0], 50.0)
+
+    def test_the_head_never_whips_when_a_look_target_passes_behind(self):
+        st = Stage()
+        p = st.add(Performer("a", 1.0))
+        q = st.add(Performer("b", 1.0))
+        p.place(0, (0, 0), 0.0)
+        q.place(0, (0, -2), 0.0)
+        p.look(0.0, "b")
+        p.turn(0.5, math.pi, 1.0)                     # b ends up straight behind
+        worst, prev = 0.0, None
+        for f in range(0, 48):
+            yaw = p.pose(f / 24)["neck"][2]
+            if prev is not None:
+                worst = max(worst, abs(yaw - prev))
+            prev = yaw
+        # Body spins 180 degrees in 1 s, so the neck counter-turns fast; the bug was a 2.3 rad jump.
+        self.assertLess(worst, 0.5)
+
+    def test_sitting_down_moves_the_legs_continuously(self):
+        from kit.layout import _seat_approach, _seat_world
+        s = sets.load("hospital_corridor")
+        seat = _seat_world(s, "wait1")
+        st = Stage()
+        p = st.add(Performer("a", 1.0))
+        p.place(0, _seat_approach(seat, p), seat["yaw"])
+        end = p.sit(0.1, seat, 0.9)
+        # Measured on the feet (what the eye sees), not Euler angles: a seated leg points straight
+        # ahead, where its twist about its own long axis is free and invisible on a square block.
+        feet = [p.pose(f / 24)["points"]["foot_l"] for f in range(0, int((end + 0.2) * 24))]
+        # Change in per-frame foot velocity (a pop shows as a spike); a smooth sit peaks ~0.07 m.
+        worst = max(math.dist((a[0] - 2 * b[0] + c[0], a[1] - 2 * b[1] + c[1], a[2] - 2 * b[2] + c[2]), (0, 0, 0))
+                    for a, b, c in zip(feet, feet[1:], feet[2:]))
+        self.assertLess(worst, 0.12)                  # the old flip threw the foot ~0.4 m in one frame
+
+    def test_smooth_track_keeps_cuts_sharp(self):
+        from kit.acting import smooth_track
+        v = [(0.0,)] * 6 + [(5.0,)] * 6
+        out = smooth_track(v, [6])
+        self.assertEqual(out[5], (0.0,))
+        self.assertEqual(out[6], (5.0,))
+        spike = smooth_track([(0.0,)] * 5 + [(1.0,)] + [(0.0,)] * 5)
+        self.assertLess(max(x[0] for x in spike), 0.4)
+
+
+class Seating(unittest.TestCase):
+    """Sitting down on camera (first used by Biggest Liar): the approach point clears the chair
+    and the sit never sweeps legs through it."""
+
+    def _chair(self, name="wait1"):
+        from kit.layout import _seat_world
+        s = sets.load("hospital_corridor")
+        parts = [(e["name"], element_obb(e, s.offset)) for e in s.elements if e["name"].startswith(name + ".")]
+        return _seat_world(s, name), [(n, b) for n, b in parts if b is not None]
+
+    def test_walking_to_a_chair_and_sitting_never_passes_through_it(self):
+        """Walk up facing the chair, turn round at the approach point, sit: the layout gate's own
+        tolerances (0.025 m; 0.06 m against the seat once sitting) for a child, an adult and a
+        large adult. The old 0.45 m x scale approach failed this by 0.09-0.12 m."""
+        from kit.layout import _seat_approach
+        from kit.qc import BODY_TOL
+        seat, parts = self._chair()
+        for scale in (0.76, 1.0, 1.1):
+            st = Stage()
+            p = st.add(Performer("a", scale))
+            ap = _seat_approach(seat, p)
+            p.place(0, (ap[0] + 0.3, ap[1] - 1.5), 0.0)
+            t = p.walk(0.0, [ap], end_yaw=seat["yaw"])
+            end = p.sit(t, seat, 0.9)
+            for f in range(int((end + 0.3) * 24)):
+                q = p.pose(f / 24)
+                boxes = part_boxes(p.body, q["mats"], shrink=0.004)
+                for name in ("leg_r", "leg_l", "torso"):
+                    for cname, c in parts:
+                        tol = 0.06 if q["sit"] > 0 and cname.endswith(".seat") else BODY_TOL
+                        self.assertLess(overlap_depth(boxes[name], c), tol, f"scale {scale} {name} in {cname} at {f / 24:.2f}s")
+
+    def test_hold_hand_allows_a_clasp(self):
+        from kit.acting import GESTURES
+        (part, other, depth), = GESTURES["hold_hand"].contacts({"who": "dad", "hand": "r"})
+        self.assertEqual((part, other), ("arm_r", "dad:arm_*"))
+        self.assertGreaterEqual(depth, 0.15)
+
+
+class Environment(unittest.TestCase):
+    """Set dressing (kit/props.py), the coastal sets, materials, weather and new shapes."""
+
+    def test_every_material_kind_is_built(self):
+        src = (ROOT / "scripts" / "kit" / "blender_build.py").read_text()
+        for k in sets.MATERIAL_KINDS:
+            if not k.startswith("window_") or k in ("window_storm", "window_dusk", "window_night", "window_class"):
+                self.assertIn(f'"{k}"', src, f"material kind {k} has no branch in blender_build.material")
+        for sid in sets.LIBRARY:
+            for e in sets.load(sid).elements:
+                kind = e["mat"].split(":")[0]
+                self.assertIn(kind, sets.MATERIAL_KINDS, f"{sid}: {e['name']} uses unknown material '{e['mat']}'")
+
+    def test_weather_kinds_match_the_builder(self):
+        import re
+        src = (ROOT / "scripts" / "kit" / "blender_build.py").read_text()
+        block = src[src.index("WEATHER = {"):src.index("def build_weather")]
+        self.assertEqual(set(re.findall(r'^    "([a-z]+)": dict', block, re.M)), set(sets.WEATHER_KINDS))
+
+    def test_schema_accepts_scene_weather(self):
+        from kit import catalog
+        sch = catalog.schema()["properties"]["scenes"]["items"]
+        base = {"id": "a", "set": "harbour", "shots": [{"id": "s", "cam": {"size": "ms", "on": "x"}}]}
+        self.assertEqual(catalog.validate(dict(base, weather="storm"), sch), [])
+        self.assertEqual(catalog.validate(dict(base, weather={"kind": "snow", "amount": 0.5}), sch), [])
+        self.assertTrue(catalog.validate(dict(base, weather="hail"), sch))
+
+    def test_marks_and_seats_stand_clear_of_solids(self):
+        """Every mark in the coastal sets is inside the walkable bounds and not inside furniture."""
+        from kit import sets_coast
+        for sid in sets_coast.LIBRARY:
+            s = sets.load(sid)
+            x0, y0, x1, y1 = s.bounds
+            for name, (x, y, _) in s.marks.items():
+                self.assertTrue(x0 <= x <= x1 and y0 <= y <= y1, f"{sid}: mark {name} outside bounds")
+                for e in s.solids():
+                    ob = element_obb(e)
+                    if ob is None or ob.centre[2] - ob.half[2] > 1.0:
+                        continue
+                    local = [sum((p - c) * a for p, c, a in zip((x, y, ob.centre[2]), ob.centre, ax)) for ax in ob.axes]
+                    inside = all(abs(local[i]) < ob.half[i] + 0.12 for i in range(2))
+                    self.assertFalse(inside, f"{sid}: mark {name} is inside '{e['name']}'")
+
+    def test_prism_collides_as_its_box(self):
+        ob = element_obb(dict(name="roof", shape="prism", at=(0, 0, 1), size=(4, 2, 1)))
+        self.assertEqual(tuple(round(h, 6) for h in ob.half), (2.0, 1.0, 0.5))
+
+    def test_clutter_never_blocks_a_walk(self):
+        """Small dressing (shelf items, flowers, tufts, books, cups) is never solid."""
+        small = (".plates", ".cup", ".jar", ".book", ".tin", ".bottle", ".tuft", ".flower", ".stem", ".fruit")
+        for sid in sets.LIBRARY:
+            for e in sets.load(sid).elements:
+                if any(k in e["name"] for k in small):
+                    self.assertFalse(e["solid"], f"{sid}: {e['name']} is solid")
+
+    def test_dressed_rooms_are_dense(self):
+        """The 'lived in' bar: a dressed interior has dozens of objects, not a dozen boxes."""
+        for sid in ("keeper_room", "ada_bedroom", "house_kitchen", "house_living"):
+            self.assertGreaterEqual(len(sets.load(sid).elements), 90, sid)
+
+
+class Voice(unittest.TestCase):
+    def test_spoken_numbers_match_digits(self):
+        """ASR writes "112" for "one hundred and twelve"; the voice and listening checks spell it out."""
+        for name in ("align.py", "listen.py"):
+            src = (ROOT / "scripts" / "kit" / name).read_text()
+            ns = {}
+            exec(src[src.index("_ONES"):src.index("def norm")], ns)
+            self.assertEqual(ns["number_words"](112), ["one", "hundred", "and", "twelve"], name)
+            self.assertEqual(ns["number_words"](40), ["forty"], name)
+
+    def test_sound_effects_and_ambiences_exist_for_the_coast(self):
+        src = (ROOT / "scripts" / "kit" / "sound.py").read_text()
+        for k in ("thunder", "lever", "match"):
+            self.assertIn(f'"{k}": ({k},', src)
+        for k in ("harbour", "storm", "storm_inside", "tower", "lamp_room"):
+            self.assertIn(f'kind == "{k}"', src)
+
+    def test_prop_events_make_a_sound(self):
+        # layout emits pickup / handover / putdown; the mix must not drop them silently
+        from kit import catalog
+        src = (ROOT / "scripts" / "kit" / "layout.py").read_text()
+        emitted = set(re.findall(r'events\.append\(\(t[^,]*, "(\w+)"', src)) - {"cloth", "badge", "sit"}
+        self.assertTrue({"pickup", "putdown", "handover"} <= emitted, emitted)
+        self.assertFalse(emitted - set(catalog._dict_keys("sound.py", "SFX")))
+
+
+class Library(unittest.TestCase):
+    """The model, motion, effect and character libraries (library/), read without Blender."""
+
+    def test_models_are_described_and_built(self):
+        from kit import library as lib
+        ms = lib.models()
+        self.assertGreaterEqual(len(ms), 100)
+        src = "\n".join(p.read_text() for p in (ROOT / "library/builders").glob("*.py"))
+        for mid, d in ms.items():
+            self.assertIn(f'"{mid}"', src, f"{mid}: no builder")
+            self.assertTrue(all(v > 0 for v in d["size"]), mid)
+            if d.get("grip"):
+                self.assertIn(d["hold"], ("upright", "tool"), mid)
+            if d.get("attach"):
+                self.assertIn(d["attach"]["anchor"], lib.ANCHORS, mid)
+            self.assertTrue((ROOT / "library/previews" / f"{mid}.png").exists(), f"{mid}: no preview still")
+
+    def test_place_model_adds_honest_collision(self):
+        from kit import library as lib
+        s = sets.Set("t", "t")
+        lib.place_model(s, "table", "kitchen_table", 1.0, 2.0, yaw=90)
+        cols = [e for e in s.elements if e.get("hidden")]
+        self.assertEqual(len(cols), 5)                       # top + four legs, not one block
+        self.assertTrue(all(e["solid"] for e in cols))
+        self.assertIn("table.surface", s.points)
+        self.assertAlmostEqual(s.points["table.surface"][2], 0.79, places=2)
+        lib.place_model(s, "chair", "wooden_chair", 0, 0)
+        self.assertIn("chair.seat", s.seats)
+        self.assertTrue(any(e.get("tag") == "seat" for e in s.elements if e["name"].startswith("chair.col")))
+
+    def test_motion_clips_are_gestures(self):
+        from kit import library as lib
+        from kit.acting import GESTURES
+        clips = lib.motions()
+        self.assertGreaterEqual(len(clips), 25)
+        allowed = {"u", "arm_r", "arm_l", "neck", "neck_set", "gaze", "lean", "crouch", "aim_r", "aim_l", "aim_r_offset", "aim_l_offset"}
+        for cid, c in clips.items():
+            self.assertIn(cid, GESTURES)
+            us = [k["u"] for k in c["keys"]]
+            self.assertEqual(us, sorted(us), cid)
+            self.assertTrue(0 <= us[0] and us[-1] <= 1, cid)
+            for k in c["keys"]:
+                self.assertFalse(set(k) - allowed, f"{cid}: unknown channel {set(k) - allowed}")
+        loop = clips["clap"]
+        # a looping clip held longer than its length keeps cycling inside its loop, then plays its outro
+        mid = [lib.clip_time(loop, t, 5.0) for t in (1.0, 2.0, 3.0)]
+        self.assertTrue(all(loop["loop"][0] <= u <= loop["loop"][1] for u in mid))
+        self.assertAlmostEqual(lib.clip_time(loop, 5.0, 5.0), 1.0, places=3)
+
+    def test_clip_plays_on_a_performer(self):
+        st = Stage()
+        p = st.add(Performer("a", 1.0))
+        p.place(0, (0, 0), 0.0, where="x")
+        rest = p.pose(1.0)["arm_r"]
+        p.gesture(0.5, 2.1, "cheer")
+        up = p.pose(1.2)["arm_r"]
+        self.assertLess(up[0], rest[0] - 2.0)      # arm swung up overhead
+
+    def test_mirrored_clip_is_the_reflection(self):
+        # "mirror": true plays a clip with the other hand, aim and lean included
+        def pose(**params):
+            st = Stage()
+            p = st.add(Performer("a", 1.0))
+            p.place(0, (0, 0), 0.0, where="x")
+            p.gesture(0.5, 1.5, "throw", at=(0.0, -3.0, 1.5), **params)
+            return p.pose(1.1), p.pose(0.2)
+        (plain, rest), (mirrored, _) = pose(), pose(mirror=True)
+        self.assertGreater(abs(plain["arm_r"][0] - rest["arm_r"][0]), 0.3)     # the throwing arm moves
+        for side, other in (("r", "l"), ("l", "r")):
+            a, b = plain["arm_" + side], mirrored["arm_" + other]
+            for x, y in zip(a, (b[0], -b[1], -b[2])):
+                self.assertAlmostEqual(x, y, delta=0.08)
+        self.assertAlmostEqual(plain["pelvis_rot"][1], -mirrored["pelvis_rot"][1], delta=0.02)
+
+    def test_effects_name_known_types(self):
+        from kit import library as lib
+        fx_src = (ROOT / "scripts/kit/fx_build.py").read_text()
+        for t in lib.EFFECT_TYPES:
+            if t != "combo":
+                self.assertIn(f'"{t}": fx_', fx_src)
+        for eid, e in lib.effects().items():
+            self.assertIn(e["type"], lib.EFFECT_TYPES, eid)
+            for part in e.get("parts", []):
+                self.assertIn(part, lib.effects())
+
+    def test_character_presets_resolve(self):
+        from kit import library as lib
+        from kit import hair
+        for cid, c in lib.characters().items():
+            look = c["look"]
+            self.assertIn(look["hair"]["style"], hair.STYLES, cid)
+            for acc in look.get("accessories", []):
+                mid = acc if isinstance(acc, str) else acc["model"]
+                self.assertTrue(lib.model(mid).get("attach"), f"{cid}: {mid} is not wearable")
+        sp = {"cast": {"m": {"preset": "mom_warm", "name": "Mum", "look": {"hair": {"color": "#111111"}}}}}
+        lib.resolve_cast(sp)
+        m = sp["cast"]["m"]
+        self.assertEqual(m["name"], "Mum")
+        self.assertEqual(m["look"]["hair"], {"style": "bun", "color": "#111111"})    # merged one level deep
+        self.assertIn("outfits", m["look"])
+        with self.assertRaises(KeyError):
+            lib.resolve_cast({"cast": {"x": {"preset": "nobody"}}})
+
+    def test_raised_arm_blends_along_the_short_way(self):
+        # an aimed raised arm (Y near 180 deg) blended with a hand-keyed hanging pose must pass
+        # through "forward", not swing down and back through the body
+        from kit.rig import aim_euler, limb_dir
+        from kit.acting import blend_limb
+        up = aim_euler((0.0, -0.6, 0.8))           # forward and up
+        self.assertGreater(abs(up[1]), math.pi / 2)
+        hang = (-0.12, -0.08, 0.0)
+        for w in (0.25, 0.5, 0.75):
+            d = limb_dir(blend_limb(hang, up, w))
+            self.assertLess(d[1], 0.0)             # always in front of the body (-Y)
+        for k in range(31):                        # round trip of the direction helper
+            ang = math.radians(-80 + k * 5)
+            dv = (0.0, -math.cos(ang), math.sin(ang))
+            self.assertLess(sum((x - y) ** 2 for x, y in zip(limb_dir(aim_euler(dv)), dv)), 1e-9)
+
+
+class Handling(unittest.TestCase):
+    """Props in hands: pick up, carry, hand over and put down (kit/handling.py)."""
+
+    def _plan(self, acts, cast=None):
+        sp = {"title": "t", "fps": 24, "narrator": None, "voices": {}, "lines": [], "beats": [], "setups": [], "music": [],
+              "cast": {"mom": {"preset": "mom_warm"}, "ada": {"preset": "girl_ada"}},
+              "props": {"pot": {"model": "soup_pot"}},
+              "scenes": [{"id": "s", "set": "kitchen_warm", "cast": cast or {"mom": {"at": [0.9, 1.4], "yaw": 180}, "ada": {"at": [1.35, 0.23], "yaw": 180}},
+                          "props": {"pot": "stove.burner_fl"}, "shots": [{"id": "a", "dur": 6.0, "cam": {"size": "ws", "on": "mom"}, "act": acts}]}]}
+        return compile_plan(sp, None, solve_cameras=False)
+
+    def test_pick_up_puts_the_hands_on_the_grips(self):
+        from kit import handling as H
+        plan = self._plan([{"who": "mom", "t": 0.2, "do": "pick_up", "prop": "pot", "spot": "chest"}])
+        tr = plan.stage.props["pot"]
+        self.assertEqual(tr.holder(0.1), None)
+        self.assertEqual(tr.holder(2.0), "mom")
+        p = plan.stage.performers["mom"]
+        pose = p.pose(2.0)
+        fists = [H.fist_world(p, pose["mats"], s) for s in ("r", "l")]
+        miss = max(min(math.dist(f, g) for g in tr.grip_world(2.0)) for f in fists) - H.FIST_IN * p.body.s
+        self.assertLess(miss, H.GRIP_TOL)
+        self.assertGreater(tr.xf(2.0)[1][2], 0.93)     # lifted clear of the stove top
+
+    def test_give_and_put_down(self):
+        plan = self._plan([{"who": "mom", "t": 0.0, "do": "pick_up", "prop": "pot", "spot": "chest"},
+                           {"who": "mom", "t": 1.2, "do": "walk", "to": [1.35, 1.04], "direct": True, "face": 0},
+                           {"who": "mom", "t": "+0.2", "do": "give", "prop": "pot", "to": "ada", "spot": "chest"},
+                           {"who": "ada", "t": 5.0, "do": "put_down", "prop": "pot", "on": [1.35, -0.3, 0.0]}])
+        tr = plan.stage.props["pot"]
+        self.assertEqual(tr.holder(4.8), "ada")
+        self.assertIsNone(tr.holder(5.9))
+        self.assertLess(math.dist(tr.xf(5.95)[1], (1.35, -0.3, 0.0)), 1e-6)
+
+    def test_bad_handling_is_a_compile_error(self):
+        from kit.layout import CompileError
+        with self.assertRaises(CompileError):
+            self._plan([{"who": "ada", "t": 0.5, "do": "put_down", "prop": "pot", "on": "table.surface"}])
+        with self.assertRaises(CompileError):
+            self._plan([{"who": "mom", "t": 0.5, "do": "pick_up", "prop": "kettle"}])
+
+    def test_a_hold_the_prop_cannot_take_is_an_error(self):
+        # a typo or a one-hand spot on a two-handed pot is named, never silently turned into "carry"
+        from kit.layout import CompileError
+        for bad in ({"spot": "chset"}, {"spot": "mouth"}, {"hands": "both"}):
+            with self.assertRaises(CompileError) as e:
+                self._plan([dict({"who": "mom", "t": 0.5, "do": "pick_up", "prop": "pot"}, **bad)])
+            self.assertIn(str(list(bad.values())[0]), str(e.exception))
+        self._plan([{"who": "mom", "t": 0.5, "do": "pick_up", "prop": "pot", "hands": "r", "spot": "mouth"}])   # one hand: fine
+
+    def test_a_scene_prop_the_film_does_not_declare_is_an_error(self):
+        from kit.layout import CompileError
+        sp = json.loads((ROOT / "episodes/soup-test/screenplay.json").read_text())
+        sp["scenes"][0]["props"]["spon"] = sp["scenes"][0]["props"].pop("spoon")     # a typo
+        with self.assertRaises(CompileError) as e:
+            compile_plan(sp, None, solve_cameras=False)
+        self.assertIn("spon", str(e.exception))
+
+    def test_qc_catches_an_unreachable_hold(self):
+        # the pot stays "held" after Mom's arms have dropped: QC must see the hands off the grips
+        plan = self._plan([{"who": "mom", "t": 0.0, "do": "pick_up", "prop": "pot", "spot": "chest"}])
+        p = plan.stage.performers["mom"]
+        p.gestures = [(g0, min(g1, 2.5) if n == "handle" else g1, n, gp) for g0, g1, n, gp in p.gestures]
+        rep = qc.run(plan, step=6, shot_checks=False)
+        self.assertTrue(any(m["rule"] == "prop.grip" for m in rep.merged()))
+
+    def test_soup_test_scene_is_clean(self):
+        sp = json.loads((ROOT / "episodes/soup-test/screenplay.json").read_text())
+        plan = compile_plan(sp, None)
+        errs = [m for m in qc.run(plan).merged() if m["severity"] == "error"]
         self.assertEqual(errs, [])
 
 

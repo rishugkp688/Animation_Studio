@@ -1,0 +1,57 @@
+{
+ "id": "open_letter",
+ "category": "home",
+ "desc": "Handwritten letter, unfolded",
+ "tags": [
+  "letter",
+  "note",
+  "read"
+ ],
+ "hold": "upright",
+ "solid": false,
+ "surface": null,
+ "attach": null,
+ "grip": {
+  "two": [
+   [
+    -0.11,
+    0,
+    0.0
+   ],
+   [
+    0.11,
+    0,
+    0.0
+   ]
+  ]
+ },
+ "points": {
+  "text": [
+   0,
+   -0.01,
+   0.14
+  ]
+ },
+ "seats": [],
+ "variants": {},
+ "bbox": [
+  [
+   -0.11,
+   -0.0227,
+   -0.0087
+  ],
+  [
+   0.11,
+   0.0227,
+   0.2887
+  ]
+ ],
+ "size": [
+  0.22,
+  0.0454,
+  0.2974
+ ],
+ "polys": 108,
+ "builder": "home.open_letter",
+ "fingerprint": "7349762f02e3"
+}

@@ -1,0 +1,51 @@
+{
+ "id": "magic_staff",
+ "category": "fantasy",
+ "desc": "Wizard's gnarled staff holding a glowing crystal",
+ "tags": [
+  "staff",
+  "wizard",
+  "magic",
+  "mage"
+ ],
+ "hold": "tool",
+ "solid": false,
+ "surface": null,
+ "attach": null,
+ "grip": {
+  "one": [
+   0,
+   0,
+   0.0
+  ]
+ },
+ "points": {
+  "crystal": [
+   0,
+   0,
+   0.98
+  ]
+ },
+ "seats": [],
+ "variants": {},
+ "bbox": [
+  [
+   -0.05,
+   -0.0724,
+   -0.8504
+  ],
+  [
+   0.0819,
+   0.0724,
+   1.06
+  ]
+ ],
+ "size": [
+  0.1319,
+  0.1447,
+  1.9104
+ ],
+ "polys": 452,
+ "builder": "fantasy.magic_staff",
+ "fingerprint": "ad043f09b41b"
+}

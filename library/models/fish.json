@@ -1,0 +1,45 @@
+{
+ "id": "fish",
+ "category": "creature",
+ "desc": "Orange fish",
+ "tags": [
+  "fish",
+  "sea",
+  "pet",
+  "catch"
+ ],
+ "hold": "upright",
+ "solid": false,
+ "surface": null,
+ "attach": null,
+ "grip": {
+  "one": [
+   0.05,
+   0,
+   0.04
+  ]
+ },
+ "points": {},
+ "seats": [],
+ "variants": {},
+ "bbox": [
+  [
+   -0.112,
+   -0.042,
+   -0.016
+  ],
+  [
+   0.18,
+   0.042,
+   0.1
+  ]
+ ],
+ "size": [
+  0.292,
+  0.084,
+  0.116
+ ],
+ "polys": 1690,
+ "builder": "creature.fish",
+ "fingerprint": "3fe678475f74"
+}

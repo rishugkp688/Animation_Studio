@@ -1,0 +1,516 @@
+{
+ "title": "Soup Test",
+ "narrator": null,
+ "fps": 24,
+ "duration": 24.4,
+ "screenplay": "9ad617bd2e2f",
+ "frames": 586,
+ "scratch_timing": true,
+ "shots": [
+  {
+   "id": "sh01",
+   "scene": "sc1",
+   "set": "kitchen_warm",
+   "time": "evening",
+   "beat": null,
+   "t0": 0.0,
+   "t1": 3.4,
+   "f0": 1,
+   "f1": 82,
+   "size": "fs",
+   "ambience": "kitchen",
+   "reverb": [
+    0.5,
+    0.1
+   ],
+   "subjects": [
+    "mom"
+   ]
+  },
+  {
+   "id": "sh02",
+   "scene": "sc1",
+   "set": "kitchen_warm",
+   "time": "evening",
+   "beat": null,
+   "t0": 3.4,
+   "t1": 6.4,
+   "f0": 83,
+   "f1": 154,
+   "size": "ms",
+   "ambience": "kitchen",
+   "reverb": [
+    0.5,
+    0.1
+   ],
+   "subjects": [
+    "ada"
+   ]
+  },
+  {
+   "id": "sh03",
+   "scene": "sc1",
+   "set": "kitchen_warm",
+   "time": "evening",
+   "beat": null,
+   "t0": 6.4,
+   "t1": 8.4,
+   "f0": 155,
+   "f1": 202,
+   "size": "insert",
+   "ambience": "kitchen",
+   "reverb": [
+    0.5,
+    0.1
+   ],
+   "subjects": []
+  },
+  {
+   "id": "sh04",
+   "scene": "sc1",
+   "set": "kitchen_warm",
+   "time": "evening",
+   "beat": null,
+   "t0": 8.4,
+   "t1": 11.4,
+   "f0": 203,
+   "f1": 274,
+   "size": "ms",
+   "ambience": "kitchen",
+   "reverb": [
+    0.5,
+    0.1
+   ],
+   "subjects": [
+    "mom"
+   ]
+  },
+  {
+   "id": "sh05",
+   "scene": "sc1",
+   "set": "kitchen_warm",
+   "time": "evening",
+   "beat": null,
+   "t0": 11.4,
+   "t1": 14.6,
+   "f0": 275,
+   "f1": 350,
+   "size": "two",
+   "ambience": "kitchen",
+   "reverb": [
+    0.5,
+    0.1
+   ],
+   "subjects": [
+    "mom",
+    "ada"
+   ]
+  },
+  {
+   "id": "sh06",
+   "scene": "sc1",
+   "set": "kitchen_warm",
+   "time": "evening",
+   "beat": null,
+   "t0": 14.6,
+   "t1": 16.8,
+   "f0": 351,
+   "f1": 403,
+   "size": "ms",
+   "ambience": "kitchen",
+   "reverb": [
+    0.5,
+    0.1
+   ],
+   "subjects": [
+    "ada"
+   ]
+  },
+  {
+   "id": "sh07",
+   "scene": "sc1",
+   "set": "kitchen_warm",
+   "time": "evening",
+   "beat": null,
+   "t0": 16.8,
+   "t1": 21.8,
+   "f0": 404,
+   "f1": 523,
+   "size": "ws",
+   "ambience": "kitchen",
+   "reverb": [
+    0.5,
+    0.1
+   ],
+   "subjects": [
+    "ada"
+   ]
+  },
+  {
+   "id": "sh08",
+   "scene": "sc1",
+   "set": "kitchen_warm",
+   "time": "evening",
+   "beat": null,
+   "t0": 21.8,
+   "t1": 24.4,
+   "f0": 524,
+   "f1": 586,
+   "size": "two",
+   "ambience": "kitchen",
+   "reverb": [
+    0.5,
+    0.1
+   ],
+   "subjects": [
+    "ada",
+    "mom"
+   ]
+  }
+ ],
+ "lines": [],
+ "events": [
+  {
+   "t": 3.7737,
+   "kind": "step",
+   "who": "ada",
+   "surface": "wood",
+   "set": "kitchen_warm",
+   "shot": "sh02",
+   "scale": 0.86
+  },
+  {
+   "t": 4.1412,
+   "kind": "step",
+   "who": "ada",
+   "surface": "wood",
+   "set": "kitchen_warm",
+   "shot": "sh02",
+   "scale": 0.86
+  },
+  {
+   "t": 4.5087,
+   "kind": "step",
+   "who": "ada",
+   "surface": "wood",
+   "set": "kitchen_warm",
+   "shot": "sh02",
+   "scale": 0.86
+  },
+  {
+   "t": 4.8762,
+   "kind": "step",
+   "who": "ada",
+   "surface": "wood",
+   "set": "kitchen_warm",
+   "shot": "sh02",
+   "scale": 0.86
+  },
+  {
+   "t": 5.2436,
+   "kind": "step",
+   "who": "ada",
+   "surface": "wood",
+   "set": "kitchen_warm",
+   "shot": "sh02",
+   "scale": 0.86
+  },
+  {
+   "t": 5.6111,
+   "kind": "step",
+   "who": "ada",
+   "surface": "wood",
+   "set": "kitchen_warm",
+   "shot": "sh02",
+   "scale": 0.86
+  },
+  {
+   "t": 5.9786,
+   "kind": "step",
+   "who": "ada",
+   "surface": "wood",
+   "set": "kitchen_warm",
+   "shot": "sh02",
+   "scale": 0.86
+  },
+  {
+   "t": 6.3461,
+   "kind": "step",
+   "who": "ada",
+   "surface": "wood",
+   "set": "kitchen_warm",
+   "shot": "sh02",
+   "scale": 0.86
+  },
+  {
+   "t": 6.7135,
+   "kind": "step",
+   "who": "ada",
+   "surface": "wood",
+   "set": "kitchen_warm",
+   "shot": "sh03",
+   "scale": 0.86
+  },
+  {
+   "t": 7.0811,
+   "kind": "step",
+   "who": "ada",
+   "surface": "wood",
+   "set": "kitchen_warm",
+   "shot": "sh03",
+   "scale": 0.86
+  },
+  {
+   "t": 7.1,
+   "kind": "putdown",
+   "who": "mom",
+   "surface": "wood",
+   "set": "kitchen_warm",
+   "shot": "sh03",
+   "scale": 0.97
+  },
+  {
+   "t": 7.45,
+   "kind": "pickup",
+   "who": "mom",
+   "surface": "wood",
+   "set": "kitchen_warm",
+   "shot": "sh03",
+   "scale": 0.97
+  },
+  {
+   "t": 7.4547,
+   "kind": "step",
+   "who": "ada",
+   "surface": "wood",
+   "set": "kitchen_warm",
+   "shot": "sh03",
+   "scale": 0.86
+  },
+  {
+   "t": 7.8529,
+   "kind": "step",
+   "who": "ada",
+   "surface": "wood",
+   "set": "kitchen_warm",
+   "shot": "sh03",
+   "scale": 0.86
+  },
+  {
+   "t": 8.2692,
+   "kind": "step",
+   "who": "ada",
+   "surface": "wood",
+   "set": "kitchen_warm",
+   "shot": "sh03",
+   "scale": 0.86
+  },
+  {
+   "t": 8.6855,
+   "kind": "step",
+   "who": "ada",
+   "surface": "wood",
+   "set": "kitchen_warm",
+   "shot": "sh04",
+   "scale": 0.86
+  },
+  {
+   "t": 8.8,
+   "kind": "step",
+   "who": "mom",
+   "surface": "wood",
+   "set": "kitchen_warm",
+   "shot": "sh04",
+   "scale": 0.97
+  },
+  {
+   "t": 9.0836,
+   "kind": "step",
+   "who": "ada",
+   "surface": "wood",
+   "set": "kitchen_warm",
+   "shot": "sh04",
+   "scale": 0.86
+  },
+  {
+   "t": 9.2,
+   "kind": "step",
+   "who": "mom",
+   "surface": "wood",
+   "set": "kitchen_warm",
+   "shot": "sh04",
+   "scale": 0.97
+  },
+  {
+   "t": 9.6875,
+   "kind": "step",
+   "who": "mom",
+   "surface": "wood",
+   "set": "kitchen_warm",
+   "shot": "sh04",
+   "scale": 0.97
+  },
+  {
+   "t": 10.075,
+   "kind": "step",
+   "who": "mom",
+   "surface": "wood",
+   "set": "kitchen_warm",
+   "shot": "sh04",
+   "scale": 0.97
+  },
+  {
+   "t": 10.6145,
+   "kind": "step",
+   "who": "ada",
+   "surface": "wood",
+   "set": "kitchen_warm",
+   "shot": "sh04",
+   "scale": 0.86
+  },
+  {
+   "t": 10.9289,
+   "kind": "step",
+   "who": "ada",
+   "surface": "wood",
+   "set": "kitchen_warm",
+   "shot": "sh04",
+   "scale": 0.86
+  },
+  {
+   "t": 11.2434,
+   "kind": "step",
+   "who": "ada",
+   "surface": "wood",
+   "set": "kitchen_warm",
+   "shot": "sh04",
+   "scale": 0.86
+  },
+  {
+   "t": 12.7,
+   "kind": "handover",
+   "who": "mom",
+   "surface": "wood",
+   "set": "kitchen_warm",
+   "shot": "sh05",
+   "scale": 0.97
+  },
+  {
+   "t": 17.3803,
+   "kind": "step",
+   "who": "ada",
+   "surface": "wood",
+   "set": "kitchen_warm",
+   "shot": "sh07",
+   "scale": 0.86
+  },
+  {
+   "t": 17.9609,
+   "kind": "step",
+   "who": "ada",
+   "surface": "wood",
+   "set": "kitchen_warm",
+   "shot": "sh07",
+   "scale": 0.86
+  },
+  {
+   "t": 18.5415,
+   "kind": "step",
+   "who": "ada",
+   "surface": "wood",
+   "set": "kitchen_warm",
+   "shot": "sh07",
+   "scale": 0.86
+  },
+  {
+   "t": 18.8732,
+   "kind": "step",
+   "who": "mom",
+   "surface": "wood",
+   "set": "kitchen_warm",
+   "shot": "sh07",
+   "scale": 0.97
+  },
+  {
+   "t": 19.0218,
+   "kind": "step",
+   "who": "ada",
+   "surface": "wood",
+   "set": "kitchen_warm",
+   "shot": "sh07",
+   "scale": 0.86
+  },
+  {
+   "t": 19.3463,
+   "kind": "step",
+   "who": "mom",
+   "surface": "wood",
+   "set": "kitchen_warm",
+   "shot": "sh07",
+   "scale": 0.97
+  },
+  {
+   "t": 19.4718,
+   "kind": "step",
+   "who": "ada",
+   "surface": "wood",
+   "set": "kitchen_warm",
+   "shot": "sh07",
+   "scale": 0.86
+  },
+  {
+   "t": 19.8718,
+   "kind": "step",
+   "who": "ada",
+   "surface": "wood",
+   "set": "kitchen_warm",
+   "shot": "sh07",
+   "scale": 0.86
+  },
+  {
+   "t": 20.6218,
+   "kind": "putdown",
+   "who": "ada",
+   "surface": "wood",
+   "set": "kitchen_warm",
+   "shot": "sh07",
+   "scale": 0.86
+  },
+  {
+   "t": 21.4218,
+   "kind": "step",
+   "who": "ada",
+   "surface": "wood",
+   "set": "kitchen_warm",
+   "shot": "sh07",
+   "scale": 0.86
+  },
+  {
+   "t": 21.8218,
+   "kind": "step",
+   "who": "ada",
+   "surface": "wood",
+   "set": "kitchen_warm",
+   "shot": "sh08",
+   "scale": 0.86
+  }
+ ],
+ "fx": [
+  {
+   "kind": "steam",
+   "t": 0.0,
+   "dur": 24.0,
+   "at": "pot.steam",
+   "who": "mom",
+   "set": "kitchen_warm",
+   "color": null,
+   "to": null,
+   "scale": 1.0,
+   "shot": "sh01"
+  }
+ ],
+ "music": [],
+ "notes": [
+  "scene sc1 at kitchen_warm evening: 0.00-24.40s"
+ ]
+}

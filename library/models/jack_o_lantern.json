@@ -1,0 +1,58 @@
+{
+ "id": "jack_o_lantern",
+ "category": "horror",
+ "desc": "Carved pumpkin glowing from inside",
+ "tags": [
+  "pumpkin",
+  "halloween",
+  "horror",
+  "autumn"
+ ],
+ "hold": "upright",
+ "solid": false,
+ "surface": null,
+ "attach": null,
+ "grip": {
+  "two": [
+   [
+    -0.2,
+    0,
+    0.13
+   ],
+   [
+    0.2,
+    0,
+    0.13
+   ]
+  ]
+ },
+ "points": {
+  "face": [
+   0,
+   -0.18,
+   0.15
+  ]
+ },
+ "seats": [],
+ "variants": {},
+ "bbox": [
+  [
+   -0.166,
+   -0.185,
+   0.02
+  ],
+  [
+   0.166,
+   0.166,
+   0.3228
+  ]
+ ],
+ "size": [
+  0.332,
+  0.351,
+  0.3028
+ ],
+ "polys": 2813,
+ "builder": "fantasy.jack_o_lantern",
+ "fingerprint": "09507d8a0295"
+}

@@ -1,0 +1,56 @@
+{
+ "id": "lever",
+ "category": "fantasy",
+ "desc": "Wall lever on an iron plate, handle up",
+ "tags": [
+  "lever",
+  "switch",
+  "machine",
+  "trap"
+ ],
+ "hold": "upright",
+ "solid": false,
+ "surface": null,
+ "attach": null,
+ "grip": {
+  "one": [
+   0,
+   -0.3,
+   0.32
+  ]
+ },
+ "points": {
+  "handle": [
+   0,
+   -0.3,
+   0.32
+  ],
+  "plate": [
+   0,
+   -0.02,
+   0.0
+  ]
+ },
+ "seats": [],
+ "variants": {},
+ "bbox": [
+  [
+   -0.11,
+   -0.34,
+   -0.2
+  ],
+  [
+   0.11,
+   0.0,
+   0.37
+  ]
+ ],
+ "size": [
+  0.22,
+  0.34,
+  0.57
+ ],
+ "polys": 1856,
+ "builder": "fantasy.lever",
+ "fingerprint": "386217868690"
+}

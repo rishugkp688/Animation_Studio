@@ -1,0 +1,17 @@
+{
+ "type": "fog_move",
+ "desc": "A bank of fog rolling from \"at\" to \"to\" over the effect's duration",
+ "tags": [
+  "fog",
+  "mist",
+  "creepy",
+  "sea"
+ ],
+ "color": "#C8D0D8",
+ "size": [
+  6.0,
+  3.0,
+  2.2
+ ],
+ "density": 0.35
+}

@@ -1,0 +1,17 @@
+{
+ "type": "flame",
+ "desc": "Crackling fire of flickering flame tongues with a warm flickering light",
+ "tags": [
+  "fire",
+  "flames",
+  "burn",
+  "campfire"
+ ],
+ "color": "#FF8A2A",
+ "core": "#FFE08A",
+ "height": 0.55,
+ "radius": 0.2,
+ "tongues": 7,
+ "light": 120,
+ "flicker": 0.35
+}

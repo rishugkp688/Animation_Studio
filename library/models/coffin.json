@@ -1,0 +1,40 @@
+{
+ "id": "coffin",
+ "category": "horror",
+ "desc": "Dark wooden coffin with brass handles",
+ "tags": [
+  "coffin",
+  "funeral",
+  "vampire",
+  "horror",
+  "death"
+ ],
+ "hold": null,
+ "solid": true,
+ "surface": null,
+ "attach": null,
+ "grip": null,
+ "points": {},
+ "seats": [],
+ "variants": {},
+ "bbox": [
+  [
+   -0.36,
+   -1.0,
+   0.0
+  ],
+  [
+   0.36,
+   1.0,
+   0.461
+  ]
+ ],
+ "size": [
+  0.72,
+  2.0,
+  0.461
+ ],
+ "polys": 868,
+ "builder": "fantasy.coffin",
+ "fingerprint": "601d901175e0"
+}

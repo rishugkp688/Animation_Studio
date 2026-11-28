@@ -1,0 +1,36 @@
+{
+ "errors": [],
+ "warns": [],
+ "facts": {
+  "locations": 3,
+  "scenes": 4,
+  "shots": 25,
+  "beats": 7,
+  "shot_sizes": [
+   "cu",
+   "ecu",
+   "fs",
+   "insert",
+   "mcu",
+   "ms",
+   "two",
+   "ws"
+  ],
+  "lead_expressions": [
+   "determined",
+   "grumpy",
+   "happy",
+   "joy",
+   "scared",
+   "shock",
+   "shy",
+   "sleepy",
+   "smirk",
+   "worried"
+  ],
+  "duration": 61.58,
+  "shots_per_minute": 24.4,
+  "longest_shot": 5.21,
+  "words_per_minute": 65.3
+ }
+}

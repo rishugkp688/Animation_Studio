@@ -1,0 +1,37 @@
+{
+ "desc": "Tired dad in a work shirt and tie",
+ "tags": [
+  "father",
+  "parent",
+  "adult",
+  "man",
+  "office"
+ ],
+ "name": "Dad",
+ "role": "Tired dad in a work shirt and tie",
+ "scale": 1.0,
+ "build": 1.05,
+ "look": {
+  "skin": "#C99A74",
+  "hair": {
+   "style": "short",
+   "color": "#2B211D"
+  },
+  "beard": "#2B211D",
+  "accessories": [
+   "necktie"
+  ],
+  "outfits": {
+   "default": {
+    "top": {
+     "style": "shirt",
+     "color": "#6E8FB3",
+     "trim": "#E9EEF7"
+    },
+    "pants": "#3A3F4A",
+    "shoes": "#2A2018"
+   }
+  }
+ },
+ "voice_hint": "qwen3 aiden, low and kind"
+}

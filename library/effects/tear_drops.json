@@ -1,0 +1,19 @@
+{
+ "type": "sparks",
+ "desc": "Fat cartoon tears flying from the eyes (put it at \"who.face\")",
+ "tags": [
+  "cry",
+  "tears",
+  "sad",
+  "comedy"
+ ],
+ "color": "#8AC8FF",
+ "count": 12,
+ "speed": 1.2,
+ "gravity": 5.0,
+ "life": 0.8,
+ "size": 0.02,
+ "glow": 1.0,
+ "cone": 60,
+ "rate": true
+}

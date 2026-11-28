@@ -1,0 +1,50 @@
+{
+ "id": "ladle",
+ "category": "kitchen",
+ "desc": "Steel soup ladle",
+ "tags": [
+  "ladle",
+  "cooking",
+  "soup"
+ ],
+ "hold": "tool",
+ "solid": false,
+ "surface": null,
+ "attach": null,
+ "grip": {
+  "one": [
+   0,
+   0,
+   0.0
+  ]
+ },
+ "points": {
+  "bowl": [
+   0,
+   -0.03,
+   0.34
+  ]
+ },
+ "seats": [],
+ "variants": {},
+ "bbox": [
+  [
+   -0.0626,
+   -0.1619,
+   -0.0969
+  ],
+  [
+   0.0626,
+   0.0308,
+   0.369
+  ]
+ ],
+ "size": [
+  0.1252,
+  0.1928,
+  0.4658
+ ],
+ "polys": 724,
+ "builder": "kitchen.ladle",
+ "fingerprint": "f4bfa04ce41e"
+}

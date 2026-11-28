@@ -1,0 +1,93 @@
+{
+ "n01": {
+  "key": "4170ca683328",
+  "voice": "milo",
+  "engine": "qwen3",
+  "speaker": "aiden",
+  "text": "Two in the morning. One slice of birthday cake left."
+ },
+ "n02": {
+  "key": "6d904991ef62",
+  "voice": "milo",
+  "engine": "qwen3",
+  "speaker": "aiden",
+  "text": "And I had a plan."
+ },
+ "n03": {
+  "key": "fb5d457af40f",
+  "voice": "milo",
+  "engine": "qwen3",
+  "speaker": "aiden",
+  "text": "Rule one: never step on the creaky board."
+ },
+ "n04": {
+  "key": "7d1978399921",
+  "voice": "milo",
+  "engine": "qwen3",
+  "speaker": "aiden",
+  "text": "Rule two: stay in the shadows."
+ },
+ "n05": {
+  "key": "3a99b96732b1",
+  "voice": "milo",
+  "engine": "qwen3",
+  "speaker": "aiden",
+  "text": "Rule three: never, ever get caught."
+ },
+ "n06": {
+  "key": "fa10f4df0c68",
+  "voice": "milo",
+  "engine": "qwen3",
+  "speaker": "aiden",
+  "text": "There it was."
+ },
+ "d01": {
+  "key": "850e2bf5a5d0",
+  "voice": "dad",
+  "engine": "qwen3",
+  "speaker": "ryan",
+  "text": "This isn't what it looks like."
+ },
+ "m01": {
+  "key": "893c8821989c",
+  "voice": "milo_child",
+  "engine": "qwen3",
+  "speaker": "aiden",
+  "text": "You're eating my cake."
+ },
+ "d02": {
+  "key": "7a7efa8c9ea2",
+  "voice": "dad",
+  "engine": "qwen3",
+  "speaker": "ryan",
+  "text": "Split it?"
+ },
+ "m02": {
+  "key": "799717eceaea",
+  "voice": "milo_child",
+  "engine": "qwen3",
+  "speaker": "aiden",
+  "text": "Deal."
+ },
+ "u01": {
+  "key": "f1a5605f36b4",
+  "voice": "mom",
+  "engine": "kokoro",
+  "speaker": "af_sarah",
+  "text": "Two in the morning?"
+ },
+ "u02": {
+  "key": "8322222f5c9f",
+  "voice": "mom",
+  "engine": "kokoro",
+  "speaker": "af_sarah",
+  "text": "Scoot over."
+ },
+ "n07": {
+  "key": "5349afb3df96",
+  "voice": "milo",
+  "engine": "qwen3",
+  "speaker": "aiden",
+  "text": "Turns out, everyone in my house had the same plan."
+ }
+}

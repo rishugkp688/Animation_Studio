@@ -1,0 +1,15 @@
+{
+ "type": "ring",
+ "desc": "A swirling glowing portal ring",
+ "tags": [
+  "portal",
+  "magic",
+  "teleport"
+ ],
+ "color": "#9F7FFF",
+ "radius": 0.9,
+ "thickness": 0.06,
+ "glow": 8,
+ "spin": 1.5,
+ "hold": true
+}

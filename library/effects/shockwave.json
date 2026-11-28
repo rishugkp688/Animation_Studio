@@ -1,0 +1,14 @@
+{
+ "type": "ring",
+ "desc": "An expanding ring on impact or a spell",
+ "tags": [
+  "shockwave",
+  "impact",
+  "magic",
+  "land"
+ ],
+ "color": "#BFEFFF",
+ "radius": 1.6,
+ "thickness": 0.03,
+ "glow": 6
+}

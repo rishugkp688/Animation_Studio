@@ -919,7 +919,8 @@
       "on": "ava",
       "side": 60,
       "move": "drift",
-      "height": "slight_high"
+      "height": "slight_high",
+      "key": 0.4
      },
      "act": [
       {

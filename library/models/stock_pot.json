@@ -1,0 +1,56 @@
+{
+ "id": "stock_pot",
+ "category": "kitchen",
+ "desc": "Tall steel stock pot with lid",
+ "tags": [
+  "pot",
+  "cooking"
+ ],
+ "hold": "upright",
+ "solid": false,
+ "surface": null,
+ "attach": null,
+ "grip": {
+  "two": [
+   [
+    -0.215,
+    0,
+    0.27
+   ],
+   [
+    0.215,
+    0,
+    0.27
+   ]
+  ]
+ },
+ "points": {
+  "top": [
+   0,
+   0,
+   0.36
+  ]
+ },
+ "seats": [],
+ "variants": {},
+ "bbox": [
+  [
+   -0.2219,
+   -0.166,
+   0.0
+  ],
+  [
+   0.2219,
+   0.166,
+   0.37
+  ]
+ ],
+ "size": [
+  0.4438,
+  0.332,
+  0.37
+ ],
+ "polys": 1092,
+ "builder": "kitchen.stock_pot",
+ "fingerprint": "c805cbc71aaf"
+}

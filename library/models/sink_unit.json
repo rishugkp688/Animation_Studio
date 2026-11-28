@@ -1,0 +1,68 @@
+{
+ "id": "sink_unit",
+ "category": "kitchen",
+ "desc": "Kitchen counter section with a steel sink and a swan-neck tap",
+ "tags": [
+  "sink",
+  "counter",
+  "kitchen",
+  "tap"
+ ],
+ "hold": null,
+ "solid": true,
+ "surface": 0.92,
+ "attach": null,
+ "grip": null,
+ "points": {
+  "tap": [
+   0,
+   0.18,
+   1.15
+  ],
+  "basin": [
+   0,
+   0,
+   0.85
+  ]
+ },
+ "seats": [],
+ "collide": [
+  [
+   0,
+   0,
+   0.46,
+   1.03,
+   0.65,
+   0.92
+  ],
+  [
+   0,
+   0.2,
+   1.08,
+   0.08,
+   0.08,
+   0.3
+  ]
+ ],
+ "variants": {},
+ "bbox": [
+  [
+   -0.515,
+   -0.34,
+   0.0
+  ],
+  [
+   0.515,
+   0.325,
+   1.256
+  ]
+ ],
+ "size": [
+  1.03,
+  0.665,
+  1.256
+ ],
+ "polys": 926,
+ "builder": "kitchen.sink_unit",
+ "fingerprint": "c44e90f912e5"
+}

@@ -1,0 +1,3240 @@
+{
+ "title": "Off My Rocks",
+ "narrator": "ada",
+ "fps": 24,
+ "duration": 103.4552,
+ "screenplay": "8fc452608e51",
+ "frames": 2483,
+ "scratch_timing": false,
+ "shots": [
+  {
+   "id": "sh01",
+   "scene": "sc01",
+   "set": "lighthouse_point",
+   "time": "storm",
+   "beat": "hook",
+   "t0": 0.0,
+   "t1": 4.2907,
+   "f0": 1,
+   "f1": 103,
+   "size": "ws",
+   "ambience": "storm",
+   "reverb": [
+    0.6,
+    0.04
+   ],
+   "subjects": [
+    "ada"
+   ]
+  },
+  {
+   "id": "sh02",
+   "scene": "sc02",
+   "set": "harbour",
+   "time": "dusk",
+   "beat": "world",
+   "t0": 4.2907,
+   "t1": 9.1687,
+   "f0": 104,
+   "f1": 220,
+   "size": "ews",
+   "ambience": "harbour",
+   "reverb": [
+    0.7,
+    0.05
+   ],
+   "subjects": [
+    "ada"
+   ]
+  },
+  {
+   "id": "sh03",
+   "scene": "sc02",
+   "set": "harbour",
+   "time": "dusk",
+   "beat": "world",
+   "t0": 9.1687,
+   "t1": 11.6535,
+   "f0": 221,
+   "f1": 280,
+   "size": "ms",
+   "ambience": "harbour",
+   "reverb": [
+    0.7,
+    0.05
+   ],
+   "subjects": [
+    "ada"
+   ]
+  },
+  {
+   "id": "sh04",
+   "scene": "sc02",
+   "set": "harbour",
+   "time": "dusk",
+   "beat": "world",
+   "t0": 11.6535,
+   "t1": 13.7964,
+   "f0": 281,
+   "f1": 331,
+   "size": "insert",
+   "ambience": "harbour",
+   "reverb": [
+    0.7,
+    0.05
+   ],
+   "subjects": []
+  },
+  {
+   "id": "sh05",
+   "scene": "sc02",
+   "set": "harbour",
+   "time": "dusk",
+   "beat": "world",
+   "t0": 13.7964,
+   "t1": 19.143,
+   "f0": 332,
+   "f1": 459,
+   "size": "ws",
+   "ambience": "harbour",
+   "reverb": [
+    0.7,
+    0.05
+   ],
+   "subjects": [
+    "pell"
+   ]
+  },
+  {
+   "id": "sh06",
+   "scene": "sc02",
+   "set": "harbour",
+   "time": "dusk",
+   "beat": "world",
+   "t0": 19.143,
+   "t1": 20.8521,
+   "f0": 460,
+   "f1": 500,
+   "size": "ms",
+   "ambience": "harbour",
+   "reverb": [
+    0.7,
+    0.05
+   ],
+   "subjects": [
+    "pell"
+   ]
+  },
+  {
+   "id": "sh07",
+   "scene": "sc03",
+   "set": "lighthouse_point",
+   "time": "dusk",
+   "beat": "wound",
+   "t0": 20.8521,
+   "t1": 24.2158,
+   "f0": 501,
+   "f1": 581,
+   "size": "ws",
+   "ambience": "harbour",
+   "reverb": [
+    0.6,
+    0.04
+   ],
+   "subjects": [
+    "brand"
+   ]
+  },
+  {
+   "id": "sh08",
+   "scene": "sc03",
+   "set": "lighthouse_point",
+   "time": "dusk",
+   "beat": "wound",
+   "t0": 24.2158,
+   "t1": 26.2903,
+   "f0": 582,
+   "f1": 631,
+   "size": "ecu",
+   "ambience": "harbour",
+   "reverb": [
+    0.6,
+    0.04
+   ],
+   "subjects": [
+    "brand"
+   ]
+  },
+  {
+   "id": "sh09",
+   "scene": "sc03",
+   "set": "lighthouse_point",
+   "time": "dusk",
+   "beat": "wound",
+   "t0": 26.2903,
+   "t1": 27.9503,
+   "f0": 632,
+   "f1": 671,
+   "size": "ms",
+   "ambience": "harbour",
+   "reverb": [
+    0.6,
+    0.04
+   ],
+   "subjects": [
+    "brand"
+   ]
+  },
+  {
+   "id": "sh10",
+   "scene": "sc04",
+   "set": "ada_bedroom",
+   "time": "night",
+   "beat": "wound",
+   "t0": 27.9503,
+   "t1": 30.1616,
+   "f0": 672,
+   "f1": 724,
+   "size": "ms",
+   "ambience": "house_night",
+   "reverb": [
+    0.35,
+    0.07
+   ],
+   "subjects": [
+    "ada"
+   ]
+  },
+  {
+   "id": "sh11",
+   "scene": "sc05",
+   "set": "harbour",
+   "time": "dusk",
+   "beat": "wound",
+   "t0": 30.1616,
+   "t1": 32.9099,
+   "f0": 725,
+   "f1": 790,
+   "size": "two",
+   "ambience": "harbour",
+   "reverb": [
+    0.7,
+    0.05
+   ],
+   "subjects": [
+    "mom",
+    "ada"
+   ]
+  },
+  {
+   "id": "sh12",
+   "scene": "sc06",
+   "set": "lighthouse_point",
+   "time": "dusk",
+   "beat": "wound",
+   "t0": 32.9099,
+   "t1": 34.5699,
+   "f0": 791,
+   "f1": 830,
+   "size": "ms",
+   "ambience": "harbour",
+   "reverb": [
+    0.6,
+    0.04
+   ],
+   "subjects": [
+    "brand"
+   ]
+  },
+  {
+   "id": "sh13",
+   "scene": "sc06",
+   "set": "lighthouse_point",
+   "time": "dusk",
+   "beat": "wound",
+   "t0": 34.5699,
+   "t1": 36.6444,
+   "f0": 831,
+   "f1": 879,
+   "size": "ws",
+   "ambience": "harbour",
+   "reverb": [
+    0.6,
+    0.04
+   ],
+   "subjects": [
+    "ada"
+   ]
+  },
+  {
+   "id": "sh14",
+   "scene": "sc06",
+   "set": "lighthouse_point",
+   "time": "dusk",
+   "beat": "mystery",
+   "t0": 36.6444,
+   "t1": 39.8129,
+   "f0": 880,
+   "f1": 956,
+   "size": "ws",
+   "ambience": "harbour",
+   "reverb": [
+    0.6,
+    0.04
+   ],
+   "subjects": [
+    "brand"
+   ]
+  },
+  {
+   "id": "sh15",
+   "scene": "sc07",
+   "set": "lamp_room",
+   "time": "dusk",
+   "beat": "mystery",
+   "t0": 39.8129,
+   "t1": 40.9129,
+   "f0": 957,
+   "f1": 982,
+   "size": "mcu",
+   "ambience": "lamp_room",
+   "reverb": [
+    0.9,
+    0.12
+   ],
+   "subjects": [
+    "brand"
+   ]
+  },
+  {
+   "id": "sh16",
+   "scene": "sc07",
+   "set": "lamp_room",
+   "time": "dusk",
+   "beat": "mystery",
+   "t0": 40.9129,
+   "t1": 43.1963,
+   "f0": 983,
+   "f1": 1037,
+   "size": "ms",
+   "ambience": "lamp_room",
+   "reverb": [
+    0.9,
+    0.12
+   ],
+   "subjects": [
+    "brand"
+   ]
+  },
+  {
+   "id": "sh17",
+   "scene": "sc08",
+   "set": "keeper_room",
+   "time": "dusk",
+   "beat": "mystery",
+   "t0": 43.1963,
+   "t1": 47.1105,
+   "f0": 1038,
+   "f1": 1131,
+   "size": "ws",
+   "ambience": "living_room",
+   "reverb": [
+    0.4,
+    0.08
+   ],
+   "subjects": [
+    "brand"
+   ]
+  },
+  {
+   "id": "sh18",
+   "scene": "sc08",
+   "set": "keeper_room",
+   "time": "dusk",
+   "beat": "mystery",
+   "t0": 47.1105,
+   "t1": 48.1105,
+   "f0": 1132,
+   "f1": 1155,
+   "size": "insert",
+   "ambience": "living_room",
+   "reverb": [
+    0.4,
+    0.08
+   ],
+   "subjects": []
+  },
+  {
+   "id": "sh19",
+   "scene": "sc08",
+   "set": "keeper_room",
+   "time": "dusk",
+   "beat": "mystery",
+   "t0": 48.1105,
+   "t1": 51.8844,
+   "f0": 1156,
+   "f1": 1245,
+   "size": "insert",
+   "ambience": "living_room",
+   "reverb": [
+    0.4,
+    0.08
+   ],
+   "subjects": []
+  },
+  {
+   "id": "sh20",
+   "scene": "sc08",
+   "set": "keeper_room",
+   "time": "dusk",
+   "beat": "mystery",
+   "t0": 51.8844,
+   "t1": 52.9844,
+   "f0": 1246,
+   "f1": 1272,
+   "size": "cu",
+   "ambience": "living_room",
+   "reverb": [
+    0.4,
+    0.08
+   ],
+   "subjects": [
+    "ada"
+   ]
+  },
+  {
+   "id": "sh21",
+   "scene": "sc09",
+   "set": "harbour",
+   "time": "storm",
+   "beat": "turn",
+   "t0": 52.9844,
+   "t1": 56.6899,
+   "f0": 1273,
+   "f1": 1361,
+   "size": "ws",
+   "ambience": "storm",
+   "reverb": [
+    0.7,
+    0.05
+   ],
+   "subjects": [
+    "mom"
+   ]
+  },
+  {
+   "id": "sh22",
+   "scene": "sc10",
+   "set": "keeper_room",
+   "time": "storm",
+   "beat": "turn",
+   "t0": 56.6899,
+   "t1": 58.9012,
+   "f0": 1362,
+   "f1": 1414,
+   "size": "ws",
+   "ambience": "storm_inside",
+   "reverb": [
+    0.4,
+    0.08
+   ],
+   "subjects": [
+    "ada"
+   ]
+  },
+  {
+   "id": "sh23",
+   "scene": "sc10",
+   "set": "keeper_room",
+   "time": "storm",
+   "beat": "turn",
+   "t0": 58.9012,
+   "t1": 61.4412,
+   "f0": 1415,
+   "f1": 1475,
+   "size": "two",
+   "ambience": "storm_inside",
+   "reverb": [
+    0.4,
+    0.08
+   ],
+   "subjects": [
+    "brand",
+    "ada"
+   ]
+  },
+  {
+   "id": "sh24",
+   "scene": "sc11",
+   "set": "harbour",
+   "time": "storm",
+   "beat": "turn",
+   "t0": 61.4412,
+   "t1": 64.463,
+   "f0": 1476,
+   "f1": 1547,
+   "size": "ews",
+   "ambience": "storm",
+   "reverb": [
+    0.7,
+    0.05
+   ],
+   "subjects": [
+    "mom"
+   ]
+  },
+  {
+   "id": "sh25",
+   "scene": "sc12",
+   "set": "tower_stair",
+   "time": "storm",
+   "beat": "choice",
+   "t0": 64.463,
+   "t1": 67.4164,
+   "f0": 1548,
+   "f1": 1618,
+   "size": "ws",
+   "ambience": "tower",
+   "reverb": [
+    1.6,
+    0.18
+   ],
+   "subjects": [
+    "ada"
+   ]
+  },
+  {
+   "id": "sh26",
+   "scene": "sc12",
+   "set": "tower_stair",
+   "time": "storm",
+   "beat": "choice",
+   "t0": 67.4164,
+   "t1": 69.9012,
+   "f0": 1619,
+   "f1": 1678,
+   "size": "ms",
+   "ambience": "tower",
+   "reverb": [
+    1.6,
+    0.18
+   ],
+   "subjects": [
+    "ada"
+   ]
+  },
+  {
+   "id": "sh27",
+   "scene": "sc12",
+   "set": "tower_stair",
+   "time": "storm",
+   "beat": "choice",
+   "t0": 69.9012,
+   "t1": 74.3601,
+   "f0": 1679,
+   "f1": 1785,
+   "size": "ecu",
+   "ambience": "tower",
+   "reverb": [
+    1.6,
+    0.18
+   ],
+   "subjects": [
+    "ada"
+   ]
+  },
+  {
+   "id": "sh28",
+   "scene": "sc13",
+   "set": "lamp_room",
+   "time": "storm",
+   "beat": "choice",
+   "t0": 74.3601,
+   "t1": 75.946,
+   "f0": 1786,
+   "f1": 1823,
+   "size": "ms",
+   "ambience": "lamp_room",
+   "reverb": [
+    0.9,
+    0.12
+   ],
+   "subjects": [
+    "ada"
+   ]
+  },
+  {
+   "id": "sh29",
+   "scene": "sc13",
+   "set": "lamp_room",
+   "time": "storm",
+   "beat": "choice",
+   "t0": 75.946,
+   "t1": 78.1473,
+   "f0": 1824,
+   "f1": 1876,
+   "size": "ms",
+   "ambience": "lamp_room",
+   "reverb": [
+    0.9,
+    0.12
+   ],
+   "subjects": [
+    "ada"
+   ]
+  },
+  {
+   "id": "sh30",
+   "scene": "sc13",
+   "set": "lamp_room",
+   "time": "storm",
+   "beat": "choice",
+   "t0": 78.1473,
+   "t1": 80.3667,
+   "f0": 1877,
+   "f1": 1929,
+   "size": "ms",
+   "ambience": "lamp_room",
+   "reverb": [
+    0.9,
+    0.12
+   ],
+   "subjects": [
+    "ada"
+   ]
+  },
+  {
+   "id": "sh31",
+   "scene": "sc14",
+   "set": "lighthouse_point",
+   "time": "storm",
+   "beat": "choice",
+   "t0": 80.3667,
+   "t1": 82.3667,
+   "f0": 1930,
+   "f1": 1977,
+   "size": "ws",
+   "ambience": "storm",
+   "reverb": [
+    0.6,
+    0.04
+   ],
+   "subjects": [
+    "brand"
+   ]
+  },
+  {
+   "id": "sh32",
+   "scene": "sc15",
+   "set": "harbour",
+   "time": "storm",
+   "beat": "choice",
+   "t0": 82.3667,
+   "t1": 85.3301,
+   "f0": 1978,
+   "f1": 2048,
+   "size": "ms",
+   "ambience": "storm",
+   "reverb": [
+    0.7,
+    0.05
+   ],
+   "subjects": [
+    "mom"
+   ]
+  },
+  {
+   "id": "sh33",
+   "scene": "sc16",
+   "set": "lighthouse_point",
+   "time": "dusk",
+   "beat": "reveal",
+   "t0": 85.3301,
+   "t1": 88.1568,
+   "f0": 2049,
+   "f1": 2116,
+   "size": "ws",
+   "ambience": "harbour",
+   "reverb": [
+    0.6,
+    0.04
+   ],
+   "subjects": [
+    "kid1"
+   ]
+  },
+  {
+   "id": "sh34",
+   "scene": "sc17",
+   "set": "lighthouse_point",
+   "time": "dawn",
+   "beat": "reveal",
+   "t0": 88.1568,
+   "t1": 91.536,
+   "f0": 2117,
+   "f1": 2197,
+   "size": "two",
+   "ambience": "harbour",
+   "reverb": [
+    0.6,
+    0.04
+   ],
+   "subjects": [
+    "brand",
+    "ada"
+   ]
+  },
+  {
+   "id": "sh35",
+   "scene": "sc17",
+   "set": "lighthouse_point",
+   "time": "dawn",
+   "beat": "reveal",
+   "t0": 91.536,
+   "t1": 95.1732,
+   "f0": 2198,
+   "f1": 2284,
+   "size": "cu",
+   "ambience": "harbour",
+   "reverb": [
+    0.6,
+    0.04
+   ],
+   "subjects": [
+    "ada"
+   ]
+  },
+  {
+   "id": "sh36",
+   "scene": "sc18",
+   "set": "lighthouse_point",
+   "time": "dusk",
+   "beat": "button",
+   "t0": 95.1732,
+   "t1": 96.6223,
+   "f0": 2285,
+   "f1": 2319,
+   "size": "ws",
+   "ambience": "harbour",
+   "reverb": [
+    0.6,
+    0.04
+   ],
+   "subjects": [
+    "ada"
+   ]
+  },
+  {
+   "id": "sh37",
+   "scene": "sc18",
+   "set": "lighthouse_point",
+   "time": "dusk",
+   "beat": "button",
+   "t0": 96.6223,
+   "t1": 98.3723,
+   "f0": 2320,
+   "f1": 2361,
+   "size": "ms",
+   "ambience": "harbour",
+   "reverb": [
+    0.6,
+    0.04
+   ],
+   "subjects": [
+    "ada"
+   ]
+  },
+  {
+   "id": "sh38",
+   "scene": "sc18",
+   "set": "lighthouse_point",
+   "time": "dusk",
+   "beat": "button",
+   "t0": 98.3723,
+   "t1": 99.9723,
+   "f0": 2362,
+   "f1": 2399,
+   "size": "ms",
+   "ambience": "harbour",
+   "reverb": [
+    0.6,
+    0.04
+   ],
+   "subjects": [
+    "kid3"
+   ]
+  },
+  {
+   "id": "sh39",
+   "scene": "sc18",
+   "set": "lighthouse_point",
+   "time": "dusk",
+   "beat": "button",
+   "t0": 99.9723,
+   "t1": 103.4552,
+   "f0": 2400,
+   "f1": 2483,
+   "size": "cu",
+   "ambience": "harbour",
+   "reverb": [
+    0.6,
+    0.04
+   ],
+   "subjects": [
+    "ada"
+   ]
+  }
+ ],
+ "lines": [
+  {
+   "id": "n01",
+   "who": "ada",
+   "kind": "vo",
+   "text": "The night the lighthouse went dark, only I knew the way up.",
+   "t0": 0.25,
+   "t1": 3.9907,
+   "shot": "sh01",
+   "file": "voice/takes/n01.wav",
+   "words": [
+    {
+     "w": "The",
+     "s": 0.25,
+     "e": 0.41
+    },
+    {
+     "w": "night",
+     "s": 0.41,
+     "e": 0.67
+    },
+    {
+     "w": "the",
+     "s": 0.67,
+     "e": 0.87
+    },
+    {
+     "w": "lighthouse",
+     "s": 0.87,
+     "e": 1.23
+    },
+    {
+     "w": "went",
+     "s": 1.23,
+     "e": 1.55
+    },
+    {
+     "w": "dark,",
+     "s": 1.55,
+     "e": 1.95
+    },
+    {
+     "w": "only",
+     "s": 2.61,
+     "e": 2.75
+    },
+    {
+     "w": "I",
+     "s": 2.75,
+     "e": 3.03
+    },
+    {
+     "w": "knew",
+     "s": 3.03,
+     "e": 3.29
+    },
+    {
+     "w": "the",
+     "s": 3.29,
+     "e": 3.61
+    },
+    {
+     "w": "way",
+     "s": 3.61,
+     "e": 3.75
+    },
+    {
+     "w": "up.",
+     "s": 3.75,
+     "e": 3.97
+    }
+   ],
+   "gain": 0.0
+  },
+  {
+   "id": "n02",
+   "who": "ada",
+   "kind": "vo",
+   "text": "Our lighthouse doesn't guide ships. It holds back the fog.",
+   "t0": 4.4107,
+   "t1": 9.1187,
+   "shot": "sh02",
+   "file": "voice/takes/n02.wav",
+   "words": [
+    {
+     "w": "Our",
+     "s": 4.4107,
+     "e": 4.8107
+    },
+    {
+     "w": "lighthouse",
+     "s": 4.8107,
+     "e": 5.5307
+    },
+    {
+     "w": "doesn't",
+     "s": 5.5307,
+     "e": 6.1507
+    },
+    {
+     "w": "guide",
+     "s": 6.1507,
+     "e": 6.4707
+    },
+    {
+     "w": "ships.",
+     "s": 6.4707,
+     "e": 6.9907
+    },
+    {
+     "w": "It",
+     "s": 7.5307,
+     "e": 7.9307
+    },
+    {
+     "w": "holds",
+     "s": 7.9307,
+     "e": 8.1707
+    },
+    {
+     "w": "back",
+     "s": 8.1707,
+     "e": 8.5507
+    },
+    {
+     "w": "the",
+     "s": 8.5507,
+     "e": 8.7707
+    },
+    {
+     "w": "fog.",
+     "s": 8.7707,
+     "e": 9.0307
+    }
+   ],
+   "gain": 0.0
+  },
+  {
+   "id": "n03",
+   "who": "ada",
+   "kind": "vo",
+   "text": "If it goes out, the fog rolls in.",
+   "t0": 9.2887,
+   "t1": 11.6035,
+   "shot": "sh03",
+   "file": "voice/takes/n03.wav",
+   "words": [
+    {
+     "w": "If",
+     "s": 9.2887,
+     "e": 9.4687
+    },
+    {
+     "w": "it",
+     "s": 9.4687,
+     "e": 9.5687
+    },
+    {
+     "w": "goes",
+     "s": 9.5687,
+     "e": 9.7487
+    },
+    {
+     "w": "out,",
+     "s": 9.7487,
+     "e": 10.0887
+    },
+    {
+     "w": "the",
+     "s": 10.5087,
+     "e": 10.6087
+    },
+    {
+     "w": "fog",
+     "s": 10.6087,
+     "e": 10.8687
+    },
+    {
+     "w": "rolls",
+     "s": 10.8687,
+     "e": 11.2087
+    },
+    {
+     "w": "in.",
+     "s": 11.2087,
+     "e": 11.4887
+    }
+   ],
+   "gain": 0.0
+  },
+  {
+   "id": "n04",
+   "who": "ada",
+   "kind": "vo",
+   "text": "Whatever it touches, it keeps.",
+   "t0": 11.7735,
+   "t1": 13.7464,
+   "shot": "sh04",
+   "file": "voice/takes/n04.wav",
+   "words": [
+    {
+     "w": "Whatever",
+     "s": 11.7735,
+     "e": 12.1335
+    },
+    {
+     "w": "it",
+     "s": 12.1335,
+     "e": 12.3935
+    },
+    {
+     "w": "touches,",
+     "s": 12.3935,
+     "e": 12.7935
+    },
+    {
+     "w": "it",
+     "s": 13.1135,
+     "e": 13.2535
+    },
+    {
+     "w": "keeps.",
+     "s": 13.2535,
+     "e": 13.5135
+    }
+   ],
+   "gain": 0.0
+  },
+  {
+   "id": "n05",
+   "who": "ada",
+   "kind": "vo",
+   "text": "It kept a fishing boat once. Two goats. Mrs. Pell's shed.",
+   "t0": 13.9164,
+   "t1": 19.093,
+   "shot": "sh05",
+   "file": "voice/takes/n05.wav",
+   "words": [
+    {
+     "w": "It",
+     "s": 13.9164,
+     "e": 14.0764
+    },
+    {
+     "w": "kept",
+     "s": 14.0764,
+     "e": 14.3564
+    },
+    {
+     "w": "a",
+     "s": 14.3564,
+     "e": 14.5964
+    },
+    {
+     "w": "fishing",
+     "s": 14.5964,
+     "e": 14.8764
+    },
+    {
+     "w": "boat",
+     "s": 14.8764,
+     "e": 15.2164
+    },
+    {
+     "w": "once.",
+     "s": 15.2164,
+     "e": 15.7164
+    },
+    {
+     "w": "Two",
+     "s": 16.3964,
+     "e": 16.7364
+    },
+    {
+     "w": "goats.",
+     "s": 16.7364,
+     "e": 17.2564
+    },
+    {
+     "w": "Mrs.",
+     "s": 17.7964,
+     "e": 17.9764
+    },
+    {
+     "w": "Pell's",
+     "s": 18.2764,
+     "e": 18.5564
+    },
+    {
+     "w": "shed.",
+     "s": 18.5564,
+     "e": 18.9364
+    }
+   ],
+   "gain": 0.0
+  },
+  {
+   "id": "n06",
+   "who": "ada",
+   "kind": "vo",
+   "text": "She still waves at it.",
+   "t0": 19.263,
+   "t1": 20.5521,
+   "shot": "sh06",
+   "file": "voice/takes/n06.wav",
+   "words": [
+    {
+     "w": "She",
+     "s": 19.263,
+     "e": 19.503
+    },
+    {
+     "w": "still",
+     "s": 19.503,
+     "e": 19.783
+    },
+    {
+     "w": "waves",
+     "s": 19.783,
+     "e": 20.083
+    },
+    {
+     "w": "at",
+     "s": 20.083,
+     "e": 20.343
+    },
+    {
+     "w": "it.",
+     "s": 20.343,
+     "e": 20.523
+    }
+   ],
+   "gain": 0.0
+  },
+  {
+   "id": "n07",
+   "who": "ada",
+   "kind": "vo",
+   "text": "One man keeps the light. Old Mr. Brand.",
+   "t0": 20.9721,
+   "t1": 24.1658,
+   "shot": "sh07",
+   "file": "voice/takes/n07.wav",
+   "words": [
+    {
+     "w": "One",
+     "s": 20.9721,
+     "e": 21.2121
+    },
+    {
+     "w": "man",
+     "s": 21.2121,
+     "e": 21.4521
+    },
+    {
+     "w": "keeps",
+     "s": 21.4521,
+     "e": 21.7721
+    },
+    {
+     "w": "the",
+     "s": 21.7721,
+     "e": 21.9321
+    },
+    {
+     "w": "light.",
+     "s": 21.9321,
+     "e": 22.4121
+    },
+    {
+     "w": "Old",
+     "s": 23.1521,
+     "e": 23.2921
+    },
+    {
+     "w": "Mr.",
+     "s": 23.2921,
+     "e": 23.6721
+    },
+    {
+     "w": "Brand.",
+     "s": 23.8921,
+     "e": 23.9521
+    }
+   ],
+   "gain": 0.0
+  },
+  {
+   "id": "n08",
+   "who": "ada",
+   "kind": "vo",
+   "text": "He's ninety. He says one thing.",
+   "t0": 24.3358,
+   "t1": 26.2403,
+   "shot": "sh08",
+   "file": "voice/takes/n08.wav",
+   "words": [
+    {
+     "w": "He's",
+     "s": 24.3358,
+     "e": 24.5558
+    },
+    {
+     "w": "ninety.",
+     "s": 24.5558,
+     "e": 25.2158
+    },
+    {
+     "w": "He",
+     "s": 25.2158,
+     "e": 25.2958
+    },
+    {
+     "w": "says",
+     "s": 25.2958,
+     "e": 25.5158
+    },
+    {
+     "w": "one",
+     "s": 25.5158,
+     "e": 25.8358
+    },
+    {
+     "w": "thing.",
+     "s": 25.8358,
+     "e": 26.1158
+    }
+   ],
+   "gain": 0.0
+  },
+  {
+   "id": "b01",
+   "who": "brand",
+   "kind": "dialogue",
+   "text": "Off my rocks!",
+   "t0": 26.4103,
+   "t1": 27.6503,
+   "shot": "sh09",
+   "file": "voice/takes/b01.wav",
+   "words": [
+    {
+     "w": "Off",
+     "s": 26.4103,
+     "e": 26.6503
+    },
+    {
+     "w": "my",
+     "s": 26.6503,
+     "e": 26.9503
+    },
+    {
+     "w": "rocks!",
+     "s": 26.9503,
+     "e": 27.3703
+    }
+   ],
+   "gain": 0.0
+  },
+  {
+   "id": "n09",
+   "who": "ada",
+   "kind": "vo",
+   "text": "I'm Ada. I'm scared of the dark.",
+   "t0": 28.0703,
+   "t1": 30.1116,
+   "shot": "sh10",
+   "file": "voice/takes/n09.wav",
+   "words": [
+    {
+     "w": "I'm",
+     "s": 28.0703,
+     "e": 28.5503
+    },
+    {
+     "w": "Ada.",
+     "s": 28.5503,
+     "e": 28.5503
+    },
+    {
+     "w": "I'm",
+     "s": 29.0303,
+     "e": 29.1503
+    },
+    {
+     "w": "scared",
+     "s": 29.1503,
+     "e": 29.3703
+    },
+    {
+     "w": "of",
+     "s": 29.3703,
+     "e": 29.5503
+    },
+    {
+     "w": "the",
+     "s": 29.5503,
+     "e": 29.6903
+    },
+    {
+     "w": "dark.",
+     "s": 29.6903,
+     "e": 29.9103
+    }
+   ],
+   "gain": 0.0
+  },
+  {
+   "id": "n10",
+   "who": "ada",
+   "kind": "vo",
+   "text": "Every day, Mom sends me up with soup.",
+   "t0": 30.2816,
+   "t1": 32.8599,
+   "shot": "sh11",
+   "file": "voice/takes/n10.wav",
+   "words": [
+    {
+     "w": "Every",
+     "s": 30.2816,
+     "e": 30.6216
+    },
+    {
+     "w": "day,",
+     "s": 30.6216,
+     "e": 30.9616
+    },
+    {
+     "w": "Mom",
+     "s": 31.2816,
+     "e": 31.3216
+    },
+    {
+     "w": "sends",
+     "s": 31.3216,
+     "e": 31.6016
+    },
+    {
+     "w": "me",
+     "s": 31.6016,
+     "e": 31.8216
+    },
+    {
+     "w": "up",
+     "s": 31.8216,
+     "e": 32.0816
+    },
+    {
+     "w": "with",
+     "s": 32.0816,
+     "e": 32.3416
+    },
+    {
+     "w": "soup.",
+     "s": 32.3416,
+     "e": 32.6816
+    }
+   ],
+   "gain": 0.0
+  },
+  {
+   "id": "b02",
+   "who": "brand",
+   "kind": "dialogue",
+   "text": "Off my rocks!",
+   "t0": 33.0299,
+   "t1": 34.2699,
+   "shot": "sh12",
+   "file": "voice/takes/b02.wav",
+   "words": [
+    {
+     "w": "Off",
+     "s": 33.0299,
+     "e": 33.2699
+    },
+    {
+     "w": "my",
+     "s": 33.2699,
+     "e": 33.5699
+    },
+    {
+     "w": "rocks!",
+     "s": 33.5699,
+     "e": 33.9899
+    }
+   ],
+   "gain": 0.0
+  },
+  {
+   "id": "n11",
+   "who": "ada",
+   "kind": "vo",
+   "text": "And every day, I come back.",
+   "t0": 34.6899,
+   "t1": 36.5944,
+   "shot": "sh13",
+   "file": "voice/takes/n11.wav",
+   "words": [
+    {
+     "w": "And",
+     "s": 34.6899,
+     "e": 34.8899
+    },
+    {
+     "w": "every",
+     "s": 34.8899,
+     "e": 35.1899
+    },
+    {
+     "w": "day,",
+     "s": 35.1899,
+     "e": 35.5499
+    },
+    {
+     "w": "I",
+     "s": 35.8299,
+     "e": 36.0099
+    },
+    {
+     "w": "come",
+     "s": 36.0099,
+     "e": 36.1699
+    },
+    {
+     "w": "back.",
+     "s": 36.1699,
+     "e": 36.4499
+    }
+   ],
+   "gain": 0.0
+  },
+  {
+   "id": "n12",
+   "who": "ada",
+   "kind": "vo",
+   "text": "He climbs one hundred and twelve stairs every night.",
+   "t0": 36.7644,
+   "t1": 39.7629,
+   "shot": "sh14",
+   "file": "voice/takes/n12.wav",
+   "words": [
+    {
+     "w": "He",
+     "s": 36.7644,
+     "e": 36.9444
+    },
+    {
+     "w": "climbs",
+     "s": 36.9444,
+     "e": 37.3044
+    },
+    {
+     "w": "one",
+     "s": 37.3044,
+     "e": 37.5144
+    },
+    {
+     "w": "hundred",
+     "s": 37.5144,
+     "e": 37.7244
+    },
+    {
+     "w": "and",
+     "s": 37.7244,
+     "e": 37.9344
+    },
+    {
+     "w": "twelve",
+     "s": 37.9344,
+     "e": 38.1444
+    },
+    {
+     "w": "stairs",
+     "s": 38.1444,
+     "e": 38.9044
+    },
+    {
+     "w": "every",
+     "s": 38.9044,
+     "e": 39.2844
+    },
+    {
+     "w": "night.",
+     "s": 39.2844,
+     "e": 39.5444
+    }
+   ],
+   "gain": 0.0
+  },
+  {
+   "id": "n13",
+   "who": "ada",
+   "kind": "vo",
+   "text": "The light comes after the dark, he says.",
+   "t0": 41.0329,
+   "t1": 43.1463,
+   "shot": "sh16",
+   "file": "voice/takes/n13.wav",
+   "words": [
+    {
+     "w": "The",
+     "s": 41.0329,
+     "e": 41.2129
+    },
+    {
+     "w": "light",
+     "s": 41.2129,
+     "e": 41.3929
+    },
+    {
+     "w": "comes",
+     "s": 41.3929,
+     "e": 41.7129
+    },
+    {
+     "w": "after",
+     "s": 41.7129,
+     "e": 42.0529
+    },
+    {
+     "w": "the",
+     "s": 42.0529,
+     "e": 42.2129
+    },
+    {
+     "w": "dark,",
+     "s": 42.2129,
+     "e": 42.5329
+    },
+    {
+     "w": "he",
+     "s": 42.6329,
+     "e": 42.7329
+    },
+    {
+     "w": "says.",
+     "s": 42.7329,
+     "e": 42.9729
+    }
+   ],
+   "gain": 0.0
+  },
+  {
+   "id": "n14",
+   "who": "ada",
+   "kind": "vo",
+   "text": "Here's the weird part. He asked me to light his stove.",
+   "t0": 43.3163,
+   "t1": 47.0605,
+   "shot": "sh17",
+   "file": "voice/takes/n14.wav",
+   "words": [
+    {
+     "w": "Here's",
+     "s": 43.3163,
+     "e": 43.6763
+    },
+    {
+     "w": "the",
+     "s": 43.6763,
+     "e": 43.7963
+    },
+    {
+     "w": "weird",
+     "s": 43.7963,
+     "e": 43.9963
+    },
+    {
+     "w": "part.",
+     "s": 43.9963,
+     "e": 44.3963
+    },
+    {
+     "w": "He",
+     "s": 45.0563,
+     "e": 45.3563
+    },
+    {
+     "w": "asked",
+     "s": 45.3563,
+     "e": 45.6563
+    },
+    {
+     "w": "me",
+     "s": 45.6563,
+     "e": 45.9163
+    },
+    {
+     "w": "to",
+     "s": 45.9163,
+     "e": 46.1763
+    },
+    {
+     "w": "light",
+     "s": 46.1763,
+     "e": 46.4163
+    },
+    {
+     "w": "his",
+     "s": 46.4163,
+     "e": 46.6563
+    },
+    {
+     "w": "stove.",
+     "s": 46.6563,
+     "e": 46.9363
+    }
+   ],
+   "gain": 0.0
+  },
+  {
+   "id": "n15",
+   "who": "ada",
+   "kind": "vo",
+   "text": "Then he poured tea onto the table, and didn't notice.",
+   "t0": 48.2305,
+   "t1": 51.8344,
+   "shot": "sh19",
+   "file": "voice/takes/n15.wav",
+   "words": [
+    {
+     "w": "Then",
+     "s": 48.2305,
+     "e": 48.6505
+    },
+    {
+     "w": "he",
+     "s": 48.6505,
+     "e": 48.8905
+    },
+    {
+     "w": "poured",
+     "s": 48.8905,
+     "e": 49.1905
+    },
+    {
+     "w": "tea",
+     "s": 49.1905,
+     "e": 49.5505
+    },
+    {
+     "w": "onto",
+     "s": 49.5505,
+     "e": 49.8705
+    },
+    {
+     "w": "the",
+     "s": 49.8705,
+     "e": 50.0705
+    },
+    {
+     "w": "table,",
+     "s": 50.0705,
+     "e": 50.3705
+    },
+    {
+     "w": "and",
+     "s": 50.3705,
+     "e": 50.8905
+    },
+    {
+     "w": "didn't",
+     "s": 50.8905,
+     "e": 51.2305
+    },
+    {
+     "w": "notice.",
+     "s": 51.2305,
+     "e": 51.5705
+    }
+   ],
+   "gain": 0.0
+  },
+  {
+   "id": "n16",
+   "who": "ada",
+   "kind": "vo",
+   "text": "Friday, the storm came. The light stayed dark.",
+   "t0": 53.1044,
+   "t1": 56.6399,
+   "shot": "sh21",
+   "file": "voice/takes/n16.wav",
+   "words": [
+    {
+     "w": "Friday,",
+     "s": 53.1044,
+     "e": 53.6044
+    },
+    {
+     "w": "the",
+     "s": 53.9844,
+     "e": 54.0844
+    },
+    {
+     "w": "storm",
+     "s": 54.0844,
+     "e": 54.4244
+    },
+    {
+     "w": "came.",
+     "s": 54.4244,
+     "e": 54.9444
+    },
+    {
+     "w": "The",
+     "s": 55.5244,
+     "e": 55.6244
+    },
+    {
+     "w": "light",
+     "s": 55.6244,
+     "e": 55.8444
+    },
+    {
+     "w": "stayed",
+     "s": 55.8444,
+     "e": 56.2044
+    },
+    {
+     "w": "dark.",
+     "s": 56.2044,
+     "e": 56.5244
+    }
+   ],
+   "gain": 0.0
+  },
+  {
+   "id": "n17",
+   "who": "ada",
+   "kind": "vo",
+   "text": "I found him alone, in the dark.",
+   "t0": 56.8099,
+   "t1": 58.8512,
+   "shot": "sh22",
+   "file": "voice/takes/n17.wav",
+   "words": [
+    {
+     "w": "I",
+     "s": 56.8099,
+     "e": 57.0099
+    },
+    {
+     "w": "found",
+     "s": 57.0099,
+     "e": 57.2499
+    },
+    {
+     "w": "him",
+     "s": 57.2499,
+     "e": 57.4899
+    },
+    {
+     "w": "alone,",
+     "s": 57.4899,
+     "e": 57.8699
+    },
+    {
+     "w": "in",
+     "s": 58.2099,
+     "e": 58.3499
+    },
+    {
+     "w": "the",
+     "s": 58.3499,
+     "e": 58.4499
+    },
+    {
+     "w": "dark.",
+     "s": 58.4499,
+     "e": 58.6899
+    }
+   ],
+   "gain": 0.0
+  },
+  {
+   "id": "b03",
+   "who": "brand",
+   "kind": "dialogue",
+   "text": "Can't see the stairs anymore, Ada.",
+   "t0": 59.0212,
+   "t1": 61.3912,
+   "shot": "sh23",
+   "file": "voice/takes/b03.wav",
+   "words": [
+    {
+     "w": "Can't",
+     "s": 59.0212,
+     "e": 59.5212
+    },
+    {
+     "w": "see",
+     "s": 59.5212,
+     "e": 59.7212
+    },
+    {
+     "w": "the",
+     "s": 59.7212,
+     "e": 59.8812
+    },
+    {
+     "w": "stairs",
+     "s": 59.8812,
+     "e": 60.2612
+    },
+    {
+     "w": "anymore,",
+     "s": 60.2612,
+     "e": 60.7012
+    },
+    {
+     "w": "Ada.",
+     "s": 60.9612,
+     "e": 61.0212
+    }
+   ],
+   "gain": 0.0
+  },
+  {
+   "id": "n18",
+   "who": "ada",
+   "kind": "vo",
+   "text": "The fog was coming. Straight for Mom's house.",
+   "t0": 61.5612,
+   "t1": 64.413,
+   "shot": "sh24",
+   "file": "voice/takes/n18.wav",
+   "words": [
+    {
+     "w": "The",
+     "s": 61.5612,
+     "e": 61.7212
+    },
+    {
+     "w": "fog",
+     "s": 61.7212,
+     "e": 61.9612
+    },
+    {
+     "w": "was",
+     "s": 61.9612,
+     "e": 62.1412
+    },
+    {
+     "w": "coming.",
+     "s": 62.1412,
+     "e": 62.6012
+    },
+    {
+     "w": "Straight",
+     "s": 62.9612,
+     "e": 63.2612
+    },
+    {
+     "w": "for",
+     "s": 63.2612,
+     "e": 63.5212
+    },
+    {
+     "w": "Mom's",
+     "s": 63.5212,
+     "e": 63.8412
+    },
+    {
+     "w": "house.",
+     "s": 63.8412,
+     "e": 64.2012
+    }
+   ],
+   "gain": 0.0
+  },
+  {
+   "id": "n19",
+   "who": "ada",
+   "kind": "vo",
+   "text": "Inside, the tower was pitch black.",
+   "t0": 64.583,
+   "t1": 67.3664,
+   "shot": "sh25",
+   "file": "voice/takes/n19.wav",
+   "words": [
+    {
+     "w": "Inside,",
+     "s": 64.583,
+     "e": 65.083
+    },
+    {
+     "w": "the",
+     "s": 65.663,
+     "e": 65.863
+    },
+    {
+     "w": "tower",
+     "s": 65.863,
+     "e": 66.203
+    },
+    {
+     "w": "was",
+     "s": 66.203,
+     "e": 66.483
+    },
+    {
+     "w": "pitch",
+     "s": 66.483,
+     "e": 66.783
+    },
+    {
+     "w": "black.",
+     "s": 66.783,
+     "e": 67.203
+    }
+   ],
+   "gain": 0.0
+  },
+  {
+   "id": "n20",
+   "who": "ada",
+   "kind": "vo",
+   "text": "I grabbed the rail, and I counted.",
+   "t0": 67.5364,
+   "t1": 69.8512,
+   "shot": "sh26",
+   "file": "voice/takes/n20.wav",
+   "words": [
+    {
+     "w": "I",
+     "s": 67.5364,
+     "e": 67.7564
+    },
+    {
+     "w": "grabbed",
+     "s": 67.7564,
+     "e": 68.0764
+    },
+    {
+     "w": "the",
+     "s": 68.0764,
+     "e": 68.3764
+    },
+    {
+     "w": "rail,",
+     "s": 68.3764,
+     "e": 68.7364
+    },
+    {
+     "w": "and",
+     "s": 68.7364,
+     "e": 69.0964
+    },
+    {
+     "w": "I",
+     "s": 69.0964,
+     "e": 69.2364
+    },
+    {
+     "w": "counted.",
+     "s": 69.2364,
+     "e": 69.5764
+    }
+   ],
+   "gain": 0.0
+  },
+  {
+   "id": "n21",
+   "who": "ada",
+   "kind": "vo",
+   "text": "One. Two. Forty. I kept climbing.",
+   "t0": 70.0212,
+   "t1": 74.3101,
+   "shot": "sh27",
+   "file": "voice/takes/n21.wav",
+   "words": [
+    {
+     "w": "One.",
+     "s": 70.0212,
+     "e": 70.4212
+    },
+    {
+     "w": "Two.",
+     "s": 70.8812,
+     "e": 71.3812
+    },
+    {
+     "w": "Forty.",
+     "s": 71.5612,
+     "e": 72.5012
+    },
+    {
+     "w": "I",
+     "s": 73.0412,
+     "e": 73.3412
+    },
+    {
+     "w": "kept",
+     "s": 73.3412,
+     "e": 73.6612
+    },
+    {
+     "w": "climbing.",
+     "s": 73.6612,
+     "e": 74.0812
+    }
+   ],
+   "gain": 0.0
+  },
+  {
+   "id": "n22",
+   "who": "ada",
+   "kind": "vo",
+   "text": "One hundred and twelve.",
+   "t0": 74.4801,
+   "t1": 75.896,
+   "shot": "sh28",
+   "file": "voice/takes/n22.wav",
+   "words": [
+    {
+     "w": "One",
+     "s": 74.4801,
+     "e": 74.6301
+    },
+    {
+     "w": "hundred",
+     "s": 74.6301,
+     "e": 74.7801
+    },
+    {
+     "w": "and",
+     "s": 74.7801,
+     "e": 74.9301
+    },
+    {
+     "w": "twelve.",
+     "s": 74.9301,
+     "e": 75.0801
+    }
+   ],
+   "gain": 0.0
+  },
+  {
+   "id": "n23",
+   "who": "ada",
+   "kind": "vo",
+   "text": "I pulled the handle, like he did.",
+   "t0": 76.066,
+   "t1": 78.0973,
+   "shot": "sh29",
+   "file": "voice/takes/n23.wav",
+   "words": [
+    {
+     "w": "I",
+     "s": 76.066,
+     "e": 76.246
+    },
+    {
+     "w": "pulled",
+     "s": 76.246,
+     "e": 76.486
+    },
+    {
+     "w": "the",
+     "s": 76.486,
+     "e": 76.706
+    },
+    {
+     "w": "handle,",
+     "s": 76.706,
+     "e": 77.126
+    },
+    {
+     "w": "like",
+     "s": 77.126,
+     "e": 77.486
+    },
+    {
+     "w": "he",
+     "s": 77.486,
+     "e": 77.706
+    },
+    {
+     "w": "did.",
+     "s": 77.706,
+     "e": 77.946
+    }
+   ],
+   "gain": 0.0
+  },
+  {
+   "id": "n24",
+   "who": "ada",
+   "kind": "vo",
+   "text": "The light came after the dark.",
+   "t0": 78.2673,
+   "t1": 79.9667,
+   "shot": "sh30",
+   "file": "voice/takes/n24.wav",
+   "words": [
+    {
+     "w": "The",
+     "s": 78.2673,
+     "e": 78.4473
+    },
+    {
+     "w": "light",
+     "s": 78.4473,
+     "e": 78.6673
+    },
+    {
+     "w": "came",
+     "s": 78.6673,
+     "e": 78.9473
+    },
+    {
+     "w": "after",
+     "s": 78.9473,
+     "e": 79.2873
+    },
+    {
+     "w": "the",
+     "s": 79.2873,
+     "e": 79.4873
+    },
+    {
+     "w": "dark.",
+     "s": 79.4873,
+     "e": 79.7673
+    }
+   ],
+   "gain": 0.0
+  },
+  {
+   "id": "n25",
+   "who": "ada",
+   "kind": "vo",
+   "text": "The fog stopped at the wall, and rolled back out.",
+   "t0": 82.4867,
+   "t1": 85.2801,
+   "shot": "sh32",
+   "file": "voice/takes/n25.wav",
+   "words": [
+    {
+     "w": "The",
+     "s": 82.4867,
+     "e": 82.7067
+    },
+    {
+     "w": "fog",
+     "s": 82.7067,
+     "e": 82.9667
+    },
+    {
+     "w": "stopped",
+     "s": 82.9667,
+     "e": 83.3067
+    },
+    {
+     "w": "at",
+     "s": 83.3067,
+     "e": 83.5267
+    },
+    {
+     "w": "the",
+     "s": 83.5267,
+     "e": 83.6467
+    },
+    {
+     "w": "wall,",
+     "s": 83.6467,
+     "e": 83.9667
+    },
+    {
+     "w": "and",
+     "s": 83.9667,
+     "e": 84.3267
+    },
+    {
+     "w": "rolled",
+     "s": 84.3267,
+     "e": 84.5267
+    },
+    {
+     "w": "back",
+     "s": 84.5267,
+     "e": 84.7467
+    },
+    {
+     "w": "out.",
+     "s": 84.7467,
+     "e": 85.0867
+    }
+   ],
+   "gain": 0.0
+  },
+  {
+   "id": "n26",
+   "who": "ada",
+   "kind": "vo",
+   "text": "Every kid in this village has climbed his rocks.",
+   "t0": 85.4501,
+   "t1": 88.1068,
+   "shot": "sh33",
+   "file": "voice/takes/n26.wav",
+   "words": [
+    {
+     "w": "Every",
+     "s": 85.4501,
+     "e": 85.7301
+    },
+    {
+     "w": "kid",
+     "s": 85.7301,
+     "e": 86.0301
+    },
+    {
+     "w": "in",
+     "s": 86.0301,
+     "e": 86.2701
+    },
+    {
+     "w": "this",
+     "s": 86.2701,
+     "e": 86.3901
+    },
+    {
+     "w": "village",
+     "s": 86.3901,
+     "e": 86.6901
+    },
+    {
+     "w": "has",
+     "s": 86.6901,
+     "e": 86.9501
+    },
+    {
+     "w": "climbed",
+     "s": 86.9501,
+     "e": 87.3101
+    },
+    {
+     "w": "his",
+     "s": 87.3101,
+     "e": 87.5101
+    },
+    {
+     "w": "rocks.",
+     "s": 87.5101,
+     "e": 87.8501
+    }
+   ],
+   "gain": 0.0
+  },
+  {
+   "id": "n27",
+   "who": "ada",
+   "kind": "vo",
+   "text": "He yelled. They all ran. Except one.",
+   "t0": 88.2768,
+   "t1": 91.486,
+   "shot": "sh34",
+   "file": "voice/takes/n27.wav",
+   "words": [
+    {
+     "w": "He",
+     "s": 88.2768,
+     "e": 88.5368
+    },
+    {
+     "w": "yelled.",
+     "s": 88.5368,
+     "e": 88.9168
+    },
+    {
+     "w": "They",
+     "s": 89.3568,
+     "e": 89.4768
+    },
+    {
+     "w": "all",
+     "s": 89.4768,
+     "e": 89.7368
+    },
+    {
+     "w": "ran.",
+     "s": 89.7368,
+     "e": 90.1168
+    },
+    {
+     "w": "Except",
+     "s": 90.5568,
+     "e": 90.9368
+    },
+    {
+     "w": "one.",
+     "s": 90.9368,
+     "e": 91.3368
+    }
+   ],
+   "gain": 0.0
+  },
+  {
+   "id": "n28",
+   "who": "ada",
+   "kind": "vo",
+   "text": "He wasn't chasing me off. He was counting who came back.",
+   "t0": 91.656,
+   "t1": 95.1232,
+   "shot": "sh35",
+   "file": "voice/takes/n28.wav",
+   "words": [
+    {
+     "w": "He",
+     "s": 91.656,
+     "e": 91.816
+    },
+    {
+     "w": "wasn't",
+     "s": 91.816,
+     "e": 92.216
+    },
+    {
+     "w": "chasing",
+     "s": 92.216,
+     "e": 92.436
+    },
+    {
+     "w": "me",
+     "s": 92.436,
+     "e": 92.716
+    },
+    {
+     "w": "off.",
+     "s": 92.716,
+     "e": 93.076
+    },
+    {
+     "w": "He",
+     "s": 93.536,
+     "e": 93.696
+    },
+    {
+     "w": "was",
+     "s": 93.696,
+     "e": 93.816
+    },
+    {
+     "w": "counting",
+     "s": 93.816,
+     "e": 94.236
+    },
+    {
+     "w": "who",
+     "s": 94.236,
+     "e": 94.576
+    },
+    {
+     "w": "came",
+     "s": 94.576,
+     "e": 94.776
+    },
+    {
+     "w": "back.",
+     "s": 94.776,
+     "e": 95.096
+    }
+   ],
+   "gain": 0.0
+  },
+  {
+   "id": "n29",
+   "who": "ada",
+   "kind": "vo",
+   "text": "Now I keep the light.",
+   "t0": 95.2932,
+   "t1": 96.5723,
+   "shot": "sh36",
+   "file": "voice/takes/n29.wav",
+   "words": [
+    {
+     "w": "Now",
+     "s": 95.2932,
+     "e": 95.5332
+    },
+    {
+     "w": "I",
+     "s": 95.5332,
+     "e": 95.7332
+    },
+    {
+     "w": "keep",
+     "s": 95.7332,
+     "e": 95.9332
+    },
+    {
+     "w": "the",
+     "s": 95.9332,
+     "e": 96.1132
+    },
+    {
+     "w": "light.",
+     "s": 96.1132,
+     "e": 96.3532
+    }
+   ],
+   "gain": 0.0
+  },
+  {
+   "id": "a01",
+   "who": "ada",
+   "kind": "dialogue",
+   "text": "Off my rocks!",
+   "t0": 96.7423,
+   "t1": 98.0723,
+   "shot": "sh37",
+   "file": "voice/takes/a01.wav",
+   "words": [
+    {
+     "w": "Off",
+     "s": 96.7423,
+     "e": 97.0623
+    },
+    {
+     "w": "my",
+     "s": 97.0623,
+     "e": 97.3423
+    },
+    {
+     "w": "rocks!",
+     "s": 97.3423,
+     "e": 97.7623
+    }
+   ],
+   "gain": 0.0
+  },
+  {
+   "id": "n30",
+   "who": "ada",
+   "kind": "vo",
+   "text": "Then I count who comes back.",
+   "t0": 100.0923,
+   "t1": 102.0552,
+   "shot": "sh39",
+   "file": "voice/takes/n30.wav",
+   "words": [
+    {
+     "w": "Then",
+     "s": 100.0923,
+     "e": 100.2523
+    },
+    {
+     "w": "I",
+     "s": 100.2523,
+     "e": 100.4323
+    },
+    {
+     "w": "count",
+     "s": 100.4323,
+     "e": 100.8123
+    },
+    {
+     "w": "who",
+     "s": 100.8123,
+     "e": 101.2523
+    },
+    {
+     "w": "comes",
+     "s": 101.2523,
+     "e": 101.5323
+    },
+    {
+     "w": "back.",
+     "s": 101.5323,
+     "e": 101.9123
+    }
+   ],
+   "gain": 0.0
+  }
+ ],
+ "events": [
+  {
+   "t": 0.2,
+   "kind": "thunder",
+   "who": "ada",
+   "surface": "concrete",
+   "set": "lighthouse_point",
+   "shot": "sh01",
+   "scale": 0.76
+  },
+  {
+   "t": 32.0065,
+   "kind": "step",
+   "who": "ada",
+   "surface": "concrete",
+   "set": "harbour",
+   "shot": "sh11",
+   "scale": 0.76
+  },
+  {
+   "t": 32.1883,
+   "kind": "step",
+   "who": "ada",
+   "surface": "concrete",
+   "set": "harbour",
+   "shot": "sh11",
+   "scale": 0.76
+  },
+  {
+   "t": 32.346,
+   "kind": "step",
+   "who": "ada",
+   "surface": "concrete",
+   "set": "harbour",
+   "shot": "sh11",
+   "scale": 0.76
+  },
+  {
+   "t": 32.5038,
+   "kind": "step",
+   "who": "ada",
+   "surface": "concrete",
+   "set": "harbour",
+   "shot": "sh11",
+   "scale": 0.76
+  },
+  {
+   "t": 32.6616,
+   "kind": "step",
+   "who": "ada",
+   "surface": "concrete",
+   "set": "harbour",
+   "shot": "sh11",
+   "scale": 0.76
+  },
+  {
+   "t": 32.8194,
+   "kind": "step",
+   "who": "ada",
+   "surface": "concrete",
+   "set": "harbour",
+   "shot": "sh11",
+   "scale": 0.76
+  },
+  {
+   "t": 32.9772,
+   "kind": "step",
+   "who": "ada",
+   "surface": "concrete",
+   "set": "lighthouse_point",
+   "shot": "sh12",
+   "scale": 0.76
+  },
+  {
+   "t": 33.1349,
+   "kind": "step",
+   "who": "ada",
+   "surface": "concrete",
+   "set": "lighthouse_point",
+   "shot": "sh12",
+   "scale": 0.76
+  },
+  {
+   "t": 33.3167,
+   "kind": "step",
+   "who": "ada",
+   "surface": "concrete",
+   "set": "lighthouse_point",
+   "shot": "sh12",
+   "scale": 0.76
+  },
+  {
+   "t": 33.5616,
+   "kind": "step",
+   "who": "ada",
+   "surface": "concrete",
+   "set": "lighthouse_point",
+   "shot": "sh12",
+   "scale": 0.76
+  },
+  {
+   "t": 35.2232,
+   "kind": "step",
+   "who": "ada",
+   "surface": "concrete",
+   "set": "lighthouse_point",
+   "shot": "sh13",
+   "scale": 0.76
+  },
+  {
+   "t": 35.4132,
+   "kind": "step",
+   "who": "ada",
+   "surface": "concrete",
+   "set": "lighthouse_point",
+   "shot": "sh13",
+   "scale": 0.76
+  },
+  {
+   "t": 35.5821,
+   "kind": "step",
+   "who": "ada",
+   "surface": "concrete",
+   "set": "lighthouse_point",
+   "shot": "sh13",
+   "scale": 0.76
+  },
+  {
+   "t": 35.751,
+   "kind": "step",
+   "who": "ada",
+   "surface": "concrete",
+   "set": "lighthouse_point",
+   "shot": "sh13",
+   "scale": 0.76
+  },
+  {
+   "t": 35.9199,
+   "kind": "step",
+   "who": "ada",
+   "surface": "concrete",
+   "set": "lighthouse_point",
+   "shot": "sh13",
+   "scale": 0.76
+  },
+  {
+   "t": 36.0888,
+   "kind": "step",
+   "who": "ada",
+   "surface": "concrete",
+   "set": "lighthouse_point",
+   "shot": "sh13",
+   "scale": 0.76
+  },
+  {
+   "t": 36.2577,
+   "kind": "step",
+   "who": "ada",
+   "surface": "concrete",
+   "set": "lighthouse_point",
+   "shot": "sh13",
+   "scale": 0.76
+  },
+  {
+   "t": 36.4266,
+   "kind": "step",
+   "who": "ada",
+   "surface": "concrete",
+   "set": "lighthouse_point",
+   "shot": "sh13",
+   "scale": 0.76
+  },
+  {
+   "t": 36.6166,
+   "kind": "step",
+   "who": "ada",
+   "surface": "concrete",
+   "set": "lighthouse_point",
+   "shot": "sh13",
+   "scale": 0.76
+  },
+  {
+   "t": 36.8699,
+   "kind": "step",
+   "who": "ada",
+   "surface": "concrete",
+   "set": "lighthouse_point",
+   "shot": "sh14",
+   "scale": 0.76
+  },
+  {
+   "t": 36.9335,
+   "kind": "step",
+   "who": "brand",
+   "surface": "concrete",
+   "set": "lighthouse_point",
+   "shot": "sh14",
+   "scale": 1.0
+  },
+  {
+   "t": 37.1644,
+   "kind": "step",
+   "who": "brand",
+   "surface": "concrete",
+   "set": "lighthouse_point",
+   "shot": "sh14",
+   "scale": 1.0
+  },
+  {
+   "t": 37.3844,
+   "kind": "step",
+   "who": "brand",
+   "surface": "concrete",
+   "set": "lighthouse_point",
+   "shot": "sh14",
+   "scale": 1.0
+  },
+  {
+   "t": 37.6044,
+   "kind": "step",
+   "who": "brand",
+   "surface": "concrete",
+   "set": "lighthouse_point",
+   "shot": "sh14",
+   "scale": 1.0
+  },
+  {
+   "t": 37.8244,
+   "kind": "step",
+   "who": "brand",
+   "surface": "concrete",
+   "set": "lighthouse_point",
+   "shot": "sh14",
+   "scale": 1.0
+  },
+  {
+   "t": 38.0444,
+   "kind": "step",
+   "who": "brand",
+   "surface": "concrete",
+   "set": "lighthouse_point",
+   "shot": "sh14",
+   "scale": 1.0
+  },
+  {
+   "t": 38.2644,
+   "kind": "step",
+   "who": "brand",
+   "surface": "concrete",
+   "set": "lighthouse_point",
+   "shot": "sh14",
+   "scale": 1.0
+  },
+  {
+   "t": 38.4844,
+   "kind": "step",
+   "who": "brand",
+   "surface": "concrete",
+   "set": "lighthouse_point",
+   "shot": "sh14",
+   "scale": 1.0
+  },
+  {
+   "t": 38.7044,
+   "kind": "step",
+   "who": "brand",
+   "surface": "concrete",
+   "set": "lighthouse_point",
+   "shot": "sh14",
+   "scale": 1.0
+  },
+  {
+   "t": 38.9244,
+   "kind": "step",
+   "who": "brand",
+   "surface": "concrete",
+   "set": "lighthouse_point",
+   "shot": "sh14",
+   "scale": 1.0
+  },
+  {
+   "t": 39.1553,
+   "kind": "step",
+   "who": "brand",
+   "surface": "concrete",
+   "set": "lighthouse_point",
+   "shot": "sh14",
+   "scale": 1.0
+  },
+  {
+   "t": 39.4444,
+   "kind": "step",
+   "who": "brand",
+   "surface": "concrete",
+   "set": "lighthouse_point",
+   "shot": "sh14",
+   "scale": 1.0
+  },
+  {
+   "t": 40.4129,
+   "kind": "lever",
+   "who": "brand",
+   "surface": "concrete",
+   "set": "lamp_room",
+   "shot": "sh15",
+   "scale": 1.0
+  },
+  {
+   "t": 45.6881,
+   "kind": "step",
+   "who": "ada",
+   "surface": "wood",
+   "set": "keeper_room",
+   "shot": "sh17",
+   "scale": 0.76
+  },
+  {
+   "t": 45.9223,
+   "kind": "step",
+   "who": "ada",
+   "surface": "wood",
+   "set": "keeper_room",
+   "shot": "sh17",
+   "scale": 0.76
+  },
+  {
+   "t": 46.1463,
+   "kind": "step",
+   "who": "ada",
+   "surface": "wood",
+   "set": "keeper_room",
+   "shot": "sh17",
+   "scale": 0.76
+  },
+  {
+   "t": 46.3703,
+   "kind": "step",
+   "who": "ada",
+   "surface": "wood",
+   "set": "keeper_room",
+   "shot": "sh17",
+   "scale": 0.76
+  },
+  {
+   "t": 46.6045,
+   "kind": "step",
+   "who": "ada",
+   "surface": "wood",
+   "set": "keeper_room",
+   "shot": "sh17",
+   "scale": 0.76
+  },
+  {
+   "t": 46.8963,
+   "kind": "step",
+   "who": "ada",
+   "surface": "wood",
+   "set": "keeper_room",
+   "shot": "sh17",
+   "scale": 0.76
+  },
+  {
+   "t": 47.1105,
+   "kind": "match",
+   "who": "ada",
+   "surface": "wood",
+   "set": "keeper_room",
+   "shot": "sh18",
+   "scale": 0.76
+  },
+  {
+   "t": 53.0844,
+   "kind": "thunder",
+   "who": "mom",
+   "surface": "concrete",
+   "set": "harbour",
+   "shot": "sh21",
+   "scale": 0.97
+  },
+  {
+   "t": 56.6899,
+   "kind": "door",
+   "who": "ada",
+   "surface": "wood",
+   "set": "keeper_room",
+   "shot": "sh22",
+   "scale": 0.76
+  },
+  {
+   "t": 57.0473,
+   "kind": "run_step",
+   "who": "ada",
+   "surface": "wood",
+   "set": "keeper_room",
+   "shot": "sh22",
+   "scale": 0.76
+  },
+  {
+   "t": 57.2849,
+   "kind": "run_step",
+   "who": "ada",
+   "surface": "wood",
+   "set": "keeper_room",
+   "shot": "sh22",
+   "scale": 0.76
+  },
+  {
+   "t": 57.5216,
+   "kind": "run_step",
+   "who": "ada",
+   "surface": "wood",
+   "set": "keeper_room",
+   "shot": "sh22",
+   "scale": 0.76
+  },
+  {
+   "t": 57.7582,
+   "kind": "run_step",
+   "who": "ada",
+   "surface": "wood",
+   "set": "keeper_room",
+   "shot": "sh22",
+   "scale": 0.76
+  },
+  {
+   "t": 57.9949,
+   "kind": "run_step",
+   "who": "ada",
+   "surface": "wood",
+   "set": "keeper_room",
+   "shot": "sh22",
+   "scale": 0.76
+  },
+  {
+   "t": 58.2325,
+   "kind": "run_step",
+   "who": "ada",
+   "surface": "wood",
+   "set": "keeper_room",
+   "shot": "sh22",
+   "scale": 0.76
+  },
+  {
+   "t": 58.4899,
+   "kind": "run_step",
+   "who": "ada",
+   "surface": "wood",
+   "set": "keeper_room",
+   "shot": "sh22",
+   "scale": 0.76
+  },
+  {
+   "t": 64.763,
+   "kind": "thunder",
+   "who": "ada",
+   "surface": "concrete",
+   "set": "tower_stair",
+   "shot": "sh25",
+   "scale": 0.76
+  },
+  {
+   "t": 67.7497,
+   "kind": "step",
+   "who": "ada",
+   "surface": "concrete",
+   "set": "tower_stair",
+   "shot": "sh26",
+   "scale": 0.76
+  },
+  {
+   "t": 68.0831,
+   "kind": "step",
+   "who": "ada",
+   "surface": "concrete",
+   "set": "tower_stair",
+   "shot": "sh26",
+   "scale": 0.76
+  },
+  {
+   "t": 68.4164,
+   "kind": "step",
+   "who": "ada",
+   "surface": "concrete",
+   "set": "tower_stair",
+   "shot": "sh26",
+   "scale": 0.76
+  },
+  {
+   "t": 76.2123,
+   "kind": "step",
+   "who": "ada",
+   "surface": "concrete",
+   "set": "lamp_room",
+   "shot": "sh29",
+   "scale": 0.76
+  },
+  {
+   "t": 76.416,
+   "kind": "step",
+   "who": "ada",
+   "surface": "concrete",
+   "set": "lamp_room",
+   "shot": "sh29",
+   "scale": 0.76
+  },
+  {
+   "t": 76.6027,
+   "kind": "step",
+   "who": "ada",
+   "surface": "concrete",
+   "set": "lamp_room",
+   "shot": "sh29",
+   "scale": 0.76
+  },
+  {
+   "t": 76.7893,
+   "kind": "step",
+   "who": "ada",
+   "surface": "concrete",
+   "set": "lamp_room",
+   "shot": "sh29",
+   "scale": 0.76
+  },
+  {
+   "t": 76.976,
+   "kind": "step",
+   "who": "ada",
+   "surface": "concrete",
+   "set": "lamp_room",
+   "shot": "sh29",
+   "scale": 0.76
+  },
+  {
+   "t": 77.1797,
+   "kind": "step",
+   "who": "ada",
+   "surface": "concrete",
+   "set": "lamp_room",
+   "shot": "sh29",
+   "scale": 0.76
+  },
+  {
+   "t": 77.446,
+   "kind": "step",
+   "who": "ada",
+   "surface": "concrete",
+   "set": "lamp_room",
+   "shot": "sh29",
+   "scale": 0.76
+  },
+  {
+   "t": 78.046,
+   "kind": "lever",
+   "who": "ada",
+   "surface": "concrete",
+   "set": "lamp_room",
+   "shot": "sh29",
+   "scale": 0.76
+  },
+  {
+   "t": 86.2551,
+   "kind": "run_step",
+   "who": "kid1",
+   "surface": "concrete",
+   "set": "lighthouse_point",
+   "shot": "sh33",
+   "scale": 0.74
+  },
+  {
+   "t": 86.4821,
+   "kind": "run_step",
+   "who": "kid2",
+   "surface": "concrete",
+   "set": "lighthouse_point",
+   "shot": "sh33",
+   "scale": 0.72
+  },
+  {
+   "t": 86.6251,
+   "kind": "run_step",
+   "who": "kid1",
+   "surface": "concrete",
+   "set": "lighthouse_point",
+   "shot": "sh33",
+   "scale": 0.74
+  },
+  {
+   "t": 86.9061,
+   "kind": "run_step",
+   "who": "kid2",
+   "surface": "concrete",
+   "set": "lighthouse_point",
+   "shot": "sh33",
+   "scale": 0.72
+  },
+  {
+   "t": 86.9951,
+   "kind": "run_step",
+   "who": "kid1",
+   "surface": "concrete",
+   "set": "lighthouse_point",
+   "shot": "sh33",
+   "scale": 0.74
+  },
+  {
+   "t": 87.3301,
+   "kind": "run_step",
+   "who": "kid2",
+   "surface": "concrete",
+   "set": "lighthouse_point",
+   "shot": "sh33",
+   "scale": 0.72
+  },
+  {
+   "t": 87.3651,
+   "kind": "run_step",
+   "who": "kid1",
+   "surface": "concrete",
+   "set": "lighthouse_point",
+   "shot": "sh33",
+   "scale": 0.74
+  },
+  {
+   "t": 87.7351,
+   "kind": "run_step",
+   "who": "kid1",
+   "surface": "concrete",
+   "set": "lighthouse_point",
+   "shot": "sh33",
+   "scale": 0.74
+  },
+  {
+   "t": 87.7541,
+   "kind": "run_step",
+   "who": "kid2",
+   "surface": "concrete",
+   "set": "lighthouse_point",
+   "shot": "sh33",
+   "scale": 0.72
+  },
+  {
+   "t": 88.1051,
+   "kind": "run_step",
+   "who": "kid1",
+   "surface": "concrete",
+   "set": "lighthouse_point",
+   "shot": "sh33",
+   "scale": 0.74
+  },
+  {
+   "t": 99.2507,
+   "kind": "step",
+   "who": "kid3",
+   "surface": "concrete",
+   "set": "lighthouse_point",
+   "shot": "sh38",
+   "scale": 0.72
+  },
+  {
+   "t": 99.4683,
+   "kind": "step",
+   "who": "kid3",
+   "surface": "concrete",
+   "set": "lighthouse_point",
+   "shot": "sh38",
+   "scale": 0.72
+  },
+  {
+   "t": 99.6723,
+   "kind": "step",
+   "who": "kid3",
+   "surface": "concrete",
+   "set": "lighthouse_point",
+   "shot": "sh38",
+   "scale": 0.72
+  },
+  {
+   "t": 99.8763,
+   "kind": "step",
+   "who": "kid3",
+   "surface": "concrete",
+   "set": "lighthouse_point",
+   "shot": "sh38",
+   "scale": 0.72
+  },
+  {
+   "t": 100.0939,
+   "kind": "step",
+   "who": "kid3",
+   "surface": "concrete",
+   "set": "lighthouse_point",
+   "shot": "sh39",
+   "scale": 0.72
+  },
+  {
+   "t": 100.3723,
+   "kind": "step",
+   "who": "kid3",
+   "surface": "concrete",
+   "set": "lighthouse_point",
+   "shot": "sh39",
+   "scale": 0.72
+  }
+ ],
+ "fx": [],
+ "music": [
+  {
+   "at": "sh01",
+   "mood": "hush",
+   "t": 0.0
+  },
+  {
+   "at": "sh02",
+   "mood": "warm",
+   "t": 4.2907
+  },
+  {
+   "at": "sh07",
+   "mood": "pensive",
+   "t": 20.8521
+  },
+  {
+   "at": "sh17",
+   "mood": "sparse",
+   "t": 43.1963
+  },
+  {
+   "at": "sh21",
+   "mood": "drive",
+   "t": 52.9844
+  },
+  {
+   "at": "sh25",
+   "mood": "hush",
+   "t": 64.463
+  },
+  {
+   "at": "sh28",
+   "mood": "rise",
+   "t": 74.3601
+  },
+  {
+   "at": "sh30",
+   "mood": "swell",
+   "t": 78.1473
+  },
+  {
+   "at": "sh33",
+   "mood": "resolve",
+   "t": 85.3301
+  },
+  {
+   "at": "sh39",
+   "mood": "outro",
+   "offset": 0.4,
+   "t": 100.3723
+  }
+ ],
+ "notes": [
+  "scene sc01 at lighthouse_point storm: 0.00-4.29s",
+  "scene sc02 at harbour dusk: 4.29-20.85s",
+  "scene sc03 at lighthouse_point dusk: 20.85-27.95s",
+  "scene sc04 at ada_bedroom night: 27.95-30.16s",
+  "scene sc05 at harbour dusk: 30.16-32.91s",
+  "scene sc06 at lighthouse_point dusk: 32.91-39.81s",
+  "scene sc07 at lamp_room dusk: 39.81-43.20s",
+  "scene sc08 at keeper_room dusk: 43.20-52.98s",
+  "scene sc09 at harbour storm: 52.98-56.69s",
+  "scene sc10 at keeper_room storm: 56.69-61.44s",
+  "scene sc11 at harbour storm: 61.44-64.46s",
+  "scene sc12 at tower_stair storm: 64.46-74.36s",
+  "scene sc13 at lamp_room storm: 74.36-80.37s",
+  "scene sc14 at lighthouse_point storm: 80.37-82.37s",
+  "scene sc15 at harbour storm: 82.37-85.33s",
+  "scene sc16 at lighthouse_point dusk: 85.33-88.16s",
+  "scene sc17 at lighthouse_point dawn: 88.16-95.17s",
+  "scene sc18 at lighthouse_point dusk: 95.17-103.46s"
+ ]
+}

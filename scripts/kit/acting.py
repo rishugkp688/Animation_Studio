@@ -14,7 +14,7 @@ import bisect
 import math
 
 from . import mathx as mx
-from .rig import Body, joint_matrices, points, aim_euler, to_local
+from .rig import Body, joint_matrices, points, aim_euler, limb_dir
 
 FPS = 24
 
@@ -187,7 +187,10 @@ class Walk:
         if self.L < 0.05:
             return self.start_yaw
         h = _heading_at(self.pts, self.cum, s) + (math.pi if self.backward else 0.0)
-        u = mx.smooth((t - self.t0) / 0.35)
+        # The opening turn takes longer the further it has to go (a 180 used to take 0.35 s).
+        h0 = _heading_at(self.pts, self.cum, 0.0) + (math.pi if self.backward else 0.0)
+        turn = 0.35 + 0.3 * abs(mx.wrap(h0 - self.start_yaw)) / math.pi
+        u = mx.smooth((t - self.t0) / turn)
         yaw = mx.angle_lerp(self.start_yaw, h, u)
         if self.end_yaw is not None:
             w = mx.smooth((t - (self.t1 - 0.35)) / 0.35)
@@ -350,7 +353,15 @@ class Performer:
         # Replay segments to find the active one and the state it starts from.
         state = None
         active = None
-        for seg in self.segments:
+        # A placement (scene start) overwrites everything before it, including a walk still in
+        # progress from the previous scene: replay from the latest placement at or before t.
+        start = 0
+        for i, seg in enumerate(self.segments):
+            if seg.t0 > t + 1e-9:
+                break
+            if seg.kind == "place":
+                start = i
+        for seg in self.segments[start:]:
             if seg.t0 > t + 1e-9:
                 break
             if seg.kind == "place":
@@ -407,9 +418,12 @@ class Performer:
         elif k == "sit":
             seat = active.data["seat"]
             a = active.data["a"]
-            q = mx.ease_out(min(u / 0.7, 1.0))
+            # The hips travel back over the seat only as fast as the knees bend: moving the
+            # root first (as before) swept straight legs through the seat.
+            sw = mx.smooth((u - 0.15) / 0.85)
+            q = sw ** 2
             out.update(root=(mx.lerp(a["pos"][0], seat["x"], q), mx.lerp(a["pos"][1], seat["y"], q), state["floor"]),
-                       yaw=mx.angle_lerp(a["yaw"], seat["yaw"], mx.smooth(u * 1.6)), sit=mx.smooth((u - 0.15) / 0.85), seat=seat)
+                       yaw=mx.angle_lerp(a["yaw"], seat["yaw"], mx.smooth(u * 1.6)), sit=sw, seat=seat)
         elif k == "stand_up":
             seat, dest = active.data["seat"], active.data["dest"]
             q = mx.ease_out(min(u / 0.6, 1.0))
@@ -455,17 +469,22 @@ class Performer:
             st["posture"] = "stand"
         return st
 
-    def anchor(self, name, t):
-        """A world point from the base layer only (no gestures or gaze), safe for other actors to target."""
+    def base_pose(self, t):
+        """The pose of the base layer only (no gestures or gaze), cached: what other actors and
+        held props are allowed to depend on without recursion."""
         key = round(t, 4)
         cache = self.__dict__.setdefault("_anchor_cache", {})
         if key not in cache:
             if len(cache) > 20000:
                 cache.clear()
             p = self.pose(t, gestures=False, look=False)
-            cache[key] = None if p is None else p["points"]
-        pts = cache[key]
-        return None if pts is None else pts[name]
+            cache[key] = None if p is None else {"points": p["points"], "mats": p["mats"], "yaw": p["yaw"]}
+        return cache[key]
+
+    def anchor(self, name, t):
+        """A world point from the base layer only (no gestures or gaze), safe for other actors to target."""
+        bp = self.base_pose(t)
+        return None if bp is None else bp["points"][name]
 
     def pose(self, t, gestures=True, look=True):
         bs = self.base(t)
@@ -487,7 +506,7 @@ class Performer:
             for (g0, g1, name, params) in self.gestures:
                 if g0 <= t <= g1 + 0.5:
                     g = GESTURES[name]
-                    w = envelope(t, g0, g1, g.blend_in, g.blend_out)
+                    w = envelope(t, g0, g1, params.get("blend_in", g.blend_in), params.get("blend_out", g.blend_out))
                     if w > 0:
                         active.append((g, w, t - g0, g1 - g0, params))
         lean = [0.0, 0.0]
@@ -549,6 +568,11 @@ class Performer:
             local_dir = to_local_dir(pm, mx.v_sub(world_target, piv))
             return aim_euler(local_dir)
 
+        def leg_dir(side, world_target):
+            pivot = mats["leg_" + side]
+            piv = (pivot[0][3], pivot[1][3], pivot[2][3])
+            return mx.v_norm(to_local_dir(pm, mx.v_sub(world_target, piv)))
+
         legs = {}
         for side in ("r", "l"):
             stand_rot = leg_toward(side, bs["feet"][side])
@@ -561,13 +585,23 @@ class Performer:
                 down = 0.0
                 splay = 0.06 if side == "l" else -0.06
                 sit_dir = (fx * math.cos(down) + nx * splay, fy * math.cos(down) + ny * splay, -math.sin(down))
-                piv = mats["leg_" + side]
-                sit_rot = aim_euler(to_local_dir(pm, sit_dir))
-                stand_rot = tuple(mx.lerp(a, c, mx.smooth(sitw)) for a, c in zip(stand_rot, sit_rot))
+                # Blend the leg *direction*, then aim once: the seated leg points straight ahead,
+                # where the Euler aim is degenerate, so blending angles flipped the leg mid-sit.
+                # Legs come level a little ahead of the hips, so the shins clear the seat edge.
+                w = mx.smooth(min(1.0, sitw / 0.75))
+                if w >= 1.0 or crouch > 0:
+                    sit_rot = aim_euler(to_local_dir(pm, sit_dir))
+                    stand_rot = tuple(mx.lerp(a, c, w) for a, c in zip(stand_rot, sit_rot))
+                else:
+                    d0 = leg_dir(side, bs["feet"][side])
+                    d1 = mx.v_norm(to_local_dir(pm, sit_dir))
+                    stand_rot = aim_euler(mx.v_norm(tuple(mx.lerp(a, c, w) for a, c in zip(d0, d1))))
             legs[side] = stand_rot
         pose["leg_r"], pose["leg_l"] = legs["r"], legs["l"]
-        if sitw < 0.5:
+        if sitw == 0:
             # Rigid block feet pivot on their corners: lift the hips by any corner that dips under the floor.
+            # (Not while sitting down or standing up: it re-aimed the legs as standing and threw away
+            # the sit blend, so the legs jumped when the sit weight crossed the old 0.5 limit.)
             from .rig import part_boxes as _boxes
             m2 = joint_matrices(b, pose)
             bx = _boxes(b, m2)
@@ -623,9 +657,12 @@ class Performer:
             ctx = GestureContext(self, t, mats, pose)
             for g, w, lt, dur, params in active:
                 out = g.fn(ctx, lt, dur, params)
+                # new gestures (props, library clips) blend arms by direction; the hand-tuned ones
+                # (hugs above all) keep the Euler blend they were tuned with
+                by_dir = getattr(g, "dir_blend", False) or params.get("dir_blend", False)
                 for j in ("arm_r", "arm_l"):
                     if j in out:
-                        pose[j] = tuple(mx.lerp(a, c, w) for a, c in zip(pose[j], out[j]))
+                        pose[j] = blend_limb(pose[j], out[j], w) if by_dir else tuple(mx.lerp(a, c, w) for a, c in zip(pose[j], out[j]))
                 if "neck" in out:
                     pose["neck"] = tuple(a + c * w for a, c in zip(pose["neck"], out["neck"]))
                 if "neck_set" in out:
@@ -669,6 +706,10 @@ class Performer:
         idx = bisect.bisect_right([l[0] for l in self.looks], t) - 1
         if idx < 0:
             return None
+        # A scene placement resets the gaze: a look from the previous scene does not carry over.
+        t_place = max((sg.t0 for sg in self.segments if sg.kind == "place" and sg.t0 <= t + 1e-9), default=-1.0)
+        if self.looks[idx][0] < t_place - 1e-6:
+            return None
 
         def angles(target):
             p = self._target_point(target, t)
@@ -681,16 +722,35 @@ class Performer:
             pitch = math.atan2(-d[2], math.hypot(d[0], d[1]))
             return (pitch, yaw)
 
-        t_new, tgt_new = self.looks[idx]
-        new = angles(tgt_new)
-        old = angles(self.looks[idx - 1][1]) if idx > 0 else (0.0, 0.0)
-        head_u = mx.smooth((t - t_new) / 0.38)
-        pitch = mx.lerp(old[0], new[0], head_u)
-        yaw = mx.angle_lerp(old[1], new[1], head_u)
-        cp, cy = mx.clamp(pitch, -0.55, 0.6), mx.clamp(yaw, -1.15, 1.15)
+        def soft(a):
+            """Clamp to what a neck can do; a target behind fades the head back to centre
+            instead of flipping from one shoulder to the other as it crosses straight behind."""
+            pitch, yaw = a
+            w = 1.0 - mx.smooth((abs(yaw) - 1.5) / 0.9)
+            return mx.clamp(pitch, -0.55, 0.6) * w, mx.clamp(yaw, -1.15, 1.15) * w
+
+        def head(i, depth=0):
+            """Head angles at t for the look that started at looks[i], blended from where the head
+            actually was (the previous look, itself possibly still turning)."""
+            t_i, tgt = self.looks[i]
+            new = soft(angles(tgt))
+            if i == 0 or self.looks[i - 1][0] < t_place - 1e-6:
+                old = (0.0, 0.0)
+            elif depth >= 3:
+                old = soft(angles(self.looks[i - 1][1]))
+            else:
+                old = head(i - 1, depth + 1)
+            turn = 0.3 + 0.16 * abs(new[1] - old[1]) + 0.1 * abs(new[0] - old[0])
+            u = mx.smooth((t - t_i) / turn)
+            if u >= 1.0:
+                return new
+            return mx.lerp(old[0], new[0], u), mx.lerp(old[1], new[1], u)
+
+        raw = angles(self.looks[idx][1])
+        cp, cy = head(idx)
         # Eyes lead: they reach the new target immediately; the head catches up.
-        gx = mx.clamp((new[1] - cy) / 0.55, -1, 1)
-        gy = mx.clamp(-(new[0] - cp) / 0.45, -1, 1)
+        gx = mx.clamp((raw[1] - cy) / 0.55, -1, 1) * (1.0 - mx.smooth((abs(raw[1]) - 1.6) / 0.8))
+        gy = mx.clamp(-(raw[0] - cp) / 0.45, -1, 1)
         return cp, cy, gx * 0.9, gy * 0.6
 
     def _talk_level(self, t):
@@ -746,12 +806,56 @@ class Performer:
         return dict(text=text, pop=pop)
 
 
+def blend_limb(e0, e1, w):
+    """Blend two limb rotations. Usually by their Euler angles (every hand-tuned gesture and hug
+    was tuned that way); but an arm aimed above horizontal can come out of aim_euler with its Y
+    angle near 180 degrees, and lerping the angles between that and a hand-keyed pose takes the long
+    way round, sweeping the arm through the body or the furniture. Then blend the directions."""
+    if w <= 0.0:
+        return tuple(e0)
+    if w >= 1.0:
+        return tuple(e1)
+    if abs(mx.wrap(e1[1] - e0[1])) < math.pi / 2 and abs(e1[0] - e0[0]) < 2.2:
+        # close on the circle: blend the angles the short way round
+        return (mx.lerp(e0[0], e1[0], w), e0[1] + mx.wrap(e1[1] - e0[1]) * w, mx.lerp(e0[2], e1[2], w))
+    d0, d1 = limb_dir(e0), limb_dir(e1)
+    d = tuple(a + (c - a) * w for a, c in zip(d0, d1))
+    if mx.v_len(d) < 0.2:          # nearly opposite: fall back to the angles
+        return tuple(mx.lerp(a, c, w) for a, c in zip(e0, e1))
+    a, b, _ = aim_euler(d)
+    return (a, b, mx.lerp(e0[2], e1[2], w))
+
+
 def to_local_dir(m, d):
     return (
         m[0][0] * d[0] + m[1][0] * d[1] + m[2][0] * d[2],
         m[0][1] * d[0] + m[1][1] * d[1] + m[2][1] * d[2],
         m[0][2] * d[0] + m[1][2] * d[1] + m[2][2] * d[2],
     )
+
+
+SMOOTH_KERNEL = (1, 4, 6, 4, 1)   # binomial, ~0.1 s at 24 fps: removes single-frame kinks, keeps intent
+
+
+def smooth_track(values, breaks=()):
+    """Low-pass a baked channel (list of equal-length tuples), never across a break index
+    (a cut, an actor appearing): each run between breaks is filtered on its own, edges clamped.
+    Used on arms, neck, torso rotation and gaze; legs and root stay exact so planted feet stay planted."""
+    if not values:
+        return values
+    cuts = sorted({0, len(values), *[b for b in breaks if 0 < b < len(values)]})
+    half = len(SMOOTH_KERNEL) // 2
+    wsum = float(sum(SMOOTH_KERNEL))
+    out = list(values)
+    for a, z in zip(cuts, cuts[1:]):
+        for i in range(a, z):
+            acc = [0.0] * len(values[i])
+            for k, w in enumerate(SMOOTH_KERNEL):
+                j = min(max(i + k - half, a), z - 1)
+                for c, v in enumerate(values[j]):
+                    acc[c] += w * v
+            out[i] = tuple(v / wsum for v in acc)
+    return out
 
 
 def envelope(t, t0, t1, a, d):
@@ -1047,7 +1151,8 @@ GESTURES = {
     "blocked_hug": Gesture(g_blocked, 0.2, 0.4, lean=blocked_lean),
     "flinch": Gesture(g_flinch, 0.05, 0.4, lean=flinch_lean),
     "look_around": Gesture(g_look_around, 0.2, 0.2),
-    "hold_hand": Gesture(g_hold_hand, 0.3, 0.3, contacts=lambda p: [("arm_" + p.get("hand", "r"), p["who"] + ":arm_*", 0.08)]),
+    # Two clasped hands overlap by about a hand's depth (0.08 rejected every real clasp).
+    "hold_hand": Gesture(g_hold_hand, 0.3, 0.3, contacts=lambda p: [("arm_" + p.get("hand", "r"), p["who"] + ":arm_*", 0.15)]),
     "lean_forward": Gesture(g_lean_forward, 0.4, 0.4, lean=lean_fwd),
     "hold_shoulders": Gesture(g_hold_shoulders, 0.4, 0.4, lean=lambda lt, dur, p: (p.get("lean", 0.06), 0.0),
                               contacts=lambda p: [("arm_*", p["who"] + ":arm_*", 0.15), ("arm_*", p["who"] + ":*", 0.1)]),
@@ -1057,12 +1162,21 @@ GESTURES = {
 }
 
 
+# The library's motion clips and the prop-handling gestures join the table (kit/library.py,
+# kit/handling.py), so every stage that compiles a plan sees the same verbs.
+from . import handling as _handling  # noqa: E402
+from . import library as _library  # noqa: E402
+_handling.register(GESTURES, Gesture)
+_library.register_clips(GESTURES, Gesture)
+
+
 class Stage:
     """All performers of an episode plus named world points (props, marks)."""
 
     def __init__(self):
         self.performers = {}
         self.points = {}
+        self.props = {}         # id -> kit.handling.PropTrack
 
     def add(self, performer):
         performer.stage = self

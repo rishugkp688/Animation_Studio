@@ -1,0 +1,38 @@
+{
+ "id": "rock_large",
+ "category": "nature",
+ "desc": "Big mossy boulder",
+ "tags": [
+  "rock",
+  "boulder",
+  "stone"
+ ],
+ "hold": null,
+ "solid": true,
+ "surface": null,
+ "attach": null,
+ "grip": null,
+ "points": {},
+ "seats": [],
+ "variants": {},
+ "bbox": [
+  [
+   -0.8363,
+   -0.7664,
+   -0.1862
+  ],
+  [
+   1.0721,
+   0.8452,
+   0.9323
+  ]
+ ],
+ "size": [
+  1.9084,
+  1.6117,
+  1.1185
+ ],
+ "polys": 400,
+ "builder": "outdoor.rock_large",
+ "fingerprint": "98855542ec2d"
+}

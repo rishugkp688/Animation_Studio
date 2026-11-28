@@ -1,0 +1,48 @@
+{
+ "id": "baseball_cap",
+ "category": "accessory",
+ "desc": "Baseball cap with a front peak",
+ "tags": [
+  "cap",
+  "hat",
+  "sport",
+  "teen"
+ ],
+ "hold": null,
+ "solid": false,
+ "surface": null,
+ "attach": {
+  "anchor": "head_top",
+  "at": [
+   0,
+   0,
+   -0.1
+  ]
+ },
+ "grip": null,
+ "points": {},
+ "seats": [],
+ "variants": {
+  "color": "#C23B30"
+ },
+ "bbox": [
+  [
+   -0.2288,
+   -0.3036,
+   0.0
+  ],
+  [
+   0.2288,
+   0.2288,
+   0.181
+  ]
+ ],
+ "size": [
+  0.4575,
+  0.5324,
+  0.181
+ ],
+ "polys": 727,
+ "builder": "accessory.baseball_cap",
+ "fingerprint": "220df0304e94"
+}

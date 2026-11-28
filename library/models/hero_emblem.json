@@ -1,0 +1,52 @@
+{
+ "id": "hero_emblem",
+ "category": "hero",
+ "desc": "Glowing chest emblem badge (a star in a shield)",
+ "tags": [
+  "emblem",
+  "superhero",
+  "badge"
+ ],
+ "hold": null,
+ "solid": false,
+ "surface": null,
+ "attach": {
+  "anchor": "chest",
+  "at": [
+   0,
+   -0.012,
+   0
+  ],
+  "rot": [
+   90,
+   0,
+   0
+  ]
+ },
+ "grip": null,
+ "points": {},
+ "seats": [],
+ "variants": {
+  "color": "#F2C94C"
+ },
+ "bbox": [
+  [
+   -0.1292,
+   -0.1359,
+   -0.015
+  ],
+  [
+   0.1292,
+   0.1,
+   0.03
+  ]
+ ],
+ "size": [
+  0.2583,
+  0.2359,
+  0.045
+ ],
+ "polys": 97,
+ "builder": "fantasy.hero_emblem",
+ "fingerprint": "831ef41e8302"
+}

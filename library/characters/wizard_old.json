@@ -1,0 +1,35 @@
+{
+ "desc": "Old wizard with a starry hat and long beard",
+ "tags": [
+  "wizard",
+  "mage",
+  "fantasy",
+  "magic"
+ ],
+ "name": "Wizard",
+ "role": "Old wizard with a starry hat and long beard",
+ "scale": 0.98,
+ "look": {
+  "skin": "#E8BFA0",
+  "hair": {
+   "style": "long",
+   "color": "#E6E6E2"
+  },
+  "beard": "#E6E6E2",
+  "wrinkles": true,
+  "accessories": [
+   "wizard_hat"
+  ],
+  "outfits": {
+   "default": {
+    "top": {
+     "style": "gown",
+     "color": "#3B3F8F",
+     "trim": "#F2C94C"
+    },
+    "pants": "#3B3F8F",
+    "shoes": "#2A2240"
+   }
+  }
+ }
+}

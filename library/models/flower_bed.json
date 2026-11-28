@@ -1,0 +1,38 @@
+{
+ "id": "flower_bed",
+ "category": "nature",
+ "desc": "Low bed of mixed flowers",
+ "tags": [
+  "flowers",
+  "garden",
+  "spring"
+ ],
+ "hold": null,
+ "solid": false,
+ "surface": null,
+ "attach": null,
+ "grip": null,
+ "points": {},
+ "seats": [],
+ "variants": {},
+ "bbox": [
+  [
+   -0.6,
+   -0.25,
+   0.0
+  ],
+  [
+   0.6,
+   0.25,
+   0.408
+  ]
+ ],
+ "size": [
+  1.2,
+  0.5,
+  0.408
+ ],
+ "polys": 8460,
+ "builder": "outdoor.flower_bed",
+ "fingerprint": "b9318fd4fcb2"
+}

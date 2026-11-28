@@ -1,0 +1,46 @@
+{
+ "id": "police_cap",
+ "category": "accessory",
+ "desc": "Police peaked cap with a badge",
+ "tags": [
+  "police",
+  "officer",
+  "cop",
+  "hat"
+ ],
+ "hold": null,
+ "solid": false,
+ "surface": null,
+ "attach": {
+  "anchor": "head_top",
+  "at": [
+   0,
+   0,
+   -0.08
+  ]
+ },
+ "grip": null,
+ "points": {},
+ "seats": [],
+ "variants": {},
+ "bbox": [
+  [
+   -0.26,
+   -0.2828,
+   0.0
+  ],
+  [
+   0.26,
+   0.27,
+   0.135
+  ]
+ ],
+ "size": [
+  0.52,
+  0.5528,
+  0.135
+ ],
+ "polys": 534,
+ "builder": "accessory.police_cap",
+ "fingerprint": "8950542d4ac6"
+}

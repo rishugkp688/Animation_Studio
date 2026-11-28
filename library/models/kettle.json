@@ -1,0 +1,63 @@
+{
+ "id": "kettle",
+ "category": "kitchen",
+ "desc": "Stovetop kettle with a curved spout and top handle",
+ "tags": [
+  "kettle",
+  "tea",
+  "pour",
+  "water"
+ ],
+ "hold": "upright",
+ "solid": false,
+ "surface": null,
+ "attach": null,
+ "grip": {
+  "one": [
+   0,
+   0,
+   0.3
+  ]
+ },
+ "points": {
+  "spout": [
+   0,
+   -0.2,
+   0.2
+  ],
+  "top": [
+   0,
+   0,
+   0.32
+  ],
+  "steam": [
+   0,
+   -0.2,
+   0.21
+  ]
+ },
+ "seats": [],
+ "variants": {
+  "color": "#2E7D6B"
+ },
+ "bbox": [
+  [
+   -0.14,
+   -0.2151,
+   0.0
+  ],
+  [
+   0.14,
+   0.14,
+   0.322
+  ]
+ ],
+ "size": [
+  0.28,
+  0.3551,
+  0.322
+ ],
+ "polys": 1080,
+ "builder": "kitchen.kettle",
+ "fingerprint": "14eeb75535ad"
+}

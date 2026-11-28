@@ -1,0 +1,39 @@
+{
+ "ok": true,
+ "base": "29cdd02352c6",
+ "stopped": null,
+ "result": "c92e4da0e211",
+ "errors_before": 1,
+ "errors_after": 0,
+ "remaining": [],
+ "unresolved": [],
+ "changes": [
+  {
+   "path": [
+    "scenes",
+    7,
+    "shots",
+    0,
+    "act",
+    2,
+    "to"
+   ],
+   "kind": "point",
+   "who": "ada",
+   "old": [
+    1.95,
+    0.8
+   ],
+   "absent": false,
+   "new": [
+    1.879,
+    0.871
+   ],
+   "size": 0.1,
+   "why": "1 errors: sh17 ada.arm_l inside brand.arm_l"
+  }
+ ],
+ "evaluations": 8,
+ "seconds": 22.7,
+ "note": "collision/foot errors only, cameras not solved; run the layout gate to validate"
+}

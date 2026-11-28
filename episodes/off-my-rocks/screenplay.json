@@ -1,0 +1,2430 @@
+{
+ "title": "Off My Rocks",
+ "look": "cinematic",
+ "logline": "In a village where the lighthouse holds back a fog that keeps whatever it touches, a girl who is scared of the dark keeps bringing soup to the keeper who yells at every kid, until the night he goes blind and she climbs the 112 stairs in pitch black.",
+ "theme": "Who keeps coming back is who you trust with the light.",
+ "audience": "Instagram Reels / TikTok, phone in hand.",
+ "style": "roblox-r6",
+ "fps": 24,
+ "narrator": "ada",
+ "cast": {
+  "ada": {
+   "name": "Ada",
+   "role": "lead, age 10, narrator, scared of the dark",
+   "scale": 0.76,
+   "look": {
+    "skin": "#E9BE95",
+    "hair": {
+     "style": "pigtails",
+     "color": "#6B3A1E"
+    },
+    "outfits": {
+     "default": {
+      "top": {
+       "style": "hoodie",
+       "color": "#E0B83A",
+       "trim": "#F4EEE4"
+      },
+      "pants": "#2C3E50",
+      "shoes": "#C23B30"
+     },
+     "keeper": {
+      "top": {
+       "style": "cardigan",
+       "color": "#2A3A4A",
+       "trim": "#C9C3B6"
+      },
+      "pants": "#2C3E50",
+      "shoes": "#2A2A2A"
+     }
+    },
+    "freckles": true
+   },
+   "badge": false
+  },
+  "brand": {
+   "name": "Mr. Brand",
+   "role": "the lighthouse keeper, ninety, grumpy, going blind",
+   "scale": 1.0,
+   "build": 1.05,
+   "look": {
+    "skin": "#E0B08A",
+    "hair": {
+     "style": "bald_sides",
+     "color": "#D4D4D2"
+    },
+    "outfits": {
+     "default": {
+      "top": {
+       "style": "cardigan",
+       "color": "#2A3A4A",
+       "trim": "#C9C3B6"
+      },
+      "pants": "#3A3F4A",
+      "shoes": "#2A2A2A"
+     }
+    },
+    "beard": "#D4D4D2",
+    "wrinkles": true
+   },
+   "badge": false
+  },
+  "mom": {
+   "name": "Mom",
+   "role": "Ada's mother, lives nearest the water",
+   "scale": 0.97,
+   "look": {
+    "skin": "#E9BE95",
+    "hair": {
+     "style": "bob",
+     "color": "#6B3A1E"
+    },
+    "outfits": {
+     "default": {
+      "top": {
+       "style": "sweater",
+       "color": "#5A7FB0",
+       "trim": "#F4EEE4"
+      },
+      "pants": "#3A3F4A",
+      "shoes": "#E8D8C8"
+     }
+    }
+   },
+   "badge": false
+  },
+  "pell": {
+   "name": "Mrs. Pell",
+   "role": "neighbour whose shed the fog kept",
+   "scale": 0.95,
+   "look": {
+    "skin": "#F0C8A8",
+    "hair": {
+     "style": "bun",
+     "color": "#E8E4E0"
+    },
+    "outfits": {
+     "default": {
+      "top": {
+       "style": "cardigan",
+       "color": "#B5553F",
+       "trim": "#F2E6C9"
+      },
+      "pants": "#4A4F5E",
+      "shoes": "#6B4E3D"
+     }
+    },
+    "wrinkles": true,
+    "glasses": "#3A2A20"
+   },
+   "badge": false
+  },
+  "kid1": {
+   "name": "Tom",
+   "role": "a village kid",
+   "scale": 0.74,
+   "look": {
+    "skin": "#C98E68",
+    "hair": {
+     "style": "messy",
+     "color": "#1F1A18"
+    },
+    "outfits": {
+     "default": {
+      "top": {
+       "style": "tee",
+       "color": "#3E7A4A",
+       "trim": "#E9EEF7"
+      },
+      "pants": "#2C3E50",
+      "shoes": "#F1F1F1"
+     }
+    }
+   },
+   "badge": false
+  },
+  "kid2": {
+   "name": "Rosa",
+   "role": "a village kid",
+   "scale": 0.72,
+   "look": {
+    "skin": "#8D5A3B",
+    "hair": {
+     "style": "bob",
+     "color": "#1B1412"
+    },
+    "outfits": {
+     "default": {
+      "top": {
+       "style": "hoodie",
+       "color": "#C94A6A",
+       "trim": "#F4EEE4"
+      },
+      "pants": "#3A3F4A",
+      "shoes": "#F1F1F1"
+     }
+    }
+   },
+   "badge": false
+  },
+  "kid3": {
+   "name": "Finn",
+   "role": "a kid, years later",
+   "scale": 0.72,
+   "look": {
+    "skin": "#F0C8A8",
+    "hair": {
+     "style": "spiky",
+     "color": "#C9883E"
+    },
+    "outfits": {
+     "default": {
+      "top": {
+       "style": "hoodie",
+       "color": "#3D72D9",
+       "trim": "#E9EEF7"
+      },
+      "pants": "#24272E",
+      "shoes": "#F1F1F1"
+     }
+    },
+    "freckles": true
+   },
+   "badge": false
+  }
+ },
+ "voices": {
+  "ada": {
+   "engine": "qwen3",
+   "speaker": "serena",
+   "seed": 41,
+   "tempo": 1.17,
+   "instruct": "A young woman remembering her childhood by the sea, telling it close to the microphone: warm, quiet, a little haunted, every word clear."
+  },
+  "ada_keeper": {
+   "engine": "qwen3",
+   "speaker": "serena",
+   "seed": 53,
+   "instruct": "A young woman shouting at a child from a rock by the sea, gruff on purpose but smiling underneath."
+  },
+  "brand": {
+   "engine": "qwen3",
+   "speaker": "ryan",
+   "seed": 77,
+   "instruct": "A gruff ninety-year-old lighthouse keeper with a rasping, weathered voice, shouting at a child to get away."
+  },
+  "brand_weak": {
+   "engine": "qwen3",
+   "speaker": "ryan",
+   "seed": 91,
+   "instruct": "A ninety-year-old man lying hurt in the dark, weak and quiet, admitting something he has hidden for months."
+  }
+ },
+ "lines": [
+  {
+   "id": "n01",
+   "who": "ada",
+   "kind": "vo",
+   "text": "The night the lighthouse went dark, only I knew the way up."
+  },
+  {
+   "id": "n02",
+   "who": "ada",
+   "kind": "vo",
+   "text": "Our lighthouse doesn't guide ships. It holds back the fog."
+  },
+  {
+   "id": "n03",
+   "who": "ada",
+   "kind": "vo",
+   "text": "If it goes out, the fog rolls in."
+  },
+  {
+   "id": "n04",
+   "who": "ada",
+   "kind": "vo",
+   "text": "Whatever it touches, it keeps."
+  },
+  {
+   "id": "n05",
+   "who": "ada",
+   "kind": "vo",
+   "text": "It kept a fishing boat once. Two goats. Mrs. Pell's shed."
+  },
+  {
+   "id": "n06",
+   "who": "ada",
+   "kind": "vo",
+   "text": "She still waves at it."
+  },
+  {
+   "id": "n07",
+   "who": "ada",
+   "kind": "vo",
+   "text": "One man keeps the light. Old Mr. Brand."
+  },
+  {
+   "id": "n08",
+   "who": "ada",
+   "kind": "vo",
+   "text": "He's ninety. He says one thing."
+  },
+  {
+   "id": "b01",
+   "who": "brand",
+   "kind": "dialogue",
+   "text": "Off my rocks!"
+  },
+  {
+   "id": "n09",
+   "who": "ada",
+   "kind": "vo",
+   "text": "I'm Ada. I'm scared of the dark.",
+   "say": "I'm Aida. I'm scared of the dark."
+  },
+  {
+   "id": "n10",
+   "who": "ada",
+   "kind": "vo",
+   "text": "Every day, Mom sends me up with soup."
+  },
+  {
+   "id": "b02",
+   "who": "brand",
+   "kind": "dialogue",
+   "text": "Off my rocks!"
+  },
+  {
+   "id": "n11",
+   "who": "ada",
+   "kind": "vo",
+   "text": "And every day, I come back."
+  },
+  {
+   "id": "n12",
+   "who": "ada",
+   "kind": "vo",
+   "text": "He climbs one hundred and twelve stairs every night."
+  },
+  {
+   "id": "n13",
+   "who": "ada",
+   "kind": "vo",
+   "text": "The light comes after the dark, he says."
+  },
+  {
+   "id": "n14",
+   "who": "ada",
+   "kind": "vo",
+   "text": "Here's the weird part. He asked me to light his stove."
+  },
+  {
+   "id": "n15",
+   "who": "ada",
+   "kind": "vo",
+   "text": "Then he poured tea onto the table, and didn't notice."
+  },
+  {
+   "id": "n16",
+   "who": "ada",
+   "kind": "vo",
+   "text": "Friday, the storm came. The light stayed dark."
+  },
+  {
+   "id": "n17",
+   "who": "ada",
+   "kind": "vo",
+   "text": "I found him alone, in the dark."
+  },
+  {
+   "id": "b03",
+   "who": "brand",
+   "voice": "brand_weak",
+   "kind": "dialogue",
+   "text": "Can't see the stairs anymore, Ada."
+  },
+  {
+   "id": "n18",
+   "who": "ada",
+   "kind": "vo",
+   "text": "The fog was coming. Straight for Mom's house."
+  },
+  {
+   "id": "n19",
+   "who": "ada",
+   "kind": "vo",
+   "text": "Inside, the tower was pitch black."
+  },
+  {
+   "id": "n20",
+   "who": "ada",
+   "kind": "vo",
+   "text": "I grabbed the rail, and I counted."
+  },
+  {
+   "id": "n21",
+   "who": "ada",
+   "kind": "vo",
+   "text": "One. Two. Forty. I kept climbing."
+  },
+  {
+   "id": "n22",
+   "who": "ada",
+   "kind": "vo",
+   "text": "One hundred and twelve."
+  },
+  {
+   "id": "n23",
+   "who": "ada",
+   "kind": "vo",
+   "text": "I pulled the handle, like he did."
+  },
+  {
+   "id": "n24",
+   "who": "ada",
+   "kind": "vo",
+   "text": "The light came after the dark."
+  },
+  {
+   "id": "n25",
+   "who": "ada",
+   "kind": "vo",
+   "text": "The fog stopped at the wall, and rolled back out."
+  },
+  {
+   "id": "n26",
+   "who": "ada",
+   "kind": "vo",
+   "text": "Every kid in this village has climbed his rocks."
+  },
+  {
+   "id": "n27",
+   "who": "ada",
+   "kind": "vo",
+   "text": "He yelled. They all ran. Except one."
+  },
+  {
+   "id": "n28",
+   "who": "ada",
+   "kind": "vo",
+   "text": "He wasn't chasing me off. He was counting who came back."
+  },
+  {
+   "id": "n29",
+   "who": "ada",
+   "kind": "vo",
+   "text": "Now I keep the light."
+  },
+  {
+   "id": "a01",
+   "who": "ada",
+   "voice": "ada_keeper",
+   "kind": "dialogue",
+   "text": "Off my rocks!"
+  },
+  {
+   "id": "n30",
+   "who": "ada",
+   "kind": "vo",
+   "text": "Then I count who comes back."
+  }
+ ],
+ "beats": [
+  {
+   "id": "hook",
+   "purpose": "Storm, the tower dark, a small girl at its door: only she knows the way up.",
+   "emotion": -2
+  },
+  {
+   "id": "world",
+   "purpose": "The rule (the light holds back the fog that keeps things) and its funny price: Mrs. Pell waves at her missing shed.",
+   "emotion": 1
+  },
+  {
+   "id": "wound",
+   "purpose": "The keeper who yells at every kid; Ada, scared of the dark, who keeps coming back anyway.",
+   "emotion": -1
+  },
+  {
+   "id": "mystery",
+   "purpose": "He climbs 112 stairs nightly, then starts asking for help and pours tea on the table.",
+   "emotion": -2
+  },
+  {
+   "id": "turn",
+   "purpose": "Storm. The light stays dark. He is blind. The fog heads for Mom's house.",
+   "emotion": -4
+  },
+  {
+   "id": "choice",
+   "purpose": "Pitch black: she holds the rail, counts to 112 and pulls the lever.",
+   "emotion": 3
+  },
+  {
+   "id": "reveal",
+   "purpose": "He wasn't chasing kids off; he was counting who came back.",
+   "emotion": 4
+  },
+  {
+   "id": "button",
+   "purpose": "Years later she keeps the light and yells 'Off my rocks!' at a kid who keeps coming.",
+   "emotion": 5
+  }
+ ],
+ "setups": [
+  {
+   "id": "off_my_rocks",
+   "setup": "sh09",
+   "payoff": "sh37",
+   "note": "Brand's one sentence is Ada's at the end, with its meaning reversed."
+  },
+  {
+   "id": "stairs",
+   "setup": "sh14",
+   "payoff": "sh28",
+   "note": "'One hundred and twelve stairs' is the count that gets her to the top in the dark."
+  },
+  {
+   "id": "light_after_dark",
+   "setup": "sh16",
+   "payoff": "sh30",
+   "note": "'The light comes after the dark' is his line, then hers."
+  },
+  {
+   "id": "scared_of_dark",
+   "setup": "sh10",
+   "payoff": "sh25",
+   "note": "The girl with a night-light climbs a pitch-black tower."
+  },
+  {
+   "id": "blind_clues",
+   "setup": "sh17",
+   "payoff": "sh23",
+   "note": "Asking her to light the stove and missing the cup: he couldn't see."
+  }
+ ],
+ "music": [
+  {
+   "at": "sh01",
+   "mood": "hush"
+  },
+  {
+   "at": "sh02",
+   "mood": "warm"
+  },
+  {
+   "at": "sh07",
+   "mood": "pensive"
+  },
+  {
+   "at": "sh17",
+   "mood": "sparse"
+  },
+  {
+   "at": "sh21",
+   "mood": "drive"
+  },
+  {
+   "at": "sh25",
+   "mood": "hush"
+  },
+  {
+   "at": "sh28",
+   "mood": "rise"
+  },
+  {
+   "at": "sh30",
+   "mood": "swell"
+  },
+  {
+   "at": "sh33",
+   "mood": "resolve"
+  },
+  {
+   "at": "sh39",
+   "mood": "outro",
+   "offset": 0.4
+  }
+ ],
+ "scenes": [
+  {
+   "id": "sc01",
+   "set": "lighthouse_point",
+   "time": "storm",
+   "beat": "hook",
+   "ambience": "storm",
+   "weather": "storm",
+   "lights": {
+    "lighthouse": 0,
+    "cottage_lantern": 0
+   },
+   "cast": {
+    "ada": {
+     "at": [
+      1.6,
+      1.0
+     ],
+     "yaw": 175
+    }
+   },
+   "start_expr": {
+    "ada": "scared"
+   },
+   "start_look": {
+    "ada": "lamp"
+   },
+   "shots": [
+    {
+     "id": "sh01",
+     "beat": "hook",
+     "lines": [
+      "n01"
+     ],
+     "pad": 0.3,
+     "cam": {
+      "size": "ws",
+      "on": "ada",
+      "side": 165,
+      "height": "low",
+      "move": "push",
+      "relative": "body",
+      "lens": 20
+     },
+     "act": [
+      {
+       "who": "ada",
+       "t": 0.0,
+       "look": "lamp",
+       "expr": "scared"
+      },
+      {
+       "who": "ada",
+       "t": 0.2,
+       "do": "sfx",
+       "kind": "thunder"
+      },
+      {
+       "who": "ada",
+       "t": 2.4,
+       "look": "tower_door",
+       "expr": "determined"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sc02",
+   "set": "harbour",
+   "time": "dusk",
+   "beat": "world",
+   "ambience": "harbour",
+   "beam": {
+    "at": "far_lamp",
+    "speed": 40,
+    "length": 34,
+    "radius": 2.2
+   },
+   "fog": {
+    "size": [
+     110,
+     16,
+     7
+    ],
+    "density": 0.08,
+    "path": [
+     [
+      0.0,
+      0,
+      -36,
+      3
+     ],
+     [
+      1.0,
+      0,
+      -35,
+      3
+     ]
+    ]
+   },
+   "cast": {
+    "ada": {
+     "at": [
+      1.0,
+      -2.6
+     ],
+     "yaw": 0
+    },
+    "pell": {
+     "at": [
+      5.45,
+      3.9
+     ],
+     "yaw": 180
+    }
+   },
+   "start_expr": {
+    "ada": "calm",
+    "pell": "peaceful"
+   },
+   "start_look": {
+    "ada": "far_lamp",
+    "pell": "pell_garden"
+   },
+   "shots": [
+    {
+     "id": "sh02",
+     "beat": "world",
+     "lines": [
+      "n02"
+     ],
+     "pad": 0.05,
+     "cam": {
+      "size": "ews",
+      "on": "ada",
+      "side": 180,
+      "height": "high",
+      "move": "drift",
+      "relative": "body",
+      "lens": 22
+     },
+     "act": [
+      {
+       "who": "ada",
+       "t": 0.0,
+       "look": "far_lamp"
+      }
+     ]
+    },
+    {
+     "id": "sh03",
+     "beat": "world",
+     "lines": [
+      "n03"
+     ],
+     "pad": 0.05,
+     "cam": {
+      "size": "ms",
+      "on": "ada",
+      "side": 25,
+      "height": "eye",
+      "move": "push"
+     },
+     "act": [
+      {
+       "who": "ada",
+       "t": 0.0,
+       "look": [
+        0,
+        -30,
+        2
+       ],
+       "expr": "worried"
+      }
+     ]
+    },
+    {
+     "id": "sh04",
+     "beat": "world",
+     "lines": [
+      "n04"
+     ],
+     "pad": 0.05,
+     "cam": {
+      "size": "insert",
+      "at": "mooring",
+      "yaw": -35,
+      "dist": 1.3,
+      "height": "high"
+     },
+     "act": [
+      {
+       "who": "ada",
+       "t": 0.2,
+       "look": "mooring"
+      }
+     ]
+    },
+    {
+     "id": "sh05",
+     "beat": "world",
+     "lines": [
+      "n05"
+     ],
+     "pad": 0.05,
+     "cam": {
+      "size": "ws",
+      "on": "pell",
+      "side": 155,
+      "height": "slight_high",
+      "move": "drift",
+      "relative": "body",
+      "lens": 22
+     },
+     "act": [
+      {
+       "who": "pell",
+       "t": 0.0,
+       "look": "pell_garden"
+      }
+     ]
+    },
+    {
+     "id": "sh06",
+     "beat": "world",
+     "lines": [
+      "n06"
+     ],
+     "pad": 0.3,
+     "cam": {
+      "size": "ms",
+      "on": "pell",
+      "side": 160,
+      "height": "slight_high",
+      "move": "push",
+      "relative": "body"
+     },
+     "act": [
+      {
+       "who": "pell",
+       "t": 0.1,
+       "do": "wave",
+       "dur": 1.3,
+       "expr": "happy"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sc03",
+   "set": "lighthouse_point",
+   "time": "dusk",
+   "beat": "wound",
+   "ambience": "harbour",
+   "beam": {
+    "at": "lamp",
+    "speed": 40,
+    "length": 40,
+    "radius": 2.6
+   },
+   "cast": {
+    "brand": {
+     "at": [
+      3.4,
+      -2.0
+     ],
+     "yaw": 270
+    },
+    "ada": {
+     "at": [
+      -1.8,
+      -1.2
+     ],
+     "yaw": 95
+    }
+   },
+   "start_expr": {
+    "brand": "grumpy",
+    "ada": "shy"
+   },
+   "start_look": {
+    "brand": "ada",
+    "ada": "brand"
+   },
+   "shots": [
+    {
+     "id": "sh07",
+     "beat": "wound",
+     "lines": [
+      "n07"
+     ],
+     "pad": 0.05,
+     "cam": {
+      "size": "ws",
+      "on": "brand",
+      "side": 25,
+      "height": "low",
+      "move": "push",
+      "relative": "body",
+      "lens": 22
+     },
+     "act": [
+      {
+       "who": "brand",
+       "t": 0.0,
+       "do": "hands_behind",
+       "dur": 40,
+       "expr": "grumpy"
+      }
+     ]
+    },
+    {
+     "id": "sh08",
+     "beat": "wound",
+     "lines": [
+      "n08"
+     ],
+     "pad": 0.05,
+     "cam": {
+      "size": "ecu",
+      "on": "brand",
+      "side": 12,
+      "height": "eye",
+      "move": "push",
+      "relative": "face"
+     },
+     "act": [
+      {
+       "who": "brand",
+       "t": 0.3,
+       "look": "ada",
+       "expr": "grumpy"
+      }
+     ]
+    },
+    {
+     "id": "sh09",
+     "beat": "wound",
+     "lines": [
+      "b01"
+     ],
+     "pad": 0.3,
+     "cam": {
+      "size": "ms",
+      "on": "brand",
+      "side": 32,
+      "height": "slight_low",
+      "move": "push_fast"
+     },
+     "act": [
+      {
+       "who": "brand",
+       "t": 0.0,
+       "do": "point",
+       "at": "ada.top",
+       "dur": 1.2,
+       "expr": "angry"
+      },
+      {
+       "who": "ada",
+       "t": 0.3,
+       "do": "flinch",
+       "dur": 0.6,
+       "expr": "scared"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sc04",
+   "set": "ada_bedroom",
+   "time": "night",
+   "beat": "wound",
+   "ambience": "house_night",
+   "cast": {
+    "ada": "bed"
+   },
+   "start_expr": {
+    "ada": "worried"
+   },
+   "start_look": {
+    "ada": "window"
+   },
+   "shots": [
+    {
+     "id": "sh10",
+     "beat": "wound",
+     "lines": [
+      "n09"
+     ],
+     "pad": 0.05,
+     "cam": {
+      "size": "ms",
+      "on": "ada",
+      "side": 20,
+      "height": "slight_high",
+      "move": "push"
+     },
+     "act": [
+      {
+       "who": "ada",
+       "t": 0.0,
+       "look": "window",
+       "expr": "scared"
+      },
+      {
+       "who": "ada",
+       "t": 1.2,
+       "look": "nightlight",
+       "expr": "shy"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sc05",
+   "set": "harbour",
+   "time": "dusk",
+   "beat": "wound",
+   "ambience": "harbour",
+   "beam": {
+    "at": "far_lamp",
+    "speed": 40,
+    "length": 34,
+    "radius": 2.2
+   },
+   "cast": {
+    "mom": {
+     "at": [
+      -11.26,
+      3.25
+     ],
+     "yaw": 0
+    },
+    "ada": {
+     "at": [
+      -11.0,
+      2.2
+     ],
+     "yaw": 190
+    }
+   },
+   "start_expr": {
+    "mom": "tender",
+    "ada": "neutral"
+   },
+   "start_look": {
+    "mom": "ada",
+    "ada": "mom"
+   },
+   "shots": [
+    {
+     "id": "sh11",
+     "beat": "wound",
+     "lines": [
+      "n10"
+     ],
+     "pad": 0.05,
+     "cam": {
+      "size": "two",
+      "on": [
+       "mom",
+       "ada"
+      ],
+      "side": 10,
+      "height": "slight_high",
+      "move": "drift"
+     },
+     "act": [
+      {
+       "who": "mom",
+       "t": 0.1,
+       "do": "offer",
+       "dur": 1.4,
+       "both": true,
+       "expr": "tender"
+      },
+      {
+       "who": "ada",
+       "t": 0.5,
+       "do": "reach",
+       "to": "mom.chest",
+       "dur": 0.9
+      },
+      {
+       "who": "ada",
+       "t": 1.6,
+       "do": "walk",
+       "to": [
+        -8.0,
+        0.6
+       ],
+       "dur": 1.8,
+       "expr": "determined"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sc06",
+   "set": "lighthouse_point",
+   "time": "dusk",
+   "beat": "wound",
+   "ambience": "harbour",
+   "beam": {
+    "at": "lamp",
+    "speed": 40,
+    "length": 40,
+    "radius": 2.6
+   },
+   "cast": {
+    "brand": {
+     "at": [
+      3.4,
+      -2.0
+     ],
+     "yaw": 270
+    },
+    "ada": {
+     "at": [
+      -6.5,
+      -3.2
+     ],
+     "yaw": 70
+    }
+   },
+   "start_expr": {
+    "brand": "angry",
+    "ada": "determined"
+   },
+   "start_look": {
+    "brand": "ada",
+    "ada": "brand"
+   },
+   "shots": [
+    {
+     "id": "sh12",
+     "beat": "wound",
+     "lines": [
+      "b02"
+     ],
+     "pad": 0.3,
+     "cam": {
+      "size": "ms",
+      "on": "brand",
+      "side": 32,
+      "height": "slight_low",
+      "move": "push_fast"
+     },
+     "act": [
+      {
+       "who": "brand",
+       "t": 0.0,
+       "do": "point",
+       "at": "ada.top",
+       "dur": 1.2,
+       "expr": "angry"
+      }
+     ]
+    },
+    {
+     "id": "sh13",
+     "beat": "wound",
+     "lines": [
+      "n11"
+     ],
+     "pad": 0.05,
+     "cam": {
+      "size": "ws",
+      "on": "ada",
+      "side": 30,
+      "height": "eye",
+      "move": "track"
+     },
+     "act": [
+      {
+       "who": "ada",
+       "t": 0.0,
+       "do": "flinch",
+       "dur": 0.5,
+       "expr": "scared"
+      },
+      {
+       "who": "ada",
+       "t": 0.4,
+       "do": "walk",
+       "to": [
+        -3.6,
+        -1.6
+       ],
+       "dur": 1.9,
+       "expr": "determined",
+       "look": "brand"
+      }
+     ]
+    },
+    {
+     "id": "sh14",
+     "beat": "mystery",
+     "lines": [
+      "n12"
+     ],
+     "pad": 0.05,
+     "cam": {
+      "size": "ws",
+      "on": "brand",
+      "side": 170,
+      "height": "low",
+      "move": "drift",
+      "relative": "body",
+      "lens": 22
+     },
+     "act": [
+      {
+       "who": "brand",
+       "t": 0.0,
+       "do": "walk",
+       "to": [
+        2.0,
+        2.9
+       ],
+       "dur": 2.8,
+       "look": "tower_door"
+      },
+      {
+       "who": "ada",
+       "t": 0.5,
+       "look": "brand",
+       "expr": "hopeful"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sc07",
+   "set": "lamp_room",
+   "time": "dusk",
+   "beat": "mystery",
+   "ambience": "lamp_room",
+   "cast": {
+    "brand": {
+     "at": [
+      0.0,
+      -1.3
+     ],
+     "yaw": 180
+    }
+   },
+   "start_expr": {
+    "brand": "calm"
+   },
+   "start_look": {
+    "brand": "lever"
+   },
+   "shots": [
+    {
+     "id": "sh15",
+     "beat": "mystery",
+     "lines": [],
+     "pad": 0.05,
+     "cam": {
+      "size": "mcu",
+      "on": "brand",
+      "side": 85,
+      "height": "eye",
+      "move": "push",
+      "relative": "body"
+     },
+     "act": [
+      {
+       "who": "brand",
+       "t": 0.05,
+       "do": "reach",
+       "to": "lever",
+       "dur": 0.8,
+       "expr": "calm"
+      },
+      {
+       "who": "brand",
+       "t": 0.6,
+       "do": "sfx",
+       "kind": "lever"
+      }
+     ],
+     "dur": 1.1
+    },
+    {
+     "id": "sh16",
+     "beat": "mystery",
+     "lines": [
+      "n13"
+     ],
+     "pad": 0.05,
+     "cam": {
+      "size": "ms",
+      "on": "brand",
+      "side": 45,
+      "height": "slight_low",
+      "move": "pull",
+      "relative": "body",
+      "lens": 28
+     },
+     "act": [
+      {
+       "who": "brand",
+       "t": 0.0,
+       "look": "lens",
+       "expr": "peaceful"
+      }
+     ],
+     "lights": {
+      "lens": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "sc08",
+   "set": "keeper_room",
+   "time": "dusk",
+   "beat": "mystery",
+   "ambience": "living_room",
+   "lights": {
+    "stove": 0
+   },
+   "cast": {
+    "brand": {
+     "at": [
+      -0.1,
+      1.05
+     ],
+     "yaw": 0
+    },
+    "ada": {
+     "at": [
+      1.05,
+      -0.3
+     ],
+     "yaw": 340
+    }
+   },
+   "start_expr": {
+    "brand": "neutral",
+    "ada": "neutral"
+   },
+   "start_look": {
+    "brand": "ada",
+    "ada": "brand"
+   },
+   "shots": [
+    {
+     "id": "sh17",
+     "beat": "mystery",
+     "lines": [
+      "n14"
+     ],
+     "pad": 0.05,
+     "cam": {
+      "size": "ws",
+      "on": "brand",
+      "side": -20,
+      "height": "slight_high",
+      "move": "push",
+      "lens": 20
+     },
+     "act": [
+      {
+       "who": "brand",
+       "t": 0.3,
+       "do": "point",
+       "at": "stove",
+       "dur": 1.2,
+       "expr": "neutral"
+      },
+      {
+       "who": "ada",
+       "t": 1.2,
+       "look": "stove",
+       "expr": "surprise"
+      },
+      {
+       "who": "ada",
+       "t": 2.2,
+       "do": "walk",
+       "to": [
+        1.88,
+        0.87
+       ],
+       "dur": 1.5,
+       "face": "stove"
+      }
+     ]
+    },
+    {
+     "id": "sh18",
+     "beat": "mystery",
+     "lines": [],
+     "pad": 0.05,
+     "cam": {
+      "size": "insert",
+      "at": "stove",
+      "yaw": 70,
+      "dist": 1.0,
+      "height": "slight_high"
+     },
+     "act": [
+      {
+       "who": "ada",
+       "t": 0.0,
+       "do": "sfx",
+       "kind": "match"
+      },
+      {
+       "who": "ada",
+       "t": 0.1,
+       "look": "stove"
+      }
+     ],
+     "dur": 1.0,
+     "lights": {
+      "stove": 1
+     }
+    },
+    {
+     "id": "sh19",
+     "beat": "mystery",
+     "lines": [
+      "n15"
+     ],
+     "pad": 0.05,
+     "cam": {
+      "size": "insert",
+      "at": "cup",
+      "yaw": 25,
+      "dist": 0.75,
+      "height": "high"
+     },
+     "act": [
+      {
+       "who": "brand",
+       "t": 0.2,
+       "do": "reach",
+       "to": "tea_reach",
+       "dur": 1.8,
+       "expr": "calm"
+      }
+     ],
+     "lights": {
+      "stove": 1
+     }
+    },
+    {
+     "id": "sh20",
+     "beat": "mystery",
+     "lines": [],
+     "pad": 0.05,
+     "cam": {
+      "size": "cu",
+      "on": "ada",
+      "side": -15,
+      "height": "eye",
+      "move": "push"
+     },
+     "act": [
+      {
+       "who": "ada",
+       "t": 0.0,
+       "look": "brand",
+       "expr": "worried"
+      }
+     ],
+     "dur": 1.1,
+     "lights": {
+      "stove": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "sc09",
+   "set": "harbour",
+   "time": "storm",
+   "beat": "turn",
+   "ambience": "storm",
+   "weather": "storm",
+   "lights": {
+    "far_lighthouse": 0
+   },
+   "cast": {
+    "mom": {
+     "at": [
+      -11.0,
+      2.6
+     ],
+     "yaw": 10
+    }
+   },
+   "start_expr": {
+    "mom": "worried"
+   },
+   "start_look": {
+    "mom": "far_lamp"
+   },
+   "shots": [
+    {
+     "id": "sh21",
+     "beat": "turn",
+     "lines": [
+      "n16"
+     ],
+     "pad": 0.05,
+     "cam": {
+      "size": "ws",
+      "on": "mom",
+      "side": 150,
+      "height": "high",
+      "move": "drift",
+      "relative": "body",
+      "lens": 18
+     },
+     "act": [
+      {
+       "who": "mom",
+       "t": 0.1,
+       "do": "sfx",
+       "kind": "thunder"
+      },
+      {
+       "who": "mom",
+       "t": 0.0,
+       "look": "far_lamp",
+       "expr": "worried"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sc10",
+   "set": "keeper_room",
+   "time": "storm",
+   "beat": "turn",
+   "ambience": "storm_inside",
+   "lights": {
+    "stove": 0,
+    "lantern": 0,
+    "candle": 0
+   },
+   "cast": {
+    "brand": "armchair",
+    "ada": {
+     "at": [
+      -2.3,
+      -1.0
+     ],
+     "yaw": 100
+    }
+   },
+   "start_expr": {
+    "brand": "eyes_closed",
+    "ada": "scared"
+   },
+   "start_look": {
+    "ada": "brand"
+   },
+   "shots": [
+    {
+     "id": "sh22",
+     "beat": "turn",
+     "lines": [
+      "n17"
+     ],
+     "pad": 0.05,
+     "cam": {
+      "size": "ws",
+      "on": "ada",
+      "side": 20,
+      "height": "slight_high",
+      "move": "track",
+      "lens": 20
+     },
+     "act": [
+      {
+       "who": "ada",
+       "t": 0.0,
+       "do": "sfx",
+       "kind": "door"
+      },
+      {
+       "who": "ada",
+       "t": 0.1,
+       "do": "run",
+       "to": [
+        0.85,
+        -1.6
+       ],
+       "dur": 1.7,
+       "expr": "scared",
+       "look": "brand"
+      }
+     ]
+    },
+    {
+     "id": "sh23",
+     "beat": "turn",
+     "lines": [
+      "b03"
+     ],
+     "pad": 0.05,
+     "cam": {
+      "size": "two",
+      "on": [
+       "brand",
+       "ada"
+      ],
+      "side": 0,
+      "height": "slight_high",
+      "move": "push"
+     },
+     "act": [
+      {
+       "who": "brand",
+       "t": 0.0,
+       "expr": "hurt",
+       "look": "ada"
+      },
+      {
+       "who": "brand",
+       "t": 0.3,
+       "do": "reach",
+       "to": "ada.chest",
+       "dur": 1.8
+      },
+      {
+       "who": "ada",
+       "t": 0.6,
+       "expr": "teary"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sc11",
+   "set": "harbour",
+   "time": "storm",
+   "beat": "turn",
+   "ambience": "storm",
+   "weather": "storm",
+   "lights": {
+    "far_lighthouse": 0
+   },
+   "fog": {
+    "size": [
+     70,
+     16,
+     7
+    ],
+    "density": 0.12,
+    "path": [
+     [
+      0.0,
+      -4,
+      -40,
+      3
+     ],
+     [
+      1.0,
+      -4,
+      -12,
+      3
+     ]
+    ]
+   },
+   "cast": {
+    "mom": {
+     "at": [
+      -11.0,
+      2.6
+     ],
+     "yaw": 10
+    }
+   },
+   "start_expr": {
+    "mom": "scared"
+   },
+   "start_look": {
+    "mom": [
+     -4,
+     -20,
+     1.5
+    ]
+   },
+   "shots": [
+    {
+     "id": "sh24",
+     "beat": "turn",
+     "lines": [
+      "n18"
+     ],
+     "pad": 0.05,
+     "cam": {
+      "size": "ews",
+      "on": "mom",
+      "side": 165,
+      "height": "high",
+      "move": "push",
+      "relative": "body",
+      "lens": 20
+     },
+     "act": [
+      {
+       "who": "mom",
+       "t": 0.0,
+       "look": [
+        -4,
+        -20,
+        1.5
+       ],
+       "expr": "scared"
+      },
+      {
+       "who": "mom",
+       "t": 1.5,
+       "do": "hand_chest",
+       "dur": 1.2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sc12",
+   "set": "tower_stair",
+   "time": "storm",
+   "beat": "choice",
+   "ambience": "tower",
+   "lights": {
+    "wall_lantern": 0,
+    "lightning": 0
+   },
+   "cast": {
+    "ada": {
+     "at": [
+      -0.45,
+      -0.6
+     ],
+     "yaw": 40
+    }
+   },
+   "start_expr": {
+    "ada": "scared"
+   },
+   "start_look": {
+    "ada": "stairs_up"
+   },
+   "shots": [
+    {
+     "id": "sh25",
+     "beat": "choice",
+     "lines": [
+      "n19"
+     ],
+     "pad": 0.05,
+     "cam": {
+      "size": "ws",
+      "on": "ada",
+      "side": 25,
+      "height": "worm",
+      "move": "push",
+      "lens": 16
+     },
+     "act": [
+      {
+       "who": "ada",
+       "t": 0.0,
+       "look": "stairs_up",
+       "expr": "scared"
+      },
+      {
+       "who": "ada",
+       "t": 0.3,
+       "do": "sfx",
+       "kind": "thunder"
+      }
+     ]
+    },
+    {
+     "id": "sh26",
+     "beat": "choice",
+     "lines": [
+      "n20"
+     ],
+     "pad": 0.05,
+     "cam": {
+      "size": "ms",
+      "on": "ada",
+      "side": -30,
+      "height": "eye",
+      "move": "push"
+     },
+     "act": [
+      {
+       "who": "ada",
+       "t": 0.0,
+       "do": "walk",
+       "to": [
+        0.1,
+        -0.45
+       ],
+       "dur": 1.0,
+       "face": "rail"
+      },
+      {
+       "who": "ada",
+       "t": 1.1,
+       "do": "reach",
+       "to": "rail",
+       "dur": 2.0,
+       "expr": "determined"
+      }
+     ]
+    },
+    {
+     "id": "sh27",
+     "beat": "choice",
+     "lines": [
+      "n21"
+     ],
+     "pad": 0.05,
+     "cam": {
+      "size": "ecu",
+      "on": "ada",
+      "side": 10,
+      "height": "eye",
+      "move": "push",
+      "relative": "face"
+     },
+     "act": [
+      {
+       "who": "ada",
+       "t": 0.0,
+       "expr": "eyes_closed",
+       "look": "stairs_up"
+      },
+      {
+       "who": "ada",
+       "t": 1.6,
+       "expr": "determined"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sc13",
+   "set": "lamp_room",
+   "time": "storm",
+   "beat": "choice",
+   "ambience": "lamp_room",
+   "weather": "rain",
+   "cast": {
+    "ada": {
+     "at": [
+      -1.6,
+      0.0
+     ],
+     "yaw": 90
+    }
+   },
+   "start_expr": {
+    "ada": "determined"
+   },
+   "start_look": {
+    "ada": "lens"
+   },
+   "shots": [
+    {
+     "id": "sh28",
+     "beat": "choice",
+     "lines": [
+      "n22"
+     ],
+     "pad": 0.05,
+     "cam": {
+      "size": "ms",
+      "on": "ada",
+      "side": -50,
+      "height": "eye",
+      "move": "rise",
+      "lens": 28
+     },
+     "act": [
+      {
+       "who": "ada",
+       "t": 0.0,
+       "do": "look_around",
+       "dur": 1.3,
+       "expr": "surprise"
+      },
+      {
+       "who": "ada",
+       "t": 1.3,
+       "look": "lens"
+      }
+     ]
+    },
+    {
+     "id": "sh29",
+     "beat": "choice",
+     "lines": [
+      "n23"
+     ],
+     "pad": 0.05,
+     "cam": {
+      "size": "ms",
+      "on": "ada",
+      "side": -85,
+      "height": "eye",
+      "move": "push",
+      "relative": "body"
+     },
+     "act": [
+      {
+       "who": "ada",
+       "t": 0.0,
+       "do": "walk",
+       "to": [
+        0.0,
+        -1.3
+       ],
+       "dur": 1.5,
+       "face": "lever",
+       "expr": "determined"
+      },
+      {
+       "who": "ada",
+       "t": 1.6,
+       "do": "reach",
+       "to": "lever",
+       "dur": 1.0
+      },
+      {
+       "who": "ada",
+       "t": 2.1,
+       "do": "sfx",
+       "kind": "lever"
+      }
+     ]
+    },
+    {
+     "id": "sh30",
+     "beat": "choice",
+     "lines": [
+      "n24"
+     ],
+     "pad": 0.4,
+     "cam": {
+      "size": "ms",
+      "on": "ada",
+      "side": 45,
+      "height": "slight_low",
+      "move": "pull",
+      "relative": "body",
+      "lens": 28
+     },
+     "act": [
+      {
+       "who": "ada",
+       "t": 0.0,
+       "look": "lens",
+       "expr": "hopeful"
+      },
+      {
+       "who": "ada",
+       "t": 1.0,
+       "expr": "joy"
+      }
+     ],
+     "lights": {
+      "lens": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "sc14",
+   "set": "lighthouse_point",
+   "time": "storm",
+   "beat": "choice",
+   "ambience": "storm",
+   "weather": "storm",
+   "beam": {
+    "at": "lamp",
+    "speed": 50,
+    "length": 45,
+    "radius": 3.0,
+    "strength": 4.0
+   },
+   "cast": {
+    "brand": {
+     "at": [
+      -5.9,
+      2.8
+     ],
+     "yaw": 110
+    }
+   },
+   "start_expr": {
+    "brand": "teary_smile"
+   },
+   "start_look": {
+    "brand": "lamp"
+   },
+   "shots": [
+    {
+     "id": "sh31",
+     "beat": "choice",
+     "lines": [],
+     "pad": 0.05,
+     "cam": {
+      "size": "ws",
+      "on": "brand",
+      "side": 180,
+      "height": "low",
+      "move": "rise",
+      "relative": "body",
+      "lens": 16
+     },
+     "act": [
+      {
+       "who": "brand",
+       "t": 0.0,
+       "look": "lamp",
+       "expr": "teary_smile"
+      }
+     ],
+     "dur": 2.0
+    }
+   ]
+  },
+  {
+   "id": "sc15",
+   "set": "harbour",
+   "time": "storm",
+   "beat": "choice",
+   "ambience": "storm",
+   "weather": "rain",
+   "beam": {
+    "at": "far_lamp",
+    "speed": 50,
+    "length": 40,
+    "radius": 2.6,
+    "strength": 4.0
+   },
+   "fog": {
+    "size": [
+     70,
+     16,
+     7
+    ],
+    "density": 0.12,
+    "path": [
+     [
+      0.0,
+      -4,
+      -11,
+      3
+     ],
+     [
+      0.35,
+      -4,
+      -11,
+      3
+     ],
+     [
+      1.0,
+      -4,
+      -40,
+      3
+     ]
+    ]
+   },
+   "cast": {
+    "mom": {
+     "at": [
+      -11.0,
+      2.6
+     ],
+     "yaw": 10
+    }
+   },
+   "start_expr": {
+    "mom": "scared"
+   },
+   "start_look": {
+    "mom": "far_lamp"
+   },
+   "shots": [
+    {
+     "id": "sh32",
+     "beat": "choice",
+     "lines": [
+      "n25"
+     ],
+     "pad": 0.05,
+     "cam": {
+      "size": "ms",
+      "on": "mom",
+      "side": 20,
+      "height": "slight_low",
+      "move": "push"
+     },
+     "act": [
+      {
+       "who": "mom",
+       "t": 0.0,
+       "look": "far_lamp",
+       "expr": "surprise"
+      },
+      {
+       "who": "mom",
+       "t": 1.2,
+       "expr": "teary_smile"
+      },
+      {
+       "who": "mom",
+       "t": 1.4,
+       "do": "hand_chest",
+       "dur": 1.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sc16",
+   "set": "lighthouse_point",
+   "time": "dusk",
+   "beat": "reveal",
+   "ambience": "harbour",
+   "cast": {
+    "brand": {
+     "at": [
+      3.4,
+      -2.0
+     ],
+     "yaw": 270
+    },
+    "kid1": {
+     "at": [
+      1.6,
+      -3.0
+     ],
+     "yaw": 80
+    },
+    "kid2": {
+     "at": [
+      1.2,
+      -1.6
+     ],
+     "yaw": 100
+    }
+   },
+   "start_expr": {
+    "brand": "angry",
+    "kid1": "smirk",
+    "kid2": "happy"
+   },
+   "start_look": {
+    "brand": "kid1",
+    "kid1": "brand",
+    "kid2": "brand"
+   },
+   "beam": {
+    "at": "lamp",
+    "speed": 40,
+    "length": 40,
+    "radius": 2.6
+   },
+   "shots": [
+    {
+     "id": "sh33",
+     "beat": "reveal",
+     "lines": [
+      "n26"
+     ],
+     "pad": 0.05,
+     "cam": {
+      "size": "ws",
+      "on": "kid1",
+      "side": 30,
+      "height": "eye",
+      "move": "drift",
+      "lens": 22
+     },
+     "act": [
+      {
+       "who": "brand",
+       "t": 0.2,
+       "do": "point",
+       "at": "kid1.top",
+       "dur": 1.2,
+       "expr": "angry"
+      },
+      {
+       "who": "kid1",
+       "t": 0.6,
+       "do": "run",
+       "to": [
+        -1.6,
+        -3.1
+       ],
+       "dur": 2.5,
+       "expr": "scared"
+      },
+      {
+       "who": "kid2",
+       "t": 0.8,
+       "do": "run",
+       "to": [
+        -1.5,
+        -1.1
+       ],
+       "dur": 2.4,
+       "expr": "scared"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sc17",
+   "set": "lighthouse_point",
+   "time": "dawn",
+   "beat": "reveal",
+   "ambience": "harbour",
+   "cast": {
+    "brand": "bench",
+    "ada": {
+     "at": [
+      -3.05,
+      -3.0
+     ],
+     "yaw": 0
+    }
+   },
+   "start_expr": {
+    "brand": "peaceful",
+    "ada": "neutral"
+   },
+   "start_look": {
+    "brand": "ada",
+    "ada": "brand"
+   },
+   "shots": [
+    {
+     "id": "sh34",
+     "beat": "reveal",
+     "lines": [
+      "n27"
+     ],
+     "pad": 0.05,
+     "cam": {
+      "size": "two",
+      "on": [
+       "brand",
+       "ada"
+      ],
+      "side": 15,
+      "height": "slight_high",
+      "move": "push"
+     },
+     "act": [
+      {
+       "who": "brand",
+       "t": 0.2,
+       "expr": "smirk",
+       "look": "ada"
+      },
+      {
+       "who": "brand",
+       "t": 1.4,
+       "expr": "happy"
+      }
+     ]
+    },
+    {
+     "id": "sh35",
+     "beat": "reveal",
+     "lines": [
+      "n28"
+     ],
+     "pad": 0.05,
+     "cam": {
+      "size": "cu",
+      "on": "ada",
+      "side": 15,
+      "height": "eye",
+      "move": "push"
+     },
+     "act": [
+      {
+       "who": "ada",
+       "t": 0.0,
+       "look": "brand",
+       "expr": "surprise"
+      },
+      {
+       "who": "ada",
+       "t": 1.4,
+       "expr": "teary_smile"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sc18",
+   "set": "lighthouse_point",
+   "time": "dusk",
+   "beat": "button",
+   "ambience": "harbour",
+   "beam": {
+    "at": "lamp",
+    "speed": 40,
+    "length": 40,
+    "radius": 2.6
+   },
+   "wardrobe": {
+    "ada": "keeper"
+   },
+   "cast": {
+    "ada": {
+     "at": [
+      3.4,
+      -2.0
+     ],
+     "yaw": 270
+    },
+    "kid3": {
+     "at": [
+      -3.0,
+      -1.4
+     ],
+     "yaw": 95
+    }
+   },
+   "start_expr": {
+    "ada": "calm",
+    "kid3": "smirk"
+   },
+   "start_look": {
+    "ada": "kid3",
+    "kid3": "ada"
+   },
+   "shots": [
+    {
+     "id": "sh36",
+     "beat": "button",
+     "lines": [
+      "n29"
+     ],
+     "pad": 0.05,
+     "cam": {
+      "size": "ws",
+      "on": "ada",
+      "side": 25,
+      "height": "low",
+      "move": "push",
+      "relative": "body",
+      "lens": 22
+     },
+     "act": [
+      {
+       "who": "ada",
+       "t": 0.0,
+       "do": "hands_behind",
+       "dur": 2.5,
+       "expr": "calm"
+      }
+     ]
+    },
+    {
+     "id": "sh37",
+     "beat": "button",
+     "lines": [
+      "a01"
+     ],
+     "pad": 0.3,
+     "cam": {
+      "size": "ms",
+      "on": "ada",
+      "side": 32,
+      "height": "slight_low",
+      "move": "push_fast"
+     },
+     "act": [
+      {
+       "who": "ada",
+       "t": 0.0,
+       "do": "point",
+       "at": "kid3.top",
+       "dur": 1.2,
+       "expr": "angry"
+      }
+     ]
+    },
+    {
+     "id": "sh38",
+     "beat": "button",
+     "lines": [],
+     "pad": 0.05,
+     "cam": {
+      "size": "ms",
+      "on": "kid3",
+      "side": 20,
+      "height": "eye",
+      "move": "push"
+     },
+     "act": [
+      {
+       "who": "kid3",
+       "t": 0.0,
+       "do": "flinch",
+       "dur": 0.5,
+       "expr": "scared"
+      },
+      {
+       "who": "kid3",
+       "t": 0.6,
+       "do": "walk",
+       "to": [
+        -1.2,
+        -1.6
+       ],
+       "dur": 1.4,
+       "expr": "determined",
+       "look": "ada"
+      }
+     ],
+     "dur": 1.6
+    },
+    {
+     "id": "sh39",
+     "beat": "button",
+     "lines": [
+      "n30"
+     ],
+     "pad": 1.4,
+     "cam": {
+      "size": "cu",
+      "on": "ada",
+      "side": 15,
+      "height": "eye",
+      "move": "push",
+      "key": 0.8
+     },
+     "act": [
+      {
+       "who": "ada",
+       "t": 0.0,
+       "look": "kid3",
+       "expr": "smirk"
+      },
+      {
+       "who": "ada",
+       "t": 1.0,
+       "expr": "happy"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

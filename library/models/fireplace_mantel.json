@@ -1,0 +1,45 @@
+{
+ "id": "fireplace_mantel",
+ "category": "furniture",
+ "desc": "Brick fireplace with a mantel shelf and a glowing fire",
+ "tags": [
+  "fireplace",
+  "fire",
+  "cosy",
+  "winter"
+ ],
+ "hold": null,
+ "solid": true,
+ "surface": 1.2,
+ "attach": null,
+ "grip": null,
+ "points": {
+  "fire": [
+   0,
+   -0.05,
+   0.25
+  ]
+ },
+ "seats": [],
+ "variants": {},
+ "bbox": [
+  [
+   -0.83,
+   -0.425,
+   0.0
+  ],
+  [
+   0.83,
+   0.225,
+   1.42
+  ]
+ ],
+ "size": [
+  1.66,
+  0.65,
+  1.42
+ ],
+ "polys": 876,
+ "builder": "furniture.fireplace_mantel",
+ "fingerprint": "28f331ee2147"
+}

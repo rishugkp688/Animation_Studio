@@ -1,0 +1,240 @@
+{
+ "n01": {
+  "key": "fc8bb7e819ad",
+  "voice": "ada",
+  "engine": "qwen3",
+  "speaker": "serena",
+  "text": "The night the lighthouse went dark, only I knew the way up."
+ },
+ "n02": {
+  "key": "dc3e365128a1",
+  "voice": "ada",
+  "engine": "qwen3",
+  "speaker": "serena",
+  "text": "Our lighthouse doesn't guide ships. It holds back the fog."
+ },
+ "n03": {
+  "key": "880009783a25",
+  "voice": "ada",
+  "engine": "qwen3",
+  "speaker": "serena",
+  "text": "If it goes out, the fog rolls in."
+ },
+ "n04": {
+  "key": "c31b85137f5f",
+  "voice": "ada",
+  "engine": "qwen3",
+  "speaker": "serena",
+  "text": "Whatever it touches, it keeps."
+ },
+ "n05": {
+  "key": "a1358cd09329",
+  "voice": "ada",
+  "engine": "qwen3",
+  "speaker": "serena",
+  "text": "It kept a fishing boat once. Two goats. Mrs. Pell's shed."
+ },
+ "n06": {
+  "key": "c5818be8a209",
+  "voice": "ada",
+  "engine": "qwen3",
+  "speaker": "serena",
+  "text": "She still waves at it."
+ },
+ "n07": {
+  "key": "fd6dc954d038",
+  "voice": "ada",
+  "engine": "qwen3",
+  "speaker": "serena",
+  "text": "One man keeps the light. Old Mr. Brand."
+ },
+ "n08": {
+  "key": "fc35dbfac0f5",
+  "voice": "ada",
+  "engine": "qwen3",
+  "speaker": "serena",
+  "text": "He's ninety. He says one thing."
+ },
+ "b01": {
+  "key": "e7395c01124d",
+  "voice": "brand",
+  "engine": "qwen3",
+  "speaker": "ryan",
+  "text": "Off my rocks!"
+ },
+ "n09": {
+  "key": "adf8c4f5262e",
+  "voice": "ada",
+  "engine": "qwen3",
+  "speaker": "serena",
+  "text": "I'm Ada. I'm scared of the dark."
+ },
+ "n10": {
+  "key": "ab5da46f9e33",
+  "voice": "ada",
+  "engine": "qwen3",
+  "speaker": "serena",
+  "text": "Every day, Mom sends me up with soup."
+ },
+ "b02": {
+  "key": "e7395c01124d",
+  "voice": "brand",
+  "engine": "qwen3",
+  "speaker": "ryan",
+  "text": "Off my rocks!"
+ },
+ "n11": {
+  "key": "26a937909720",
+  "voice": "ada",
+  "engine": "qwen3",
+  "speaker": "serena",
+  "text": "And every day, I come back."
+ },
+ "n12": {
+  "key": "5ce2393107b4",
+  "voice": "ada",
+  "engine": "qwen3",
+  "speaker": "serena",
+  "text": "He climbs one hundred and twelve stairs every night."
+ },
+ "n13": {
+  "key": "8148938ddccc",
+  "voice": "ada",
+  "engine": "qwen3",
+  "speaker": "serena",
+  "text": "The light comes after the dark, he says."
+ },
+ "n14": {
+  "key": "fe877ac4b0e9",
+  "voice": "ada",
+  "engine": "qwen3",
+  "speaker": "serena",
+  "text": "Here's the weird part. He asked me to light his stove."
+ },
+ "n15": {
+  "key": "11aa50936bb7",
+  "voice": "ada",
+  "engine": "qwen3",
+  "speaker": "serena",
+  "text": "Then he poured tea onto the table, and didn't notice."
+ },
+ "n16": {
+  "key": "84ecdf7d3c51",
+  "voice": "ada",
+  "engine": "qwen3",
+  "speaker": "serena",
+  "text": "Friday, the storm came. The light stayed dark."
+ },
+ "n17": {
+  "key": "772e78355f58",
+  "voice": "ada",
+  "engine": "qwen3",
+  "speaker": "serena",
+  "text": "I found him alone, in the dark."
+ },
+ "b03": {
+  "key": "2a14b04a4836",
+  "voice": "brand_weak",
+  "engine": "qwen3",
+  "speaker": "ryan",
+  "text": "Can't see the stairs anymore, Ada."
+ },
+ "n18": {
+  "key": "c77a9713be17",
+  "voice": "ada",
+  "engine": "qwen3",
+  "speaker": "serena",
+  "text": "The fog was coming. Straight for Mom's house."
+ },
+ "n19": {
+  "key": "b524217e1955",
+  "voice": "ada",
+  "engine": "qwen3",
+  "speaker": "serena",
+  "text": "Inside, the tower was pitch black."
+ },
+ "n20": {
+  "key": "ca6d67fe45f1",
+  "voice": "ada",
+  "engine": "qwen3",
+  "speaker": "serena",
+  "text": "I grabbed the rail, and I counted."
+ },
+ "n21": {
+  "key": "78da2b043921",
+  "voice": "ada",
+  "engine": "qwen3",
+  "speaker": "serena",
+  "text": "One. Two. Forty. I kept climbing."
+ },
+ "n22": {
+  "key": "5f297fa7c9f3",
+  "voice": "ada",
+  "engine": "qwen3",
+  "speaker": "serena",
+  "text": "One hundred and twelve."
+ },
+ "n23": {
+  "key": "a425e6d02b2e",
+  "voice": "ada",
+  "engine": "qwen3",
+  "speaker": "serena",
+  "text": "I pulled the handle, like he did."
+ },
+ "n24": {
+  "key": "7fcb6b1ead62",
+  "voice": "ada",
+  "engine": "qwen3",
+  "speaker": "serena",
+  "text": "The light came after the dark."
+ },
+ "n25": {
+  "key": "f4585a6c1f5b",
+  "voice": "ada",
+  "engine": "qwen3",
+  "speaker": "serena",
+  "text": "The fog stopped at the wall, and rolled back out."
+ },
+ "n26": {
+  "key": "81489bff18bb",
+  "voice": "ada",
+  "engine": "qwen3",
+  "speaker": "serena",
+  "text": "Every kid in this village has climbed his rocks."
+ },
+ "n27": {
+  "key": "7440bd995d89",
+  "voice": "ada",
+  "engine": "qwen3",
+  "speaker": "serena",
+  "text": "He yelled. They all ran. Except one."
+ },
+ "n28": {
+  "key": "2a148168e0b8",
+  "voice": "ada",
+  "engine": "qwen3",
+  "speaker": "serena",
+  "text": "He wasn't chasing me off. He was counting who came back."
+ },
+ "n29": {
+  "key": "3dbd9b064863",
+  "voice": "ada",
+  "engine": "qwen3",
+  "speaker": "serena",
+  "text": "Now I keep the light."
+ },
+ "a01": {
+  "key": "9cd4960f77ff",
+  "voice": "ada_keeper",
+  "engine": "qwen3",
+  "speaker": "serena",
+  "text": "Off my rocks!"
+ },
+ "n30": {
+  "key": "fa03b4f74e42",
+  "voice": "ada",
+  "engine": "qwen3",
+  "speaker": "serena",
+  "text": "Then I count who comes back."
+ }
+}

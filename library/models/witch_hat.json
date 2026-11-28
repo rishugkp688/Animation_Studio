@@ -1,0 +1,46 @@
+{
+ "id": "witch_hat",
+ "category": "accessory",
+ "desc": "Crooked black witch hat with a purple band",
+ "tags": [
+  "witch",
+  "halloween",
+  "hat",
+  "magic"
+ ],
+ "hold": null,
+ "solid": false,
+ "surface": null,
+ "attach": {
+  "anchor": "head_top",
+  "at": [
+   0,
+   0,
+   -0.08
+  ]
+ },
+ "grip": null,
+ "points": {},
+ "seats": [],
+ "variants": {},
+ "bbox": [
+  [
+   -0.38,
+   -0.38,
+   -0.0055
+  ],
+  [
+   0.38,
+   0.38,
+   0.53
+  ]
+ ],
+ "size": [
+  0.76,
+  0.76,
+  0.5355
+ ],
+ "polys": 616,
+ "builder": "accessory.witch_hat",
+ "fingerprint": "b822025ec9b6"
+}

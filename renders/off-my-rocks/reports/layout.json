@@ -1,0 +1,533 @@
+{
+ "duration": 103.45519999999999,
+ "shots": 39,
+ "errors": [],
+ "warns": [
+  {
+   "rule": "camera.solve",
+   "severity": "warn",
+   "shot": "sh11",
+   "msg": "camera adjusted by -36 deg, +0 deg up, distance x1.0 to clear the view",
+   "t0": 30.162,
+   "t1": 30.162,
+   "count": 1
+  },
+  {
+   "rule": "collision.self",
+   "severity": "warn",
+   "shot": "sh12",
+   "msg": "brand.arm_r inside own torso",
+   "depth": 0.232,
+   "t0": 33.0,
+   "t1": 34.292,
+   "count": 4
+  },
+  {
+   "rule": "camera.solve",
+   "severity": "warn",
+   "shot": "sh14",
+   "msg": "brand face out of frame at t=36.66",
+   "t0": 36.644,
+   "t1": 36.644,
+   "count": 1
+  },
+  {
+   "rule": "camera.solve",
+   "severity": "warn",
+   "shot": "sh14",
+   "msg": "brand face out of frame at t=37.17",
+   "t0": 36.644,
+   "t1": 36.644,
+   "count": 1
+  },
+  {
+   "rule": "camera.solve",
+   "severity": "warn",
+   "shot": "sh15",
+   "msg": "camera adjusted by +0 deg, +0 deg up, distance x0.85 to clear the view",
+   "t0": 39.813,
+   "t1": 39.813,
+   "count": 1
+  },
+  {
+   "rule": "collision.self",
+   "severity": "warn",
+   "shot": "sh15",
+   "msg": "brand.arm_r inside own torso",
+   "depth": 0.303,
+   "t0": 40.0,
+   "t1": 40.875,
+   "count": 6
+  },
+  {
+   "rule": "collision.self",
+   "severity": "warn",
+   "shot": "sh17",
+   "msg": "brand.arm_r inside own torso",
+   "depth": 0.301,
+   "t0": 43.625,
+   "t1": 44.833,
+   "count": 30
+  },
+  {
+   "rule": "camera.solve",
+   "severity": "warn",
+   "shot": "sh18",
+   "msg": "camera adjusted by +0 deg, +0 deg up, distance x0.72 to clear the view",
+   "t0": 47.11,
+   "t1": 47.11,
+   "count": 1
+  },
+  {
+   "rule": "cut.jump",
+   "severity": "warn",
+   "shot": "sh19",
+   "msg": "same size and angle as sh18 on []",
+   "t0": 48.11,
+   "t1": 48.11,
+   "count": 1
+  },
+  {
+   "rule": "collision.self",
+   "severity": "warn",
+   "shot": "sh19",
+   "msg": "brand.arm_r inside own torso",
+   "depth": 0.261,
+   "t0": 48.458,
+   "t1": 50.292,
+   "count": 4
+  },
+  {
+   "rule": "camera.solve",
+   "severity": "warn",
+   "shot": "sh20",
+   "msg": "camera adjusted by +0 deg, +0 deg up, distance x0.72 to clear the view",
+   "t0": 51.884,
+   "t1": 51.884,
+   "count": 1
+  },
+  {
+   "rule": "camera.solve",
+   "severity": "warn",
+   "shot": "sh21",
+   "msg": "camera adjusted by -24 deg, +0 deg up, distance x0.72 to clear the view",
+   "t0": 52.984,
+   "t1": 52.984,
+   "count": 1
+  },
+  {
+   "rule": "camera.solve",
+   "severity": "warn",
+   "shot": "sh22",
+   "msg": "camera adjusted by +0 deg, +10 deg up, distance x1.0 to clear the view",
+   "t0": 56.69,
+   "t1": 56.69,
+   "count": 1
+  },
+  {
+   "rule": "camera.solve",
+   "severity": "warn",
+   "shot": "sh23",
+   "msg": "camera outside the set's camera bounds",
+   "t0": 58.901,
+   "t1": 58.901,
+   "count": 1
+  },
+  {
+   "rule": "collision.self",
+   "severity": "warn",
+   "shot": "sh23",
+   "msg": "brand.arm_r inside own torso",
+   "depth": 0.278,
+   "t0": 59.375,
+   "t1": 59.5,
+   "count": 4
+  },
+  {
+   "rule": "camera.solve",
+   "severity": "warn",
+   "shot": "sh24",
+   "msg": "camera adjusted by +0 deg, +20 deg up, distance x1.0 to clear the view",
+   "t0": 61.441,
+   "t1": 61.441,
+   "count": 1
+  },
+  {
+   "rule": "collision.self",
+   "severity": "warn",
+   "shot": "sh24",
+   "msg": "mom.arm_r inside own torso",
+   "depth": 0.237,
+   "t0": 63.083,
+   "t1": 64.333,
+   "count": 4
+  },
+  {
+   "rule": "camera.solve",
+   "severity": "warn",
+   "shot": "sh25",
+   "msg": "camera adjusted by -12 deg, +0 deg up, distance x1.0 to clear the view",
+   "t0": 64.463,
+   "t1": 64.463,
+   "count": 1
+  },
+  {
+   "rule": "camera.solve",
+   "severity": "warn",
+   "shot": "sh26",
+   "msg": "camera adjusted by +24 deg, +0 deg up, distance x1.0 to clear the view",
+   "t0": 67.416,
+   "t1": 67.416,
+   "count": 1
+  },
+  {
+   "rule": "camera.solve",
+   "severity": "warn",
+   "shot": "sh29",
+   "msg": "camera adjusted by +65 deg, +0 deg up, distance x0.72 to clear the view",
+   "t0": 75.946,
+   "t1": 75.946,
+   "count": 1
+  },
+  {
+   "rule": "collision.self",
+   "severity": "warn",
+   "shot": "sh29",
+   "msg": "ada.arm_r inside own torso",
+   "depth": 0.228,
+   "t0": 77.708,
+   "t1": 77.792,
+   "count": 3
+  },
+  {
+   "rule": "collision.self",
+   "severity": "warn",
+   "shot": "sh30",
+   "msg": "ada.arm_r inside own torso",
+   "depth": 0.23,
+   "t0": 78.667,
+   "t1": 78.75,
+   "count": 3
+  },
+  {
+   "rule": "collision.self",
+   "severity": "warn",
+   "shot": "sh32",
+   "msg": "mom.arm_r inside own torso",
+   "depth": 0.229,
+   "t0": 83.875,
+   "t1": 83.917,
+   "count": 2
+  },
+  {
+   "rule": "camera.solve",
+   "severity": "warn",
+   "shot": "sh33",
+   "msg": "camera adjusted by -24 deg, +0 deg up, distance x1.0 to clear the view",
+   "t0": 85.33,
+   "t1": 85.33,
+   "count": 1
+  },
+  {
+   "rule": "collision.self",
+   "severity": "warn",
+   "shot": "sh33",
+   "msg": "brand.arm_r inside own torso",
+   "depth": 0.234,
+   "t0": 85.625,
+   "t1": 86.917,
+   "count": 4
+  },
+  {
+   "rule": "camera.solve",
+   "severity": "warn",
+   "shot": "sh35",
+   "msg": "camera adjusted by +36 deg, +0 deg up, distance x1.0 to clear the view",
+   "t0": 91.536,
+   "t1": 91.536,
+   "count": 1
+  },
+  {
+   "rule": "camera.solve",
+   "severity": "warn",
+   "shot": "sh38",
+   "msg": "camera adjusted by -24 deg, +10 deg up, distance x1.0 to clear the view",
+   "t0": 98.372,
+   "t1": 98.372,
+   "count": 1
+  }
+ ],
+ "cameras": {
+  "sh01": {
+   "size": "ws",
+   "side": 165,
+   "report": [],
+   "hide": []
+  },
+  "sh02": {
+   "size": "ews",
+   "side": 180,
+   "report": [],
+   "hide": []
+  },
+  "sh03": {
+   "size": "ms",
+   "side": 25,
+   "report": [],
+   "hide": []
+  },
+  "sh04": {
+   "size": "insert",
+   "side": 0.0,
+   "report": [],
+   "hide": []
+  },
+  "sh05": {
+   "size": "ws",
+   "side": 155,
+   "report": [],
+   "hide": []
+  },
+  "sh06": {
+   "size": "ms",
+   "side": 160,
+   "report": [],
+   "hide": []
+  },
+  "sh07": {
+   "size": "ws",
+   "side": 25,
+   "report": [],
+   "hide": []
+  },
+  "sh08": {
+   "size": "ecu",
+   "side": 12,
+   "report": [],
+   "hide": []
+  },
+  "sh09": {
+   "size": "ms",
+   "side": 32,
+   "report": [],
+   "hide": []
+  },
+  "sh10": {
+   "size": "ms",
+   "side": 20,
+   "report": [],
+   "hide": []
+  },
+  "sh11": {
+   "size": "two",
+   "side": -26,
+   "report": [
+    "camera adjusted by -36 deg, +0 deg up, distance x1.0 to clear the view"
+   ],
+   "hide": []
+  },
+  "sh12": {
+   "size": "ms",
+   "side": 32,
+   "report": [],
+   "hide": []
+  },
+  "sh13": {
+   "size": "ws",
+   "side": 30,
+   "report": [],
+   "hide": []
+  },
+  "sh14": {
+   "size": "ws",
+   "side": 170,
+   "report": [
+    "brand face out of frame at t=36.66",
+    "brand face out of frame at t=37.17"
+   ],
+   "hide": []
+  },
+  "sh15": {
+   "size": "mcu",
+   "side": 85,
+   "report": [
+    "camera adjusted by +0 deg, +0 deg up, distance x0.85 to clear the view"
+   ],
+   "hide": []
+  },
+  "sh16": {
+   "size": "ms",
+   "side": 45,
+   "report": [],
+   "hide": []
+  },
+  "sh17": {
+   "size": "ws",
+   "side": -20,
+   "report": [],
+   "hide": []
+  },
+  "sh18": {
+   "size": "insert",
+   "side": 0.0,
+   "report": [
+    "camera adjusted by +0 deg, +0 deg up, distance x0.72 to clear the view"
+   ],
+   "hide": []
+  },
+  "sh19": {
+   "size": "insert",
+   "side": 0.0,
+   "report": [],
+   "hide": []
+  },
+  "sh20": {
+   "size": "cu",
+   "side": -15,
+   "report": [
+    "camera adjusted by +0 deg, +0 deg up, distance x0.72 to clear the view"
+   ],
+   "hide": []
+  },
+  "sh21": {
+   "size": "ws",
+   "side": 126,
+   "report": [
+    "camera adjusted by -24 deg, +0 deg up, distance x0.72 to clear the view"
+   ],
+   "hide": []
+  },
+  "sh22": {
+   "size": "ws",
+   "side": 20,
+   "report": [
+    "camera adjusted by +0 deg, +10 deg up, distance x1.0 to clear the view"
+   ],
+   "hide": []
+  },
+  "sh23": {
+   "size": "two",
+   "side": 0,
+   "report": [
+    "camera outside the set's camera bounds"
+   ],
+   "hide": [
+    "wall_front.0",
+    "wall_right.0"
+   ]
+  },
+  "sh24": {
+   "size": "ews",
+   "side": 165,
+   "report": [
+    "camera adjusted by +0 deg, +20 deg up, distance x1.0 to clear the view"
+   ],
+   "hide": []
+  },
+  "sh25": {
+   "size": "ws",
+   "side": 13,
+   "report": [
+    "camera adjusted by -12 deg, +0 deg up, distance x1.0 to clear the view"
+   ],
+   "hide": []
+  },
+  "sh26": {
+   "size": "ms",
+   "side": -6,
+   "report": [
+    "camera adjusted by +24 deg, +0 deg up, distance x1.0 to clear the view"
+   ],
+   "hide": [
+    "wall6",
+    "wall7"
+   ]
+  },
+  "sh27": {
+   "size": "ecu",
+   "side": 10,
+   "report": [],
+   "hide": []
+  },
+  "sh28": {
+   "size": "ms",
+   "side": -50,
+   "report": [],
+   "hide": []
+  },
+  "sh29": {
+   "size": "ms",
+   "side": -20,
+   "report": [
+    "camera adjusted by +65 deg, +0 deg up, distance x0.72 to clear the view"
+   ],
+   "hide": []
+  },
+  "sh30": {
+   "size": "ms",
+   "side": 45,
+   "report": [],
+   "hide": []
+  },
+  "sh31": {
+   "size": "ws",
+   "side": 180,
+   "report": [],
+   "hide": []
+  },
+  "sh32": {
+   "size": "ms",
+   "side": 20,
+   "report": [],
+   "hide": []
+  },
+  "sh33": {
+   "size": "ws",
+   "side": 6,
+   "report": [
+    "camera adjusted by -24 deg, +0 deg up, distance x1.0 to clear the view"
+   ],
+   "hide": []
+  },
+  "sh34": {
+   "size": "two",
+   "side": 15,
+   "report": [],
+   "hide": []
+  },
+  "sh35": {
+   "size": "cu",
+   "side": 51,
+   "report": [
+    "camera adjusted by +36 deg, +0 deg up, distance x1.0 to clear the view"
+   ],
+   "hide": []
+  },
+  "sh36": {
+   "size": "ws",
+   "side": 25,
+   "report": [],
+   "hide": []
+  },
+  "sh37": {
+   "size": "ms",
+   "side": 32,
+   "report": [],
+   "hide": []
+  },
+  "sh38": {
+   "size": "ms",
+   "side": -4,
+   "report": [
+    "camera adjusted by -24 deg, +10 deg up, distance x1.0 to clear the view"
+   ],
+   "hide": []
+  },
+  "sh39": {
+   "size": "cu",
+   "side": 15,
+   "report": [],
+   "hide": []
+  }
+ }
+}

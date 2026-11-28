@@ -292,7 +292,7 @@ def propose(sp, timing, max_evals=240, workers=2, log=print, max_seconds=None):
                 if best or out_of_time():
                     break
             if not best:
-                log(f"    no mechanical repair found within the search bounds")
+                log("    no mechanical repair found within the search bounds")
                 skipped.append(dict(group=[g["scene"], g["actor"], g["shot"]], errors=g["n"], examples=g["msgs"]))
                 continue
             merge = best["knob"]["kind"] == "hug_contact"

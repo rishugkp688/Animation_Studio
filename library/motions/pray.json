@@ -1,0 +1,62 @@
+{
+ "desc": "Hands together in front of the chest, head bowed: hope, prayer, please",
+ "tags": [
+  "hope",
+  "please",
+  "wish",
+  "grief"
+ ],
+ "dur": 1.8,
+ "blend_in": 0.35,
+ "blend_out": 0.3,
+ "keys": [
+  {
+   "u": 0.0,
+   "arm_r": [
+    -1.05,
+    0.0,
+    0.62
+   ],
+   "arm_l": [
+    -1.05,
+    0.0,
+    -0.62
+   ],
+   "neck": [
+    0.25,
+    0,
+    0
+   ]
+  },
+  {
+   "u": 1.0,
+   "arm_r": [
+    -1.1,
+    0.0,
+    0.62
+   ],
+   "arm_l": [
+    -1.1,
+    0.0,
+    -0.62
+   ],
+   "neck": [
+    0.3,
+    0,
+    0
+   ]
+  }
+ ],
+ "contacts": [
+  [
+   "arm_r",
+   "self:arm_l",
+   0.15
+  ],
+  [
+   "arm_*",
+   "self:torso",
+   0.1
+  ]
+ ]
+}

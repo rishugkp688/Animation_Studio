@@ -1,0 +1,41 @@
+{
+ "desc": "Warm mother in her late thirties, cooking in an apron",
+ "tags": [
+  "mother",
+  "parent",
+  "adult",
+  "woman",
+  "home"
+ ],
+ "name": "Mom",
+ "role": "Warm mother in her late thirties, cooking in an apron",
+ "scale": 0.97,
+ "look": {
+  "skin": "#DDA982",
+  "hair": {
+   "style": "bun",
+   "color": "#5B3A26"
+  },
+  "accessories": [
+   {
+    "model": "apron",
+    "variant": {
+     "color": "#F2EEE6",
+     "trim": "#C9553F"
+    }
+   }
+  ],
+  "outfits": {
+   "default": {
+    "top": {
+     "style": "sweater",
+     "color": "#9C3D46",
+     "trim": "#F4EEE4"
+    },
+    "pants": "#3E4F72",
+    "shoes": "#5A3A28"
+   }
+  }
+ },
+ "voice_hint": "kokoro af_sarah, speed 0.9"
+}

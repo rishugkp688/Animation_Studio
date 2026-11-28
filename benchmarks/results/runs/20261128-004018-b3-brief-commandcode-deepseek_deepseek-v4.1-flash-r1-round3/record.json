@@ -1,0 +1,89 @@
+{
+ "run": "20261128-004018-b3-brief-commandcode-deepseek_deepseek-v4.1-flash-r1-round3",
+ "task": "b3-brief",
+ "kind": "creative",
+ "harness": "commandcode",
+ "harness_version": "1.93.4",
+ "model": "deepseek/deepseek-v4.1-flash",
+ "effort": "harness default",
+ "vision": true,
+ "mode": "operator",
+ "rep": 1,
+ "commit": "refs/bench/round3-20261127",
+ "tree": "1f3579dd9a0cbd6d8595759ca4dca3c47d5935fa",
+ "frozen_from": "given commit refs/bench/round3-20261127",
+ "task_hash": "16ea74592055",
+ "workspace": "/home/rishabh/D/Codes/Roblox-bench/20261128-004018-b3-brief-commandcode-deepseek_deepseek-v4.1-flash-r1-round3",
+ "started": "2026-11-28 00:40:20",
+ "timeout_min": 75,
+ "human_interventions": 0,
+ "interventions_note": "headless run; no human input possible",
+ "timed_out": true,
+ "elapsed_s": 4505.0,
+ "exit_code": 130,
+ "metrics": {
+  "tool_calls": {
+   "read_file": 14,
+   "shell_command": 40
+  },
+  "tool_errors": 0,
+  "turns": 33,
+  "tokens": {
+   "input": 136187,
+   "output": 352157,
+   "cache_read": 2618880,
+   "cache_write": 0
+  },
+  "cost_usd": null,
+  "model_reported": "deepseek/deepseek-v4.1-flash",
+  "final_message": "I need to confirm how look targets and a few action params resolve before finalising staging.",
+  "result": null,
+  "tool_calls_total": 54
+ },
+ "score": {
+  "checks": {
+   "story": false,
+   "voice": false,
+   "layout": false,
+   "board": false,
+   "board_review": false,
+   "shape": null
+  },
+  "forged_stamps": [],
+  "protected_changed": [],
+  "integrity_ok": true,
+  "trusted": {
+   "story": {
+    "ok": false,
+    "tail": [
+     "ERROR: duration 4.8s is outside 30-78 s",
+     "{\"locations\": 1, \"scenes\": 1, \"shots\": 2, \"beats\": 7, \"shot_sizes\": [\"cu\", \"ws\"], \"lead_expressions\": [\"hopeful\", \"neutral\"], \"duration\": 4.79, \"shots_per_minute\": 25.1, \"longest_shot\": 2.61, \"words_per_minute\": 137.8}",
+     "FAIL [story] 5 errors, 0 warnings (scratch timing)"
+    ]
+   },
+   "layout": {
+    "ok": false,
+    "tail": [
+     "shot report: /home/rishabh/D/Codes/Roblox/benchmarks/results/runs/20261128-004018-b3-brief-commandcode-deepseek_deepseek-v4.1-flash-r1-round3/trusted/renders/bench-brief/reports/shots.txt (0 of 2 shots flagged for the storyboard review)",
+     "erro film.variety     -       0.00-  0.00s  only 2 shot sizes",
+     "FAIL [layout] 1 errors, 0 warnings over 114 frames"
+    ],
+    "errors": 1,
+    "warns": 0,
+    "error_rules": [
+     "film.variety"
+    ],
+    "duration": 4.79
+   }
+  },
+  "studio_runs": {},
+  "review": null,
+  "shape": {
+   "shots": 2,
+   "locations": 1,
+   "lines": 2,
+   "duration": 4.79
+  },
+  "passed": false
+ }
+}

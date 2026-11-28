@@ -1,0 +1,60 @@
+{
+ "movie": "/home/rishabh/D/Codes/Roblox/renders/biggest-liar/final/biggest-liar-final.mp4",
+ "clean": "/home/rishabh/D/Codes/Roblox/renders/biggest-liar/final/biggest-liar-final-clean.mp4",
+ "tech": {
+  "codec": "h264",
+  "pix_fmt": "yuv420p",
+  "size": [
+   1080,
+   1920
+  ],
+  "fps": "24/1",
+  "duration": 68.041667,
+  "audio": true,
+  "decode_errors": "",
+  "lufs": -14.1,
+  "true_peak": -1.4
+ },
+ "checks": {
+  "h264 yuv420p": true,
+  "dimensions": true,
+  "24 fps": true,
+  "audio stream": true,
+  "decodes to the end": true,
+  "loudness -14 +-1.5 LUFS": true,
+  "true peak <= -1 dBTP": true,
+  "duration matches plan": true,
+  "no hard pacing failures": true
+ },
+ "pacing": {
+  "movie": "/home/rishabh/D/Codes/Roblox/renders/biggest-liar/final/biggest-liar-final-clean.mp4",
+  "width": 1080,
+  "height": 1920,
+  "fps": 24.0,
+  "duration": 68.041667,
+  "has_audio": true,
+  "shots": 26,
+  "cuts_per_minute": 22.0,
+  "median_shot_s": 2.62,
+  "longest_shot_s": 4.42,
+  "mean_motion": 2.912,
+  "static_shot_ratio": 0.0,
+  "frozen_spans": [],
+  "frozen_seconds": 0,
+  "first_second_motion": 1.675,
+  "flash_frames": [],
+  "black_frames_s": [],
+  "silent_gaps": [],
+  "lufs": -14.1,
+  "peak_dbfs": -1.4,
+  "hard": [],
+  "artistic": [
+   {
+    "code": "duration",
+    "msg": "duration 68.0s is outside the 45-65s target"
+   }
+  ],
+  "excused": []
+ },
+ "sheet": "/home/rishabh/D/Codes/Roblox/renders/biggest-liar/final/frames.jpg"
+}

@@ -1,0 +1,45 @@
+{
+ "id": "trash_can",
+ "category": "outdoor",
+ "desc": "Dented metal trash can with a lid",
+ "tags": [
+  "trash",
+  "bin",
+  "alley",
+  "street"
+ ],
+ "hold": null,
+ "solid": true,
+ "surface": null,
+ "attach": null,
+ "grip": null,
+ "points": {
+  "top": [
+   0,
+   0,
+   0.8
+  ]
+ },
+ "seats": [],
+ "variants": {},
+ "bbox": [
+  [
+   -0.29,
+   -0.29,
+   0.0
+  ],
+  [
+   0.29,
+   0.29,
+   0.86
+  ]
+ ],
+ "size": [
+  0.58,
+  0.58,
+  0.86
+ ],
+ "polys": 5478,
+ "builder": "outdoor.trash_can",
+ "fingerprint": "d50d276500a5"
+}

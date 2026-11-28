@@ -1,0 +1,17 @@
+{
+ "type": "symbols",
+ "desc": "Stars circling a dizzy head (put it at \"who.top\")",
+ "tags": [
+  "dizzy",
+  "comedy",
+  "hit"
+ ],
+ "color": "#FFE08A",
+ "shape": "star",
+ "count": 5,
+ "life": 1.5,
+ "rise": 0.0,
+ "size": 0.06,
+ "glow": 3.0,
+ "orbit": 0.22
+}

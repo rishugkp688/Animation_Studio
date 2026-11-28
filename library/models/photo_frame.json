@@ -1,0 +1,59 @@
+{
+ "id": "photo_frame",
+ "category": "home",
+ "desc": "Framed family photo on a stand",
+ "tags": [
+  "photo",
+  "picture",
+  "frame",
+  "memory"
+ ],
+ "hold": "upright",
+ "solid": false,
+ "surface": null,
+ "attach": null,
+ "grip": {
+  "two": [
+   [
+    -0.1,
+    0,
+    0.1
+   ],
+   [
+    0.1,
+    0,
+    0.1
+   ]
+  ]
+ },
+ "points": {
+  "photo": [
+   0,
+   -0.02,
+   0.13
+  ]
+ },
+ "seats": [],
+ "collide": null,
+ "variants": {},
+ "bbox": [
+  [
+   -0.1,
+   -0.033,
+   -0.0111
+  ],
+  [
+   0.1,
+   0.1318,
+   0.2492
+  ]
+ ],
+ "size": [
+  0.2,
+  0.1648,
+  0.2604
+ ],
+ "polys": 114,
+ "builder": "home.photo_frame",
+ "fingerprint": "fc71295b55e8"
+}

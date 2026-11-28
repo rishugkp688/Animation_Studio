@@ -1,0 +1,50 @@
+{
+ "id": "crib",
+ "category": "furniture",
+ "desc": "Wooden baby crib with a mobile",
+ "tags": [
+  "crib",
+  "baby",
+  "nursery",
+  "cot"
+ ],
+ "hold": null,
+ "solid": true,
+ "surface": 0.45,
+ "attach": null,
+ "grip": null,
+ "points": {
+  "inside": [
+   0,
+   0,
+   0.5
+  ],
+  "mobile": [
+   0,
+   0,
+   1.25
+  ]
+ },
+ "seats": [],
+ "variants": {},
+ "bbox": [
+  [
+   -0.385,
+   -0.66,
+   0.0
+  ],
+  [
+   0.385,
+   0.66,
+   1.4308
+  ]
+ ],
+ "size": [
+  0.77,
+  1.32,
+  1.4308
+ ],
+ "polys": 6112,
+ "builder": "furniture.crib",
+ "fingerprint": "5912cff380fa"
+}

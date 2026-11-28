@@ -17,17 +17,20 @@ from pathlib import Path
 
 import bpy
 import bmesh
-from mathutils import Vector, Euler, Matrix
+from mathutils import Vector
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts"))
+sys.path.insert(0, str(ROOT))
 
 from kit import layout as L  # noqa: E402
 from kit import faces  # noqa: E402
 from kit import fonts  # noqa: E402
-from kit.rig import Body, PARTS, ORDER, JOINTS, HEAD_RADIUS, HEAD_HEIGHT  # noqa: E402
-from kit.acting import EYES, MOUTHS, EXTRAS  # noqa: E402
+from kit.rig import ORDER, HEAD_RADIUS, HEAD_HEIGHT  # noqa: E402
+from kit.acting import smooth_track  # noqa: E402
 from kit import camera as camlib  # noqa: E402
+from kit import hair as hairlib  # noqa: E402
+import zlib  # noqa: E402
 
 PRESETS = {
     "board": dict(engine="BLENDER_WORKBENCH", res=(360, 640), samples=1),
@@ -77,6 +80,64 @@ def box_mesh(name, size, bevel=0.0, segs=3):
     for p in me.polygons:
         p.use_smooth = bevel > 0
     return me
+
+
+def prism_mesh(name, size):
+    """Triangular prism: a w x d base at z = -h/2 with the ridge along x at z = +h/2 (gable roofs,
+    the triangle above a door, a tent)."""
+    w, d, h = size
+    v = [(-w / 2, -d / 2, -h / 2), (w / 2, -d / 2, -h / 2), (w / 2, d / 2, -h / 2), (-w / 2, d / 2, -h / 2),
+         (-w / 2, 0, h / 2), (w / 2, 0, h / 2)]
+    f = [(0, 1, 2, 3), (0, 4, 5, 1), (3, 2, 5, 4), (0, 3, 4), (1, 5, 2)]
+    me = bpy.data.meshes.new(name)
+    me.from_pydata(v, [], f)
+    me.update()
+    return me
+
+
+def fog_material(spec, density):
+    key = f"fog:{spec}:{density}"
+    if key in _MATS:
+        return _MATS[key]
+    parts = spec.split(":")
+    col = rgb(parts[1]) if len(parts) > 1 else (0.8, 0.82, 0.85)
+    m = bpy.data.materials.new(key)
+    m.use_nodes = True
+    vn = m.node_tree.nodes
+    vn.remove(vn["Principled BSDF"])
+    vol = vn.new("ShaderNodeVolumePrincipled")
+    vol.inputs["Color"].default_value = (*col, 1)
+    vol.inputs["Density"].default_value = density
+    # a faint glow of its own: at night nothing lights a fog bank, but on screen it must read as a
+    # pale wall rolling in
+    if "Emission Color" in vol.inputs:
+        vol.inputs["Emission Color"].default_value = (*col, 1)
+        vol.inputs["Emission Strength"].default_value = 0.06
+    # soft edges: density falls off towards the box sides so the bank has no hard wall
+    tc = vn.new("ShaderNodeTexCoord")
+    grad = vn.new("ShaderNodeTexGradient")
+    grad.gradient_type = "SPHERICAL"
+    mp = vn.new("ShaderNodeMapping")
+    mp.inputs["Location"].default_value = (-1.0, -1.0, -1.0)   # Generated 0..1 -> -1..1
+    mp.inputs["Scale"].default_value = (2.0, 2.0, 2.0)
+    m.node_tree.links.new(tc.outputs["Generated"], mp.inputs["Vector"])
+    m.node_tree.links.new(mp.outputs["Vector"], grad.inputs["Vector"])
+    nz = vn.new("ShaderNodeTexNoise")
+    nz.inputs["Scale"].default_value = 3.0
+    nz.inputs["Detail"].default_value = 3.0
+    m.node_tree.links.new(tc.outputs["Object"], nz.inputs["Vector"])
+    mul = vn.new("ShaderNodeMath")
+    mul.operation = "MULTIPLY"
+    m.node_tree.links.new(grad.outputs["Fac"], mul.inputs[0])
+    m.node_tree.links.new(nz.outputs["Fac"], mul.inputs[1])
+    mul2 = vn.new("ShaderNodeMath")
+    mul2.operation = "MULTIPLY"
+    mul2.inputs[1].default_value = density * 3.0
+    m.node_tree.links.new(mul.outputs[0], mul2.inputs[0])
+    m.node_tree.links.new(mul2.outputs[0], vol.inputs["Density"])
+    m.node_tree.links.new(vol.outputs[0], vn["Material Output"].inputs["Volume"])
+    _MATS[key] = m
+    return m
 
 
 def lathe_mesh(name, profile, segments=40, cap=True):
@@ -174,6 +235,8 @@ def bake_channels(obj, data_path, frames, values, interp="LINEAR"):
 
 # ===================================================================== materials
 _MATS = {}
+SET_LIGHTS = {}   # (set id, light name) -> (light data, base energy), for per-shot switching
+SET_GLOWS = {}    # (set id, light name) -> [(emission strength socket, base)], glows that follow a light
 
 
 def principled(name, color, rough=0.5, metal=0.0, spec=0.5):
@@ -267,6 +330,301 @@ def shade(c, k):
     return tuple(min(1.0, x * k) for x in c)
 
 
+def _wall_coords(nt):
+    """World-space (along the wall, up the wall) coordinates, so a pattern keeps its size on
+    walls of any length or direction."""
+    n, ln = nt.nodes, nt.links.new
+    geo = n.new("ShaderNodeNewGeometry")
+    sep = n.new("ShaderNodeSeparateXYZ")
+    ln(geo.outputs["Position"], sep.inputs[0])
+    add = n.new("ShaderNodeMath")
+    add.operation = "ADD"
+    ln(sep.outputs["X"], add.inputs[0])
+    ln(sep.outputs["Y"], add.inputs[1])
+    comb = n.new("ShaderNodeCombineXYZ")
+    ln(add.outputs[0], comb.inputs["X"])
+    ln(sep.outputs["Z"], comb.inputs["Y"])
+    return comb.outputs[0]
+
+
+def _base_color_source(m):
+    """The socket feeding Base Color (unlinked from it), or None when the colour is constant."""
+    nt = m.node_tree
+    b = nt.nodes["Principled BSDF"]
+    links = [lk for lk in nt.links if lk.to_socket == b.inputs["Base Color"]]
+    if not links:
+        return None
+    src = links[0].from_socket
+    nt.links.remove(links[0])
+    return src
+
+
+def add_grime(m, low=0.62, height=0.55, top=0.9, ceiling=None):
+    """Darken a surface towards the floor (and the ceiling line), as dirt and bounce shadow do in a
+    lived-in room. Uses world z, so it works on any wall piece."""
+    nt = m.node_tree
+    n, ln = nt.nodes, nt.links.new
+    b = n["Principled BSDF"]
+    src = _base_color_source(m)
+    geo = n.new("ShaderNodeNewGeometry")
+    sep = n.new("ShaderNodeSeparateXYZ")
+    ln(geo.outputs["Position"], sep.inputs[0])
+    ramp = n.new("ShaderNodeMapRange")
+    ramp.inputs["From Min"].default_value = 0.0
+    ramp.inputs["From Max"].default_value = height
+    ramp.inputs["To Min"].default_value = low
+    ramp.inputs["To Max"].default_value = 1.0
+    ramp.interpolation_type = "SMOOTHSTEP"
+    ln(sep.outputs["Z"], ramp.inputs["Value"])
+    fac = ramp.outputs["Result"]
+    if ceiling:
+        r2 = n.new("ShaderNodeMapRange")
+        r2.inputs["From Min"].default_value = ceiling - 0.45
+        r2.inputs["From Max"].default_value = ceiling
+        r2.inputs["To Min"].default_value = 1.0
+        r2.inputs["To Max"].default_value = top
+        r2.interpolation_type = "SMOOTHSTEP"
+        ln(sep.outputs["Z"], r2.inputs["Value"])
+        mul0 = n.new("ShaderNodeMath")
+        mul0.operation = "MULTIPLY"
+        ln(fac, mul0.inputs[0])
+        ln(r2.outputs["Result"], mul0.inputs[1])
+        fac = mul0.outputs[0]
+    mul = n.new("ShaderNodeVectorMath")
+    mul.operation = "SCALE"
+    if src is None:
+        mul.inputs[0].default_value = b.inputs["Base Color"].default_value[:3]
+    else:
+        ln(src, mul.inputs[0])
+    ln(fac, mul.inputs["Scale"])
+    ln(mul.outputs[0], b.inputs["Base Color"])
+    return m
+
+
+def _grain(nt, vec, scale, c0, c1, stretch=(1, 0.12, 0.12)):
+    """Wood grain colour from a stretched wave texture."""
+    n, ln = nt.nodes, nt.links.new
+    mp = n.new("ShaderNodeMapping")
+    mp.inputs["Scale"].default_value = stretch
+    ln(vec, mp.inputs["Vector"])
+    w = n.new("ShaderNodeTexWave")
+    w.inputs["Scale"].default_value = scale
+    w.inputs["Distortion"].default_value = 5.0
+    w.inputs["Detail"].default_value = 4.0
+    ln(mp.outputs["Vector"], w.inputs["Vector"])
+    r = n.new("ShaderNodeValToRGB")
+    r.color_ramp.elements[0].color = (*c0, 1)
+    r.color_ramp.elements[1].color = (*c1, 1)
+    ln(w.outputs["Fac"], r.inputs["Fac"])
+    return r.outputs["Color"]
+
+
+def boards(m, col, board_h=0.2, board_w=1.6, vertical=True, groove=0.012, vary=0.16, offset=0.5, square=False, grout=None, bump=0.2):
+    """Planks, floorboards, tiles or roof shingles: a brick texture with per-board colour
+    variation, a dark (or light, for tile grout) joint, wood grain on boards, and a bumped joint."""
+    nt = m.node_tree
+    n, ln = nt.nodes, nt.links.new
+    b = n["Principled BSDF"]
+    if vertical:
+        vec = _wall_coords(nt)
+    else:
+        tc = n.new("ShaderNodeTexCoord")
+        vec = tc.outputs["Object"]
+    br = n.new("ShaderNodeTexBrick")
+    br.offset = offset
+    br.inputs["Scale"].default_value = 1.0
+    br.inputs["Row Height"].default_value = board_h
+    br.inputs["Brick Width"].default_value = board_h if square else board_w
+    br.inputs["Mortar Size"].default_value = groove
+    br.inputs["Mortar Smooth"].default_value = 0.2
+    br.inputs["Bias"].default_value = 0.0
+    br.inputs["Color1"].default_value = (*shade(col, 1 - vary), 1)
+    br.inputs["Color2"].default_value = (*shade(col, 1 + vary * 0.6), 1)
+    joint = grout if grout is not None else shade(col, 0.35)
+    br.inputs["Mortar"].default_value = (*joint, 1)
+    ln(vec, br.inputs["Vector"])
+    color = br.outputs["Color"]
+    if not square:
+        # multiply in a soft grain so long boards don't read as flat paint
+        g = _grain(nt, vec, 2.2, (0.82, 0.82, 0.82), (1.08, 1.08, 1.08), stretch=(0.35, 1.0, 1.0) if vertical else (1, 0.18, 0.18))
+        mix = n.new("ShaderNodeMix")
+        mix.data_type = "RGBA"
+        mix.blend_type = "MULTIPLY"
+        mix.inputs["Factor"].default_value = 1.0
+        ln(color, mix.inputs["A"])
+        ln(g, mix.inputs["B"])
+        color = mix.outputs["Result"]
+    ln(color, b.inputs["Base Color"])
+    if bump:
+        bp = n.new("ShaderNodeBump")
+        bp.inputs["Strength"].default_value = bump
+        bp.inputs["Distance"].default_value = 0.01
+        inv = n.new("ShaderNodeMath")
+        inv.operation = "SUBTRACT"
+        inv.inputs[0].default_value = 1.0
+        ln(br.outputs["Fac"], inv.inputs[1])
+        ln(inv.outputs[0], bp.inputs["Height"])
+        ln(bp.outputs["Normal"], b.inputs["Normal"])
+    return m
+
+
+def stones(m, col, scale=3.0, vertical=True, mortar=None, vary=0.22, bump=0.35, edge=0.06):
+    """Irregular stones (rubble walls, cobbles, rock) from a Voronoi distance-to-edge: each cell
+    gets its own shade, the edges become mortar and the bump rounds every stone."""
+    nt = m.node_tree
+    n, ln = nt.nodes, nt.links.new
+    b = n["Principled BSDF"]
+    if vertical:
+        vec = _wall_coords(nt)
+    else:
+        vec = n.new("ShaderNodeTexCoord").outputs["Object"]
+    mp = n.new("ShaderNodeMapping")
+    mp.inputs["Scale"].default_value = (1.0, 1.35 if vertical else 1.0, 1.0)
+    ln(vec, mp.inputs["Vector"])
+    vo = n.new("ShaderNodeTexVoronoi")
+    vo.feature = "DISTANCE_TO_EDGE"
+    vo.inputs["Scale"].default_value = scale
+    ln(mp.outputs["Vector"], vo.inputs["Vector"])
+    vc = n.new("ShaderNodeTexVoronoi")            # F1 gives each stone a random colour
+    vc.inputs["Scale"].default_value = scale
+    ln(mp.outputs["Vector"], vc.inputs["Vector"])
+    shade_r = n.new("ShaderNodeValToRGB")
+    shade_r.color_ramp.elements[0].color = (*shade(col, 1 - vary), 1)
+    shade_r.color_ramp.elements[1].color = (*shade(col, 1 + vary * 0.7), 1)
+    sepc = n.new("ShaderNodeSeparateColor")
+    ln(vc.outputs["Color"], sepc.inputs[0])
+    ln(sepc.outputs[0], shade_r.inputs["Fac"])
+    nz = n.new("ShaderNodeTexNoise")              # weathering inside each stone
+    nz.inputs["Scale"].default_value = scale * 6
+    nz.inputs["Detail"].default_value = 4
+    ln(mp.outputs["Vector"], nz.inputs["Vector"])
+    mixn = n.new("ShaderNodeMix")
+    mixn.data_type = "RGBA"
+    mixn.blend_type = "MULTIPLY"
+    mixn.inputs["Factor"].default_value = 0.35
+    ln(shade_r.outputs["Color"], mixn.inputs["A"])
+    ln(nz.outputs["Color"], mixn.inputs["B"])
+    edge_r = n.new("ShaderNodeMapRange")
+    edge_r.inputs["From Min"].default_value = 0.0
+    edge_r.inputs["From Max"].default_value = edge
+    ln(vo.outputs["Distance"], edge_r.inputs["Value"])
+    mixm = n.new("ShaderNodeMix")
+    mixm.data_type = "RGBA"
+    ln(edge_r.outputs["Result"], mixm.inputs["Factor"])
+    mixm.inputs["A"].default_value = (*(mortar or shade(col, 0.45)), 1)
+    ln(mixn.outputs["Result"], mixm.inputs["B"])
+    ln(mixm.outputs["Result"], b.inputs["Base Color"])
+    if bump:
+        bp = n.new("ShaderNodeBump")
+        bp.inputs["Strength"].default_value = bump
+        bp.inputs["Distance"].default_value = 0.03
+        ln(edge_r.outputs["Result"], bp.inputs["Height"])
+        ln(bp.outputs["Normal"], b.inputs["Normal"])
+    return m
+
+
+def rug_pattern(m, col, accent=None):
+    """A woven rug: two border bands, a diamond field and fine weave noise (Generated coords, so the
+    pattern fits the rug whatever its size)."""
+    nt = m.node_tree
+    n, ln = nt.nodes, nt.links.new
+    b = n["Principled BSDF"]
+    accent = accent or tuple(min(1.0, 1.0 - x * 0.6) * 0.75 for x in col)
+    gold = (0.62, 0.42, 0.12)
+    tc = n.new("ShaderNodeTexCoord")
+    sep = n.new("ShaderNodeSeparateXYZ")
+    ln(tc.outputs["Generated"], sep.inputs[0])
+
+    def edge_dist():
+        parts = []
+        for ax in ("X", "Y"):
+            a = n.new("ShaderNodeMath")
+            a.operation = "SUBTRACT"
+            ln(sep.outputs[ax], a.inputs[1])
+            a.inputs[0].default_value = 1.0
+            mn = n.new("ShaderNodeMath")
+            mn.operation = "MINIMUM"
+            ln(sep.outputs[ax], mn.inputs[0])
+            ln(a.outputs[0], mn.inputs[1])
+            parts.append(mn.outputs[0])
+        mn = n.new("ShaderNodeMath")
+        mn.operation = "MINIMUM"
+        ln(parts[0], mn.inputs[0])
+        ln(parts[1], mn.inputs[1])
+        return mn.outputs[0]
+
+    d = edge_dist()
+    ramp = n.new("ShaderNodeValToRGB")
+    cr = ramp.color_ramp
+    cr.interpolation = "CONSTANT"
+    cr.elements[0].position = 0.0
+    cr.elements[0].color = (*shade(accent, 0.8), 1)
+    for pos, c in ((0.035, gold), (0.05, accent), (0.1, gold), (0.115, col)):
+        e = cr.elements.new(pos)
+        e.color = (*c, 1)
+    cr.elements[-1].color = (*col, 1)
+    ln(d, ramp.inputs["Fac"])
+    # diamond lattice in the field
+    rot = n.new("ShaderNodeMapping")
+    rot.inputs["Rotation"].default_value = (0, 0, math.radians(45))
+    ln(tc.outputs["Generated"], rot.inputs["Vector"])
+    chk = n.new("ShaderNodeTexChecker")
+    chk.inputs["Scale"].default_value = 7.0
+    chk.inputs["Color1"].default_value = (*col, 1)
+    chk.inputs["Color2"].default_value = (*shade(col, 0.78), 1)
+    ln(rot.outputs["Vector"], chk.inputs["Vector"])
+    inner = n.new("ShaderNodeMath")
+    inner.operation = "GREATER_THAN"
+    inner.inputs[1].default_value = 0.115
+    ln(d, inner.inputs[0])
+    mix = n.new("ShaderNodeMix")
+    mix.data_type = "RGBA"
+    ln(inner.outputs[0], mix.inputs["Factor"])
+    ln(ramp.outputs["Color"], mix.inputs["A"])
+    ln(chk.outputs["Color"], mix.inputs["B"])
+    nz = n.new("ShaderNodeTexNoise")
+    nz.inputs["Scale"].default_value = 220
+    nz.inputs["Detail"].default_value = 2
+    ln(tc.outputs["Object"], nz.inputs["Vector"])
+    mixn = n.new("ShaderNodeMix")
+    mixn.data_type = "RGBA"
+    mixn.blend_type = "MULTIPLY"
+    mixn.inputs["Factor"].default_value = 0.25
+    ln(mix.outputs["Result"], mixn.inputs["A"])
+    ln(nz.outputs["Color"], mixn.inputs["B"])
+    ln(mixn.outputs["Result"], b.inputs["Base Color"])
+    bp = n.new("ShaderNodeBump")
+    bp.inputs["Strength"].default_value = 0.15
+    ln(nz.outputs["Fac"], bp.inputs["Height"])
+    ln(bp.outputs["Normal"], b.inputs["Normal"])
+    return m
+
+
+def water_material(name, col):
+    """Sea or harbour water: dark, glossy, with large and small waves in the normal."""
+    m = principled(name, col, 0.06, spec=0.7)
+    nt = m.node_tree
+    n, ln = nt.nodes, nt.links.new
+    b = n["Principled BSDF"]
+    tc = n.new("ShaderNodeTexCoord")
+    nz = n.new("ShaderNodeTexNoise")
+    nz.inputs["Scale"].default_value = 0.35
+    nz.inputs["Detail"].default_value = 6
+    nz.inputs["Roughness"].default_value = 0.6
+    ln(tc.outputs["Object"], nz.inputs["Vector"])
+    bp = n.new("ShaderNodeBump")
+    bp.inputs["Strength"].default_value = 0.35
+    bp.inputs["Distance"].default_value = 0.2
+    ln(nz.outputs["Fac"], bp.inputs["Height"])
+    ln(bp.outputs["Normal"], b.inputs["Normal"])
+    r = n.new("ShaderNodeValToRGB")
+    r.color_ramp.elements[0].color = (*shade(col, 0.7), 1)
+    r.color_ramp.elements[1].color = (*shade(col, 1.25), 1)
+    ln(nz.outputs["Fac"], r.inputs["Fac"])
+    ln(r.outputs["Color"], b.inputs["Base Color"])
+    return m
+
+
 def emissive(name, color, strength, alpha=None):
     m = bpy.data.materials.new(name)
     m.use_nodes = True
@@ -304,28 +662,74 @@ def material(spec, textures=None):
         add_noise_color(m, shade(col, 0.96), shade(col, 1.03), scale=3.0)
     elif kind == "carpaint":
         m = principled(name, col, 0.25, spec=0.8)
-    elif kind == "wall":
+    elif kind in ("wall", "plaster"):
         m = principled(name, col, 0.85)
-        add_noise_color(m, shade(col, 0.93), shade(col, 1.04), scale=1.5, detail=4, bump=0.04)
+        if kind == "plaster":
+            add_noise_color(m, shade(col, 0.84), shade(col, 1.06), scale=2.2, detail=6, bump=0.12)
+        else:
+            add_noise_color(m, shade(col, 0.93), shade(col, 1.04), scale=1.5, detail=4, bump=0.04)
+        add_grime(m)
     elif kind == "wallpaper":
         m = principled(name, col, 0.8)
-        add_noise_color(m, shade(col, 0.92), shade(col, 1.05), scale=14, mapping=(1, 0.02, 1), kind="wave", vertical=True)
+        add_noise_color(m, shade(col, 0.86), shade(col, 1.06), scale=9, mapping=(1, 0.0, 1), kind="wave", vertical=True)
+        add_grime(m)
+    elif kind == "planks":            # wooden plank walls (cabins, cottages, boathouses)
+        m = principled(name, col, 0.7)
+        boards(m, col, board_h=0.19, board_w=2.1, vertical=True, groove=0.02, vary=0.2, bump=0.3)
+        add_grime(m, low=0.7)
     elif kind in ("wood", "floor_wood"):
         m = principled(name, col, 0.45 if kind == "floor_wood" else 0.55)
         if kind == "floor_wood":
-            add_noise_color(m, shade(col, 0.72), shade(col, 1.12), scale=2.0, mapping=(1, 7, 1), kind="brick", bump=0.15)
+            boards(m, col, board_h=0.17, board_w=1.3, vertical=False, groove=0.014, vary=0.18, bump=0.25)
         else:
             add_noise_color(m, shade(col, 0.78), shade(col, 1.12), scale=3.0, detail=6, mapping=(1, 0.15, 0.15), kind="wave")
+    elif kind in ("tile", "tile_floor"):
+        m = principled(name, col, 0.25, spec=0.6)
+        boards(m, col, board_h=0.15 if kind == "tile" else 0.3, square=True, vertical=kind == "tile", groove=0.03,
+               vary=0.06, offset=0.0, grout=shade(col, 0.72) if sum(col) < 1.2 else (0.55, 0.53, 0.5), bump=0.15)
+    elif kind == "shingle":           # roof tiles / shingles on a sloped roof slab
+        m = principled(name, col, 0.8)
+        boards(m, col, board_h=0.22, board_w=0.32, vertical=False, groove=0.035, vary=0.18, bump=0.45)
+    elif kind in ("stone", "cobble", "rock"):
+        m = principled(name, col, 0.9 if kind != "cobble" else 0.7)
+        if kind == "stone":
+            stones(m, col, scale=3.2, vertical=True)
+            add_grime(m, low=0.7)
+        elif kind == "cobble":
+            stones(m, col, scale=8.0, vertical=False, bump=0.5)
+        else:
+            stones(m, col, scale=0.9, vertical=False, vary=0.15, bump=0.6, edge=0.02, mortar=shade(col, 0.6))
+    elif kind == "sand":
+        m = principled(name, col, 0.95)
+        add_noise_color(m, shade(col, 0.88), shade(col, 1.06), scale=40, detail=3, bump=0.06)
+        nt = m.node_tree
+        w = nt.nodes.new("ShaderNodeTexWave")
+        w.inputs["Scale"].default_value = 1.6
+        w.inputs["Distortion"].default_value = 3.0
+        nt.links.new(nt.nodes.new("ShaderNodeTexCoord").outputs["Object"], w.inputs["Vector"])
+        bp = nt.nodes.new("ShaderNodeBump")
+        bp.inputs["Strength"].default_value = 0.2
+        nt.links.new(w.outputs["Fac"], bp.inputs["Height"])
+        nt.links.new(bp.outputs["Normal"], nt.nodes["Principled BSDF"].inputs["Normal"])
+    elif kind == "water":
+        m = water_material(name, col)
+    elif kind == "snow":
+        m = principled(name, col, 0.55)
+        add_noise_color(m, shade(col, 0.9), col, scale=6, detail=4, bump=0.15)
+    elif kind == "iron":              # cast iron: stoves, lamp posts, railings
+        m = principled(name, col, 0.55, metal=0.7)
+        add_noise_color(m, shade(col, 0.8), shade(col, 1.15), scale=12, detail=4, bump=0.1)
     elif kind == "brick":
         m = principled(name, col, 0.8)
         add_noise_color(m, shade(col, 0.82), col, scale=1.6, mapping=(1, 2.2, 1), kind="brick", bump=0.25, vertical=True)
+        add_grime(m, low=0.75)
     elif kind in ("concrete", "pavers", "asphalt", "floor_vinyl", "ceiling_tile"):
         rough = {"concrete": 0.85, "pavers": 0.8, "asphalt": 0.9, "floor_vinyl": 0.35, "ceiling_tile": 0.9}[kind]
         m = principled(name, col, rough)
         if kind == "pavers":
             add_noise_color(m, shade(col, 0.86), col, scale=1.25, mapping=(1, 1, 1), kind="brick", bump=0.12)
         elif kind == "floor_vinyl":
-            add_noise_color(m, shade(col, 0.93), shade(col, 1.04), scale=0.9, kind="checker")
+            add_noise_color(m, shade(col, 0.93), shade(col, 1.04), scale=3.0, kind="checker")   # ~30 cm squares
         elif kind == "ceiling_tile":
             add_noise_color(m, shade(col, 0.9), col, scale=1.6, kind="brick", bump=0.05)
         else:
@@ -339,7 +743,10 @@ def material(spec, textures=None):
     elif kind == "bark":
         m = principled(name, col, 0.85)
         add_noise_color(m, shade(col, 0.7), shade(col, 1.1), scale=4, mapping=(1, 1, 0.2), kind="wave")
-    elif kind in ("fabric", "rug", "lampshade"):
+    elif kind == "rug":
+        m = principled(name, col, 0.95)
+        rug_pattern(m, col, rgb(extra) if extra and extra.startswith("#") else None)
+    elif kind in ("fabric", "lampshade"):
         m = principled(name, col, 0.9)
         add_noise_color(m, shade(col, 0.9), shade(col, 1.06), scale=60, detail=2, bump=0.05)
         if kind == "lampshade":
@@ -355,9 +762,22 @@ def material(spec, textures=None):
         add_noise_color(m, shade(col, 0.8), col, scale=2.2, mapping=(1, 3, 1), kind="brick", vertical=True)
     elif kind == "glass":
         m = principled(name, col, 0.08, spec=1.0)
+    elif kind == "clearglass":        # window glass you can see the sky and the set through
+        m = principled(name, col, 0.04, spec=1.0)
+        nt = m.node_tree
+        out = nt.nodes["Material Output"]
+        tr = nt.nodes.new("ShaderNodeBsdfTransparent")
+        mix = nt.nodes.new("ShaderNodeMixShader")
+        mix.inputs[0].default_value = 0.18
+        nt.links.new(tr.outputs[0], mix.inputs[1])
+        nt.links.new(nt.nodes["Principled BSDF"].outputs[0], mix.inputs[2])
+        nt.links.new(mix.outputs[0], out.inputs["Surface"])
+        m.surface_render_method = "BLENDED"
     elif kind in ("emit", "screen"):
         strength = float(extra) if extra else 4.0
         m = emissive(name, col, strength)
+    elif kind == "ghost":             # a spirit: see-through in the middle, glowing at the edges
+        m = ghost_material(name, col, float(extra) if extra else 1.0)
     elif kind.startswith("window_"):
         m = window_material(name, kind, col)
     elif kind == "photo":
@@ -386,6 +806,41 @@ def material(spec, textures=None):
     return m
 
 
+def ghost_material(name, col, strength=1.0):
+    """Translucent glowing body for ghosts and spirits: mostly transparent where it faces the
+    camera, a soft glow towards its silhouette (Fresnel), so it reads as 'not solid' at a glance."""
+    m = bpy.data.materials.new(name)
+    m.use_nodes = True
+    nt = m.node_tree
+    nodes, links = nt.nodes, nt.links
+    for nd in list(nodes):
+        if nd.type != "OUTPUT_MATERIAL":
+            nodes.remove(nd)
+    out = [nd for nd in nodes if nd.type == "OUTPUT_MATERIAL"][0]
+    em = nodes.new("ShaderNodeEmission")
+    em.inputs["Color"].default_value = (*col, 1)
+    em.inputs["Strength"].default_value = 1.6 * strength
+    tr = nodes.new("ShaderNodeBsdfTransparent")
+    lw = nodes.new("ShaderNodeLayerWeight")
+    lw.inputs["Blend"].default_value = 0.55
+    ramp = nodes.new("ShaderNodeMapRange")
+    ramp.inputs["From Min"].default_value = 0.0
+    ramp.inputs["From Max"].default_value = 1.0
+    ramp.inputs["To Min"].default_value = 0.35
+    ramp.inputs["To Max"].default_value = 1.0
+    links.new(lw.outputs["Facing"], ramp.inputs["Value"])
+    mix = nodes.new("ShaderNodeMixShader")
+    links.new(ramp.outputs["Result"], mix.inputs[0])
+    links.new(tr.outputs[0], mix.inputs[1])
+    links.new(em.outputs[0], mix.inputs[2])
+    links.new(mix.outputs[0], out.inputs["Surface"])
+    m.surface_render_method = "BLENDED"
+    if hasattr(m, "use_transparency_overlap"):
+        m.use_transparency_overlap = False
+    m.diffuse_color = (*col, 0.5)
+    return m
+
+
 def window_material(name, kind, col):
     """Bright sky/outside backdrop: gradient + soft shapes, emissive so it reads as daylight or night."""
     m = bpy.data.materials.new(name)
@@ -402,6 +857,14 @@ def window_material(name, kind, col):
         ramp.color_ramp.elements[0].color = (*rgb("#0A1022"), 1)
         ramp.color_ramp.elements[1].color = (*rgb("#1F3566"), 1)
         strength = 1.2
+    elif kind == "window_storm":      # bruised grey-blue sky, no lights
+        ramp.color_ramp.elements[0].color = (*rgb("#1A2028"), 1)
+        ramp.color_ramp.elements[1].color = (*rgb("#46566A"), 1)
+        strength = 0.8
+    elif kind == "window_dusk":       # warm horizon under a blue sky
+        ramp.color_ramp.elements[0].color = (*rgb("#F0A35E"), 1)
+        ramp.color_ramp.elements[1].color = (*rgb("#3A4E7A"), 1)
+        strength = 1.6
     elif kind == "window_class":
         ramp.color_ramp.elements[0].color = (*shade(col, 0.55), 1)
         ramp.color_ramp.elements[1].color = (*col, 1)
@@ -504,11 +967,38 @@ def draw_photos(out_dir):
 
 
 # ===================================================================== sets
+_MODEL_CACHE = {}
+
+
+def library_object(mid, variant, name, coll, textures=None):
+    """A library model as a new object; the mesh is built once per (model, variant) and shared."""
+    from library import builders
+    key = (mid, json.dumps(variant or {}, sort_keys=True))
+    if key not in _MODEL_CACHE:
+        proto = builders.build(mid, lambda spec: material(spec, textures), coll=None, name=f"LIB {mid}", **(variant or {}))
+        bpy.context.scene.collection.objects.unlink(proto) if proto.name in bpy.context.scene.collection.objects else None
+        _MODEL_CACHE[key] = proto.data
+    o = bpy.data.objects.new(name, _MODEL_CACHE[key])
+    (coll or bpy.context.scene.collection).objects.link(o)
+    return o
+
+
 def build_set(set_, coll, textures):
     ox, oy, oz = set_.offset
     objs = {}
     for e in set_.elements:
         shape = e["shape"]
+        if e.get("hidden"):
+            continue            # collision boxes of library models: for QC, never rendered
+        if shape == "model":
+            x, y, z = e["origin"]
+            o = library_object(e["model"], e.get("variant"), f"{set_.id}/{e['name']}", coll, textures)
+            o.location = (x + ox, y + oy, z + oz)
+            o.rotation_euler = (0, 0, math.radians(e.get("rot", 0.0)))
+            k = e.get("scale", 1.0)
+            o.scale = (k, k, k)
+            objs[o.name] = o
+            continue
         x, y, z = e["at"]
         loc = (x + ox, y + oy, z + oz)
         mat = material(e["mat"], textures)
@@ -530,6 +1020,13 @@ def build_set(set_, coll, textures):
             w, d, h = e["size"]
             me = box_mesh(e["name"], (max(w, 0.002), max(d, 0.002), max(h, 0.002)))
             o = new_obj(e["name"], me, coll=coll)
+        elif shape == "prism":
+            o = new_obj(e["name"], prism_mesh(e["name"], e["size"]), coll=coll)
+        elif shape == "fog":
+            # a bank of fog or mist: a volume box, invisible to QC and to actors
+            w, d, h = e["size"]
+            o = new_obj(e["name"], box_mesh(e["name"], (w, d, h)), coll=coll)
+            mat = fog_material(e["mat"], e.get("density", 0.15))
         elif shape == "text":
             cu = bpy.data.curves.new(e["name"], "FONT")
             cu.body = e["text"]
@@ -548,6 +1045,13 @@ def build_set(set_, coll, textures):
             o.rotation_euler = (math.radians(e.get("rx", 0)), math.radians(e.get("ry", 0)), math.radians(e.get("rot", 0)))
             if shape in ("cyl", "cone") and e.get("rx"):
                 pass
+        if e.get("glow"):
+            # a lamp's glass, a stove's window, the lens: its glow follows the named light's level,
+            # so switching the light off darkens the visible source too
+            mat = mat.copy()
+            for nd in mat.node_tree.nodes:
+                if nd.type == "EMISSION":
+                    SET_GLOWS.setdefault((set_.id, e["glow"]), []).append((nd.inputs["Strength"], nd.inputs["Strength"].default_value))
         o.data.materials.append(mat)
         objs[e["name"]] = o
     for i, lt in enumerate(set_.lights):
@@ -564,11 +1068,140 @@ def build_set(set_, coll, textures):
             ld.use_custom_distance = True
             ld.cutoff_distance = 14
         lo = new_obj(f"{set_.id}.light{i}", ld, coll=coll)
+        if lt.get("name"):
+            SET_LIGHTS[(set_.id, lt["name"])] = (ld, ld.energy)
         x, y, z = lt["at"]
         lo.location = (x + ox, y + oy, z + oz)
         rot = lt.get("rot", (0, 0, 0))
         lo.rotation_euler = tuple(math.radians(v) for v in rot)
     return objs
+
+
+# ===================================================================== weather
+WEATHER = {
+    # kind: (drops per m^2 of ground, fall speed m/s, drift m/s, size, colour, emission)
+    "rain": dict(density=12, speed=7.5, wind=1.2, size=(0.004, 0.004, 0.22), color="#B8C6D8", glow=0.22, sway=0.0),
+    "storm": dict(density=22, speed=11.0, wind=4.0, size=(0.005, 0.005, 0.3), color="#B8C6D8", glow=0.3, sway=0.0),
+    "snow": dict(density=10, speed=0.8, wind=0.25, size=(0.022, 0.022, 0.022), color="#F4F7FF", glow=0.5, sway=0.25),
+    "dust": dict(density=4, speed=0.03, wind=0.05, size=(0.006, 0.006, 0.006), color="#FFE7B8", glow=2.5, sway=0.08),
+    "embers": dict(density=2, speed=-0.6, wind=0.3, size=(0.012, 0.012, 0.012), color="#FF9A3A", glow=8.0, sway=0.2),
+}
+
+
+def build_weather(scene, plan, sp, n_frames):
+    """Falling rain, snow, dust motes or embers for every scene that asks for them
+    ("weather": "rain" or {"kind": "snow", "amount": 0.6}). One geometry-nodes point cloud per
+    scene over the set's camera area. Each drop's position is a pure function of scene time, so
+    any frame renders the same whether the movie is rendered whole or in chunks."""
+    coll = None
+    for sc in sp["scenes"]:
+        w = sc.get("weather")
+        if not w:
+            continue
+        w = {"kind": w} if isinstance(w, str) else dict(w)
+        cfg = WEATHER[w["kind"]]
+        shots = [s for s in plan.shots if s["scene"] == sc["id"]]
+        if not shots:
+            continue
+        st = plan.sets[shots[0]["set"]]
+        x0, y0, x1, y1 = st.camera_bounds or st.bounds
+        m = w.get("margin", 3.0)
+        x0, y0, x1, y1 = x0 - m, y0 - m, x1 + m, y1 + m
+        ox, oy, oz = st.offset
+        top = w.get("height", 7.0 if st.kind == "exterior" else 4.0)
+        count = int(min(60000, cfg["density"] * w.get("amount", 1.0) * (x1 - x0) * (y1 - y0) * (top / 7.0 if st.kind == "exterior" else 1.0)))
+        if coll is None:
+            coll = bpy.data.collections.new("WEATHER")
+            scene.collection.children.link(coll)
+        me = bpy.data.meshes.new(f"weather_{sc['id']}")
+        o = new_obj(f"WEATHER {sc['id']}", me, coll=coll)
+        o.location = (ox, oy, oz)
+        mod = o.modifiers.new("weather", "NODES")
+        ng = bpy.data.node_groups.new(f"weather_{sc['id']}", "GeometryNodeTree")
+        ng.interface.new_socket("Geometry", in_out="OUTPUT", socket_type="NodeSocketGeometry")
+        mod.node_group = ng
+        n, ln = ng.nodes, ng.links.new
+
+        def op(name, a, b=None):
+            nd = n.new("ShaderNodeMath")
+            nd.operation = name
+            for i, v in enumerate((a, b)):
+                if v is None:
+                    continue
+                if isinstance(v, (int, float)):
+                    nd.inputs[i].default_value = v
+                else:
+                    ln(v, nd.inputs[i])
+            return nd.outputs[0]
+
+        pts = n.new("GeometryNodePoints")
+        pts.inputs["Count"].default_value = count
+        rnd = n.new("FunctionNodeRandomValue")
+        rnd.data_type = "FLOAT_VECTOR"
+        rnd.inputs["Min"].default_value = (0.0, 0.0, 0.0)
+        rnd.inputs["Max"].default_value = (1.0, 1.0, 1.0)
+        rnd.inputs["Seed"].default_value = zlib.crc32(sc["id"].encode()) & 0xFFFF
+        sep = n.new("ShaderNodeSeparateXYZ")
+        ln(rnd.outputs["Value"], sep.inputs[0])
+        t = n.new("GeometryNodeInputSceneTime").outputs["Seconds"]
+        W, D, H = x1 - x0, y1 - y0, top
+        # z: start at a random height and fall, wrapping from the floor back to the top
+        z = op("SUBTRACT", top, op("FLOORED_MODULO", op("ADD", op("MULTIPLY", sep.outputs["Z"], H), op("MULTIPLY", t, cfg["speed"])), H))
+        # x: drift with the wind (wrapping), plus a gentle sway for snow and dust
+        sway = op("MULTIPLY", op("SINE", op("ADD", op("MULTIPLY", t, 1.3), op("MULTIPLY", sep.outputs["Z"], 40.0))), cfg["sway"])
+        x = op("ADD", x0, op("FLOORED_MODULO", op("ADD", op("ADD", op("MULTIPLY", sep.outputs["X"], W), op("MULTIPLY", t, cfg["wind"])), sway), W))
+        y = op("ADD", y0, op("MULTIPLY", sep.outputs["Y"], D))
+        comb = n.new("ShaderNodeCombineXYZ")
+        ln(x, comb.inputs["X"])
+        ln(y, comb.inputs["Y"])
+        ln(z, comb.inputs["Z"])
+        ln(comb.outputs[0], pts.inputs["Position"])
+        geo_out = pts.outputs["Points"]
+        if st.kind != "exterior":
+            # indoors the weather is outside: carve the room out so it only shows through windows
+            bx0, by0, bx1, by1 = st.camera_bounds or st.bounds
+            pos = n.new("ShaderNodeSeparateXYZ")
+            ln(n.new("GeometryNodeInputPosition").outputs[0], pos.inputs[0])
+            inside = None
+            for axis, lo, hi in (("X", bx0 - 0.45, bx1 + 0.45), ("Y", by0 - 0.45, by1 + 0.45)):
+                a = op("GREATER_THAN", pos.outputs[axis], lo)
+                b = op("LESS_THAN", pos.outputs[axis], hi)
+                ab = op("MULTIPLY", a, b)
+                inside = ab if inside is None else op("MULTIPLY", inside, ab)
+            cmp = n.new("FunctionNodeCompare")
+            cmp.data_type = "FLOAT"
+            cmp.operation = "GREATER_THAN"
+            cmp.inputs["B"].default_value = 0.5
+            ln(inside, cmp.inputs["A"])
+            dele = n.new("GeometryNodeDeleteGeometry")
+            dele.domain = "POINT"
+            ln(geo_out, dele.inputs["Geometry"])
+            ln(cmp.outputs["Result"], dele.inputs["Selection"])
+            geo_out = dele.outputs["Geometry"]
+        if w["kind"] in ("snow", "dust", "embers"):
+            drop = n.new("GeometryNodeMeshIcoSphere")
+            drop.inputs["Radius"].default_value = cfg["size"][0]
+            drop.inputs["Subdivisions"].default_value = 1
+        else:
+            drop = n.new("GeometryNodeMeshCube")
+            drop.inputs["Size"].default_value = cfg["size"]
+        mat = emissive(f"weather_{w['kind']}", rgb(w.get("color", cfg["color"])), cfg["glow"] * w.get("glow", 1.0))
+        setm = n.new("GeometryNodeSetMaterial")
+        setm.inputs["Material"].default_value = mat
+        ln(drop.outputs["Mesh"], setm.inputs["Geometry"])
+        inst = n.new("GeometryNodeInstanceOnPoints")
+        ln(geo_out, inst.inputs["Points"])
+        ln(setm.outputs["Geometry"], inst.inputs["Instance"])
+        if w["kind"] in ("rain", "storm"):
+            # lean the streaks with the wind
+            rot = n.new("ShaderNodeCombineXYZ")
+            rot.inputs["Y"].default_value = math.atan2(cfg["wind"], cfg["speed"])
+            ln(rot.outputs[0], inst.inputs["Rotation"])
+        out = n.new("NodeGroupOutput")
+        ln(inst.outputs["Instances"], out.inputs[0])
+        f0 = plan.frame(min(s["t0"] for s in shots))
+        f1 = plan.frame(max(s["t1"] for s in shots))
+        key_vis(o, [(1, False), (f0, True), (f1, False)] if f0 > 1 else [(1, True), (f1, False)], n_frames)
 
 
 # ===================================================================== characters
@@ -695,149 +1328,39 @@ def part_obj(name, size, mat, parent, loc, bevel_frac=0.09, coll=None):
     return o
 
 
+def hair_mat(color):
+    """Soft-sheen hair: slight tonal variation along the locks, a little sheen, darker roots."""
+    key = f"hair:{color}"
+    if key in _MATS:
+        return _MATS[key]
+    c = rgb(color)
+    m = principled(key, c, 0.42, spec=0.55)
+    add_noise_color(m, shade(c, 0.78), shade(c, 1.12), scale=14, detail=3, bump=0.05, mapping=(1, 1, 6))
+    b = m.node_tree.nodes["Principled BSDF"]
+    if "Sheen Weight" in b.inputs:
+        b.inputs["Sheen Weight"].default_value = 0.25
+    _MATS[key] = m
+    return m
+
+
 def build_hair(cid, style, color, head, s, coll):
-    """Hair as chunky blocky pieces parented to the head (head origin = head centre)."""
-    hm = fabric("hair", color, 0.55, scale=40)
-    R = HEAD_RADIUS * s
-    H = HEAD_HEIGHT * s
-    top = H / 2
-    pieces = []
-
-    def blk(name, loc, size, rot=(0, 0, 0), bev=0.25):
-        o = part_obj(f"{cid}.hair.{name}", size, hm, head, loc, bevel_frac=bev, coll=coll)
-        o.rotation_euler = rot
-        pieces.append(o)
-        return o
-
-    def spike(name, base, direction, length, width, twist=0.0):
-        bm = bmesh.new()
-        w = width / 2
-        d = Vector(direction).normalized()
-        up = Vector((0, 0, 1)) if abs(d.z) < 0.9 else Vector((1, 0, 0))
-        side = d.cross(up).normalized()
-        nrm = side.cross(d).normalized()
-        b0 = Vector(base)
-        vs = [bm.verts.new(b0 + side * w * sx + nrm * w * 0.55 * sy) for sx, sy in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
-        tip = bm.verts.new(b0 + d * length + nrm * twist)
-        for i in range(4):
-            bm.faces.new((vs[i], vs[(i + 1) % 4], tip))
-        bm.faces.new(list(reversed(vs)))
-        me = bpy.data.meshes.new(f"{cid}.hair.{name}")
-        bm.to_mesh(me)
-        bm.free()
-        me.materials.append(hm)
-        o = new_obj(f"{cid}.hair.{name}", me, head, coll)
-        pieces.append(o)
-        return o
-
-    def cap(z0=0.12, back_low=None, r_add=0.06):
-        prof = [(R + r_add * s / 0.33 * 0.33, z0 * H)]
-        for i in range(1, 9):
-            a = i / 8 * math.pi / 2
-            prof.append(((R + r_add * s) * math.cos(a) + 0.0001, top + 0.02 * s + (H * 0.5 - z0 * H + 0.02 * s) * 0 + (top - z0 * H) * 0 + 0.16 * s * math.sin(a) - 0.0 + (z0 * H - z0 * H)))
-        # Simple dome: ring at z0, then dome over the top
-        prof = [(R + r_add * s, z0 * H)] + [((R + r_add * s) * math.cos(a) + 0.0001, top - 0.02 * s + 0.22 * s * math.sin(a)) for a in [i / 8 * math.pi / 2 for i in range(0, 9)]]
-        me = lathe_mesh(f"{cid}.hair.cap", prof, 40, cap=True)
-        me.materials.append(hm)
-        o = new_obj(f"{cid}.hair.cap", me, head, coll)
-        pieces.append(o)
-        if back_low is not None:
-            # Back of head covered down to back_low (fraction of height from bottom).
-            bm = bmesh.new()
-            segs = 22
-            a0, a1 = math.radians(60), math.radians(300)
-            rings = []
-            for z in (back_low * H - H / 2, z0 * H + 0.02):
-                ring = []
-                for i in range(segs + 1):
-                    a = a0 + (a1 - a0) * i / segs
-                    rr = R + r_add * s
-                    ring.append(bm.verts.new((rr * math.sin(a), -rr * math.cos(a), z)))
-                rings.append(ring)
-            for i in range(segs):
-                bm.faces.new((rings[0][i], rings[0][i + 1], rings[1][i + 1], rings[1][i]))
-            me2 = bpy.data.meshes.new(f"{cid}.hair.back")
-            bm.to_mesh(me2)
-            bm.free()
-            for p in me2.polygons:
-                p.use_smooth = True
-            me2.materials.append(hm)
-            sol = new_obj(f"{cid}.hair.back", me2, head, coll)
-            mod = sol.modifiers.new("thick", "SOLIDIFY")
-            mod.thickness = 0.05 * s / 0.33
-            pieces.append(sol)
-        return o
-
-    def locks(prefix, n, crown=True, length=0.62, width=0.55, fringe=5, fringe_len=0.36, seed=1):
-        import random
-        rnd = random.Random(seed)
-        if crown:
-            for i in range(n):
-                a = math.radians(-160 + 320 * i / (n - 1)) + rnd.uniform(-0.08, 0.08)
-                if abs(math.degrees(a)) < 40:
-                    continue
-                el = math.radians(rnd.uniform(10, 45))
-                base = ((R * 0.82) * math.sin(a), (R * 0.82) * math.cos(a), top * 0.62)
-                d = (math.sin(a) * math.cos(el), math.cos(a) * math.cos(el), math.sin(el) + 0.15)
-                spike(f"{prefix}s{i}", base, d, length * s * rnd.uniform(0.85, 1.15), width * s)
-            for i in range(5):
-                ang = i * 1.256 + 0.3
-                base = (R * 0.55 * math.cos(ang), R * 0.45 * math.sin(ang) + 0.06 * s, top + 0.12 * s)
-                spike(f"{prefix}t{i}", base, (0.25 * math.cos(ang), 0.45, 0.85), length * 0.8 * s, width * s)
-        # Fringe: short chunky locks that stop above the brows and sweep to one side.
-        for i in range(fringe):
-            x = (-0.5 + i / max(1, fringe - 1)) * R * 1.35
-            base = (x, -R * 0.74, top * 0.98)
-            d = (0.55, -0.55, -0.62)
-            spike(f"{prefix}f{i}", base, d, fringe_len * s * (1.05 - 0.1 * abs(i - fringe // 2)), 0.5 * s, twist=-0.02 * s)
-
-    if style == "spiky":
-        cap(0.5, back_low=0.12)
-        locks("k", 16, seed=hash(cid) & 0xFF)
-    elif style == "short":
-        cap(0.52, back_low=0.16, r_add=0.04)
-        locks("d", 14, length=0.32, width=0.6, fringe=4, fringe_len=0.28, seed=5)
-    elif style == "bob":
-        cap(0.30, back_low=0.0, r_add=0.09)
-        blk("fringe", (0, -R * 0.72, top * 0.86), (R * 1.75, R * 0.5, 0.32 * s), rot=(0.18, 0, 0), bev=0.35)
-        for sd in (-1, 1):
-            blk(f"side{sd}", (sd * R * 0.92, -R * 0.2, -0.05 * s), (0.26 * s, R * 1.3, H * 0.85), bev=0.35)
-    elif style == "long":
-        import random
-        rnd = random.Random(7)
-        cap(0.42, back_low=0.0, r_add=0.05)
-        # Flowing locks down the back and sides: long tapered blades from the scalp.
-        for i in range(13):
-            a = math.radians(70 + 220 * i / 12) + rnd.uniform(-0.05, 0.05)
-            base = ((R + 0.02 * s) * math.sin(a), -(R + 0.02 * s) * math.cos(a), top * 0.55)
-            out = (math.sin(a) * 0.22, -math.cos(a) * 0.22, -1.0)
-            spike(f"lock{i}", base, out, H * rnd.uniform(1.15, 1.35), 0.62 * s)
-        # Swept fringe and face-framing locks that stop above the brows.
-        for i in range(4):
-            x = (-0.45 + 0.3 * i) * R
-            spike(f"fr{i}", (x, -R * 0.76, top * 0.98), (0.75, -0.45, -0.5), 0.42 * s * (1.1 - 0.12 * i), 0.55 * s)
-        for sd in (-1, 1):
-            spike(f"frame{sd}", (sd * R * 0.86, -R * 0.45, top * 0.7), (sd * 0.15, -0.1, -1.0), H * 0.95, 0.5 * s)
-    elif style == "pigtails":
-        cap(0.36, back_low=0.2, r_add=0.06)
-        blk("fringe", (0, -R * 0.72, top * 0.86), (R * 1.7, R * 0.5, 0.3 * s), rot=(0.2, 0, 0), bev=0.35)
-        for sd in (-1, 1):
-            blk(f"tail{sd}", (sd * (R + 0.35 * s), 0.1 * s, -0.1 * s), (0.55 * s, 0.55 * s, 0.95 * s), rot=(0, sd * 0.35, 0), bev=0.45)
-            band = part_obj(f"{cid}.band{sd}", (0.3 * s, 0.3 * s, 0.14 * s), fabric("band", "#F2547D"), head, (sd * (R + 0.12 * s), 0.1 * s, 0.25 * s), 0.3, coll)
-            pieces.append(band)
-    elif style == "bun":
-        cap(0.36, back_low=0.15, r_add=0.06)
-        prof = [(0.0001, -0.32 * s)] + [(0.32 * s * math.sin(math.pi * i / 10) + 0.0001, -0.32 * s * math.cos(math.pi * i / 10)) for i in range(1, 11)]
-        me = lathe_mesh(f"{cid}.hair.bun", prof, 20, cap=False)
-        me.materials.append(hm)
-        o = new_obj(f"{cid}.hair.bun", me, head, coll)
-        o.location = (0, R * 0.55, top + 0.12 * s)
-        pieces.append(o)
-        blk("fringe", (0.1 * s, -R * 0.7, top * 0.86), (R * 1.6, R * 0.45, 0.26 * s), rot=(0.25, 0, -0.15), bev=0.35)
-    elif style == "bald_sides":
-        for sd in (-1, 1):
-            blk(f"tuft{sd}", (sd * (R * 0.93), R * 0.15, 0.02 * s), (0.24 * s, R * 1.2, 0.42 * s), bev=0.4)
-        blk("backband", (0, R * 0.88, 0.0), (R * 1.5, 0.24 * s, 0.42 * s), bev=0.4)
+    """Layered, tapered locks from kit/hair.py, one smooth mesh parented to the head."""
+    verts, faces_, bands = hairlib.build(style, s, faces.EYE_CV, seed=zlib.crc32(cid.encode()) & 0xFFFF)
+    me = bpy.data.meshes.new(f"{cid}.hair")
+    me.from_pydata(verts, [], faces_)
+    me.validate(clean_customdata=False)
+    me.update()
+    for poly in me.polygons:
+        poly.use_smooth = True
+    me.materials.append(hair_mat(color))
+    o = new_obj(f"{cid}.hair", me, head, coll)
+    pieces = [o]
+    for k, (c, r, axis) in enumerate(bands):
+        band = new_obj(f"{cid}.band{k}", cyl_mesh(f"{cid}.band{k}", r, r * 0.9, 16, bevel=r * 0.2), head, coll)
+        band.location = c
+        band.rotation_euler = (0, math.pi / 2, 0) if axis[0] else (0, 0, 0)
+        band.data.materials.append(fabric("band", "#F2547D"))
+        pieces.append(band)
     return pieces
 
 
@@ -857,8 +1380,6 @@ def build_glasses(cid, color, head, s, coll):
         o = new_obj(f"{cid}.lens{sd}", me, head, coll)
         o.location = (x, y - 0.02 * s, zc)
         o.rotation_euler = (math.pi / 2, 0, ang)
-        mod = o.modifiers.new("w", "SKIN") if False else None
-        sk = o.modifiers.new("ring", "SCREW") if False else None
         o.data.materials.append(m)
         # Give the rim thickness with a skin-free trick: convert to curve bevel.
         cu = bpy.data.curves.new(f"{cid}.rim{sd}", "CURVE")
@@ -874,7 +1395,7 @@ def build_glasses(cid, color, head, s, coll):
         co.rotation_euler = o.rotation_euler
         cu.materials.append(m)
         bpy.data.objects.remove(o)
-    bridge = part_obj(f"{cid}.bridge", (0.1 * s, 0.03 * s, 0.03 * s), m, head, (0, -(R + 0.03 * s), zc + 0.02 * s), 0.3, coll)
+    part_obj(f"{cid}.bridge", (0.1 * s, 0.03 * s, 0.03 * s), m, head, (0, -(R + 0.03 * s), zc + 0.02 * s), 0.3, coll)
 
 
 def build_outfit(cid, body, look, outfit, joints, coll, tag):
@@ -977,7 +1498,40 @@ def build_character(cid, spec, performer, atlases, tex_dir, coll):
     outfits = {}
     for name, outfit in look["outfits"].items():
         outfits[name] = build_outfit(cid, body, look, outfit, joints, coll, name)
+    build_accessories(cid, look, body, joints, coll)
+    if look.get("ghost"):
+        ghostify(cid, look, coll)
     return dict(root=root, joints=joints, head=head, outfits=outfits)
+
+
+def build_accessories(cid, look, body, joints, coll):
+    """Library accessories (hats, aprons, capes, masks...) parented to the joint of their anchor
+    (kit/library.ANCHORS), scaled with the wearer."""
+    from kit.library import ANCHORS, model as lib_model
+    from kit.rig import STUD
+    for i, acc in enumerate(look.get("accessories", [])):
+        spec = {"model": acc} if isinstance(acc, str) else acc
+        meta = lib_model(spec["model"])
+        att = dict(meta.get("attach") or {}, **spec.get("attach", {}))
+        joint, at = ANCHORS[att.get("anchor", "head_top")]
+        o = library_object(spec["model"], spec.get("variant"), f"{cid}.acc{i}.{spec['model']}", coll)
+        o.parent = joints[joint]
+        k = body.s / STUD
+        off = att.get("at", (0, 0, 0))
+        o.location = tuple(at[j] * body.s + off[j] * k for j in range(3))
+        o.rotation_euler = tuple(math.radians(v) for v in att.get("rot", (0, 0, 0)))
+        o.scale = (k, k, k)
+
+
+def ghostify(cid, look, coll):
+    """A ghost: every part of the body see-through and glowing at the edges, the face kept."""
+    m = material("ghost:" + look.get("ghost_color", "#DCE8FF"))
+    for o in coll.objects:
+        if not o.name.startswith(cid + ".") or o.type != "MESH" or o.name == f"{cid}.head":
+            continue
+        o.data = o.data.copy()
+        o.data.materials.clear()
+        o.data.materials.append(m)
 
 
 # ===================================================================== badge
@@ -1015,6 +1569,334 @@ def badge_objects(cid, values, coll):
 
 
 # ===================================================================== main build
+# ===================================================================== cinematic look
+LOOK = False
+# f-stop multipliers: close shots get a shallow, out-of-focus background (the reference reels'
+# lens look); wides stay readable.
+LOOK_FSTOP = {"ecu": 0.32, "cu": 0.35, "mcu": 0.4, "insert": 0.35, "ots": 0.42, "ms": 0.5, "two": 0.55, "fs": 0.65, "ws": 0.8, "ews": 0.9}
+# Light rig per time of day (set time presets may override with "rig"): colours and watts.
+RIG = {
+    "night": dict(key="#FFB57A", rim="#7FA6FF", fill="#5A6E9E", key_w=95, rim_w=210, fill_w=10, world=0.35, haze=0.012, exposure=0.15),
+    "interior": dict(key="#FFD2A0", rim="#FFE6C8", fill="#8FA3C0", key_w=80, rim_w=150, fill_w=12, world=0.55, haze=0.01, exposure=0.0),
+    "day": dict(key="#FFE6C8", rim="#FFF4E6", fill="#9FB6D6", key_w=45, rim_w=120, fill_w=10, world=0.9, haze=0.0015, exposure=0.0),
+}
+
+
+def look_fstop(size):
+    return LOOK_FSTOP.get(size, 0.7)
+
+
+def rig_for(set_, time):
+    tod = set_.times.get(time) or set_.times[set_.default_time]
+    base = "night" if time in ("night", "dusk", "blackout") else ("interior" if set_.kind == "interior" else "day")
+    return dict(RIG[base], **tod.get("rig", {}))
+
+
+def switch_lights(plan, sp):
+    """Named set lights follow the scene's and then the shot's "lights": {name: level} (0 = off,
+    1 = as built). Lets a story switch a lamp on, black out a room, or open a fridge. Elements
+    with "glow": name (a bulb, a lens, a stove window) dim and brighten with that light."""
+    names = set(SET_LIGHTS) | set(SET_GLOWS)
+    if not names:
+        return
+    scenes = {sc["id"]: sc for sc in sp["scenes"]}
+    for shot in plan.shots:
+        st = plan.sets[shot["set"]]
+        tod = st.times.get(shot["time"]) or st.times[st.default_time]
+        levels = dict(tod.get("lights", {}), **scenes[shot["scene"]].get("lights", {}))
+        levels.update(shot["spec"].get("lights", {}))
+        f0 = plan.frame(shot["t0"])
+        for key in names:
+            sid, name = key
+            if sid != shot["set"]:
+                continue
+            lvl = float(levels.get(name, 1.0))
+            if key in SET_LIGHTS:
+                ld, base = SET_LIGHTS[key]
+                ld.energy = base * lvl
+                ld.keyframe_insert("energy", frame=f0)
+            for sock, base in SET_GLOWS.get(key, []):
+                sock.default_value = base * lvl
+                sock.keyframe_insert("default_value", frame=f0)
+    owners = [ld for ld, _ in SET_LIGHTS.values()]
+    owners += list({id(s.id_data): s.id_data for socks in SET_GLOWS.values() for s, _ in socks}.values())
+    for idb in owners:
+        ad = idb.animation_data
+        if ad and ad.action:
+            for fc in fcurves(ad.action):
+                for k in fc.keyframe_points:
+                    k.interpolation = "CONSTANT"
+
+
+def build_fog_and_beams(scene, plan, sp, n_frames):
+    """Scene-level moving fog and lighthouse beams.
+
+    "fog": {"size": [w, d, h], "density": 0.1, "color": "#B9C2CC",
+            "path": [[0.0, x, y, z], [1.0, x, y, z]]}   (times are fractions of the scene)
+    "beam": {"at": "lamp", "speed": 45, "length": 40, "radius": 2.5, "color": "#FFE8B0"}
+    A beam is a pair of soft glowing cones turning round the set point; fog is a soft volume that
+    moves along its path (it can roll in, stop, and roll back out)."""
+    coll = None
+    for sc in sp["scenes"]:
+        if not (sc.get("fog") or sc.get("beam")):
+            continue
+        shots = [s for s in plan.shots if s["scene"] == sc["id"]]
+        if not shots:
+            continue
+        st = plan.sets[shots[0]["set"]]
+        t0, t1 = min(s["t0"] for s in shots), max(s["t1"] for s in shots)
+        f0, f1 = plan.frame(t0), plan.frame(t1)
+        vis = [(1, False), (f0, True), (f1, False)] if f0 > 1 else [(1, True), (f1, False)]
+        if coll is None:
+            coll = bpy.data.collections.new("FOG AND BEAMS")
+            scene.collection.children.link(coll)
+        fog = sc.get("fog")
+        if fog:
+            w, d, h = fog.get("size", (60, 16, 8))
+            o = new_obj(f"FOG {sc['id']}", box_mesh(f"fog_{sc['id']}", (w, d, h)), coll=coll)
+            o.data.materials.append(fog_material("fog:" + fog.get("color", "#B9C2CC"), fog.get("density", 0.1)))
+            for frac, x, y, z in fog["path"]:
+                o.location = st.world((x, y, z))
+                o.keyframe_insert("location", frame=plan.frame(t0 + frac * (t1 - t0)))
+            key_vis(o, vis, n_frames)
+        beam = sc.get("beam")
+        if beam:
+            at = beam["at"]
+            pt = st.world(st.points[at]) if isinstance(at, str) else st.world(tuple(at))
+            L, R = beam.get("length", 40.0), beam.get("radius", 2.5)
+            me = bpy.data.meshes.new(f"beam_{sc['id']}")
+            seg = 16
+            verts, faces_ = [], []
+            for side in (1, -1):
+                base = len(verts)
+                for i in range(seg):
+                    a = math.tau * i / seg
+                    verts.append((side * 0.2, 0.18 * math.cos(a), 0.18 * math.sin(a)))
+                for i in range(seg):
+                    a = math.tau * i / seg
+                    verts.append((side * L, R * math.cos(a), R * math.sin(a)))
+                for i in range(seg):
+                    j = (i + 1) % seg
+                    faces_.append((base + i, base + j, base + seg + j, base + seg + i))
+            me.from_pydata(verts, [], faces_)
+            me.update()
+            o = new_obj(f"BEAM {sc['id']}", me, coll=coll)
+            m = bpy.data.materials.new(f"beam_{sc['id']}")
+            m.use_nodes = True
+            nt = m.node_tree
+            nt.nodes.clear()
+            out = nt.nodes.new("ShaderNodeOutputMaterial")
+            em = nt.nodes.new("ShaderNodeEmission")
+            em.inputs["Color"].default_value = (*rgb(beam.get("color", "#FFE8B0")), 1)
+            em.inputs["Strength"].default_value = beam.get("strength", 3.0)
+            tr = nt.nodes.new("ShaderNodeBsdfTransparent")
+            mix = nt.nodes.new("ShaderNodeMixShader")
+            # fade along the beam: bright at the lamp, gone at the far end
+            tc = nt.nodes.new("ShaderNodeTexCoord")
+            sepn = nt.nodes.new("ShaderNodeSeparateXYZ")
+            nt.links.new(tc.outputs["Object"], sepn.inputs[0])
+            ab = nt.nodes.new("ShaderNodeMath")
+            ab.operation = "ABSOLUTE"
+            nt.links.new(sepn.outputs["X"], ab.inputs[0])
+            mr = nt.nodes.new("ShaderNodeMapRange")
+            mr.inputs["From Min"].default_value = 0.0
+            mr.inputs["From Max"].default_value = L
+            mr.inputs["To Min"].default_value = beam.get("opacity", 0.32)
+            mr.inputs["To Max"].default_value = 0.0
+            nt.links.new(ab.outputs[0], mr.inputs["Value"])
+            nt.links.new(mr.outputs["Result"], mix.inputs[0])
+            nt.links.new(tr.outputs[0], mix.inputs[1])
+            nt.links.new(em.outputs[0], mix.inputs[2])
+            nt.links.new(mix.outputs[0], out.inputs["Surface"])
+            m.surface_render_method = "BLENDED"
+            if hasattr(m, "use_backface_culling"):
+                m.use_backface_culling = False
+            o.data.materials.append(m)
+            o.location = pt
+            spd = math.radians(beam.get("speed", 45.0))
+            for f, t in ((f0, t0), (f1, t1)):
+                o.rotation_euler = (0, 0, spd * t)
+                o.keyframe_insert("rotation_euler", frame=f)
+            for fc in fcurves(o.animation_data.action):
+                if fc.data_path == "rotation_euler":
+                    for k in fc.keyframe_points:
+                        k.interpolation = "LINEAR"
+            key_vis(o, vis, n_frames)
+
+
+def _ceiling_z(set_):
+    """World height of an interior set's ceiling (its element named 'ceiling'), or None."""
+    if set_.kind == "exterior":
+        return None
+    for e in set_.elements:
+        if e["name"] == "ceiling":
+            z, h = e["at"][2], (e["size"][2] if isinstance(e["size"], (list, tuple)) else e["size"])
+            return z - h / 2 + set_.offset[2]
+    return None
+
+
+def _aim(obj, target):
+    obj.rotation_euler = (Vector(target) - obj.location).to_track_quat("-Z", "Y").to_euler()
+
+
+def cinematic(scene, plan, sp, cams_by_shot, world, bg, preset):
+    """Motivated light on the faces (key, rim, fill per shot from the camera and the subject),
+    darker ambient with haze, motion blur and a film grade: low-key, warm/cool, glowing practicals."""
+    coll = bpy.data.collections.new("LOOK")
+    scene.collection.children.link(coll)
+    rig = {}
+    for name, size in (("key", 1.4), ("rim", 0.7), ("fill", 2.5)):
+        ld = bpy.data.lights.new(f"RIG {name}", "AREA")
+        ld.size = size
+        ld.shape = "DISK"
+        if hasattr(ld, "use_custom_distance"):
+            ld.use_custom_distance = True
+            ld.cutoff_distance = 6
+        # Like film lights off-screen, the rig is not blocked by the set: in a narrow hallway the
+        # key and rim sit beyond the walls. Shadows still come from the set's own lights.
+        ld.use_shadow = False
+        if hasattr(ld, "spread"):     # aimed at the subject: no spill onto a low ceiling
+            ld.spread = math.radians(75)
+        # nor does it light the haze: a film light off-screen makes no visible beam or glow ball
+        if hasattr(ld, "volume_factor"):
+            ld.volume_factor = 0.0
+        ob = new_obj(f"RIG {name}", ld, coll=coll)
+        # the rim sits behind the subject, often near a wall: it lights only the cast, so the set
+        # keeps its own motivated light and the wall behind gets no hot spot
+        cast = bpy.data.collections.get("CAST")
+        if name == "rim" and cast is not None and hasattr(ob, "light_linking"):
+            ob.light_linking.receiver_collection = cast
+        rig[name] = (ob, ld)
+    for shot in plan.shots:
+        sol = shot["camera"]
+        st = plan.sets[shot["set"]]
+        r = rig_for(st, shot["time"])
+        f0 = plan.frame(shot["t0"])
+        t_key = shot["t0"] + (shot["t1"] - shot["t0"]) * shot["cam"].get("key", 0.6)
+        co, fr_list, clocs = cams_by_shot[shot["id"]]
+        C = Vector(clocs[min(len(clocs) - 1, max(0, plan.frame(t_key) - f0))])
+        subj = sol["subjects"][0] if sol.get("subjects") else None
+        pose = plan.stage.performers[subj].pose(min(t_key, shot["t1"] - 0.01)) if subj else None
+        S = Vector(pose["points"]["eyes"]) if pose else Vector(sol["frames"][0][2])
+        h = S - C
+        h.z = 0
+        h = h.normalized() if h.length > 1e-6 else Vector((0, 1, 0))
+        right = Vector((h.y, -h.x, 0))
+        side = -1 if shot["cam"].get("side", 0) > 0 else 1         # key from the side the camera favours
+        pos = {"key": S - h * 1.5 + right * side * 1.7 + Vector((0, 0, 1.0)),
+               "rim": S + h * 1.6 - right * side * 0.9 + Vector((0, 0, 1.3)),
+               "fill": S - h * 2.4 - right * side * 1.2 + Vector((0, 0, 0.2))}
+        ceil = _ceiling_z(st)
+        if ceil is not None:            # under a low ceiling the key would leave a hot spot on it
+            pos["key"].z = min(pos["key"].z, ceil - 1.05)
+            pos["rim"].z = min(pos["rim"].z, ceil - 0.75)
+        for name, (obj, ld) in rig.items():
+            obj.location = pos[name]
+            _aim(obj, S)
+            ld.color = rgb(r[name])
+            ld.energy = r[name + "_w"]
+            obj.keyframe_insert("location", frame=f0)
+            obj.keyframe_insert("rotation_euler", frame=f0)
+            ld.keyframe_insert("color", frame=f0)
+            ld.keyframe_insert("energy", frame=f0)
+        # darker world, per time of day
+        bg.inputs["Strength"].default_value = (st.times.get(shot["time"]) or st.times[st.default_time])["strength"] * r["world"]
+        bg.inputs["Strength"].keyframe_insert("default_value", frame=f0)
+    for idb in [o for o, _ in rig.values()] + [ld for _, ld in rig.values()] + [world.node_tree]:
+        ad = idb.animation_data
+        if ad and ad.action:
+            for fc in fcurves(ad.action):
+                for k in fc.keyframe_points:
+                    k.interpolation = "CONSTANT"
+    # haze: a volume box over each set that needs it (night, interiors). Not a world volume:
+    # Eevee treats that as infinite, and even a trace of it swallows an exterior's whole sky.
+    for sid, st in plan.sets.items():
+        hz = max((rig_for(st, sh["time"])["haze"] for sh in plan.shots if sh["set"] == sid), default=0.0)
+        if hz < 0.003:
+            continue
+        x0, y0, x1, y1 = st.bounds
+        ox, oy, oz = st.offset
+        box = new_obj(f"HAZE {sid}", box_mesh(f"haze_{sid}", (x1 - x0 + 2, y1 - y0 + 2, 4.0)), coll=coll)
+        box.location = ((x0 + x1) / 2 + ox, (y0 + y1) / 2 + oy, 2.0 + oz)
+        vm = bpy.data.materials.new(f"haze_{sid}")
+        vm.use_nodes = True
+        vn = vm.node_tree.nodes
+        vn.remove(vn["Principled BSDF"])
+        vol = vn.new("ShaderNodeVolumePrincipled")
+        vol.inputs["Density"].default_value = hz
+        if "Anisotropy" in vol.inputs:
+            vol.inputs["Anisotropy"].default_value = 0.45
+        vm.node_tree.links.new(vol.outputs[0], vn["Material Output"].inputs["Volume"])
+        box.data.materials.append(vm)
+    e = scene.eevee
+    e.volumetric_start = 0.3
+    e.volumetric_end = 120.0 if any(st.kind == "exterior" for st in plan.sets.values()) else 30.0
+    e.volumetric_tile_size = "8" if preset == "preview" else "4"
+    e.volumetric_samples = 32 if preset == "preview" else 64
+    if hasattr(e, "use_volumetric_shadows"):
+        e.use_volumetric_shadows = True
+    scene.render.use_motion_blur = True
+    scene.render.motion_blur_shutter = 0.5
+    scene.view_settings.exposure = RIG["night"]["exposure"] if any(s["time"] == "night" for s in plan.shots) else 0.0
+    film_grade(scene)
+
+
+def _set_input(node, name, value, index=None):
+    """Set a compositor node input by name (Blender 5 compositor nodes take settings as sockets)."""
+    socks = [x for x in node.inputs if x.name == name]
+    if not socks:
+        return False
+    sock = socks[index or 0] if index is None else socks[index]
+    try:
+        sock.default_value = value
+        return True
+    except (TypeError, ValueError, AttributeError):
+        return False
+
+
+def film_grade(scene):
+    """Compositor: glow on bright practicals, warm highlights / cool shadows, a contrast S-curve
+    and a soft vignette."""
+    ng = bpy.data.node_groups.new("Film grade", "CompositorNodeTree")
+    ng.interface.new_socket("Image", in_out="OUTPUT", socket_type="NodeSocketColor")
+    n, ln = ng.nodes, ng.links.new
+    rl = n.new("CompositorNodeRLayers")
+    glare = n.new("CompositorNodeGlare")
+    _set_input(glare, "Type", "Fog Glow")
+    _set_input(glare, "Quality", "Medium")
+    _set_input(glare, "Threshold", 0.9)
+    _set_input(glare, "Strength", 0.3)
+    _set_input(glare, "Size", 0.55)
+    bal = n.new("CompositorNodeColorBalance")
+    _set_input(bal, "Lift", (0.97, 0.99, 1.05, 1.0), index=1)      # cool shadows
+    _set_input(bal, "Gain", (1.05, 1.0, 0.93, 1.0), index=1)       # warm highlights
+    curve = n.new("CompositorNodeCurveRGB")
+    c = curve.mapping.curves[3]
+    c.points.new(0.25, 0.2)
+    c.points.new(0.75, 0.8)
+    curve.mapping.update()
+    mask = n.new("CompositorNodeEllipseMask")
+    _set_input(mask, "Size", (0.92, 0.8))
+    blur = n.new("CompositorNodeBlur")
+    _set_input(blur, "Size", (220.0, 220.0))
+    vign = n.new("ShaderNodeMix")
+    vign.data_type = "RGBA"
+    vign.blend_type = "MULTIPLY"
+    vign.inputs[0].default_value = 0.5
+    gout = n.new("NodeGroupOutput")
+    ln(rl.outputs["Image"], glare.inputs["Image"])
+    ln(glare.outputs["Image"], bal.inputs["Image"])
+    ln(bal.outputs["Image"], curve.inputs["Image"])
+    ln(curve.outputs["Image"], vign.inputs[6])
+    ln(rl.outputs["Alpha"], mask.inputs["Mask"])                     # full-frame value, so the mask has a size
+    _set_input(mask, "Operation", "Multiply")
+    ln(mask.outputs[0], blur.inputs["Image"])
+    ln(blur.outputs[0], vign.inputs[7])
+    ln(vign.outputs[2], gout.inputs[0])
+    scene.compositing_node_group = ng
+    scene.render.use_compositing = True
+
+
 def main():
     argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
     ap = argparse.ArgumentParser()
@@ -1032,6 +1914,8 @@ def main():
     timing = L.load_timing(ep)
     plan = L.compile_plan(sp, timing)
     slug = ep.name
+    global LOOK
+    LOOK = sp.get("look") == "cinematic"
     out = Path(a.out).resolve() if a.out else ROOT / "renders" / slug / a.preset
     out.mkdir(parents=True, exist_ok=True)
     tex_dir = out / "textures"
@@ -1057,6 +1941,9 @@ def main():
         coll = bpy.data.collections.new(f"SET {sid}")
         scene.collection.children.link(coll)
         build_set(st, coll, textures)
+    if a.preset != "board":
+        build_weather(scene, plan, sp, n_frames)
+        build_fog_and_beams(scene, plan, sp, n_frames)
 
     # ---- characters
     chars = {}
@@ -1098,6 +1985,14 @@ def main():
             rows["face"].append((fc["eyes"], fc["mouth"], fc["extra"], fc["gaze"][0], fc["gaze"][1]))
             rows["badge"].append((pose["badge"], pose["points"]["top"]) if pose["badge"] else None)
             rows["vis"].append(True)
+        # Smooth the upper body within each shot (never across a cut or an appearance).
+        breaks = [i for i in range(1, len(bake_frames))
+                  if rows["vis"][i] != rows["vis"][i - 1]
+                  or plan.shot_at((bake_frames[i] - 1) / fps) is not plan.shot_at((bake_frames[i - 1] - 1) / fps)]
+        for j in ("neck", "arm_r", "arm_l", "pelvis_rot"):
+            rows[j] = smooth_track(rows[j], breaks)
+        gz = smooth_track([r[3:5] for r in rows["face"]], breaks)
+        rows["face"] = [r[:3] + g for r, g in zip(rows["face"], gz)]
         J = ch["joints"]
         bake_channels(J["root"], "location", bake_frames, rows["root_loc"])
         bake_channels(J["root"], "rotation_euler", bake_frames, rows["root_rot"])
@@ -1110,7 +2005,6 @@ def main():
             bake_channels(head, f'["{k}"]', bake_frames, [r[i] for r in rows["face"]], interp="CONSTANT" if i < 3 else "LINEAR")
         # Outfit visibility by scene.
         if len(ch["outfits"]) > 1:
-            changes = {}
             for name in ch["outfits"]:
                 seq = []
                 last = None
@@ -1187,7 +2081,7 @@ def main():
         # Depth of field on the subject's eyes.
         if sol.get("focus") and a.preset != "board":
             cd.dof.use_dof = True
-            cd.dof.aperture_fstop = sol["fstop"]
+            cd.dof.aperture_fstop = sol["fstop"] * (look_fstop(sol["size"]) if LOOK else 1.0)
             dists = []
             for f in fr_list:
                 t = (f - 1) / fps
@@ -1197,7 +2091,7 @@ def main():
             bake_channels(cd, "dof.focus_distance", fr_list, dists)
         elif sol["size"] == "insert" and a.preset != "board":
             cd.dof.use_dof = True
-            cd.dof.aperture_fstop = sol["fstop"]
+            cd.dof.aperture_fstop = sol["fstop"] * (look_fstop("insert") if LOOK else 1.0)
             cd.dof.focus_distance = (Vector(keys[0][1]) - Vector(keys[0][2])).length
         m = scene.timeline_markers.new(shot["id"], frame=f0)
         m.camera = co
@@ -1270,7 +2164,6 @@ def main():
             bm.to_mesh(me)
             bm.free()
             o = new_obj(f"FX ripple {i}", me, coll=fx_coll)
-            sk = o.modifiers.new("rim", "SKIN") if False else None
             cu = bpy.data.curves.new(f"ripplec{i}", "CURVE")
             cu.dimensions = "3D"
             spl = cu.splines.new("POLY")
@@ -1337,13 +2230,53 @@ def main():
             for ob, _ in parts:
                 key_vis(ob, [(1, False), (f0, True), (f0 + n + 1, False)], n_frames)
 
+    # ---- library effects (steam, fire, sparks, beams, fog banks...)
+    from kit import fx_build
+    n_fx = fx_build.build(sys.modules[__name__], plan, fx_items, cams_by_shot, fx_coll, n_frames)
+    if n_fx:
+        print(f"[build] {n_fx} library effects", flush=True)
+
+    # ---- props people hold: one library model each, baked from its track
+    prop_coll = bpy.data.collections.new("PROPS")
+    scene.collection.children.link(prop_coll)
+    from kit.handling import mat_to_euler
+    for pid, tr in plan.stage.props.items():
+        o = library_object(tr.model, tr.variant, f"PROP {pid}", prop_coll, textures)
+        k = tr.scale
+        o.scale = (k, k, k)
+        locs, rots, vis = [], [], []
+        last_rot = None
+        for f in bake_frames:
+            x = tr.xf((f - 1) / fps)
+            if x is None:
+                locs.append((-500.0, -500.0, -50.0))
+                rots.append(last_rot or (0.0, 0.0, 0.0))
+                vis.append(False)
+                continue
+            r, org = x
+            e = mat_to_euler(r)
+            if last_rot is not None:       # keep Euler angles continuous so the blend never spins
+                e = tuple(lr + math.atan2(math.sin(v - lr), math.cos(v - lr)) for v, lr in zip(e, last_rot))
+            last_rot = e
+            locs.append(tuple(org))
+            rots.append(e)
+            vis.append(True)
+        bake_channels(o, "location", bake_frames, locs)
+        bake_channels(o, "rotation_euler", bake_frames, rots)
+        seq, last = [], None
+        for f, v in zip(bake_frames, vis):
+            if v != last:
+                seq.append((f, v))
+                last = v
+        key_vis(o, seq, n_frames)
+        print(f"[build] prop {pid} ({tr.model}) baked", flush=True)
+
     # ---- world and sun per shot
     world = bpy.data.worlds.new("World")
     scene.world = world
     world.use_nodes = True
     wn = world.node_tree.nodes
     bg = wn["Background"]
-    sky = wn.new("ShaderNodeTexSky") if False else None
     grad_tc = wn.new("ShaderNodeTexCoord")
     sepw = wn.new("ShaderNodeSeparateXYZ")
     world.node_tree.links.new(grad_tc.outputs["Generated"], sepw.inputs[0])
@@ -1361,7 +2294,8 @@ def main():
         wr.color_ramp.elements[0].color = (*rgb(lo), 1)
         wr.color_ramp.elements[1].color = (*rgb(hi), 1)
         wr.color_ramp.elements[0].position = 0.0
-        wr.color_ramp.elements[1].position = 0.42
+        wr.color_ramp.elements[1].position = 0.6
+        wr.color_ramp.interpolation = "EASE"      # no visible band where the gradient stops
         bg.inputs["Strength"].default_value = tod["strength"]
         for el in wr.color_ramp.elements:
             el.keyframe_insert("color", frame=f0)
@@ -1383,6 +2317,12 @@ def main():
             for fc in fcurves(ad.action):
                 for k in fc.keyframe_points:
                     k.interpolation = "CONSTANT"
+
+    # ---- per-shot light switches (any look)
+    switch_lights(plan, sp)
+    # ---- cinematic look
+    if LOOK and a.preset != "board":
+        cinematic(scene, plan, sp, cams_by_shot, world, bg, a.preset)
 
     # ---- render settings
     pr = PRESETS[a.preset]

@@ -6,6 +6,7 @@ scores the result with a separate trusted copy of the same engine. See benchmark
 
     python3 benchmarks/bench.py run b2-repair --harness claude --model claude-haiku-5-5 --reps 2
     python3 benchmarks/bench.py run b2-repair --harness codex --model gpt-6.2-sol
+    python3 benchmarks/bench.py run b2-repair --harness commandcode --model deepseek/deepseek-v4.1-flash
     python3 benchmarks/bench.py setup b2-repair DIR      # build the frozen workspace only
     python3 benchmarks/bench.py score RUN_DIR             # (re)score a finished run
     python3 benchmarks/bench.py report                    # results/runs.jsonl -> results/README.md
@@ -211,6 +212,18 @@ def harness_cmd(h, model, prompt, ws, home, effort=None, no_vision=False):
                    ANTHROPIC_SMALL_FAST_MODEL=model)
         cmd, _ = harness_cmd("claude", model, prompt, ws, home, effort, no_vision)
         return cmd, env
+    if h == "commandcode":
+        if no_vision:
+            raise SystemExit("--no-vision is only implemented for the claude harnesses")
+        # Command Code CLI (`cmd`), headless. Private HOME holding only the login, so the
+        # user's learned taste, config, skills and MCP servers do not apply.
+        (home / ".commandcode").mkdir(parents=True, exist_ok=True)
+        dst = home / ".commandcode" / "auth.json"
+        shutil.copy2(Path.home() / ".commandcode" / "auth.json", dst)
+        dst.chmod(0o600)
+        cmd = ["cmd", "-p", prompt, "-m", model, "--yolo", "--skip-onboarding", "-t",
+               "--no-session", "--output-format", "json", "--max-turns", "400"]
+        return cmd + (["--effort", effort] if effort else []), dict(base_env(), HOME=str(home))
     raise SystemExit(f"unknown harness {h}")
 
 
@@ -254,6 +267,32 @@ def parse_transcript(h, path):
                 m["turns"] += e.get("num_turns", 0)
                 m["result"] = e.get("subtype")
                 m["final_message"] = e.get("result") or m["final_message"]
+        elif h == "commandcode":
+            ev = e.get("event") or {}
+            et = ev.get("type")
+            if et == "model_request_start":
+                m["model_reported"] = ev.get("model")
+            elif et == "model_request_end":
+                # inputTokens includes the cache reads; keep the buckets disjoint.
+                u = ev.get("usage") or {}
+                m["tokens"]["input"] += u.get("inputTokens", 0) - u.get("cacheReadTokens", 0)
+                m["tokens"]["cache_read"] += u.get("cacheReadTokens", 0)
+                m["tokens"]["cache_write"] += u.get("cacheWriteTokens", 0)
+                m["tokens"]["output"] += u.get("outputTokens", 0)
+            elif et == "tool_completed":
+                calls[ev.get("toolName", "?")] = calls.get(ev.get("toolName", "?"), 0) + 1
+                body = "".join(c.get("text", "") for c in (ev.get("result") or []) if isinstance(c, dict))
+                if body.startswith(("Exit code", "Error")) or ev.get("isError"):
+                    m["tool_errors"] += 1
+            elif et == "turn_end":
+                m["turns"] += 1
+            elif et == "message_end":
+                txt = [c.get("text", "") for c in ev.get("content") or [] if c.get("type") == "text"]
+                if any(txt):
+                    m["final_message"] = "".join(txt)
+            if t == "result":
+                m["result"] = e.get("subtype")
+                m["final_message"] = e.get("finalText") or m["final_message"]
         else:  # codex exec --json
             if t == "item.completed":
                 it = e.get("item", {})
@@ -511,7 +550,8 @@ def run_one(task, harness, model, rep, mode, commit, tag, effort=None, frozen_fr
     rec["exit_code"] = p.returncode
     set_writable(ws, PROTECTED, True)
     rec["metrics"] = parse_transcript(harness, run_dir / "transcript.jsonl")
-    if any(k in rec["metrics"]["final_message"].lower() for k in ("hit your", "usage limit", "rate limit")):
+    if any(k in rec["metrics"]["final_message"].lower() for k in ("hit your", "usage limit", "rate limit", "insufficient credits")) \
+            or (harness == "commandcode" and p.returncode in (3, 5, 6, 7, 10)):
         (run_dir / "INVALID").write_text("provider limit reached; not a model result\n")
         rec["invalid"] = "provider limit"
     (run_dir / "record.json").write_text(json.dumps(rec, indent=1))
@@ -632,7 +672,7 @@ def main():
     sub = ap.add_subparsers(dest="cmd", required=True)
     r = sub.add_parser("run")
     r.add_argument("task")
-    r.add_argument("--harness", default="claude", choices=["claude", "codex", "claude-compat"])
+    r.add_argument("--harness", default="claude", choices=["claude", "codex", "claude-compat", "commandcode"])
     r.add_argument("--model", required=True)
     r.add_argument("--reps", type=int, default=1)
     r.add_argument("--mode", default="operator", choices=["operator", "developer"])

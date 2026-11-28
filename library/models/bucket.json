@@ -1,0 +1,56 @@
+{
+ "id": "bucket",
+ "category": "home",
+ "desc": "Tin bucket with a wire handle",
+ "tags": [
+  "bucket",
+  "water",
+  "carry",
+  "well"
+ ],
+ "hold": "upright",
+ "solid": false,
+ "surface": null,
+ "attach": null,
+ "grip": {
+  "one": [
+   0,
+   0,
+   0.36
+  ]
+ },
+ "points": {
+  "top": [
+   0,
+   0,
+   0.27
+  ],
+  "water": [
+   0,
+   0,
+   0.22
+  ]
+ },
+ "seats": [],
+ "variants": {},
+ "bbox": [
+  [
+   -0.147,
+   -0.146,
+   0.0
+  ],
+  [
+   0.147,
+   0.146,
+   0.382
+  ]
+ ],
+ "size": [
+  0.294,
+  0.292,
+  0.382
+ ],
+ "polys": 4162,
+ "builder": "home.bucket",
+ "fingerprint": "b896f6f011ec"
+}

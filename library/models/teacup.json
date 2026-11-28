@@ -1,0 +1,55 @@
+{
+ "id": "teacup",
+ "category": "kitchen",
+ "desc": "Teacup on a saucer",
+ "tags": [
+  "cup",
+  "tea",
+  "drink"
+ ],
+ "hold": "upright",
+ "solid": false,
+ "surface": null,
+ "attach": null,
+ "grip": {
+  "one": [
+   0.07,
+   0,
+   0.05
+  ]
+ },
+ "points": {
+  "top": [
+   0,
+   0,
+   0.08
+  ],
+  "steam": [
+   0,
+   0,
+   0.075
+  ]
+ },
+ "seats": [],
+ "variants": {},
+ "bbox": [
+  [
+   -0.075,
+   -0.075,
+   0.0
+  ],
+  [
+   0.0797,
+   0.075,
+   0.077
+  ]
+ ],
+ "size": [
+  0.1547,
+  0.15,
+  0.077
+ ],
+ "polys": 710,
+ "builder": "kitchen.teacup",
+ "fingerprint": "820aa2ff7a8a"
+}

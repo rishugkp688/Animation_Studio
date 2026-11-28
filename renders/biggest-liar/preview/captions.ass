@@ -1,0 +1,137 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: VO,Fira Sans,86,&H00FFFFFF,&H00FFFFFF,&H00101010,&H64000000,-1,0,0,0,100,100,1,0,1,7,3,2,90,90,600,1
+Style: DLG,Fira Sans,82,&H00FFFFFF,&H00FFFFFF,&H00101010,&H64000000,-1,-1,0,0,100,100,1,0,1,7,3,2,90,90,600,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.22,0:00:00.41,VO,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H00FFFFFF&}{\c&H0047D6FF&}WHERE{\c&H00FFFFFF&} I LIVE,
+Dialogue: 0,0:00:00.41,0:00:00.59,VO,,0,0,0,,{\c&H00FFFFFF&}WHERE {\c&H0047D6FF&}I{\c&H00FFFFFF&} LIVE,
+Dialogue: 0,0:00:00.59,0:00:00.95,VO,,0,0,0,,{\c&H00FFFFFF&}WHERE I {\c&H0047D6FF&}LIVE,{\c&H00FFFFFF&}
+Dialogue: 0,0:00:01.12,0:00:01.31,VO,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H00FFFFFF&}{\c&H0047D6FF&}YOUR{\c&H00FFFFFF&} NUMBER COUNTS
+Dialogue: 0,0:00:01.31,0:00:01.49,VO,,0,0,0,,{\c&H00FFFFFF&}YOUR {\c&H0047D6FF&}NUMBER{\c&H00FFFFFF&} COUNTS
+Dialogue: 0,0:00:01.49,0:00:01.86,VO,,0,0,0,,{\c&H00FFFFFF&}YOUR NUMBER {\c&H0047D6FF&}COUNTS{\c&H00FFFFFF&}
+Dialogue: 0,0:00:01.86,0:00:02.29,VO,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H00FFFFFF&}{\c&H0047D6FF&}EVERY{\c&H00FFFFFF&} LIE YOU'VE
+Dialogue: 0,0:00:02.29,0:00:02.55,VO,,0,0,0,,{\c&H00FFFFFF&}EVERY {\c&H0047D6FF&}LIE{\c&H00FFFFFF&} YOU'VE
+Dialogue: 0,0:00:02.55,0:00:02.76,VO,,0,0,0,,{\c&H00FFFFFF&}EVERY LIE {\c&H0047D6FF&}YOU'VE{\c&H00FFFFFF&}
+Dialogue: 0,0:00:02.76,0:00:02.95,VO,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H00FFFFFF&}{\c&H0047D6FF&}EVER{\c&H00FFFFFF&} TOLD.
+Dialogue: 0,0:00:02.95,0:00:03.33,VO,,0,0,0,,{\c&H00FFFFFF&}EVER {\c&H0047D6FF&}TOLD.{\c&H00FFFFFF&}
+Dialogue: 0,0:00:03.76,0:00:04.07,VO,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H00FFFFFF&}{\c&H0047D6FF&}MOST{\c&H00FFFFFF&} PEOPLE HAVE
+Dialogue: 0,0:00:04.07,0:00:04.37,VO,,0,0,0,,{\c&H00FFFFFF&}MOST {\c&H0047D6FF&}PEOPLE{\c&H00FFFFFF&} HAVE
+Dialogue: 0,0:00:04.37,0:00:04.62,VO,,0,0,0,,{\c&H00FFFFFF&}MOST PEOPLE {\c&H0047D6FF&}HAVE{\c&H00FFFFFF&}
+Dialogue: 0,0:00:04.62,0:00:04.77,VO,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H00FFFFFF&}{\c&H0047D6FF&}A{\c&H00FFFFFF&} FEW HUNDRED.
+Dialogue: 0,0:00:04.77,0:00:04.91,VO,,0,0,0,,{\c&H00FFFFFF&}A {\c&H0047D6FF&}FEW{\c&H00FFFFFF&} HUNDRED.
+Dialogue: 0,0:00:04.91,0:00:05.35,VO,,0,0,0,,{\c&H00FFFFFF&}A FEW {\c&H0047D6FF&}HUNDRED.{\c&H00FFFFFF&}
+Dialogue: 0,0:00:05.84,0:00:06.17,VO,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H00FFFFFF&}{\c&H0047D6FF&}MINE{\c&H00FFFFFF&} SAYS ZERO.
+Dialogue: 0,0:00:06.17,0:00:06.45,VO,,0,0,0,,{\c&H00FFFFFF&}MINE {\c&H0047D6FF&}SAYS{\c&H00FFFFFF&} ZERO.
+Dialogue: 0,0:00:06.45,0:00:06.93,VO,,0,0,0,,{\c&H00FFFFFF&}MINE SAYS {\c&H0047D6FF&}ZERO.{\c&H00FFFFFF&}
+Dialogue: 0,0:00:07.24,0:00:07.41,VO,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H00FFFFFF&}{\c&H0047D6FF&}I'VE{\c&H00FFFFFF&} NEVER TOLD
+Dialogue: 0,0:00:07.41,0:00:07.59,VO,,0,0,0,,{\c&H00FFFFFF&}I'VE {\c&H0047D6FF&}NEVER{\c&H00FFFFFF&} TOLD
+Dialogue: 0,0:00:07.59,0:00:07.82,VO,,0,0,0,,{\c&H00FFFFFF&}I'VE NEVER {\c&H0047D6FF&}TOLD{\c&H00FFFFFF&}
+Dialogue: 0,0:00:07.82,0:00:08.27,VO,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H00FFFFFF&}{\c&H0047D6FF&}ONE.{\c&H00FFFFFF&}
+Dialogue: 0,0:00:08.70,0:00:08.97,VO,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H00FFFFFF&}{\c&H0047D6FF&}THEN{\c&H00FFFFFF&} THERE'S MY
+Dialogue: 0,0:00:08.97,0:00:09.27,VO,,0,0,0,,{\c&H00FFFFFF&}THEN {\c&H0047D6FF&}THERE'S{\c&H00FFFFFF&} MY
+Dialogue: 0,0:00:09.27,0:00:09.36,VO,,0,0,0,,{\c&H00FFFFFF&}THEN THERE'S {\c&H0047D6FF&}MY{\c&H00FFFFFF&}
+Dialogue: 0,0:00:09.36,0:00:09.85,VO,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H00FFFFFF&}{\c&H0047D6FF&}DAD.{\c&H00FFFFFF&}
+Dialogue: 0,0:00:10.90,0:00:11.15,DLG,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H00A8DDFF&}{\c&H0047D6FF&}Your{\c&H00A8DDFF&} dad's the
+Dialogue: 0,0:00:11.15,0:00:11.77,DLG,,0,0,0,,{\c&H00A8DDFF&}Your {\c&H0047D6FF&}dad's{\c&H00A8DDFF&} the
+Dialogue: 0,0:00:11.77,0:00:11.90,DLG,,0,0,0,,{\c&H00A8DDFF&}Your dad's {\c&H0047D6FF&}the{\c&H00A8DDFF&}
+Dialogue: 0,0:00:11.90,0:00:12.31,DLG,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H00A8DDFF&}{\c&H0047D6FF&}biggest{\c&H00A8DDFF&} liar in
+Dialogue: 0,0:00:12.31,0:00:12.75,DLG,,0,0,0,,{\c&H00A8DDFF&}biggest {\c&H0047D6FF&}liar{\c&H00A8DDFF&} in
+Dialogue: 0,0:00:12.75,0:00:13.08,DLG,,0,0,0,,{\c&H00A8DDFF&}biggest liar {\c&H0047D6FF&}in{\c&H00A8DDFF&}
+Dialogue: 0,0:00:13.08,0:00:13.55,DLG,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H00A8DDFF&}{\c&H0047D6FF&}town!{\c&H00A8DDFF&}
+Dialogue: 0,0:00:14.45,0:00:14.66,VO,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H00FFFFFF&}{\c&H0047D6FF&}SO{\c&H00FFFFFF&} I WALKED
+Dialogue: 0,0:00:14.66,0:00:14.82,VO,,0,0,0,,{\c&H00FFFFFF&}SO {\c&H0047D6FF&}I{\c&H00FFFFFF&} WALKED
+Dialogue: 0,0:00:14.82,0:00:15.09,VO,,0,0,0,,{\c&H00FFFFFF&}SO I {\c&H0047D6FF&}WALKED{\c&H00FFFFFF&}
+Dialogue: 0,0:00:15.09,0:00:15.40,VO,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H00FFFFFF&}{\c&H0047D6FF&}RIGHT{\c&H00FFFFFF&} PAST HIM.
+Dialogue: 0,0:00:15.40,0:00:15.68,VO,,0,0,0,,{\c&H00FFFFFF&}RIGHT {\c&H0047D6FF&}PAST{\c&H00FFFFFF&} HIM.
+Dialogue: 0,0:00:15.68,0:00:16.08,VO,,0,0,0,,{\c&H00FFFFFF&}RIGHT PAST {\c&H0047D6FF&}HIM.{\c&H00FFFFFF&}
+Dialogue: 0,0:00:19.85,0:00:20.08,DLG,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H00FFE0A6&}{\c&H0047D6FF&}Did{\c&H00FFE0A6&} you eat,
+Dialogue: 0,0:00:20.08,0:00:20.28,DLG,,0,0,0,,{\c&H00FFE0A6&}Did {\c&H0047D6FF&}you{\c&H00FFE0A6&} eat,
+Dialogue: 0,0:00:20.28,0:00:20.64,DLG,,0,0,0,,{\c&H00FFE0A6&}Did you {\c&H0047D6FF&}eat,{\c&H00FFE0A6&}
+Dialogue: 0,0:00:20.81,0:00:21.26,DLG,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H00FFE0A6&}{\c&H0047D6FF&}Dad?{\c&H00FFE0A6&}
+Dialogue: 0,0:00:21.54,0:00:21.89,DLG,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H00C8B4FF&}{\c&H0047D6FF&}I{\c&H00C8B4FF&} already ate,
+Dialogue: 0,0:00:21.89,0:00:22.55,DLG,,0,0,0,,{\c&H00C8B4FF&}I {\c&H0047D6FF&}already{\c&H00C8B4FF&} ate,
+Dialogue: 0,0:00:22.55,0:00:23.31,DLG,,0,0,0,,{\c&H00C8B4FF&}I already {\c&H0047D6FF&}ate,{\c&H00C8B4FF&}
+Dialogue: 0,0:00:23.48,0:00:23.93,DLG,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H00C8B4FF&}{\c&H0047D6FF&}bug.{\c&H00C8B4FF&}
+Dialogue: 0,0:00:24.45,0:00:24.66,VO,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H00FFFFFF&}{\c&H0047D6FF&}HE{\c&H00FFFFFF&} SAID THAT
+Dialogue: 0,0:00:24.66,0:00:24.86,VO,,0,0,0,,{\c&H00FFFFFF&}HE {\c&H0047D6FF&}SAID{\c&H00FFFFFF&} THAT
+Dialogue: 0,0:00:24.86,0:00:25.11,VO,,0,0,0,,{\c&H00FFFFFF&}HE SAID {\c&H0047D6FF&}THAT{\c&H00FFFFFF&}
+Dialogue: 0,0:00:25.11,0:00:25.44,VO,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H00FFFFFF&}{\c&H0047D6FF&}EVERY{\c&H00FFFFFF&} NIGHT.
+Dialogue: 0,0:00:25.44,0:00:25.86,VO,,0,0,0,,{\c&H00FFFFFF&}EVERY {\c&H0047D6FF&}NIGHT.{\c&H00FFFFFF&}
+Dialogue: 0,0:00:26.47,0:00:26.74,VO,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H00FFFFFF&}{\c&H0047D6FF&}ONE{\c&H00FFFFFF&} NIGHT,
+Dialogue: 0,0:00:26.74,0:00:27.18,VO,,0,0,0,,{\c&H00FFFFFF&}ONE {\c&H0047D6FF&}NIGHT,{\c&H00FFFFFF&}
+Dialogue: 0,0:00:27.31,0:00:27.40,VO,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H00FFFFFF&}{\c&H0047D6FF&}THERE{\c&H00FFFFFF&} WAS NO
+Dialogue: 0,0:00:27.40,0:00:27.52,VO,,0,0,0,,{\c&H00FFFFFF&}THERE {\c&H0047D6FF&}WAS{\c&H00FFFFFF&} NO
+Dialogue: 0,0:00:27.52,0:00:27.67,VO,,0,0,0,,{\c&H00FFFFFF&}THERE WAS {\c&H0047D6FF&}NO{\c&H00FFFFFF&}
+Dialogue: 0,0:00:27.67,0:00:27.86,VO,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H00FFFFFF&}{\c&H0047D6FF&}ONE{\c&H00FFFFFF&} TO WATCH
+Dialogue: 0,0:00:27.86,0:00:28.00,VO,,0,0,0,,{\c&H00FFFFFF&}ONE {\c&H0047D6FF&}TO{\c&H00FFFFFF&} WATCH
+Dialogue: 0,0:00:28.00,0:00:28.21,VO,,0,0,0,,{\c&H00FFFFFF&}ONE TO {\c&H0047D6FF&}WATCH{\c&H00FFFFFF&}
+Dialogue: 0,0:00:28.21,0:00:28.66,VO,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H00FFFFFF&}{\c&H0047D6FF&}ME.{\c&H00FFFFFF&}
+Dialogue: 0,0:00:30.05,0:00:30.26,DLG,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H00C8B4FF&}{\c&H0047D6FF&}Get{\c&H00C8B4FF&} your jacket,
+Dialogue: 0,0:00:30.26,0:00:30.42,DLG,,0,0,0,,{\c&H00C8B4FF&}Get {\c&H0047D6FF&}your{\c&H00C8B4FF&} jacket,
+Dialogue: 0,0:00:30.42,0:00:30.86,DLG,,0,0,0,,{\c&H00C8B4FF&}Get your {\c&H0047D6FF&}jacket,{\c&H00C8B4FF&}
+Dialogue: 0,0:00:31.03,0:00:31.48,DLG,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H00C8B4FF&}{\c&H0047D6FF&}bug.{\c&H00C8B4FF&}
+Dialogue: 0,0:00:31.91,0:00:32.18,VO,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H00FFFFFF&}{\c&H0047D6FF&}DAD{\c&H00FFFFFF&} CLEANED THE
+Dialogue: 0,0:00:32.18,0:00:32.42,VO,,0,0,0,,{\c&H00FFFFFF&}DAD {\c&H0047D6FF&}CLEANED{\c&H00FFFFFF&} THE
+Dialogue: 0,0:00:32.42,0:00:32.59,VO,,0,0,0,,{\c&H00FFFFFF&}DAD CLEANED {\c&H0047D6FF&}THE{\c&H00FFFFFF&}
+Dialogue: 0,0:00:32.59,0:00:33.03,VO,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H00FFFFFF&}{\c&H0047D6FF&}HOSPITAL.{\c&H00FFFFFF&}
+Dialogue: 0,0:00:33.03,0:00:33.56,VO,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H00FFFFFF&}{\c&H0047D6FF&}ALL{\c&H00FFFFFF&} NIGHT.
+Dialogue: 0,0:00:33.56,0:00:33.96,VO,,0,0,0,,{\c&H00FFFFFF&}ALL {\c&H0047D6FF&}NIGHT.{\c&H00FFFFFF&}
+Dialogue: 0,0:00:34.89,0:00:35.08,DLG,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H00FFE0A6&}{\c&H0047D6FF&}Are{\c&H00FFE0A6&} you tired,
+Dialogue: 0,0:00:35.08,0:00:35.28,DLG,,0,0,0,,{\c&H00FFE0A6&}Are {\c&H0047D6FF&}you{\c&H00FFE0A6&} tired,
+Dialogue: 0,0:00:35.28,0:00:35.80,DLG,,0,0,0,,{\c&H00FFE0A6&}Are you {\c&H0047D6FF&}tired,{\c&H00FFE0A6&}
+Dialogue: 0,0:00:35.91,0:00:36.36,DLG,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H00FFE0A6&}{\c&H0047D6FF&}Dad?{\c&H00FFE0A6&}
+Dialogue: 0,0:00:36.71,0:00:36.98,DLG,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H00C8B4FF&}{\c&H0047D6FF&}Not{\c&H00C8B4FF&} even a
+Dialogue: 0,0:00:36.98,0:00:37.22,DLG,,0,0,0,,{\c&H00C8B4FF&}Not {\c&H0047D6FF&}even{\c&H00C8B4FF&} a
+Dialogue: 0,0:00:37.22,0:00:37.39,DLG,,0,0,0,,{\c&H00C8B4FF&}Not even {\c&H0047D6FF&}a{\c&H00C8B4FF&}
+Dialogue: 0,0:00:37.39,0:00:37.84,DLG,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H00C8B4FF&}{\c&H0047D6FF&}little.{\c&H00C8B4FF&}
+Dialogue: 0,0:00:40.52,0:00:40.82,VO,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H00FFFFFF&}{\c&H0047D6FF&}4,{\c&H00FFFFFF&}
+Dialogue: 0,0:00:40.82,0:00:41.31,VO,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H00FFFFFF&}{\c&H0047D6FF&}000{\c&H00FFFFFF&} LIES.
+Dialogue: 0,0:00:41.31,0:00:41.67,VO,,0,0,0,,{\c&H00FFFFFF&}000 {\c&H0047D6FF&}LIES.{\c&H00FFFFFF&}
+Dialogue: 0,0:00:42.01,0:00:42.30,VO,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H00FFFFFF&}{\c&H0047D6FF&}EVERY{\c&H00FFFFFF&} SINGLE ONE,
+Dialogue: 0,0:00:42.30,0:00:42.62,VO,,0,0,0,,{\c&H00FFFFFF&}EVERY {\c&H0047D6FF&}SINGLE{\c&H00FFFFFF&} ONE,
+Dialogue: 0,0:00:42.62,0:00:43.06,VO,,0,0,0,,{\c&H00FFFFFF&}EVERY SINGLE {\c&H0047D6FF&}ONE,{\c&H00FFFFFF&}
+Dialogue: 0,0:00:43.13,0:00:43.32,VO,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H00FFFFFF&}{\c&H0047D6FF&}SO{\c&H00FFFFFF&} I WOULDN'T
+Dialogue: 0,0:00:43.32,0:00:43.48,VO,,0,0,0,,{\c&H00FFFFFF&}SO {\c&H0047D6FF&}I{\c&H00FFFFFF&} WOULDN'T
+Dialogue: 0,0:00:43.48,0:00:43.75,VO,,0,0,0,,{\c&H00FFFFFF&}SO I {\c&H0047D6FF&}WOULDN'T{\c&H00FFFFFF&}
+Dialogue: 0,0:00:43.75,0:00:44.20,VO,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H00FFFFFF&}{\c&H0047D6FF&}WORRY.{\c&H00FFFFFF&}
+Dialogue: 0,0:00:47.29,0:00:47.48,DLG,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H00B4FFC8&}{\c&H0047D6FF&}Is{\c&H00B4FFC8&} he asleep
+Dialogue: 0,0:00:47.48,0:00:47.60,DLG,,0,0,0,,{\c&H00B4FFC8&}Is {\c&H0047D6FF&}he{\c&H00B4FFC8&} asleep
+Dialogue: 0,0:00:47.60,0:00:47.89,DLG,,0,0,0,,{\c&H00B4FFC8&}Is he {\c&H0047D6FF&}asleep{\c&H00B4FFC8&}
+Dialogue: 0,0:00:47.89,0:00:48.20,DLG,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H00B4FFC8&}{\c&H0047D6FF&}on{\c&H00B4FFC8&} shift?
+Dialogue: 0,0:00:48.20,0:00:48.60,DLG,,0,0,0,,{\c&H00B4FFC8&}on {\c&H0047D6FF&}shift?{\c&H00B4FFC8&}
+Dialogue: 0,0:00:50.03,0:00:50.35,DLG,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H00FFE0A6&}{\c&H0047D6FF&}No,{\c&H00FFE0A6&}
+Dialogue: 0,0:00:50.35,0:00:50.77,DLG,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H00FFE0A6&}{\c&H0047D6FF&}miss.{\c&H00FFE0A6&}
+Dialogue: 0,0:00:50.77,0:00:50.94,DLG,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H00FFE0A6&}{\c&H0047D6FF&}He's{\c&H00FFE0A6&} not asleep.
+Dialogue: 0,0:00:50.94,0:00:51.08,DLG,,0,0,0,,{\c&H00FFE0A6&}He's {\c&H0047D6FF&}not{\c&H00FFE0A6&} asleep.
+Dialogue: 0,0:00:51.08,0:00:51.50,DLG,,0,0,0,,{\c&H00FFE0A6&}He's not {\c&H0047D6FF&}asleep.{\c&H00FFE0A6&}
+Dialogue: 0,0:00:55.37,0:00:55.60,DLG,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H00B4FFC8&}{\c&H0047D6FF&}Then{\c&H00B4FFC8&} I didn't
+Dialogue: 0,0:00:55.60,0:00:55.78,DLG,,0,0,0,,{\c&H00B4FFC8&}Then {\c&H0047D6FF&}I{\c&H00B4FFC8&} didn't
+Dialogue: 0,0:00:55.78,0:00:56.05,DLG,,0,0,0,,{\c&H00B4FFC8&}Then I {\c&H0047D6FF&}didn't{\c&H00B4FFC8&}
+Dialogue: 0,0:00:56.05,0:00:56.18,DLG,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H00B4FFC8&}{\c&H0047D6FF&}see{\c&H00B4FFC8&} a thing.
+Dialogue: 0,0:00:56.18,0:00:56.34,DLG,,0,0,0,,{\c&H00B4FFC8&}see {\c&H0047D6FF&}a{\c&H00B4FFC8&} thing.
+Dialogue: 0,0:00:56.34,0:00:56.66,DLG,,0,0,0,,{\c&H00B4FFC8&}see a {\c&H0047D6FF&}thing.{\c&H00B4FFC8&}
+Dialogue: 0,0:00:59.14,0:00:59.39,DLG,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H00A8DDFF&}{\c&H0047D6FF&}Your{\c&H00A8DDFF&} dad's the
+Dialogue: 0,0:00:59.39,0:01:00.01,DLG,,0,0,0,,{\c&H00A8DDFF&}Your {\c&H0047D6FF&}dad's{\c&H00A8DDFF&} the
+Dialogue: 0,0:01:00.01,0:01:00.14,DLG,,0,0,0,,{\c&H00A8DDFF&}Your dad's {\c&H0047D6FF&}the{\c&H00A8DDFF&}
+Dialogue: 0,0:01:00.14,0:01:00.55,DLG,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H00A8DDFF&}{\c&H0047D6FF&}biggest{\c&H00A8DDFF&} liar in
+Dialogue: 0,0:01:00.55,0:01:00.99,DLG,,0,0,0,,{\c&H00A8DDFF&}biggest {\c&H0047D6FF&}liar{\c&H00A8DDFF&} in
+Dialogue: 0,0:01:00.99,0:01:01.32,DLG,,0,0,0,,{\c&H00A8DDFF&}biggest liar {\c&H0047D6FF&}in{\c&H00A8DDFF&}
+Dialogue: 0,0:01:01.32,0:01:01.79,DLG,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H00A8DDFF&}{\c&H0047D6FF&}town!{\c&H00A8DDFF&}
+Dialogue: 0,0:01:02.99,0:01:03.18,DLG,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H00FFE0A6&}{\c&H0047D6FF&}I{\c&H00FFE0A6&} know.
+Dialogue: 0,0:01:03.18,0:01:03.39,DLG,,0,0,0,,{\c&H00FFE0A6&}I {\c&H0047D6FF&}know.{\c&H00FFE0A6&}
+Dialogue: 0,0:01:03.39,0:01:03.80,DLG,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H00FFE0A6&}{\c&H0047D6FF&}I{\c&H00FFE0A6&} want to
+Dialogue: 0,0:01:03.80,0:01:03.98,DLG,,0,0,0,,{\c&H00FFE0A6&}I {\c&H0047D6FF&}want{\c&H00FFE0A6&} to
+Dialogue: 0,0:01:03.98,0:01:04.07,DLG,,0,0,0,,{\c&H00FFE0A6&}I want {\c&H0047D6FF&}to{\c&H00FFE0A6&}
+Dialogue: 0,0:01:04.07,0:01:04.20,DLG,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H00FFE0A6&}{\c&H0047D6FF&}be{\c&H00FFE0A6&} just like
+Dialogue: 0,0:01:04.20,0:01:04.40,DLG,,0,0,0,,{\c&H00FFE0A6&}be {\c&H0047D6FF&}just{\c&H00FFE0A6&} like
+Dialogue: 0,0:01:04.40,0:01:04.57,DLG,,0,0,0,,{\c&H00FFE0A6&}be just {\c&H0047D6FF&}like{\c&H00FFE0A6&}
+Dialogue: 0,0:01:04.57,0:01:05.02,DLG,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx100\fscy100)}{\c&H00FFE0A6&}{\c&H0047D6FF&}him.{\c&H00FFE0A6&}

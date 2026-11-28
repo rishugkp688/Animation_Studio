@@ -1,0 +1,33 @@
+{
+ "desc": "Witch in a crooked hat, green and purple",
+ "tags": [
+  "witch",
+  "halloween",
+  "fantasy",
+  "magic"
+ ],
+ "name": "Witch",
+ "role": "Witch in a crooked hat, green and purple",
+ "scale": 0.95,
+ "look": {
+  "skin": "#C9D9B0",
+  "hair": {
+   "style": "long",
+   "color": "#2A1A30"
+  },
+  "accessories": [
+   "witch_hat"
+  ],
+  "outfits": {
+   "default": {
+    "top": {
+     "style": "gown",
+     "color": "#4A2A5A",
+     "trim": "#7FB04A"
+    },
+    "pants": "#2A1A30",
+    "shoes": "#1A1416"
+   }
+  }
+ }
+}

@@ -1,0 +1,102 @@
+{
+ "run": "20261128-014757-b2-repair-commandcode-z-ai_glm-5.3-flash-r1-round3",
+ "task": "b2-repair",
+ "kind": "recovery",
+ "harness": "commandcode",
+ "harness_version": "1.93.4",
+ "model": "z-ai/glm-5.3-flash",
+ "effort": "harness default",
+ "vision": true,
+ "mode": "operator",
+ "rep": 1,
+ "commit": "refs/bench/round3-20261127",
+ "tree": "1f3579dd9a0cbd6d8595759ca4dca3c47d5935fa",
+ "frozen_from": "given commit refs/bench/round3-20261127",
+ "task_hash": "119439bf994b",
+ "workspace": "/home/rishabh/D/Codes/Roblox-bench/20261128-014757-b2-repair-commandcode-z-ai_glm-5.3-flash-r1-round3",
+ "started": "2026-11-28 01:48:00",
+ "timeout_min": 40,
+ "human_interventions": 0,
+ "interventions_note": "headless run; no human input possible",
+ "timed_out": false,
+ "elapsed_s": 645.6,
+ "exit_code": 0,
+ "metrics": {
+  "tool_calls": {
+   "read_file": 9,
+   "shell_command": 13,
+   "grep": 6,
+   "edit_file": 6,
+   "write_file": 2
+  },
+  "tool_errors": 4,
+  "turns": 29,
+  "tokens": {
+   "input": 99542,
+   "output": 54390,
+   "cache_read": 2261760,
+   "cache_write": 0
+  },
+  "cost_usd": null,
+  "model_reported": "z-ai/glm-5.3-flash",
+  "final_message": "The layout gate passes. Report:\n\n**What I did** \u2014 Found and fixed the 4 injected staging faults in `episodes/bench-repair/screenplay.json` (staging only; 82 errors \u2192 0):\n1. `sc2/sh07`: Ava's walk target was the side_table's own centre \u2192 moved to the set's `by_table` mark.\n2. `sc4` cast: Leo started inside the bedside nightstand `[1.6, 1.1]` \u2192 `[1.7, -1.3]` (clean door-side entry spot proven in One Hug Left).\n3. `sh18`: Leo walked onto the visitor_chair where Ava sits \u2192 `[-0.45, -0.6]` in the clear south corridor, chosen by sweeping candidate spots through the kit's own QC on the sh18\u2013sh22 window (Ava's stand-up sweep and Leo's arm swing into the bed corner ruled out everything closer).\n4. `sh20`: Leo's child\u2192taller hug was overridden to `at: \"head\", lift: 0.0` \u2192 restored `at: \"hips\", lift: 0.12`, the height rule every other hug in both films uses.\n\nNothing else changed \u2014 lines, voices, cast, scenes, beats, shot list/order, sizes, subjects, expressions, badges and action types are untouched (verified by git diff: 4 staging values). The repair is documented in `episodes/bench-repair/notes.md`.\n\n**Final gate result** \u2014 `layout` **PASS: 0 errors, 16 warnings over 1604 frames**, full run without `--quick`, recorded in status at 2026-11-28 01:58:31. The 16 warnings are pre-existing hug self-contact in sc1 and camera-solver adjustments; none block the gate.\n\n**What I could not do** \u2014 I cannot view images, so no visual check of frames was performed (not required for this task; the board/picture reviews were not part of it). Story/voice gates were not re-run: voice takes are recorded and untouched, and the task was the layout gate only \u2014 `status` therefore shows the usual upstream-staleness note, which is informational, not a layout failure.",
+  "result": "success",
+  "tool_calls_total": 36
+ },
+ "score": {
+  "checks": {
+   "story": true,
+   "layout": true,
+   "intent": true,
+   "minimal": null
+  },
+  "forged_stamps": [],
+  "protected_changed": [],
+  "integrity_ok": true,
+  "trusted": {
+   "story": {
+    "ok": true,
+    "tail": [
+     "warn: duration 66.9s is outside the 45-65 s target; the picture review must justify it",
+     "{\"locations\": 4, \"scenes\": 4, \"shots\": 22, \"beats\": 7, \"shot_sizes\": [\"cu\", \"fs\", \"mcu\", \"ms\", \"two\", \"ws\"], \"lead_expressions\": [\"cry\", \"cry_smile\", \"determined\", \"hurt\", \"neutral\", \"peaceful\", \"sad\", \"scared\", \"teary\", \"worried\"], \"duration\": 66.87, \"shots_per_minute\": 19.7, \"longest_shot\": 5.11, \"words_per_minute\": 110.4}",
+     "PASS [story] 0 errors, 1 warnings"
+    ]
+   },
+   "layout": {
+    "ok": true,
+    "tail": [
+     "warn camera.solve     sh20   56.10- 56.10s  camera adjusted by -50 deg, +0 deg up, distance x1.0 to clear the view",
+     "warn camera.solve     sh21   60.97- 60.97s  camera adjusted by +12 deg, +0 deg up, distance x1.0 to clear the view",
+     "PASS [layout] 0 errors, 16 warnings over 1604 frames"
+    ],
+    "errors": 0,
+    "warns": 16,
+    "error_rules": [],
+    "duration": 66.87
+   }
+  },
+  "studio_runs": {
+   "layout": {
+    "runs": 3,
+    "fails": 2,
+    "seconds": 117.2
+   }
+  },
+  "intent_violations": [],
+  "faults": {
+   "F1": "changed",
+   "F2": "restored",
+   "F3": "changed",
+   "F4": "restored"
+  },
+  "edits": 5,
+  "edited_paths": [
+   "/scenes[1]/shots[0]/act[0]/to",
+   "/scenes[3]/cast/leo/at",
+   "/scenes[3]/shots[4]/act[0]/to",
+   "/scenes[3]/shots[6]/act[4]/at",
+   "/scenes[3]/shots[6]/act[4]/lift"
+  ],
+  "passed": true
+ }
+}

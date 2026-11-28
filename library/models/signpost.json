@@ -1,0 +1,45 @@
+{
+ "id": "signpost",
+ "category": "outdoor",
+ "desc": "Wooden fingerpost with three arrows",
+ "tags": [
+  "signpost",
+  "direction",
+  "crossroads",
+  "village"
+ ],
+ "hold": null,
+ "solid": true,
+ "surface": null,
+ "attach": null,
+ "grip": null,
+ "points": {
+  "top": [
+   0,
+   0,
+   2.0
+  ]
+ },
+ "seats": [],
+ "variants": {},
+ "bbox": [
+  [
+   -0.6395,
+   -0.5914,
+   0.0
+  ],
+  [
+   0.6395,
+   0.2431,
+   2.1
+  ]
+ ],
+ "size": [
+  1.279,
+  0.8345,
+  2.1
+ ],
+ "polys": 267,
+ "builder": "outdoor.signpost",
+ "fingerprint": "53ec219ac9ca"
+}

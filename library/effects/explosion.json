@@ -1,0 +1,15 @@
+{
+ "type": "combo",
+ "desc": "Flash, sparks, smoke and a shockwave together",
+ "tags": [
+  "explosion",
+  "boom",
+  "action"
+ ],
+ "parts": [
+  "lightning_flash",
+  "sparks",
+  "smoke",
+  "shockwave"
+ ]
+}

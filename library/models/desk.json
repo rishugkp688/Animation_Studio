@@ -1,0 +1,50 @@
+{
+ "id": "desk",
+ "category": "furniture",
+ "desc": "Study desk with a drawer, lamp and papers",
+ "tags": [
+  "desk",
+  "study",
+  "homework",
+  "office"
+ ],
+ "hold": null,
+ "solid": true,
+ "surface": 0.78,
+ "attach": null,
+ "grip": null,
+ "points": {
+  "lamp": [
+   0.42,
+   0.12,
+   1.15
+  ],
+  "top": [
+   0,
+   0,
+   0.78
+  ]
+ },
+ "seats": [],
+ "variants": {},
+ "bbox": [
+  [
+   -0.6,
+   -0.315,
+   0.0
+  ],
+  [
+   0.6,
+   0.3,
+   1.2103
+  ]
+ ],
+ "size": [
+  1.2,
+  0.615,
+  1.2103
+ ],
+ "polys": 1344,
+ "builder": "furniture.desk",
+ "fingerprint": "17ab70834e67"
+}

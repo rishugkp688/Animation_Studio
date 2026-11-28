@@ -1,0 +1,34 @@
+{
+ "desc": "Young knight in steel helmet with a red plume",
+ "tags": [
+  "knight",
+  "medieval",
+  "fantasy",
+  "hero"
+ ],
+ "name": "Knight",
+ "role": "Young knight in steel helmet with a red plume",
+ "scale": 1.0,
+ "build": 1.1,
+ "look": {
+  "skin": "#E3B48F",
+  "hair": {
+   "style": "short",
+   "color": "#8A5A2E"
+  },
+  "accessories": [
+   "knight_helmet"
+  ],
+  "outfits": {
+   "default": {
+    "top": {
+     "style": "sweater",
+     "color": "#9AA0A8",
+     "trim": "#C2263A"
+    },
+    "pants": "#5A5A62",
+    "shoes": "#3A3A40"
+   }
+  }
+ }
+}

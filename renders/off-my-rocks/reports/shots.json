@@ -1,0 +1,1811 @@
+[
+ {
+  "id": "sh01",
+  "beat": "hook",
+  "t0": 0.0,
+  "t1": 4.29,
+  "key_t": 2.57,
+  "size": "ws",
+  "subjects": [
+   "ada"
+  ],
+  "side": 165,
+  "move": "push",
+  "lines": [
+   {
+    "id": "n01",
+    "who": "ada",
+    "text": "The night the lighthouse went dark, only I knew the way up."
+   }
+  ],
+  "actors": [
+   {
+    "id": "ada",
+    "fill": 0.274,
+    "height": 0.48,
+    "eyes": [
+     0.5,
+     0.51
+    ],
+    "face_in_frame": true,
+    "facing": "back of head",
+    "facing_deg": 166,
+    "face_blocked_by": null,
+    "expr": "determined",
+    "subject": true
+   }
+  ],
+  "flags": []
+ },
+ {
+  "id": "sh02",
+  "beat": "world",
+  "t0": 4.29,
+  "t1": 9.17,
+  "key_t": 7.22,
+  "size": "ews",
+  "subjects": [
+   "ada"
+  ],
+  "side": 180,
+  "move": "drift",
+  "lines": [
+   {
+    "id": "n02",
+    "who": "ada",
+    "text": "Our lighthouse doesn't guide ships. It holds back the fog."
+   }
+  ],
+  "actors": [
+   {
+    "id": "ada",
+    "fill": 0.058,
+    "height": 0.2,
+    "eyes": [
+     0.5,
+     0.44
+    ],
+    "face_in_frame": true,
+    "facing": "back of head",
+    "facing_deg": 137,
+    "face_blocked_by": null,
+    "expr": "calm",
+    "subject": true
+   },
+   {
+    "id": "pell",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": null,
+    "face_in_frame": false,
+    "facing": "back of head",
+    "facing_deg": 127,
+    "face_blocked_by": null,
+    "expr": "peaceful",
+    "subject": false
+   }
+  ],
+  "flags": []
+ },
+ {
+  "id": "sh03",
+  "beat": "world",
+  "t0": 9.17,
+  "t1": 11.65,
+  "key_t": 10.66,
+  "size": "ms",
+  "subjects": [
+   "ada"
+  ],
+  "side": 25,
+  "move": "push",
+  "lines": [
+   {
+    "id": "n03",
+    "who": "ada",
+    "text": "If it goes out, the fog rolls in."
+   }
+  ],
+  "actors": [
+   {
+    "id": "ada",
+    "fill": 0.765,
+    "height": 0.82,
+    "eyes": [
+     0.5,
+     0.72
+    ],
+    "face_in_frame": true,
+    "facing": "front",
+    "facing_deg": 26,
+    "face_blocked_by": null,
+    "expr": "worried",
+    "subject": true
+   },
+   {
+    "id": "pell",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": [
+     2.64,
+     0.6
+    ],
+    "face_in_frame": false,
+    "facing": "back of head",
+    "facing_deg": 155,
+    "face_blocked_by": null,
+    "expr": "peaceful",
+    "subject": false
+   }
+  ],
+  "flags": []
+ },
+ {
+  "id": "sh04",
+  "beat": "world",
+  "t0": 11.65,
+  "t1": 13.8,
+  "key_t": 12.94,
+  "size": "insert",
+  "subjects": [],
+  "side": 0,
+  "move": "drift",
+  "lines": [
+   {
+    "id": "n04",
+    "who": "ada",
+    "text": "Whatever it touches, it keeps."
+   }
+  ],
+  "actors": [
+   {
+    "id": "ada",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": [
+     -2.58,
+     1.39
+    ],
+    "face_in_frame": false,
+    "facing": "front",
+    "facing_deg": 29,
+    "face_blocked_by": null,
+    "expr": "worried",
+    "subject": false
+   },
+   {
+    "id": "pell",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": [
+     -0.1,
+     1.27
+    ],
+    "face_in_frame": false,
+    "facing": "back of head",
+    "facing_deg": 156,
+    "face_blocked_by": null,
+    "expr": "peaceful",
+    "subject": false
+   }
+  ],
+  "flags": [
+   "mostly set: actors fill 0% of the frame"
+  ]
+ },
+ {
+  "id": "sh05",
+  "beat": "world",
+  "t0": 13.8,
+  "t1": 19.14,
+  "key_t": 17.0,
+  "size": "ws",
+  "subjects": [
+   "pell"
+  ],
+  "side": 155,
+  "move": "drift",
+  "lines": [
+   {
+    "id": "n05",
+    "who": "ada",
+    "text": "It kept a fishing boat once. Two goats. Mrs. Pell's shed."
+   }
+  ],
+  "actors": [
+   {
+    "id": "pell",
+    "fill": 0.238,
+    "height": 0.43,
+    "eyes": [
+     0.5,
+     0.48
+    ],
+    "face_in_frame": true,
+    "facing": "back of head",
+    "facing_deg": 153,
+    "face_blocked_by": null,
+    "expr": "peaceful",
+    "subject": true
+   },
+   {
+    "id": "ada",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": null,
+    "face_in_frame": false,
+    "facing": "profile",
+    "facing_deg": 102,
+    "face_blocked_by": null,
+    "expr": "worried",
+    "subject": false
+   }
+  ],
+  "flags": []
+ },
+ {
+  "id": "sh06",
+  "beat": "world",
+  "t0": 19.14,
+  "t1": 20.85,
+  "key_t": 20.17,
+  "size": "ms",
+  "subjects": [
+   "pell"
+  ],
+  "side": 160,
+  "move": "push",
+  "lines": [
+   {
+    "id": "n06",
+    "who": "ada",
+    "text": "She still waves at it."
+   }
+  ],
+  "actors": [
+   {
+    "id": "pell",
+    "fill": 0.938,
+    "height": 0.94,
+    "eyes": [
+     0.5,
+     0.72
+    ],
+    "face_in_frame": true,
+    "facing": "back of head",
+    "facing_deg": 156,
+    "face_blocked_by": null,
+    "expr": "happy",
+    "subject": true
+   },
+   {
+    "id": "ada",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": null,
+    "face_in_frame": false,
+    "facing": "profile",
+    "facing_deg": 102,
+    "face_blocked_by": null,
+    "expr": "worried",
+    "subject": false
+   }
+  ],
+  "flags": []
+ },
+ {
+  "id": "sh07",
+  "beat": "wound",
+  "t0": 20.85,
+  "t1": 24.22,
+  "key_t": 22.87,
+  "size": "ws",
+  "subjects": [
+   "brand"
+  ],
+  "side": 25,
+  "move": "push",
+  "lines": [
+   {
+    "id": "n07",
+    "who": "ada",
+    "text": "One man keeps the light. Old Mr. Brand."
+   }
+  ],
+  "actors": [
+   {
+    "id": "brand",
+    "fill": 0.242,
+    "height": 0.43,
+    "eyes": [
+     0.5,
+     0.49
+    ],
+    "face_in_frame": true,
+    "facing": "front",
+    "facing_deg": 32,
+    "face_blocked_by": null,
+    "expr": "grumpy",
+    "subject": true
+   },
+   {
+    "id": "ada",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": null,
+    "face_in_frame": false,
+    "facing": "front",
+    "facing_deg": 29,
+    "face_blocked_by": null,
+    "expr": "shy",
+    "subject": false
+   }
+  ],
+  "flags": []
+ },
+ {
+  "id": "sh08",
+  "beat": "wound",
+  "t0": 24.22,
+  "t1": 26.29,
+  "key_t": 25.46,
+  "size": "ecu",
+  "subjects": [
+   "brand"
+  ],
+  "side": 12,
+  "move": "push",
+  "lines": [
+   {
+    "id": "n08",
+    "who": "ada",
+    "text": "He's ninety. He says one thing."
+   }
+  ],
+  "actors": [
+   {
+    "id": "brand",
+    "fill": 0.797,
+    "height": 0.8,
+    "eyes": [
+     0.5,
+     0.55
+    ],
+    "face_in_frame": true,
+    "facing": "front",
+    "facing_deg": 11,
+    "face_blocked_by": null,
+    "expr": "grumpy",
+    "subject": true
+   },
+   {
+    "id": "ada",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": null,
+    "face_in_frame": false,
+    "facing": "front",
+    "facing_deg": 6,
+    "face_blocked_by": null,
+    "expr": "shy",
+    "subject": false
+   }
+  ],
+  "flags": []
+ },
+ {
+  "id": "sh09",
+  "beat": "wound",
+  "t0": 26.29,
+  "t1": 27.95,
+  "key_t": 27.29,
+  "size": "ms",
+  "subjects": [
+   "brand"
+  ],
+  "side": 32,
+  "move": "push_fast",
+  "lines": [
+   {
+    "id": "b01",
+    "who": "brand",
+    "text": "Off my rocks!"
+   }
+  ],
+  "actors": [
+   {
+    "id": "brand",
+    "fill": 0.813,
+    "height": 0.81,
+    "eyes": [
+     0.5,
+     0.7
+    ],
+    "face_in_frame": true,
+    "facing": "three-quarter",
+    "facing_deg": 37,
+    "face_blocked_by": null,
+    "expr": "angry",
+    "subject": true
+   },
+   {
+    "id": "ada",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": null,
+    "face_in_frame": false,
+    "facing": "front",
+    "facing_deg": 25,
+    "face_blocked_by": null,
+    "expr": "scared",
+    "subject": false
+   }
+  ],
+  "flags": []
+ },
+ {
+  "id": "sh10",
+  "beat": "wound",
+  "t0": 27.95,
+  "t1": 30.16,
+  "key_t": 29.28,
+  "size": "ms",
+  "subjects": [
+   "ada"
+  ],
+  "side": 20,
+  "move": "push",
+  "lines": [
+   {
+    "id": "n09",
+    "who": "ada",
+    "text": "I'm Ada. I'm scared of the dark."
+   }
+  ],
+  "actors": [
+   {
+    "id": "ada",
+    "fill": 0.779,
+    "height": 0.82,
+    "eyes": [
+     0.5,
+     0.72
+    ],
+    "face_in_frame": true,
+    "facing": "front",
+    "facing_deg": 35,
+    "face_blocked_by": null,
+    "expr": "shy",
+    "subject": true
+   }
+  ],
+  "flags": []
+ },
+ {
+  "id": "sh11",
+  "beat": "wound",
+  "t0": 30.16,
+  "t1": 32.91,
+  "key_t": 31.81,
+  "size": "two",
+  "subjects": [
+   "mom",
+   "ada"
+  ],
+  "side": -26,
+  "move": "drift",
+  "lines": [
+   {
+    "id": "n10",
+    "who": "ada",
+    "text": "Every day, Mom sends me up with soup."
+   }
+  ],
+  "actors": [
+   {
+    "id": "mom",
+    "fill": 0.225,
+    "height": 0.53,
+    "eyes": [
+     0.32,
+     0.66
+    ],
+    "face_in_frame": true,
+    "facing": "profile",
+    "facing_deg": 109,
+    "face_blocked_by": null,
+    "expr": "tender",
+    "subject": true
+   },
+   {
+    "id": "ada",
+    "fill": 0.114,
+    "height": 0.36,
+    "eyes": [
+     0.66,
+     0.61
+    ],
+    "face_in_frame": true,
+    "facing": "three-quarter",
+    "facing_deg": 53,
+    "face_blocked_by": null,
+    "expr": "determined",
+    "subject": true
+   }
+  ],
+  "flags": []
+ },
+ {
+  "id": "sh12",
+  "beat": "wound",
+  "t0": 32.91,
+  "t1": 34.57,
+  "key_t": 33.91,
+  "size": "ms",
+  "subjects": [
+   "brand"
+  ],
+  "side": 32,
+  "move": "push_fast",
+  "lines": [
+   {
+    "id": "b02",
+    "who": "brand",
+    "text": "Off my rocks!"
+   }
+  ],
+  "actors": [
+   {
+    "id": "brand",
+    "fill": 0.805,
+    "height": 0.81,
+    "eyes": [
+     0.5,
+     0.7
+    ],
+    "face_in_frame": true,
+    "facing": "front",
+    "facing_deg": 25,
+    "face_blocked_by": null,
+    "expr": "angry",
+    "subject": true
+   },
+   {
+    "id": "ada",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": null,
+    "face_in_frame": false,
+    "facing": "front",
+    "facing_deg": 9,
+    "face_blocked_by": null,
+    "expr": "determined",
+    "subject": false
+   }
+  ],
+  "flags": []
+ },
+ {
+  "id": "sh13",
+  "beat": "wound",
+  "t0": 34.57,
+  "t1": 36.64,
+  "key_t": 35.81,
+  "size": "ws",
+  "subjects": [
+   "ada"
+  ],
+  "side": 30,
+  "move": "track",
+  "lines": [
+   {
+    "id": "n11",
+    "who": "ada",
+    "text": "And every day, I come back."
+   }
+  ],
+  "actors": [
+   {
+    "id": "ada",
+    "fill": 0.209,
+    "height": 0.41,
+    "eyes": [
+     0.49,
+     0.5
+    ],
+    "face_in_frame": true,
+    "facing": "three-quarter",
+    "facing_deg": 52,
+    "face_blocked_by": null,
+    "expr": "determined",
+    "subject": true
+   },
+   {
+    "id": "brand",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": null,
+    "face_in_frame": false,
+    "facing": "front",
+    "facing_deg": 16,
+    "face_blocked_by": null,
+    "expr": "angry",
+    "subject": false
+   }
+  ],
+  "flags": []
+ },
+ {
+  "id": "sh14",
+  "beat": "mystery",
+  "t0": 36.64,
+  "t1": 39.81,
+  "key_t": 38.55,
+  "size": "ws",
+  "subjects": [
+   "brand"
+  ],
+  "side": 170,
+  "move": "drift",
+  "lines": [
+   {
+    "id": "n12",
+    "who": "ada",
+    "text": "He climbs one hundred and twelve stairs every night."
+   }
+  ],
+  "actors": [
+   {
+    "id": "brand",
+    "fill": 0.376,
+    "height": 0.49,
+    "eyes": [
+     0.5,
+     0.49
+    ],
+    "face_in_frame": true,
+    "facing": "back of head",
+    "facing_deg": 178,
+    "face_blocked_by": null,
+    "expr": "angry",
+    "subject": true
+   },
+   {
+    "id": "ada",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": [
+     -53.55,
+     1.89
+    ],
+    "face_in_frame": false,
+    "facing": "front",
+    "facing_deg": 22,
+    "face_blocked_by": null,
+    "expr": "hopeful",
+    "subject": false
+   }
+  ],
+  "flags": []
+ },
+ {
+  "id": "sh15",
+  "beat": "mystery",
+  "t0": 39.81,
+  "t1": 40.91,
+  "key_t": 40.47,
+  "size": "mcu",
+  "subjects": [
+   "brand"
+  ],
+  "side": 85,
+  "move": "push",
+  "lines": [],
+  "actors": [
+   {
+    "id": "brand",
+    "fill": 0.737,
+    "height": 0.94,
+    "eyes": [
+     0.5,
+     0.66
+    ],
+    "face_in_frame": true,
+    "facing": "profile",
+    "facing_deg": 79,
+    "face_blocked_by": null,
+    "expr": "calm",
+    "subject": true
+   }
+  ],
+  "flags": [
+   "subject brand seen profile in a mcu"
+  ]
+ },
+ {
+  "id": "sh16",
+  "beat": "mystery",
+  "t0": 40.91,
+  "t1": 43.2,
+  "key_t": 42.28,
+  "size": "ms",
+  "subjects": [
+   "brand"
+  ],
+  "side": 45,
+  "move": "pull",
+  "lines": [
+   {
+    "id": "n13",
+    "who": "ada",
+    "text": "The light comes after the dark, he says."
+   }
+  ],
+  "actors": [
+   {
+    "id": "brand",
+    "fill": 0.654,
+    "height": 0.81,
+    "eyes": [
+     0.5,
+     0.7
+    ],
+    "face_in_frame": true,
+    "facing": "three-quarter",
+    "facing_deg": 41,
+    "face_blocked_by": null,
+    "expr": "peaceful",
+    "subject": true
+   }
+  ],
+  "flags": []
+ },
+ {
+  "id": "sh17",
+  "beat": "mystery",
+  "t0": 43.2,
+  "t1": 47.11,
+  "key_t": 45.54,
+  "size": "ws",
+  "subjects": [
+   "brand"
+  ],
+  "side": -20,
+  "move": "push",
+  "lines": [
+   {
+    "id": "n14",
+    "who": "ada",
+    "text": "Here's the weird part. He asked me to light his stove."
+   }
+  ],
+  "actors": [
+   {
+    "id": "brand",
+    "fill": 0.189,
+    "height": 0.37,
+    "eyes": [
+     0.5,
+     0.49
+    ],
+    "face_in_frame": true,
+    "facing": "three-quarter",
+    "facing_deg": 51,
+    "face_blocked_by": null,
+    "expr": "neutral",
+    "subject": true
+   },
+   {
+    "id": "ada",
+    "fill": 0.046,
+    "height": 0.39,
+    "eyes": [
+     1.18,
+     0.34
+    ],
+    "face_in_frame": false,
+    "facing": "front",
+    "facing_deg": 13,
+    "face_blocked_by": null,
+    "expr": "surprise",
+    "subject": false
+   }
+  ],
+  "flags": []
+ },
+ {
+  "id": "sh18",
+  "beat": "mystery",
+  "t0": 47.11,
+  "t1": 48.11,
+  "key_t": 47.71,
+  "size": "insert",
+  "subjects": [],
+  "side": 0,
+  "move": "drift",
+  "lines": [],
+  "actors": [
+   {
+    "id": "ada",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": [
+     -0.58,
+     1.97
+    ],
+    "face_in_frame": false,
+    "facing": "three-quarter",
+    "facing_deg": 57,
+    "face_blocked_by": null,
+    "expr": "surprise",
+    "subject": false
+   },
+   {
+    "id": "brand",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": [
+     -0.75,
+     1.42
+    ],
+    "face_in_frame": false,
+    "facing": "front",
+    "facing_deg": 26,
+    "face_blocked_by": "ada's torso",
+    "expr": "neutral",
+    "subject": false
+   }
+  ],
+  "flags": [
+   "mostly set: actors fill 0% of the frame"
+  ]
+ },
+ {
+  "id": "sh19",
+  "beat": "mystery",
+  "t0": 48.11,
+  "t1": 51.88,
+  "key_t": 50.37,
+  "size": "insert",
+  "subjects": [],
+  "side": 0,
+  "move": "drift",
+  "lines": [
+   {
+    "id": "n15",
+    "who": "ada",
+    "text": "Then he poured tea onto the table, and didn't notice."
+   }
+  ],
+  "actors": [
+   {
+    "id": "brand",
+    "fill": 0.487,
+    "height": 1.0,
+    "eyes": [
+     2.29,
+     1.49
+    ],
+    "face_in_frame": false,
+    "facing": "three-quarter",
+    "facing_deg": 63,
+    "face_blocked_by": null,
+    "expr": "calm",
+    "subject": false
+   },
+   {
+    "id": "ada",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": [
+     9.18,
+     0.77
+    ],
+    "face_in_frame": false,
+    "facing": "back of head",
+    "facing_deg": 159,
+    "face_blocked_by": null,
+    "expr": "surprise",
+    "subject": false
+   }
+  ],
+  "flags": []
+ },
+ {
+  "id": "sh20",
+  "beat": "mystery",
+  "t0": 51.88,
+  "t1": 52.98,
+  "key_t": 52.54,
+  "size": "cu",
+  "subjects": [
+   "ada"
+  ],
+  "side": -15,
+  "move": "push",
+  "lines": [],
+  "actors": [
+   {
+    "id": "ada",
+    "fill": 0.866,
+    "height": 0.87,
+    "eyes": [
+     0.5,
+     0.6
+    ],
+    "face_in_frame": true,
+    "facing": "front",
+    "facing_deg": 22,
+    "face_blocked_by": null,
+    "expr": "worried",
+    "subject": true
+   },
+   {
+    "id": "brand",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": [
+     1.9,
+     0.75
+    ],
+    "face_in_frame": false,
+    "facing": "three-quarter",
+    "facing_deg": 39,
+    "face_blocked_by": null,
+    "expr": "calm",
+    "subject": false
+   }
+  ],
+  "flags": []
+ },
+ {
+  "id": "sh21",
+  "beat": "turn",
+  "t0": 52.98,
+  "t1": 56.69,
+  "key_t": 55.21,
+  "size": "ws",
+  "subjects": [
+   "mom"
+  ],
+  "side": 126,
+  "move": "drift",
+  "lines": [
+   {
+    "id": "n16",
+    "who": "ada",
+    "text": "Friday, the storm came. The light stayed dark."
+   }
+  ],
+  "actors": [
+   {
+    "id": "mom",
+    "fill": 0.31,
+    "height": 0.54,
+    "eyes": [
+     0.5,
+     0.64
+    ],
+    "face_in_frame": true,
+    "facing": "profile",
+    "facing_deg": 79,
+    "face_blocked_by": null,
+    "expr": "worried",
+    "subject": true
+   }
+  ],
+  "flags": []
+ },
+ {
+  "id": "sh22",
+  "beat": "turn",
+  "t0": 56.69,
+  "t1": 58.9,
+  "key_t": 58.02,
+  "size": "ws",
+  "subjects": [
+   "ada"
+  ],
+  "side": 20,
+  "move": "track",
+  "lines": [
+   {
+    "id": "n17",
+    "who": "ada",
+    "text": "I found him alone, in the dark."
+   }
+  ],
+  "actors": [
+   {
+    "id": "brand",
+    "fill": 0.462,
+    "height": 0.46,
+    "eyes": [
+     1.38,
+     0.12
+    ],
+    "face_in_frame": false,
+    "facing": "profile",
+    "facing_deg": 109,
+    "face_blocked_by": null,
+    "expr": "eyes_closed",
+    "subject": false
+   },
+   {
+    "id": "ada",
+    "fill": 0.168,
+    "height": 0.32,
+    "eyes": [
+     0.5,
+     0.51
+    ],
+    "face_in_frame": true,
+    "facing": "front",
+    "facing_deg": 8,
+    "face_blocked_by": null,
+    "expr": "scared",
+    "subject": true
+   }
+  ],
+  "flags": []
+ },
+ {
+  "id": "sh23",
+  "beat": "turn",
+  "t0": 58.9,
+  "t1": 61.44,
+  "key_t": 60.43,
+  "size": "two",
+  "subjects": [
+   "brand",
+   "ada"
+  ],
+  "side": 0,
+  "move": "push",
+  "lines": [
+   {
+    "id": "b03",
+    "who": "brand",
+    "text": "Can't see the stairs anymore, Ada."
+   }
+  ],
+  "actors": [
+   {
+    "id": "brand",
+    "fill": 0.144,
+    "height": 0.32,
+    "eyes": [
+     0.71,
+     0.66
+    ],
+    "face_in_frame": true,
+    "facing": "profile",
+    "facing_deg": 73,
+    "face_blocked_by": null,
+    "expr": "hurt",
+    "subject": true
+   },
+   {
+    "id": "ada",
+    "fill": 0.12,
+    "height": 0.32,
+    "eyes": [
+     0.29,
+     0.6
+    ],
+    "face_in_frame": true,
+    "facing": "profile",
+    "facing_deg": 86,
+    "face_blocked_by": null,
+    "expr": "teary",
+    "subject": true
+   }
+  ],
+  "flags": []
+ },
+ {
+  "id": "sh24",
+  "beat": "turn",
+  "t0": 61.44,
+  "t1": 64.46,
+  "key_t": 63.25,
+  "size": "ews",
+  "subjects": [
+   "mom"
+  ],
+  "side": 165,
+  "move": "push",
+  "lines": [
+   {
+    "id": "n18",
+    "who": "ada",
+    "text": "The fog was coming. Straight for Mom's house."
+   }
+  ],
+  "actors": [
+   {
+    "id": "mom",
+    "fill": 0.052,
+    "height": 0.17,
+    "eyes": [
+     0.5,
+     0.49
+    ],
+    "face_in_frame": true,
+    "facing": "back of head",
+    "facing_deg": 156,
+    "face_blocked_by": null,
+    "expr": "scared",
+    "subject": true
+   }
+  ],
+  "flags": []
+ },
+ {
+  "id": "sh25",
+  "beat": "choice",
+  "t0": 64.46,
+  "t1": 67.42,
+  "key_t": 66.24,
+  "size": "ws",
+  "subjects": [
+   "ada"
+  ],
+  "side": 13,
+  "move": "push",
+  "lines": [
+   {
+    "id": "n19",
+    "who": "ada",
+    "text": "Inside, the tower was pitch black."
+   }
+  ],
+  "actors": [
+   {
+    "id": "ada",
+    "fill": 0.334,
+    "height": 0.54,
+    "eyes": [
+     0.5,
+     0.51
+    ],
+    "face_in_frame": true,
+    "facing": "front",
+    "facing_deg": 34,
+    "face_blocked_by": null,
+    "expr": "scared",
+    "subject": true
+   }
+  ],
+  "flags": []
+ },
+ {
+  "id": "sh26",
+  "beat": "choice",
+  "t0": 67.42,
+  "t1": 69.9,
+  "key_t": 68.91,
+  "size": "ms",
+  "subjects": [
+   "ada"
+  ],
+  "side": -6,
+  "move": "push",
+  "lines": [
+   {
+    "id": "n20",
+    "who": "ada",
+    "text": "I grabbed the rail, and I counted."
+   }
+  ],
+  "actors": [
+   {
+    "id": "ada",
+    "fill": 0.816,
+    "height": 0.82,
+    "eyes": [
+     0.5,
+     0.72
+    ],
+    "face_in_frame": true,
+    "facing": "front",
+    "facing_deg": 10,
+    "face_blocked_by": null,
+    "expr": "determined",
+    "subject": true
+   }
+  ],
+  "flags": []
+ },
+ {
+  "id": "sh27",
+  "beat": "choice",
+  "t0": 69.9,
+  "t1": 74.36,
+  "key_t": 72.58,
+  "size": "ecu",
+  "subjects": [
+   "ada"
+  ],
+  "side": 10,
+  "move": "push",
+  "lines": [
+   {
+    "id": "n21",
+    "who": "ada",
+    "text": "One. Two. Forty. I kept climbing."
+   }
+  ],
+  "actors": [
+   {
+    "id": "ada",
+    "fill": 0.794,
+    "height": 0.79,
+    "eyes": [
+     0.5,
+     0.55
+    ],
+    "face_in_frame": true,
+    "facing": "front",
+    "facing_deg": 9,
+    "face_blocked_by": null,
+    "expr": "determined",
+    "subject": true
+   }
+  ],
+  "flags": []
+ },
+ {
+  "id": "sh28",
+  "beat": "choice",
+  "t0": 74.36,
+  "t1": 75.95,
+  "key_t": 75.31,
+  "size": "ms",
+  "subjects": [
+   "ada"
+  ],
+  "side": -50,
+  "move": "rise",
+  "lines": [
+   {
+    "id": "n22",
+    "who": "ada",
+    "text": "One hundred and twelve."
+   }
+  ],
+  "actors": [
+   {
+    "id": "ada",
+    "fill": 0.671,
+    "height": 0.82,
+    "eyes": [
+     0.5,
+     0.72
+    ],
+    "face_in_frame": true,
+    "facing": "front",
+    "facing_deg": 16,
+    "face_blocked_by": null,
+    "expr": "surprise",
+    "subject": true
+   }
+  ],
+  "flags": []
+ },
+ {
+  "id": "sh29",
+  "beat": "choice",
+  "t0": 75.95,
+  "t1": 78.15,
+  "key_t": 77.27,
+  "size": "ms",
+  "subjects": [
+   "ada"
+  ],
+  "side": -20,
+  "move": "push",
+  "lines": [
+   {
+    "id": "n23",
+    "who": "ada",
+    "text": "I pulled the handle, like he did."
+   }
+  ],
+  "actors": [
+   {
+    "id": "ada",
+    "fill": 0.879,
+    "height": 0.88,
+    "eyes": [
+     0.5,
+     0.72
+    ],
+    "face_in_frame": true,
+    "facing": "three-quarter",
+    "facing_deg": 47,
+    "face_blocked_by": null,
+    "expr": "determined",
+    "subject": true
+   }
+  ],
+  "flags": []
+ },
+ {
+  "id": "sh30",
+  "beat": "choice",
+  "t0": 78.15,
+  "t1": 80.37,
+  "key_t": 79.48,
+  "size": "ms",
+  "subjects": [
+   "ada"
+  ],
+  "side": 45,
+  "move": "pull",
+  "lines": [
+   {
+    "id": "n24",
+    "who": "ada",
+    "text": "The light came after the dark."
+   }
+  ],
+  "actors": [
+   {
+    "id": "ada",
+    "fill": 0.651,
+    "height": 0.79,
+    "eyes": [
+     0.5,
+     0.7
+    ],
+    "face_in_frame": true,
+    "facing": "front",
+    "facing_deg": 15,
+    "face_blocked_by": null,
+    "expr": "joy",
+    "subject": true
+   }
+  ],
+  "flags": []
+ },
+ {
+  "id": "sh31",
+  "beat": "choice",
+  "t0": 80.37,
+  "t1": 82.37,
+  "key_t": 81.57,
+  "size": "ws",
+  "subjects": [
+   "brand"
+  ],
+  "side": 180,
+  "move": "rise",
+  "lines": [],
+  "actors": [
+   {
+    "id": "brand",
+    "fill": 0.313,
+    "height": 0.5,
+    "eyes": [
+     0.5,
+     0.51
+    ],
+    "face_in_frame": true,
+    "facing": "back of head",
+    "facing_deg": 177,
+    "face_blocked_by": null,
+    "expr": "teary_smile",
+    "subject": true
+   }
+  ],
+  "flags": []
+ },
+ {
+  "id": "sh32",
+  "beat": "choice",
+  "t0": 82.37,
+  "t1": 85.33,
+  "key_t": 84.14,
+  "size": "ms",
+  "subjects": [
+   "mom"
+  ],
+  "side": 20,
+  "move": "push",
+  "lines": [
+   {
+    "id": "n25",
+    "who": "ada",
+    "text": "The fog stopped at the wall, and rolled back out."
+   }
+  ],
+  "actors": [
+   {
+    "id": "mom",
+    "fill": 0.799,
+    "height": 0.81,
+    "eyes": [
+     0.5,
+     0.71
+    ],
+    "face_in_frame": true,
+    "facing": "front",
+    "facing_deg": 18,
+    "face_blocked_by": null,
+    "expr": "teary_smile",
+    "subject": true
+   }
+  ],
+  "flags": []
+ },
+ {
+  "id": "sh33",
+  "beat": "reveal",
+  "t0": 85.33,
+  "t1": 88.16,
+  "key_t": 87.03,
+  "size": "ws",
+  "subjects": [
+   "kid1"
+  ],
+  "side": 6,
+  "move": "drift",
+  "lines": [
+   {
+    "id": "n26",
+    "who": "ada",
+    "text": "Every kid in this village has climbed his rocks."
+   }
+  ],
+  "actors": [
+   {
+    "id": "kid1",
+    "fill": 0.192,
+    "height": 0.36,
+    "eyes": [
+     0.5,
+     0.49
+    ],
+    "face_in_frame": true,
+    "facing": "front",
+    "facing_deg": 9,
+    "face_blocked_by": null,
+    "expr": "scared",
+    "subject": true
+   },
+   {
+    "id": "brand",
+    "fill": 0.054,
+    "height": 0.2,
+    "eyes": [
+     0.4,
+     0.54
+    ],
+    "face_in_frame": true,
+    "facing": "front",
+    "facing_deg": 3,
+    "face_blocked_by": null,
+    "expr": "angry",
+    "subject": false
+   },
+   {
+    "id": "kid2",
+    "fill": 0.008,
+    "height": 0.32,
+    "eyes": [
+     -0.26,
+     0.49
+    ],
+    "face_in_frame": false,
+    "facing": "three-quarter",
+    "facing_deg": 54,
+    "face_blocked_by": null,
+    "expr": "scared",
+    "subject": false
+   }
+  ],
+  "flags": []
+ },
+ {
+  "id": "sh34",
+  "beat": "reveal",
+  "t0": 88.16,
+  "t1": 91.54,
+  "key_t": 90.18,
+  "size": "two",
+  "subjects": [
+   "brand",
+   "ada"
+  ],
+  "side": 15,
+  "move": "push",
+  "lines": [
+   {
+    "id": "n27",
+    "who": "ada",
+    "text": "He yelled. They all ran. Except one."
+   }
+  ],
+  "actors": [
+   {
+    "id": "brand",
+    "fill": 0.208,
+    "height": 0.41,
+    "eyes": [
+     0.67,
+     0.66
+    ],
+    "face_in_frame": true,
+    "facing": "profile",
+    "facing_deg": 95,
+    "face_blocked_by": null,
+    "expr": "happy",
+    "subject": true
+   },
+   {
+    "id": "ada",
+    "fill": 0.109,
+    "height": 0.38,
+    "eyes": [
+     0.34,
+     0.61
+    ],
+    "face_in_frame": true,
+    "facing": "three-quarter",
+    "facing_deg": 67,
+    "face_blocked_by": null,
+    "expr": "neutral",
+    "subject": true
+   }
+  ],
+  "flags": []
+ },
+ {
+  "id": "sh35",
+  "beat": "reveal",
+  "t0": 91.54,
+  "t1": 95.17,
+  "key_t": 93.72,
+  "size": "cu",
+  "subjects": [
+   "ada"
+  ],
+  "side": 51,
+  "move": "push",
+  "lines": [
+   {
+    "id": "n28",
+    "who": "ada",
+    "text": "He wasn't chasing me off. He was counting who came back."
+   }
+  ],
+  "actors": [
+   {
+    "id": "ada",
+    "fill": 0.78,
+    "height": 0.78,
+    "eyes": [
+     0.5,
+     0.6
+    ],
+    "face_in_frame": true,
+    "facing": "three-quarter",
+    "facing_deg": 48,
+    "face_blocked_by": null,
+    "expr": "teary_smile",
+    "subject": true
+   },
+   {
+    "id": "brand",
+    "fill": 0.598,
+    "height": 1.0,
+    "eyes": [
+     -1.01,
+     0.98
+    ],
+    "face_in_frame": false,
+    "facing": "profile",
+    "facing_deg": 92,
+    "face_blocked_by": null,
+    "expr": "happy",
+    "subject": false
+   }
+  ],
+  "flags": []
+ },
+ {
+  "id": "sh36",
+  "beat": "button",
+  "t0": 95.17,
+  "t1": 96.62,
+  "key_t": 96.04,
+  "size": "ws",
+  "subjects": [
+   "ada"
+  ],
+  "side": 25,
+  "move": "push",
+  "lines": [
+   {
+    "id": "n29",
+    "who": "ada",
+    "text": "Now I keep the light."
+   }
+  ],
+  "actors": [
+   {
+    "id": "ada",
+    "fill": 0.234,
+    "height": 0.43,
+    "eyes": [
+     0.5,
+     0.5
+    ],
+    "face_in_frame": true,
+    "facing": "front",
+    "facing_deg": 30,
+    "face_blocked_by": null,
+    "expr": "calm",
+    "subject": true
+   },
+   {
+    "id": "kid3",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": null,
+    "face_in_frame": false,
+    "facing": "front",
+    "facing_deg": 12,
+    "face_blocked_by": null,
+    "expr": "smirk",
+    "subject": false
+   }
+  ],
+  "flags": []
+ },
+ {
+  "id": "sh37",
+  "beat": "button",
+  "t0": 96.62,
+  "t1": 98.37,
+  "key_t": 97.67,
+  "size": "ms",
+  "subjects": [
+   "ada"
+  ],
+  "side": 32,
+  "move": "push_fast",
+  "lines": [
+   {
+    "id": "a01",
+    "who": "ada",
+    "text": "Off my rocks!"
+   }
+  ],
+  "actors": [
+   {
+    "id": "ada",
+    "fill": 0.81,
+    "height": 0.81,
+    "eyes": [
+     0.5,
+     0.7
+    ],
+    "face_in_frame": true,
+    "facing": "front",
+    "facing_deg": 33,
+    "face_blocked_by": null,
+    "expr": "angry",
+    "subject": true
+   },
+   {
+    "id": "kid3",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": null,
+    "face_in_frame": false,
+    "facing": "front",
+    "facing_deg": 12,
+    "face_blocked_by": null,
+    "expr": "smirk",
+    "subject": false
+   }
+  ],
+  "flags": []
+ },
+ {
+  "id": "sh38",
+  "beat": "button",
+  "t0": 98.37,
+  "t1": 99.97,
+  "key_t": 99.33,
+  "size": "ms",
+  "subjects": [
+   "kid3"
+  ],
+  "side": -4,
+  "move": "push",
+  "lines": [],
+  "actors": [
+   {
+    "id": "kid3",
+    "fill": 0.786,
+    "height": 0.79,
+    "eyes": [
+     0.5,
+     0.72
+    ],
+    "face_in_frame": true,
+    "facing": "front",
+    "facing_deg": 6,
+    "face_blocked_by": null,
+    "expr": "determined",
+    "subject": true
+   },
+   {
+    "id": "ada",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": null,
+    "face_in_frame": false,
+    "facing": "front",
+    "facing_deg": 2,
+    "face_blocked_by": null,
+    "expr": "angry",
+    "subject": false
+   }
+  ],
+  "flags": []
+ },
+ {
+  "id": "sh39",
+  "beat": "button",
+  "t0": 99.97,
+  "t1": 103.46,
+  "key_t": 102.76,
+  "size": "cu",
+  "subjects": [
+   "ada"
+  ],
+  "side": 15,
+  "move": "push",
+  "lines": [
+   {
+    "id": "n30",
+    "who": "ada",
+    "text": "Then I count who comes back."
+   }
+  ],
+  "actors": [
+   {
+    "id": "ada",
+    "fill": 0.802,
+    "height": 0.8,
+    "eyes": [
+     0.5,
+     0.6
+    ],
+    "face_in_frame": true,
+    "facing": "front",
+    "facing_deg": 18,
+    "face_blocked_by": null,
+    "expr": "happy",
+    "subject": true
+   },
+   {
+    "id": "kid3",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": null,
+    "face_in_frame": false,
+    "facing": "front",
+    "facing_deg": 8,
+    "face_blocked_by": null,
+    "expr": "determined",
+    "subject": false
+   }
+  ],
+  "flags": []
+ }
+]

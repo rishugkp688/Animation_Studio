@@ -21,6 +21,7 @@ ScaledBorderAndShadow: yes
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
 Style: VO,Fira Sans,86,&H00FFFFFF,&H00FFFFFF,&H00101010,&H64000000,-1,0,0,0,100,100,1,0,1,7,3,2,90,90,600,1
 Style: DLG,Fira Sans,82,&H00FFFFFF,&H00FFFFFF,&H00101010,&H64000000,-1,-1,0,0,100,100,1,0,1,7,3,2,90,90,600,1
+Style: WORD,Fira Sans,92,&H00FFFFFF,&H00FFFFFF,&H00141414,&H96000000,-1,-1,0,0,100,100,0,0,1,6,4,2,90,90,720,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
@@ -72,11 +73,26 @@ def chunks(words, max_words=3, max_chars=16):
     return out
 
 
-def build(plan, narrator=None, cast=None, font="Fira Sans"):
-    """font: the family libass should use; pass kit.fonts.find('bold')[1] so it matches the machine."""
-    tints = speaker_tints(plan, cast)
+def words_only(plan):
+    """The cinematic style (as in the reference reels): one word at a time, lowercase italic,
+    white with a heavy dark outline, lower middle of the frame, popping in."""
     events = []
     for L in plan["lines"]:
+        for w in L.get("words") or []:
+            word = re.sub(r"[^\w'’-]", "", w["w"]).lower()
+            if not word:
+                continue
+            a, b = w["s"] - 0.02, max(w["e"] + 0.06, w["s"] + 0.22)
+            events.append([a, b, "WORD", "{\\fscx78\\fscy78\\t(0,80,\\fscx100\\fscy100)}" + word])
+    return events
+
+
+def build(plan, narrator=None, cast=None, font="Fira Sans", style="chunks"):
+    """font: the family libass should use; pass kit.fonts.find('bold')[1] so it matches the machine.
+    style: "chunks" (1-3 bold words, the spoken one gold) or "word" (one italic word at a time)."""
+    tints = speaker_tints(plan, cast)
+    events = words_only(plan) if style == "word" else []
+    for L in plan["lines"] if style != "word" else []:
         words = L.get("words") or []
         if not words:
             continue

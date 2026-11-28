@@ -1,7 +1,7 @@
 # Story department — writer, story editor, director
 
 The audience is scrolling. They decide in under two seconds and they watch on mute about
-half the time. A good Blocky Studio short is a **complete emotional story in 45–65 seconds
+half the time. A good Blocky Studio short is a **complete emotional story in 50–100 seconds
 that a viewer can follow from the pictures alone** and that lands harder with the sound on.
 
 ## The format that works (studied from the reference reels in `guides/`)
@@ -16,6 +16,51 @@ that a viewer can follow from the pictures alone** and that lands harder with th
   wordless reaction.
 - **A last line that reframes the whole film**, ideally echoing a planted phrase
   ("ten years" → "ten seconds").
+
+## What the strongest narrated reels do (studied Nov 2026)
+
+Transcribed and broken down from three reels the creator holds up as the bar: *My Dad Came
+Back From The Dead* (102 s, grief), *The Ocean Pulls Back* (136 s, disaster/courage) and
+*VILLAIN Jr.* (135 s, superpower mystery). All three are one first-person narrator with two
+to six spoken lines. What they share, beyond the format above:
+
+1. **A headline before the rule.** The first sentence is the most provocative fact in the
+   story, told plainly: "Tonight, my dad came home from the dead." "Today, the worst villain
+   in history turned 100 in prison, and his power jumped to me." The rule comes second, as
+   the explanation.
+2. **The rule has a price and a clock.** "Walk them back before sunrise, or they take the
+   youngest person inside." "Be back on shore before sunset." The climax is that rule being
+   tested; the clock is why the turn happens tonight.
+3. **One funny, specific example right after the rule.** "My neighbour's grandma comes back
+   every year just to complain about the gravy." "Mr. Finch found a treasure chest. It was
+   full of sand. He's still happy about it." "She crawls 80 miles an hour." It makes the
+   world lived-in and buys the trust the dark turn spends.
+4. **"But here's the weird part."** An anomaly the viewer can solve before the hero does:
+   boots soaked with lake water, every seagull flying inland, a 95-year-old who still looks
+   30, a letter that says "don't trust the gold". Fair clues, planted early, never explained
+   until the reveal.
+5. **The hero's small, mocked trait is the key.** Shell collecting ("the most boring hobby on
+   Earth") hears the wave coming; "keep it off" becomes "I let it out". Plant the trait in the
+   wound beat; make it the only thing that can solve the climax.
+6. **Time stamps compress the middle.** "Day one… Day three… Day five… Day six." "At
+   midnight… At two… At four." "Week one… week two… week three." Each step escalates, and the
+   rhythm itself builds dread. Repetition with variation ("Five more minutes.").
+7. **The twist re-reads an early detail.** The wet boots, the extra plate, Golden's youth,
+   "it was never his plate, it was mine": the viewer already saw the answer and gets to replay
+   the film in their head.
+8. **Concrete, sensory fragments.** "The ice cracked." "Mom dropped a plate." "Her breath came
+   out in little clouds." "Dark green, with sunlight shining through it." Three-to-eight-word
+   sentences, lists of three ("Every family. Every kid. Every grandma.").
+9. **Mom is the anchor.** A parent's small, visible reaction carries the stakes: she drops a
+   plate, cries through dinner, gets fired and cries through the wall, grabs a wrist at the
+   top of the ladder.
+10. **The ending is a legacy line.** The object or phrase now lives on: "Now Grandpa's conch
+    hangs in the town hall… someone will blow it. Just in case." "See you next snow, buddy."
+    One short sentence, then the warm image.
+
+Pace: 280–340 words in 100–136 s (about 165–180 words per minute) with no dead air. Their
+shots are short and the picture always moves; the narration does the explaining so the
+pictures can be inserts, faces and places.
 
 ## Beat sheet for ~60 seconds (adjust to the voice timing)
 
@@ -91,7 +136,7 @@ it is a decision, and the picture review sees it.
 Checks: required sections, ≥ 3 locations (warns below 2.5 per minute), unique shot ids,
 lines ≤ 14 words, voices exist, ≥ 5 beats with emotional range ≥ 4, setups before payoffs,
 ≥ 4 shot sizes, ≥ 6 lead expressions, every shot has action or a line, a length inside
-`duration_s.limit` in `studio/quality-bar.json` (30–78 s; outside the 45–65 s target is a
+`duration_s.limit` in `studio/quality-bar.json` (30–105 s; outside the 50–100 s target is a
 warning the picture review must answer), every `hold` says why, ≥ 18 shots per minute,
 ≤ 165 words per minute, and a line within the first 0.6 s.
 

@@ -1,0 +1,42 @@
+{
+ "desc": "Cheerful chef in whites with a tall toque",
+ "tags": [
+  "chef",
+  "cook",
+  "restaurant",
+  "adult"
+ ],
+ "name": "Chef",
+ "role": "Cheerful chef in whites with a tall toque",
+ "scale": 1.0,
+ "build": 1.1,
+ "look": {
+  "skin": "#D9A27A",
+  "hair": {
+   "style": "short",
+   "color": "#2B211D"
+  },
+  "mustache": "#2B211D",
+  "accessories": [
+   "chef_hat",
+   {
+    "model": "apron",
+    "variant": {
+     "color": "#FFFFFF",
+     "trim": "#2F2F38"
+    }
+   }
+  ],
+  "outfits": {
+   "default": {
+    "top": {
+     "style": "shirt",
+     "color": "#F7F5F0",
+     "trim": "#2F2F38"
+    },
+    "pants": "#2F2F38",
+    "shoes": "#1C1917"
+   }
+  }
+ }
+}

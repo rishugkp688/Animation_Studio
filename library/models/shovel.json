@@ -1,0 +1,51 @@
+{
+ "id": "shovel",
+ "category": "outdoor",
+ "desc": "Garden spade",
+ "tags": [
+  "shovel",
+  "dig",
+  "garden",
+  "grave"
+ ],
+ "hold": "tool",
+ "solid": false,
+ "surface": null,
+ "attach": null,
+ "grip": {
+  "one": [
+   0,
+   0,
+   0.0
+  ]
+ },
+ "points": {
+  "blade": [
+   0,
+   0,
+   -0.85
+  ]
+ },
+ "seats": [],
+ "variants": {},
+ "bbox": [
+  [
+   -0.1,
+   -0.016,
+   -0.9789
+  ],
+  [
+   0.1,
+   0.016,
+   0.434
+  ]
+ ],
+ "size": [
+  0.2,
+  0.032,
+  1.4129
+ ],
+ "polys": 127,
+ "builder": "home.shovel",
+ "fingerprint": "065bbfcc1594"
+}

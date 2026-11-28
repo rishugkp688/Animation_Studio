@@ -8,7 +8,7 @@ department can pick up the files without asking questions.
 | --- | --- | --- | --- |
 | **Production**: producer, production manager, TD | [06-production](06-production.md) | `studio.py new`, `status` | Brief agreed; budget (runtime, locations, cast) fits the machine |
 | **Story**: writer, story editor, director | [01-story](01-story.md) | `studio.py story SLUG` | Structure lint passes; director's read-through notes answered |
-| **Design**: art director, character, prop and set designers | [02-design](02-design.md) | (data in `screenplay.json`, `kit/sets.py`) | Cast lineup and set occupied-frame look right at phone size |
+| **Design**: art director, character, prop and set designers | [02-design](02-design.md) | (data in `screenplay.json`, `kit/sets.py`, `library/`) | Cast lineup and set occupied-frame look right at phone size |
 | **Voice**: casting director, voice actors | [04-sound](04-sound.md#voice) | `studio.py voice SLUG` | Every take intelligible (ASR match >= 0.8) |
 | **Layout & animation**: storyboard, previs, layout, rigger, animator | [03-layout-animation](03-layout-animation.md) | `studio.py board`, `studio.py layout SLUG` | Zero collisions, sliding feet, blocked faces or cameras in walls across every frame |
 | **Storyboard review**: director | [03-layout-animation](03-layout-animation.md#storyboard-python3-scriptsstudiopy-board-slug---animatic) | `studio.py review SLUG board` | An approving review of the current sheet (a full render refuses to start without it) |
@@ -25,7 +25,7 @@ review checkpoint (exit 3) until the review is recorded.
 ## The order of work
 
 1. **Producer** opens the episode: `studio.py new SLUG --title "..."`. Agree the brief in
-   `notes.md`: logline, length (45–65 s), cast (2–4 leads plus extras), locations (3–5 from
+   `notes.md`: logline, length (50–100 s), cast (2–4 leads plus extras), locations (3–5 from
    the set library or new ones), delivery (Instagram Reels 1080x1920).
 2. **Writer** drafts the screenplay with the [story method](01-story.md). The **story
    editor** runs `studio.py story`. The **director** does a read-through against the
@@ -37,7 +37,8 @@ review checkpoint (exit 3) until the review is recorded.
    The **director** reviews `renders/SLUG/board/storyboard.jpg`: can you follow the story
    with the sound off? Fix staging in the screenplay, not in Blender. Record the verdict:
    `studio.py review SLUG board --verdict approve|revise --saw "..."`. No full render
-   starts without an approving review of the current sheet.
+   starts without an approving review of the current sheet. `studio.py legibility SLUG`
+   renders a lit still per shot under its `"show"` sentence: judge each pass / weak / fail.
 5. **Animation** iterates until layout QC has zero errors. Warnings need a note.
 6. **Preview**: `studio.py render SLUG --preset preview` (~0.4–0.5 s/frame), then `sound`,
    then `deliver`. The **director** watches the captioned preview at phone size, twice:
@@ -74,6 +75,7 @@ episodes/SLUG/retrospective.md  engine changes, new assets, revisions, failures,
 renders/SLUG/<preset>/          episode.blend, plan.json, frames/ (+ manifest.json), sound/, captions.ass, SLUG-<preset>.mp4, frames.jpg
 renders/SLUG/reports/           story.json, layout.json, listen.*.json, deliver.*.json, pacing.*.json, status.json, history.jsonl
 scripts/kit/                    the shared engine (rig, acting, sets, camera, qc, faces, build, voice, sound, captions)
+library/                        reusable models, motion clips, effects and cast presets (see library/README.md)
 ```
 
 The worked example is [One Hug Left](../../episodes/one-hug-left/screenplay.json).

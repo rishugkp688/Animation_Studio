@@ -1,0 +1,46 @@
+{
+ "id": "flower_crown",
+ "category": "accessory",
+ "desc": "Crown of daisies and roses",
+ "tags": [
+  "flowers",
+  "crown",
+  "wedding",
+  "spring"
+ ],
+ "hold": null,
+ "solid": false,
+ "surface": null,
+ "attach": {
+  "anchor": "head_top",
+  "at": [
+   0,
+   0,
+   -0.03
+  ]
+ },
+ "grip": null,
+ "points": {},
+ "seats": [],
+ "variants": {},
+ "bbox": [
+  [
+   -0.2709,
+   -0.275,
+   -0.012
+  ],
+  [
+   0.2709,
+   0.275,
+   0.028
+  ]
+ ],
+ "size": [
+  0.5418,
+  0.5499,
+  0.04
+ ],
+ "polys": 11328,
+ "builder": "accessory.flower_crown",
+ "fingerprint": "45bf25d3a020"
+}

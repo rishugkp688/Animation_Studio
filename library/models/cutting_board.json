@@ -1,0 +1,57 @@
+{
+ "id": "cutting_board",
+ "category": "kitchen",
+ "desc": "Wooden chopping board with vegetables",
+ "tags": [
+  "board",
+  "cooking",
+  "chop"
+ ],
+ "hold": "upright",
+ "solid": false,
+ "surface": null,
+ "attach": null,
+ "grip": {
+  "two": [
+   [
+    -0.2,
+    0,
+    0.02
+   ],
+   [
+    0.2,
+    0,
+    0.02
+   ]
+  ]
+ },
+ "points": {
+  "top": [
+   0,
+   0,
+   0.03
+  ]
+ },
+ "seats": [],
+ "variants": {},
+ "bbox": [
+  [
+   -0.21,
+   -0.13,
+   0.0
+  ],
+  [
+   0.21,
+   0.13,
+   0.0832
+  ]
+ ],
+ "size": [
+  0.42,
+  0.26,
+  0.0832
+ ],
+ "polys": 1216,
+ "builder": "kitchen.cutting_board",
+ "fingerprint": "449a888b1dfa"
+}

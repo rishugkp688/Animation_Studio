@@ -1,0 +1,51 @@
+{
+ "id": "magic_wand",
+ "category": "fantasy",
+ "desc": "Wand of dark wood with a glowing star tip",
+ "tags": [
+  "wand",
+  "magic",
+  "spell",
+  "wizard"
+ ],
+ "hold": "tool",
+ "solid": false,
+ "surface": null,
+ "attach": null,
+ "grip": {
+  "one": [
+   0,
+   0,
+   0.0
+  ]
+ },
+ "points": {
+  "tip": [
+   0,
+   0,
+   0.36
+  ]
+ },
+ "seats": [],
+ "variants": {},
+ "bbox": [
+  [
+   -0.0428,
+   -0.016,
+   -0.08
+  ],
+  [
+   0.0428,
+   0.016,
+   0.395
+  ]
+ ],
+ "size": [
+  0.0856,
+  0.032,
+  0.475
+ ],
+ "polys": 1768,
+ "builder": "fantasy.magic_wand",
+ "fingerprint": "b17c9e158cb1"
+}

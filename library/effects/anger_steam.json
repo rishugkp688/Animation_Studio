@@ -1,0 +1,22 @@
+{
+ "type": "puffs",
+ "desc": "Cartoon steam puffs bursting from an angry head (put it at \"who.top\")",
+ "tags": [
+  "anger",
+  "comedy",
+  "cartoon"
+ ],
+ "color": "#FFFFFF",
+ "opacity": 0.75,
+ "count": 8,
+ "life": 0.8,
+ "rise": 0.35,
+ "spread": 0.18,
+ "drift": 0.0,
+ "size": [
+  0.05,
+  0.14
+ ],
+ "glow": 0.6,
+ "burst": true
+}

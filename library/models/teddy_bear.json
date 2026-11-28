@@ -1,0 +1,62 @@
+{
+ "id": "teddy_bear",
+ "category": "home",
+ "desc": "Worn teddy bear with a patched ear and a bow",
+ "tags": [
+  "teddy",
+  "toy",
+  "child",
+  "comfort"
+ ],
+ "hold": "upright",
+ "solid": false,
+ "surface": null,
+ "attach": null,
+ "grip": {
+  "two": [
+   [
+    -0.11,
+    0,
+    0.17
+   ],
+   [
+    0.11,
+    0,
+    0.17
+   ]
+  ]
+ },
+ "points": {
+  "face": [
+   0,
+   -0.1,
+   0.33
+  ]
+ },
+ "seats": [],
+ "collide": null,
+ "variants": {
+  "fur": "#A8743F",
+  "bow": "#C2476B"
+ },
+ "bbox": [
+  [
+   -0.1641,
+   -0.13,
+   -0.0
+  ],
+  [
+   0.1641,
+   0.0935,
+   0.425
+  ]
+ ],
+ "size": [
+  0.3281,
+  0.2235,
+  0.425
+ ],
+ "polys": 5376,
+ "builder": "home.teddy_bear",
+ "fingerprint": "f49a81de1489"
+}

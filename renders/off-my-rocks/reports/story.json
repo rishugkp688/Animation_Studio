@@ -1,0 +1,43 @@
+{
+ "errors": [],
+ "warns": [
+  "duration 103.5s is outside the 50-100 s target; the picture review must justify it"
+ ],
+ "facts": {
+  "locations": 6,
+  "scenes": 18,
+  "shots": 39,
+  "beats": 8,
+  "shot_sizes": [
+   "cu",
+   "ecu",
+   "ews",
+   "insert",
+   "mcu",
+   "ms",
+   "two",
+   "ws"
+  ],
+  "lead_expressions": [
+   "angry",
+   "calm",
+   "determined",
+   "eyes_closed",
+   "happy",
+   "hopeful",
+   "joy",
+   "neutral",
+   "scared",
+   "shy",
+   "smirk",
+   "surprise",
+   "teary",
+   "teary_smile",
+   "worried"
+  ],
+  "duration": 103.46,
+  "shots_per_minute": 22.6,
+  "longest_shot": 5.35,
+  "words_per_minute": 142.7
+ }
+}

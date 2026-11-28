@@ -6,7 +6,7 @@ what renders. Coordinates are metres in the set's local frame, floor at z=0.
 Characters face -Y at yaw 0; cameras usually look from -Y toward +Y.
 
 Element keys:
-  shape   box | cyl | cone | sphere | text | plane
+  shape   box | cyl | cone | sphere | text | plane | prism (gable: ridge along x) | fog (volume)
   at      centre (x, y, z); for boxes z is the centre height
   size    (w, d, h) for box/plane, (radius, -, h) for cyl/cone, radius for sphere
   rot     z rotation in degrees (boxes may also give rx, ry)
@@ -24,6 +24,21 @@ Set attributes for sound: `surface` (footsteps) and `reverb` (IR seconds, wet) f
 import math
 
 from .mathx import hash01
+from . import props as P
+
+# Scene "weather" kinds; kit/blender_build.WEATHER holds how each one looks and falls.
+WEATHER_KINDS = ("rain", "storm", "snow", "dust", "embers")
+
+# Material kinds an element's "mat" may name ("kind:#hex[:extra]"); kit/blender_build.material
+# builds each one. Surfaces with a pattern you can see: planks, floor_wood, tile, tile_floor,
+# shingle, stone, cobble, rock, brick, rug (border + diamonds; extra = accent colour).
+MATERIAL_KINDS = (
+    "plastic", "paint", "ceramic", "carpaint", "wall", "plaster", "wallpaper", "planks", "wood", "floor_wood",
+    "tile", "tile_floor", "shingle", "stone", "cobble", "rock", "sand", "water", "snow", "iron", "brick",
+    "concrete", "pavers", "asphalt", "floor_vinyl", "ceiling_tile", "grass", "leaf", "bark", "rug", "fabric",
+    "lampshade", "metal", "rubber", "roof", "glass", "clearglass", "emit", "screen", "ghost", "photo", "monitor", "fog",
+    "window_day", "window_night", "window_class", "window_storm", "window_dusk",
+)
 
 
 class Set:
@@ -422,12 +437,227 @@ def hospital_corridor():
     return s
 
 
+# ============================================================ a family house at night
+NIGHT_HOUSE = dict(sky=("#0B1430", "#1B2A52"), strength=0.7, sun=None,
+                   rig=dict(key="#A9C2FF", rim="#6F93FF", fill="#4B5C86", key_w=85, rim_w=180, fill_w=12, haze=0.014))
+
+
+def house_hall():
+    """Upstairs-style hallway of a family house at night: two bedroom doors, a moonlit window,
+    a runner rug with one creaky board, family photos, a night-light."""
+    s = Set("house_hall", "House hallway (night)")
+    s.surface, s.reverb = "wood", (0.45, 0.09)
+    s.bounds = (-3.4, -0.65, 3.6, 0.65)
+    s.camera_bounds = (-3.6, -0.75, 4.6, 0.75)
+    s.default_time = "night"
+    s.times = {"night": dict(NIGHT_HOUSE)}
+    H = 2.6
+    s.box("floor", -3.8, -1.0, -0.1, 4.8, 1.0, 0.0, "floor_wood:#6E4A30", solid=False, nav=False)
+    s.box("ceiling", -3.8, -1.0, H, 4.8, 1.0, H + 0.1, "paint:#D8D0C2", solid=False, nav=False, cut=(0, 0, -1))
+    s.wall_with_openings("wall_back", "x", 0.85, -3.8, 4.8, H, 0.2, "wallpaper:#7D8A9E",
+                         openings=[(-3.3, -1.9, 0.0, 2.2), (-0.1, 1.3, 0.0, 2.2)])
+    s.wall_with_openings("wall_front", "x", -0.85, -3.8, 4.8, H, 0.2, "wallpaper:#7D8A9E",
+                         openings=[(-1.45, -0.45, 0.95, 2.15)], cut=(0, 1))
+    s.wall_with_openings("wall_end_l", "y", -3.6, -1.0, 1.0, H, 0.2, "wallpaper:#7D8A9E", cut=(1, 0))
+    s.wall_with_openings("wall_end_r", "y", 4.6, -1.0, 1.0, H, 0.2, "wallpaper:#7D8A9E", openings=[(-0.7, 0.7, 0.0, 2.2)], cut=(-1, 0))
+    s.box("wainscot_back", -3.6, 0.72, 0, 4.6, 0.76, 0.85, "wood:#4A3426", solid=False)
+    s.box("wainscot_front", -3.6, -0.76, 0, 4.6, -0.72, 0.85, "wood:#4A3426", solid=False, cut=(0, 1))
+    # Milo's door (ajar, warm crack of a night-light) and the parents' door (closed)
+    s.add("milo_door", "box", (-1.98, 0.5, 1.1), (0.06, 1.0, 2.18), "paint:#E6DDCC", rot=-28, solid=False)
+    s.box("milo_room_glow", -3.3, 0.95, 0.0, -1.9, 1.0, 2.2, "emit:#FFB868:0.6", solid=False, nav=False)
+    door(s, "parents_door", "x", 0.85, 0.6, w=1.4, h=2.2)
+    s.add("parents_sign", "box", (0.6, 0.76, 1.6), (0.32, 0.02, 0.14), "wood:#B78A5C", solid=False)
+    window(s, "window", "x", -0.85, -0.95, 0.95, 1.0, 1.2, outside="window_night:#1F3566", frame="paint:#E9E4DA")
+    # Runner rug; the creaky board is the one at x = -1.2 (mark "creak")
+    s.box("runner", -3.3, -0.36, 0.0, 4.2, 0.36, 0.012, "rug:#5B2C35", solid=False, nav=False)
+    s.box("creak_board", -1.32, -0.42, 0.012, -1.08, 0.42, 0.016, "wood:#5E3E28", solid=False, nav=False)
+    s.points["creak"] = (-1.2, 0.0, 0.05)
+    for i, (x, w, h, img) in enumerate([(-1.9, 0.34, 0.44, "photo:portrait"), (1.7, 0.5, 0.36, "photo:landscape"), (2.6, 0.3, 0.4, "photo:grandma")]):
+        s.add(f"frame{i}", "box", (x, 0.73, 1.55), (w + 0.06, 0.03, h + 0.06), "wood:#2E2018", solid=False)
+        s.add(f"frame{i}.img", "plane", (x, 0.715, 1.55), (w, 0.01, h), img, solid=False, face="-y")
+    s.box("console", 2.2, -0.75, 0.0, 3.2, -0.45, 0.78, "wood:#5A3B28", bevel=0.01, cut=(0, 1))
+    s.box("crown_back", -3.6, 0.71, H - 0.09, 4.6, 0.79, H, "paint:#EFE8DA", solid=False, nav=False)
+    s.box("crown_front", -3.6, -0.79, H - 0.09, 4.6, -0.71, H, "paint:#EFE8DA", solid=False, nav=False, cut=(0, 1))
+    P.wall_clock(s, "clock", 3.5, 0.74, 1.75, r=0.14)
+    s.add("vase", "cyl", (2.5, -0.6, 0.92), (0.07, 0, 0.28), "ceramic:#3D5A78", solid=False, cut=(0, 1))
+    s.add("nightlight", "box", (3.9, 0.74, 0.32), (0.08, 0.03, 0.08), "emit:#FFC27A:6", solid=False)
+    # Moonlight through the window; the night-light's warm pool near the far end
+    s.light(name="moon", type="area", at=(-0.95, -1.4, 2.0), rot=(-62, 0, 0), size=1.1, color="#9DBBFF", power=140)
+    s.light(name="nightlight", type="point", at=(3.9, 0.6, 0.35), color="#FFB868", power=6, radius=0.05)
+    s.light(name="ceiling", type="area", at=(0.5, 0.0, H - 0.05), size=1.6, color="#FFE2BC", power=110)
+    s.times["night"]["lights"] = {"ceiling": 0}
+    s.mark("milo_door", -2.6, 0.25, 180)
+    s.mark("creak", -1.2, 0.0, 90)
+    s.mark("parents_door", 0.6, 0.25, 0)
+    s.mark("hall_mid", 1.6, 0.0, 90)
+    s.mark("hall_end", 3.9, 0.0, 90)
+    return s
+
+
+def house_living():
+    """The family living room at night: moonlight through the big window, sofa to hide behind,
+    TV on standby, a lamp that is off."""
+    s = Set("house_living", "House living room (night)")
+    s.surface, s.reverb = "wood", (0.5, 0.1)
+    s.bounds = (-3.0, -2.4, 3.0, 2.3)
+    s.default_time = "night"
+    s.times = {"night": dict(NIGHT_HOUSE)}
+    H = 2.7
+    s.box("floor", -3.3, -2.9, -0.1, 3.3, 2.7, 0.0, "floor_wood:#6E4A30", solid=False, nav=False)
+    s.box("ceiling", -3.3, -2.9, H, 3.3, 2.7, H + 0.1, "paint:#D8D0C2", solid=False, nav=False, cut=(0, 0, -1))
+    s.wall_with_openings("wall_back", "x", 2.5, -3.3, 3.3, H, 0.2, "wallpaper:#6E7F72",
+                         openings=[(-1.9, 0.1, 0.7, 2.3), (1.4, 2.8, 0.0, 2.2)])
+    s.wall_with_openings("wall_left", "y", -3.1, -2.9, 2.7, H, 0.2, "wallpaper:#6E7F72", openings=[(-1.7, -0.3, 0.0, 2.2)], cut=(1, 0))
+    s.wall_with_openings("wall_right", "y", 3.1, -2.9, 2.7, H, 0.2, "wallpaper:#6E7F72", cut=(-1, 0))
+    s.wall_with_openings("wall_front", "x", -2.7, -3.3, 3.3, H, 0.2, "wallpaper:#6E7F72", cut=(0, 1))
+    P.trim(s, "trim_back", "x", 2.5, -3.0, 3.0, -1, H, gaps=[(1.4, 2.8)])
+    P.trim(s, "trim_l", "y", -3.1, -2.6, 2.4, 1, H, gaps=[(-1.7, -0.3)], cut=(1, 0))
+    P.trim(s, "trim_r", "y", 3.1, -2.6, 2.4, -1, H, cut=(-1, 0))
+    P.wall_clock(s, "clock", 2.98, 1.0, 1.85, yaw=-90, r=0.18)
+    P.shelf(s, "wall_shelf", -2.97, 1.3, 1.65, length=1.0, yaw=90, items="mixed", seed=41)
+    window(s, "window", "x", 2.5, -0.9, 0.7, 2.0, 1.6, outside="window_night:#1F3566", frame="paint:#E9E4DA")
+    s.box("curtain_l", -2.15, 2.32, 0.4, -1.85, 2.42, 2.5, "fabric:#2F3E5C", bevel=0.04, solid=False)
+    s.box("curtain_r", 0.05, 2.32, 0.4, 0.35, 2.42, 2.5, "fabric:#2F3E5C", bevel=0.04, solid=False)
+    # Sofa facing -Y (towards the TV), big enough to crouch behind
+    sx, sy = -0.5, 0.72
+    s.box("sofa_base", sx - 1.2, sy - 0.45, 0.0, sx + 1.2, sy + 0.45, 0.42, "fabric:#8A5A44", bevel=0.06)
+    s.box("sofa_seat", sx - 1.05, sy - 0.45, 0.42, sx + 1.05, sy + 0.25, 0.52, "fabric:#9C6A52", bevel=0.05, tag="seat")
+    s.box("sofa_back", sx - 1.2, sy + 0.22, 0.42, sx + 1.2, sy + 0.5, 1.0, "fabric:#8A5A44", bevel=0.07)
+    s.box("sofa_arm_l", sx - 1.2, sy - 0.45, 0.42, sx - 1.02, sy + 0.25, 0.66, "fabric:#8A5A44", bevel=0.05)
+    s.box("sofa_arm_r", sx + 1.02, sy - 0.45, 0.42, sx + 1.2, sy + 0.25, 0.66, "fabric:#8A5A44", bevel=0.05)
+    for i, (x, c) in enumerate([(-1.2, "#D9B45A"), (0.1, "#5A7FB0")]):
+        s.box(f"cushion{i}", sx + x - 0.25 + 0.5, sy + 0.05, 0.52, sx + x + 0.25 + 0.5, sy + 0.2, 0.9, "fabric:" + c, bevel=0.06, rx=-12, solid=False)
+    s.box("blanket", sx + 0.4, sy - 0.4, 0.52, sx + 1.0, sy + 0.2, 0.56, "fabric:#C9C3B6", bevel=0.03, solid=False)
+    s.box("coffee_table", -1.2, -0.75, 0.0, 0.2, -0.15, 0.42, "wood:#4A3426", bevel=0.02)
+    s.add("mug", "cyl", (-0.3, -0.45, 0.48), (0.05, 0, 0.11), "ceramic:#C24A3A", solid=False)
+    s.box("tv_unit", -1.6, -2.55, 0.0, 0.6, -2.15, 0.55, "wood:#3E2A1E", bevel=0.01)
+    s.box("tv", -1.3, -2.42, 0.55, 0.3, -2.36, 1.45, "plastic:#0E0E10", bevel=0.01)
+    s.add("tv_standby", "box", (0.25, -2.35, 0.6), (0.02, 0.01, 0.02), "emit:#FF2A2A:12", solid=False)
+    s.box("rug", -1.9, -1.2, 0.0, 1.0, 0.5, 0.012, "rug:#3A4A66", solid=False, nav=False)
+    s.box("bookshelf", 2.62, -2.2, 0, 2.98, -0.6, 2.0, "wood:#4A3426", bevel=0.01)
+    for i in range(4):
+        for j in range(6):
+            col = ["#7D3C2E", "#2F5466", "#C9A35B", "#4E6B3A", "#8A6F9B", "#B5553F"][(i * 2 + j) % 6]
+            s.add(f"book{i}_{j}", "box", (2.66, -2.05 + j * 0.24, 0.25 + i * 0.48), (0.06, 0.14 + 0.03 * ((i + j) % 3), 0.28), "plastic:" + col, solid=False)
+    s.box("side_table", 1.0, 0.6, 0.0, 1.5, 1.1, 0.55, "wood:#5A3B28", bevel=0.02)
+    s.add("lamp_base", "cyl", (1.25, 0.85, 0.68), (0.07, 0, 0.26), "ceramic:#E8DCC2", solid=False)
+    s.add("lamp_shade", "cone", (1.25, 0.85, 0.94), (0.2, 0.12, 0.26), "fabric:#E8D8B8", solid=False)
+    s.add("plant_pot", "cyl", (2.55, 2.0, 0.22), (0.2, 0, 0.44), "ceramic:#B86A45")
+    for i in range(7):
+        a = i * 0.9
+        s.add(f"plant_leaf{i}", "box", (2.55 + 0.13 * math.cos(a), 2.0 + 0.13 * math.sin(a), 0.62 + 0.07 * (i % 3)), (0.12, 0.36, 0.03), "leaf:#3F6E33", rot=math.degrees(a), rx=35, solid=False)
+    for i, (x, z, w, h, img) in enumerate([(1.1, 1.75, 0.5, 0.38, "photo:landscape"), (-2.5, 1.6, 0.36, 0.46, "photo:portrait")]):
+        s.add(f"picture{i}", "box", (x, 2.38, z), (w + 0.06, 0.03, h + 0.06), "wood:#2E2018", solid=False)
+        s.add(f"picture{i}.img", "plane", (x, 2.36, z), (w, 0.01, h), img, solid=False, face="-y")
+    s.light(name="moon", type="area", at=(-0.9, 3.2, 2.2), rot=(62, 0, 180), size=1.8, color="#9DBBFF", power=320)
+    s.light(name="lamp", type="point", at=(1.25, 0.85, 0.95), color="#FFC27A", power=35, radius=0.1)
+    s.light(name="tv", type="point", at=(0.25, -2.25, 0.62), color="#FF3A3A", power=0.6, radius=0.02)
+    s.light(name="ceiling", type="area", at=(-0.3, 0.0, H - 0.05), size=2.0, color="#FFE2BC", power=140)
+    s.times["night"]["lights"] = {"lamp": 0, "ceiling": 0}
+    s.mark("hall_in", -2.6, -1.0, 90)
+    s.mark("behind_sofa", -2.2, 1.8, 0)
+    s.mark("sofa_end", 1.0, 1.75, 90)
+    s.mark("kitchen_door", 2.15, 2.05, 0)
+    s.points["window"] = (-0.9, 2.5, 1.5)
+    return s
+
+
+def house_kitchen():
+    """The kitchen at night: one slice of birthday cake on the table in a shaft of moonlight,
+    the oven clock glowing, a ceiling light (off) and its switch by the door."""
+    s = Set("house_kitchen", "House kitchen (night)")
+    s.surface, s.reverb = "vinyl", (0.55, 0.12)
+    s.bounds = (-2.6, -3.0, 2.6, 2.0)
+    s.default_time = "night"
+    s.times = {"night": dict(NIGHT_HOUSE)}
+    H = 2.6
+    s.box("floor", -2.9, -3.4, -0.1, 2.9, 2.4, 0.0, "tile_floor:#C9C2B2", solid=False, nav=False)
+    s.box("ceiling", -2.9, -3.4, H, 2.9, 2.4, H + 0.1, "paint:#E2DCCF", solid=False, nav=False, cut=(0, 0, -1))
+    s.wall_with_openings("wall_back", "x", 2.2, -2.9, 2.9, H, 0.2, "wall:#B7C4B0", openings=[(-0.6, 0.6, 1.1, 2.1)])
+    s.wall_with_openings("wall_left", "y", -2.7, -3.4, 2.4, H, 0.2, "wall:#B7C4B0", openings=[(-1.55, -0.15, 0.0, 2.2)], cut=(1, 0))
+    s.wall_with_openings("wall_right", "y", 2.7, -3.4, 2.4, H, 0.2, "wall:#B7C4B0", cut=(-1, 0))
+    s.wall_with_openings("wall_front", "x", -3.2, -2.9, 2.9, H, 0.2, "wall:#B7C4B0", cut=(0, 1))
+    P.trim(s, "trim_l", "y", -2.7, -3.2, 2.1, 1, H, gaps=[(-1.55, -0.15)], cut=(1, 0))
+    P.trim(s, "trim_r", "y", 2.7, -3.2, 2.1, -1, H, cut=(-1, 0))
+    # tiled splashback between the worktop and the wall cabinets, round the window
+    for i, (x0, x1, z0, z1) in enumerate(((-2.5, -0.62, 0.93, 1.6), (0.62, 1.6, 0.93, 1.6), (-0.62, 0.62, 0.93, 1.08))):
+        s.box(f"splash{i}", x0, 2.07, z0, x1, 2.1, z1, "tile:#E8E4DA", solid=False, nav=False)
+    P.shelf(s, "jar_shelf", -2.57, 0.55, 1.5, length=1.1, yaw=90, items="jars", seed=31)
+    P.shelf(s, "cup_shelf", -2.57, 0.55, 1.9, length=1.1, yaw=90, items="dishes", seed=32)
+    P.wall_clock(s, "clock", 2.58, -0.6, 1.9, yaw=-90)
+    P.picture(s, "calendar", 2.58, 0.7, 1.5, yaw=-90, w=0.32, h=0.42, img="photo:landscape", frame="paint:#F2EEE6")
+    s.add("fruit_bowl", "cone", (-1.7, 1.78, 0.97), (0.16, 0.1, 0.08), "ceramic:#3D5A78", solid=False)
+    for i, (dx, dy, c) in enumerate(((-0.05, 0.0, "#D94B3D"), (0.06, 0.03, "#F2B33D"), (0.0, -0.06, "#7FB04A"), (0.03, 0.07, "#D94B3D"))):
+        s.add(f"fruit{i}", "sphere", (-1.7 + dx, 1.78 + dy, 1.05), 0.045, "plastic:" + c, solid=False)
+    s.add("kettle", "cone", (1.15, 1.75, 1.05), (0.1, 0.06, 0.18), "metal:#B5553F", solid=False)
+    P.mug(s, "mug_a", -1.15, 1.7, 0.93, "#E8DCC6")
+    P.mug(s, "mug_b", -1.0, 1.85, 0.93, "#3D5A78")
+    P.plant(s, "sill_plant", 0.38, 2.04, size=0.35, z=1.12, seed=9, solid=False)
+    # Counter run along the back wall: cabinets, worktop, sink under the window, stove, splashback tiles
+    s.box("counter", -2.5, 1.5, 0.0, 1.6, 2.1, 0.88, "wood:#E5DDCF", bevel=0.01)
+    s.box("worktop", -2.55, 1.45, 0.88, 1.65, 2.12, 0.93, "ceramic:#3E3B38", bevel=0.005)
+    for i, x in enumerate((-2.0, -1.2, 0.8, 1.3)):
+        s.add(f"cab_handle{i}", "box", (x, 1.47, 0.72), (0.12, 0.02, 0.02), "metal:#C9C9C9", solid=False)
+    s.box("sink", -0.45, 1.62, 0.9, 0.45, 2.02, 0.94, "metal:#B9BEC2", solid=False)
+    s.add("tap", "cyl", (0.0, 1.98, 1.08), (0.02, 0, 0.3), "metal:#C9C9C9", solid=False)
+    window(s, "window", "x", 2.2, 0.0, 1.1, 1.2, 1.0, outside="window_night:#1F3566", frame="paint:#F0EBE1")
+    s.box("stove", 1.0, 1.5, 0.93, 1.6, 2.1, 0.96, "metal:#1E1E20", solid=False)
+    s.box("oven_door", 1.02, 1.47, 0.12, 1.58, 1.5, 0.78, "metal:#2A2A2C", solid=False)
+    s.add("oven_clock", "text", (1.3, 1.455, 0.84), 0.07, "emit:#3DFF7A:5", text="2:00", face="-y", solid=False)
+    s.box("upper_cabs", -2.5, 1.85, 1.6, -0.8, 2.1, 2.3, "wood:#E5DDCF", bevel=0.01, solid=False)
+    s.box("upper_cabs2", 0.8, 1.85, 1.6, 1.6, 2.1, 2.3, "wood:#E5DDCF", bevel=0.01, solid=False)
+    # Fridge in the right corner
+    s.box("fridge", 1.75, 1.4, 0.0, 2.55, 2.1, 1.95, "plastic:#E9ECEE", bevel=0.03)
+    s.add("fridge_handle", "box", (1.85, 1.38, 1.25), (0.03, 0.04, 0.5), "metal:#B9BEC2", solid=False)
+    s.add("fridge_magnet", "box", (2.2, 1.385, 1.5), (0.18, 0.01, 0.22), "photo:landscape", solid=False)
+    # Dining table with three chairs; the cake slice on its plate
+    tx, ty = 0.0, -0.3
+    # R6 thighs are a third of a metre thick: the table stands taller than a real one and the
+    # chairs sit back from it, so a seated actor's legs clear the top.
+    TT = 0.86
+    s.box("table_top", tx - 0.75, ty - 0.5, TT, tx + 0.75, ty + 0.5, TT + 0.05, "wood:#8A5B3C", bevel=0.01)
+    for i, (dx, dy) in enumerate([(-0.68, -0.43), (0.68, -0.43), (-0.68, 0.43), (0.68, 0.43)]):
+        s.box(f"table_leg{i}", tx + dx - 0.04, ty + dy - 0.04, 0.0, tx + dx + 0.04, ty + dy + 0.04, TT, "wood:#6E4730")
+    # seat yaw 0 faces -y: every chair faces the table
+    chair(s, "chair_n", tx, ty + 0.98, yaw=0)
+    chair(s, "chair_s", tx, ty - 0.98, yaw=180)
+    chair(s, "chair_e", tx + 1.25, ty, yaw=-90)
+    z = TT + 0.05
+    s.add("plate", "cyl", (tx, ty, z + 0.008), (0.16, 0, 0.015), "ceramic:#F4F1EA", solid=False)
+    s.add("cake_slice", "box", (tx, ty, z + 0.065), (0.11, 0.16, 0.1), "fabric:#F2D6A2", rot=20, solid=False)
+    s.add("cake_frosting", "box", (tx, ty, z + 0.125), (0.115, 0.165, 0.025), "plastic:#F7C6D9", rot=20, solid=False)
+    s.add("cake_berry", "sphere", (tx + 0.01, ty - 0.02, z + 0.155), 0.025, "plastic:#D62B3A", solid=False)
+    s.add("candle", "cyl", (tx + 0.04, ty + 0.05, z + 0.185), (0.006, 0, 0.07), "plastic:#5AA0E6", solid=False)
+    s.points["cake"] = (tx, ty, z + 0.1)
+    # Light switch by the door
+    s.add("switch_plate", "box", (-2.58, -1.75, 1.25), (0.02, 0.09, 0.13), "plastic:#F2EFE8", solid=False)
+    s.points["switch"] = (-2.58, -1.75, 1.25)
+    s.light(name="moon", type="area", at=(0.0, 3.0, 2.4), rot=(55, 0, 180), size=1.2, color="#9DBBFF", power=260)
+    s.light(name="oven", type="point", at=(1.3, 1.3, 0.85), color="#3DFF7A", power=0.8, radius=0.03)
+    s.light(name="ceiling", type="area", at=(0.0, -0.3, H - 0.05), size=1.8, color="#FFE3BE", power=260)
+    s.times["night"]["lights"] = {"ceiling": 0}
+    s.mark("door_in", -2.3, -0.85, 90)
+    s.mark("by_switch", -2.2, -1.5, 90)
+    s.mark("table_s", -0.6, -1.4, 180)
+    s.mark("table_n", 0.0, 1.0, 0)
+    return s
+
+
 LIBRARY = {
     "school_gate": school_gate,
     "grandpa_living": grandpa_living,
     "hospital_room": hospital_room,
     "hospital_corridor": hospital_corridor,
+    "house_hall": house_hall,
+    "house_living": house_living,
+    "house_kitchen": house_kitchen,
 }
+
+
+from . import sets_coast as _coast  # noqa: E402  (needs Set and the helpers above)
+LIBRARY.update(_coast.LIBRARY)
+from . import sets_library as _libsets  # noqa: E402  (sets dressed with library models)
+LIBRARY.update(_libsets.LIBRARY)
 
 
 def load(sid):

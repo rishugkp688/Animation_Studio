@@ -1,0 +1,52 @@
+{
+ "id": "umbrella",
+ "category": "home",
+ "desc": "Open umbrella",
+ "tags": [
+  "umbrella",
+  "rain",
+  "weather"
+ ],
+ "hold": "tool",
+ "solid": false,
+ "surface": null,
+ "attach": null,
+ "grip": {
+  "one": [
+   0,
+   0,
+   0.0
+  ]
+ },
+ "points": {
+  "top": [
+   0,
+   0,
+   0.95
+  ]
+ },
+ "seats": [],
+ "variants": {
+  "color": "#C23B30"
+ },
+ "bbox": [
+  [
+   -0.52,
+   -0.52,
+   -0.214
+  ],
+  [
+   0.52,
+   0.52,
+   0.98
+  ]
+ ],
+ "size": [
+  1.04,
+  1.04,
+  1.194
+ ],
+ "polys": 832,
+ "builder": "home.umbrella",
+ "fingerprint": "9c8e8c5f9f82"
+}

@@ -1,0 +1,46 @@
+{
+ "id": "tent",
+ "category": "outdoor",
+ "desc": "Two-person camping tent",
+ "tags": [
+  "tent",
+  "camping",
+  "forest"
+ ],
+ "hold": null,
+ "solid": true,
+ "surface": null,
+ "attach": null,
+ "grip": null,
+ "points": {
+  "door": [
+   0,
+   -1.0,
+   0.5
+  ]
+ },
+ "seats": [],
+ "variants": {
+  "color": "#D9733A"
+ },
+ "bbox": [
+  [
+   -1.1032,
+   -1.5038,
+   -0.0026
+  ],
+  [
+   1.1032,
+   1.0,
+   1.4
+  ]
+ ],
+ "size": [
+  2.2063,
+  2.5038,
+  1.4026
+ ],
+ "polys": 88,
+ "builder": "outdoor.tent",
+ "fingerprint": "4ed8c62d1bf3"
+}

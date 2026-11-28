@@ -1,0 +1,56 @@
+{
+ "id": "bed",
+ "category": "furniture",
+ "desc": "Single bed with quilt, pillow and wooden headboard",
+ "tags": [
+  "bed",
+  "sleep",
+  "bedroom",
+  "sick"
+ ],
+ "hold": null,
+ "solid": true,
+ "surface": 0.55,
+ "attach": null,
+ "grip": null,
+ "points": {
+  "pillow": [
+   0,
+   0.82,
+   0.62
+  ]
+ },
+ "seats": [
+  [
+   0,
+   -0.3,
+   0.55,
+   0,
+   "bed"
+  ]
+ ],
+ "variants": {
+  "quilt": "#C9553F",
+  "wood": "#8A5B3C"
+ },
+ "bbox": [
+  [
+   -0.54,
+   -1.075,
+   0.0
+  ],
+  [
+   0.54,
+   1.075,
+   1.0
+  ]
+ ],
+ "size": [
+  1.08,
+  2.15,
+  1.0
+ ],
+ "polys": 1456,
+ "builder": "furniture.bed",
+ "fingerprint": "7f335d2a1804"
+}

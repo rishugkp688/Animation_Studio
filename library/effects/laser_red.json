@@ -1,0 +1,16 @@
+{
+ "type": "beam",
+ "desc": "A thin red laser line to a target (\"to\")",
+ "tags": [
+  "laser",
+  "robot",
+  "villain",
+  "scifi"
+ ],
+ "color": "#FF2A2A",
+ "core": "#FFB0B0",
+ "radius": 0.015,
+ "grow": 0.08,
+ "light": 20,
+ "jitter": 0.0
+}

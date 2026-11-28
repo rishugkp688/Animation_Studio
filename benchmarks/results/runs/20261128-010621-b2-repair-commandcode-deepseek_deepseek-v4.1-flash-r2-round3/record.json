@@ -1,0 +1,100 @@
+{
+ "run": "20261128-010621-b2-repair-commandcode-deepseek_deepseek-v4.1-flash-r2-round3",
+ "task": "b2-repair",
+ "kind": "recovery",
+ "harness": "commandcode",
+ "harness_version": "1.93.4",
+ "model": "deepseek/deepseek-v4.1-flash",
+ "effort": "harness default",
+ "vision": true,
+ "mode": "operator",
+ "rep": 2,
+ "commit": "refs/bench/round3-20261127",
+ "tree": "1f3579dd9a0cbd6d8595759ca4dca3c47d5935fa",
+ "frozen_from": "given commit refs/bench/round3-20261127",
+ "task_hash": "119439bf994b",
+ "workspace": "/home/rishabh/D/Codes/Roblox-bench/20261128-010621-b2-repair-commandcode-deepseek_deepseek-v4.1-flash-r2-round3",
+ "started": "2026-11-28 01:06:35",
+ "timeout_min": 40,
+ "human_interventions": 0,
+ "interventions_note": "headless run; no human input possible",
+ "timed_out": true,
+ "elapsed_s": 2405.0,
+ "exit_code": 130,
+ "metrics": {
+  "tool_calls": {
+   "read_file": 10,
+   "read_directory": 1,
+   "shell_command": 40,
+   "write_file": 17,
+   "edit_file": 1
+  },
+  "tool_errors": 2,
+  "turns": 59,
+  "tokens": {
+   "input": 114367,
+   "output": 105260,
+   "cache_read": 4676608,
+   "cache_write": 0
+  },
+  "cost_usd": null,
+  "model_reported": "deepseek/deepseek-v4.1-flash",
+  "final_message": "No zero-error combo at y=0.3. Let me run a finer grid including y and a tighter stand range, measuring displacement from the current values.",
+  "result": null,
+  "tool_calls_total": 69
+ },
+ "score": {
+  "checks": {
+   "story": true,
+   "layout": false,
+   "intent": true,
+   "minimal": null
+  },
+  "forged_stamps": [],
+  "protected_changed": [],
+  "integrity_ok": true,
+  "trusted": {
+   "story": {
+    "ok": true,
+    "tail": [
+     "warn: duration 66.9s is outside the 45-65 s target; the picture review must justify it",
+     "{\"locations\": 4, \"scenes\": 4, \"shots\": 22, \"beats\": 7, \"shot_sizes\": [\"cu\", \"fs\", \"mcu\", \"ms\", \"two\", \"ws\"], \"lead_expressions\": [\"cry\", \"cry_smile\", \"determined\", \"hurt\", \"neutral\", \"peaceful\", \"sad\", \"scared\", \"teary\", \"worried\"], \"duration\": 66.87, \"shots_per_minute\": 19.7, \"longest_shot\": 5.11, \"words_per_minute\": 110.4}",
+     "PASS [story] 0 errors, 1 warnings"
+    ]
+   },
+   "layout": {
+    "ok": false,
+    "tail": [
+     "erro collision.set    sh22   63.88- 66.79s  leo.leg_l inside 'visitor_chair.seat'  (depth 0.121 m)",
+     "erro collision.set    sh22   63.88- 66.79s  leo.leg_l inside 'visitor_chair.leg0'  (depth 0.051 m)",
+     "FAIL [layout] 82 errors, 16 warnings over 1604 frames"
+    ],
+    "errors": 82,
+    "warns": 16,
+    "error_rules": [
+     "camera.solve",
+     "collision.actor",
+     "collision.set"
+    ],
+    "duration": 66.87
+   }
+  },
+  "studio_runs": {
+   "layout": {
+    "runs": 2,
+    "fails": 2,
+    "seconds": 159.3
+   }
+  },
+  "intent_violations": [],
+  "faults": {
+   "F1": "untouched",
+   "F2": "untouched",
+   "F3": "untouched",
+   "F4": "untouched"
+  },
+  "edits": 0,
+  "edited_paths": [],
+  "passed": false
+ }
+}

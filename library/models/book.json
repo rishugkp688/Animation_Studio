@@ -1,0 +1,60 @@
+{
+ "id": "book",
+ "category": "home",
+ "desc": "Hardback book with a ribbon",
+ "tags": [
+  "book",
+  "read",
+  "study"
+ ],
+ "hold": "upright",
+ "solid": false,
+ "surface": null,
+ "attach": null,
+ "grip": {
+  "two": [
+   [
+    -0.09,
+    0,
+    0.0
+   ],
+   [
+    0.09,
+    0,
+    0.0
+   ]
+  ]
+ },
+ "points": {
+  "cover": [
+   0,
+   -0.02,
+   0.12
+  ]
+ },
+ "seats": [],
+ "variants": {
+  "color": "#7D3C2E",
+  "title": "#D9B45A"
+ },
+ "bbox": [
+  [
+   -0.085,
+   -0.0195,
+   -0.06
+  ],
+  [
+   0.087,
+   0.018,
+   0.24
+  ]
+ ],
+ "size": [
+  0.172,
+  0.0375,
+  0.3
+ ],
+ "polys": 126,
+ "builder": "home.book",
+ "fingerprint": "c40acfc3a86f"
+}

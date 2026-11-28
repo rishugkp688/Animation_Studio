@@ -1,0 +1,61 @@
+{
+ "id": "gift_box",
+ "category": "home",
+ "desc": "Wrapped present with ribbon and a bow",
+ "tags": [
+  "gift",
+  "present",
+  "birthday",
+  "box"
+ ],
+ "hold": "upright",
+ "solid": false,
+ "surface": null,
+ "attach": null,
+ "grip": {
+  "two": [
+   [
+    -0.15,
+    0,
+    0.11
+   ],
+   [
+    0.15,
+    0,
+    0.11
+   ]
+  ]
+ },
+ "points": {
+  "top": [
+   0,
+   0,
+   0.28
+  ]
+ },
+ "seats": [],
+ "variants": {
+  "color": "#3C7AC9",
+  "ribbon": "#F2C94C"
+ },
+ "bbox": [
+  [
+   -0.15,
+   -0.15,
+   0.0
+  ],
+  [
+   0.15,
+   0.15,
+   0.3024
+  ]
+ ],
+ "size": [
+  0.3,
+  0.3,
+  0.3024
+ ],
+ "polys": 4008,
+ "builder": "home.gift_box",
+ "fingerprint": "adcfb0225c19"
+}

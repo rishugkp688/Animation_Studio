@@ -1,0 +1,38 @@
+{
+ "id": "fence_section",
+ "category": "outdoor",
+ "desc": "White picket fence section, 2 m",
+ "tags": [
+  "fence",
+  "garden",
+  "house"
+ ],
+ "hold": null,
+ "solid": true,
+ "surface": null,
+ "attach": null,
+ "grip": null,
+ "points": {},
+ "seats": [],
+ "variants": {},
+ "bbox": [
+  [
+   -1.0,
+   -0.0125,
+   0.0
+  ],
+  [
+   1.0,
+   0.04,
+   0.9182
+  ]
+ ],
+ "size": [
+  2.0,
+  0.0525,
+  0.9182
+ ],
+ "polys": 747,
+ "builder": "outdoor.fence_section",
+ "fingerprint": "7f3d03d43866"
+}

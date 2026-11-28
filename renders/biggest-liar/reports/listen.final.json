@@ -1,0 +1,89 @@
+{
+ "worst": 0.8,
+ "lines": {
+  "n01": {
+   "match": 1.0,
+   "heard": "Where I live, your number counts every lie you've ever told."
+  },
+  "n02": {
+   "match": 1.0,
+   "heard": "Most people have a few hundred."
+  },
+  "n03": {
+   "match": 1.0,
+   "heard": "Mine says zero. I've never told one."
+  },
+  "n04": {
+   "match": 1.0,
+   "heard": "Then there's my dad."
+  },
+  "j01": {
+   "match": 0.8,
+   "heard": "Your dad is the biggest liar in town!"
+  },
+  "n05": {
+   "match": 1.0,
+   "heard": "So I walked right past him.\""
+  },
+  "m01": {
+   "match": 1.0,
+   "heard": "Did you eat, Dad?"
+  },
+  "d01": {
+   "match": 1.0,
+   "heard": "I already ate, bug!"
+  },
+  "n06": {
+   "match": 1.0,
+   "heard": "He said that every night."
+  },
+  "n07": {
+   "match": 1.0,
+   "heard": "One night, there was no one to watch me.\""
+  },
+  "d02": {
+   "match": 1.0,
+   "heard": "Get your jacket, Bug!"
+  },
+  "n08": {
+   "match": 1.0,
+   "heard": "Dad cleaned the hospital all night."
+  },
+  "m02": {
+   "match": 1.0,
+   "heard": "Are you tired, Dad?"
+  },
+  "d03": {
+   "match": 1.0,
+   "heard": "Not even a little."
+  },
+  "n09": {
+   "match": 1.0,
+   "heard": "4,000 lies."
+  },
+  "n10": {
+   "match": 1.0,
+   "heard": "every single one, so I wouldn't worry."
+  },
+  "u01": {
+   "match": 1.0,
+   "heard": "Is he asleep on shift?"
+  },
+  "m03": {
+   "match": 1.0,
+   "heard": "No miss, he's not asleep."
+  },
+  "u02": {
+   "match": 1.0,
+   "heard": "Then I didn't see a thing."
+  },
+  "j02": {
+   "match": 0.8,
+   "heard": "Your dad is the biggest liar in town!"
+  },
+  "m04": {
+   "match": 1.0,
+   "heard": "I know I want to be just like him."
+  }
+ }
+}

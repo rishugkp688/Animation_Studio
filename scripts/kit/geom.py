@@ -11,7 +11,7 @@ def element_obb(e, offset=(0, 0, 0)):
     shape = e["shape"]
     x, y, z = e["at"]
     ox, oy, oz = offset
-    if shape == "box":
+    if shape in ("box", "prism"):          # a prism is checked as its bounding box
         w, d, h = e["size"]
     elif shape in ("cyl", "cone"):
         r = e["size"][0]
@@ -184,7 +184,12 @@ class Nav:
                     h = math.hypot(g[0] - n[0], g[1] - n[1])
                     heapq.heappush(openq, (nc + h, n))
         if g not in came:
-            return [tuple(b)]
+            # Unreachable (the gap is narrower than the actor): go as close as the room allows,
+            # then take the last step, instead of walking straight through the furniture.
+            best = min(came, key=lambda c: math.hypot(c[0] - g[0], c[1] - g[1]))
+            if best == s:
+                return [tuple(b)]
+            g = best
         cells = []
         cur = g
         while cur is not None:

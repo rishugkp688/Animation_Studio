@@ -1,0 +1,23 @@
+{
+ "type": "puffs",
+ "desc": "Soft white steam curling up from hot food or a drink",
+ "tags": [
+  "steam",
+  "hot",
+  "soup",
+  "tea",
+  "kitchen"
+ ],
+ "color": "#F4F2EE",
+ "opacity": 0.42,
+ "count": 14,
+ "life": 2.2,
+ "rise": 0.35,
+ "spread": 0.05,
+ "drift": 0.04,
+ "size": [
+  0.035,
+  0.12
+ ],
+ "glow": 0.35
+}

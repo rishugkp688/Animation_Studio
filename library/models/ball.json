@@ -1,0 +1,51 @@
+{
+ "id": "ball",
+ "category": "home",
+ "desc": "Red rubber ball with a stripe",
+ "tags": [
+  "ball",
+  "toy",
+  "play",
+  "child"
+ ],
+ "hold": "upright",
+ "solid": false,
+ "surface": null,
+ "attach": null,
+ "grip": {
+  "one": [
+   0,
+   0,
+   0.1
+  ]
+ },
+ "points": {
+  "top": [
+   0,
+   0,
+   0.2
+  ]
+ },
+ "seats": [],
+ "variants": {},
+ "bbox": [
+  [
+   -0.1067,
+   -0.1,
+   -0.006
+  ],
+  [
+   0.1067,
+   0.1,
+   0.206
+  ]
+ ],
+ "size": [
+  0.2133,
+  0.2,
+  0.212
+ ],
+ "polys": 2304,
+ "builder": "home.ball",
+ "fingerprint": "066574b2423b"
+}

@@ -68,7 +68,13 @@ def actions_catalog():
     from .story import MOVES
     from .acting import GESTURES
     special = {"look": "turn eyes/head to a target", "face": "turn the body to a target", "expr": "change expression",
-               "badge": "set the text/number over a head", "fx": "visual effect", "sfx": "sound effect", "release": "end a hug"}
+               "badge": "set the text/number over a head", "fx": "visual effect (a library effect id: steam, fire, sparks...)",
+               "sfx": "sound effect", "release": "end a hug",
+               "pick_up": "take a prop resting in the set (prop, spot, hands)", "put_down": "set a held prop on a surface (prop, on, let_go)",
+               "give": "hand a held prop to another actor (prop, to, spot)", "hold": "move a held prop to a spot (prop, spot, dur, tilt)",
+               "drink": "held cup to the mouth and tip it", "eat": "held food to the mouth", "pour": "tip a held jug/kettle forward",
+               "show": "raise a held prop overhead", "read": "hold a book/letter up to read", "offer": "hold a prop out at arm's length",
+               "call": "hold a phone to the ear", "hug_prop": "hug a held prop to the chest"}
     params = {}
     for slug, sp in films().items():
         for sc in sp.get("scenes", []):
@@ -83,7 +89,8 @@ def actions_catalog():
     for v in sorted(MOVES):
         verbs[v] = dict(kind="move")
     for v in sorted(GESTURES):
-        verbs[v] = dict(kind="gesture")
+        g = GESTURES[v]
+        verbs[v] = dict(kind="clip", what=g.doc) if getattr(g, "clip", False) else dict(kind="gesture")
     for v, what in special.items():
         verbs[v] = dict(kind="special", what=what)
     for v in verbs:
@@ -107,11 +114,12 @@ def camera_catalog():
 
 
 def sound_catalog():
-    return dict(music_moods=_dict_keys("sound.py", "STYLE"), ambiences=_compares("sound.py", "ambience", "kind"))
+    return dict(music_moods=_dict_keys("sound.py", "STYLE"), ambiences=_compares("sound.py", "ambience", "kind"),
+                sfx=_dict_keys("sound.py", "SFX"), effect_sounds=_dict_keys("sound.py", "FX_SOUNDS"))
 
 
 def looks_catalog():
-    return dict(hair=_compares("blender_build.py", "build_hair", "style"), outfit_top=_compares("blender_build.py", "build_outfit", "style"),
+    return dict(hair=_compares("hair.py", "build", "style"), outfit_top=_compares("blender_build.py", "build_outfit", "style"),
                 fields_used_in_films=sorted({k for sp in films().values() for c in sp.get("cast", {}).values() for k in c.get("look", {})}),
                 cast_fields_used_in_films=sorted({k for sp in films().values() for c in sp.get("cast", {}).values() for k in c}))
 
@@ -126,13 +134,28 @@ def voices_catalog():
                 params=["engine", "speaker", "seed", "speed", "pitch", "instruct (qwen3)"])
 
 
+def library_catalog():
+    """What the libraries hold (library/): models by category, motion clips, effects, cast presets."""
+    from . import library as lib
+    from .handling import SPOT_NAMES
+    models = {}
+    for mid, d in lib.models().items():
+        models.setdefault(d["category"], {})[mid] = d["desc"] + (f" [hold: {d['hold']}]" if d.get("grip") else "") + \
+            (" [wearable]" if d.get("attach") else "") + (" [solid]" if d.get("solid") else "")
+    return dict(models=models, motions={k: v["desc"] for k, v in lib.motions().items()},
+                effects={k: v["desc"] for k, v in lib.effects().items()},
+                characters={k: v["desc"] for k, v in lib.characters().items()}, spots=SPOT_NAMES,
+                note="a model's named points are set points 'name.point' once placed (place_model) and prop points 'prop.point' "
+                     "when it is a prop; see library/README.md")
+
+
 def expressions_catalog():
     from .acting import EXPRESSIONS
     return sorted(EXPRESSIONS)
 
 
 SECTIONS = dict(sets=sets_catalog, actions=actions_catalog, expressions=expressions_catalog, camera=camera_catalog,
-                sound=sound_catalog, looks=looks_catalog, voices=voices_catalog)
+                sound=sound_catalog, looks=looks_catalog, voices=voices_catalog, library=library_catalog)
 
 
 def catalog(section=None):
@@ -142,6 +165,7 @@ def catalog(section=None):
 
 
 def schema():
+    from .sets import WEATHER_KINDS
     """JSON Schema for screenplay.json. Structure plus enums; the story gate checks the rest."""
     c = catalog()
     act = dict(type="object", required=["who", "t"], properties=dict(
@@ -149,15 +173,21 @@ def schema():
         t={"oneOf": [{"type": "number"}, {"type": "string"}]},
         do={"enum": [v for v in c["actions"]["verbs"] if not v.startswith("(")]},
         expr={"enum": c["expressions"]}, dur={"type": "number"}))
-    cam = dict(type="object", required=["size", "on"], properties=dict(
+    cam_props = dict(
         size={"enum": c["camera"]["sizes"]}, height={"enum": c["camera"]["heights"]}, move={"enum": c["camera"]["moves"]},
         relative={"enum": c["camera"]["relative"]}, side={"type": "number"},
-        on={"oneOf": [{"type": "string"}, {"type": "array", "items": {"type": "string"}}]}))
+        on={"oneOf": [{"type": "string"}, {"type": "array", "items": {"type": "string"}}]})
+    # An insert frames a set point ("at": "cake") rather than an actor ("on").
+    cam = {"oneOf": [dict(type="object", required=["size", "on"], properties=cam_props),
+                     dict(type="object", required=["size", "at"], properties=dict(cam_props, size={"enum": ["insert"]}, at={"type": "string"}))]}
     shot = dict(type="object", required=["id", "cam"], properties=dict(
         id={"type": "string"}, beat={"type": "string"}, lines={"type": "array"}, cam=cam,
-        act={"type": "array", "items": act}, hold={"type": "string", "minLength": 10}, dur={"type": "number"}))
+        act={"type": "array", "items": act}, hold={"type": "string", "minLength": 10}, dur={"type": "number"},
+        show={"type": "string", "minLength": 10}))
     scene = dict(type="object", required=["id", "set", "shots"], properties=dict(
         id={"type": "string"}, set={"enum": list(c["sets"])}, time={"type": "string"}, cast={"type": "object"},
+        weather={"oneOf": [{"enum": list(WEATHER_KINDS)},
+                           dict(type="object", required=["kind"], properties=dict(kind={"enum": list(WEATHER_KINDS)}, amount={"type": "number"}))]},
         shots={"type": "array", "items": shot, "minItems": 1}))
     line = dict(type="object", required=["id", "who", "text"], properties=dict(
         id={"type": "string"}, who={"type": "string"}, text={"type": "string"}, say={"type": "string"},
@@ -171,7 +201,9 @@ def schema():
             "properties": dict(title={"type": "string"}, narrator={"type": "string"}, style={"type": "string"},
                                cast={"type": "object"}, voices={"type": "object", "additionalProperties": voice},
                                lines={"type": "array", "items": line}, beats={"type": "array"}, setups={"type": "array"},
-                               music={"type": "array", "items": music}, scenes={"type": "array", "items": scene, "minItems": 1})}
+                               music={"type": "array", "items": music}, scenes={"type": "array", "items": scene, "minItems": 1},
+                               props={"type": "object", "additionalProperties": dict(type="object", required=["model"], properties=dict(
+                                   model={"enum": sorted(__import__("kit.library", fromlist=["models"]).models())}, scale={"type": "number"}))})}
 
 
 _TYPES = dict(object=dict, array=list, string=str, number=(int, float), integer=int, boolean=bool)
@@ -182,8 +214,12 @@ def validate(inst, sch, path="$"):
     additionalProperties, items, minItems, minLength, oneOf. Returns a list of 'path: problem'."""
     errs = []
     if "oneOf" in sch:
-        if not any(not validate(inst, s, path) for s in sch["oneOf"]):
-            errs.append(f"{path}: {json.dumps(inst)[:60]} matches none of the allowed forms")
+        tries = [validate(inst, s, path) for s in sch["oneOf"]]
+        if all(tries):
+            # Report the closest form's own errors (they name the field and the valid values),
+            # not just "matches none": that is what an operator can act on.
+            same_type = [t for t, s in zip(tries, sch["oneOf"]) if not any("expected" in e for e in t)]
+            errs += min(same_type or tries, key=len)
         return errs
     t = sch.get("type")
     if t and not (isinstance(inst, _TYPES[t]) and not (t == "number" and isinstance(inst, bool))):

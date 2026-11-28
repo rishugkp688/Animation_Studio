@@ -1,0 +1,38 @@
+{
+ "id": "dresser",
+ "category": "furniture",
+ "desc": "Chest of drawers with brass handles",
+ "tags": [
+  "dresser",
+  "drawers",
+  "bedroom"
+ ],
+ "hold": null,
+ "solid": true,
+ "surface": 0.92,
+ "attach": null,
+ "grip": null,
+ "points": {},
+ "seats": [],
+ "variants": {},
+ "bbox": [
+  [
+   -0.52,
+   -0.287,
+   0.0
+  ],
+  [
+   0.52,
+   0.255,
+   0.975
+  ]
+ ],
+ "size": [
+  1.04,
+  0.542,
+  0.975
+ ],
+ "polys": 1242,
+ "builder": "furniture.dresser",
+ "fingerprint": "7b984e4d3ee0"
+}

@@ -14,7 +14,7 @@ inside, and lessons learned).
 
 ## 1. What we make, and for whom
 
-- **Original, emotional, complete stories** of 45–65 s, vertical 1080×1920, 24 fps, in
+- **Original, emotional, complete stories** of 50–100 s (limit 105 s, set in `studio/quality-bar.json`), vertical 1080×1920, 24 fps, in
   the Roblox R6 block style, for Instagram Reels (and TikTok/Shorts).
 - The viewer is **scrolling**. They decide in under two seconds, and about half watch
   **muted**. So: the rule of the world must be *visible* in the first two seconds, every
@@ -33,7 +33,7 @@ when its gate passes and the next department can work without asking questions.
 
 | # | Department (roles) | Output | Gate (blocks the next stage) |
 | --- | --- | --- | --- |
-| 1 | **Production** (producer, PM, TD) | brief in `notes.md`, episode folder | scope fits the machine: 45–65 s, 3–5 locations, 2–4 leads + extras, 20–28 shots |
+| 1 | **Production** (producer, PM, TD) | brief in `notes.md`, episode folder | scope fits the machine: 50–100 s, 3–5 locations, 2–4 leads + extras, 18+ shots a minute (about 15–30 shots) |
 | 2 | **Story** (writer, story editor, director) | `screenplay.json`: cast, voices, lines, beats, setups, music, scenes, shots | story lint passes (§4.6); director's read-through answered; critic score ≥ 2 each, mean ≥ 2.5 |
 | 3 | **Design** (art director, character/prop/set designers) | cast looks, wardrobe, sets in the library | every character readable at phone size by silhouette + one unique colour; every set has a landmark |
 | 4 | **Voice** (casting, voice actors) | takes + `voice/timing.json` | every take understood by ASR (match ≥ 0.8) |
@@ -90,9 +90,12 @@ Constraints the story must respect (write them down, they shape the idea):
 - What the rig does well: walking, running, turning, sitting/standing, hugs, hands on
   shoulders, ruffling hair, pointing, reaching, waving, head down, sobbing, nodding,
   shrugging, flinching, 25 facial expressions with tears and blush, overhead counters,
-  simple glow/ripple FX.
-- What it does badly: fast fluid action, fights, object hand-offs with precise grips,
-  crowds of more than ~8, vehicles moving, water, cloth.
+  30 library motion clips (knock, cower, cheer, punch, kneel...), picking up, carrying,
+  handing over and putting down library props, and 27 library effects (steam, fire, magic,
+  beams, fog banks).
+- What it does badly: fast fluid action, fights, picking things up from the floor (no kneel
+  in the base pose), animals or vehicles that move (library creatures and cars are static),
+  crowds of more than ~8, water, cloth.
 - **Write the climax as a held look, a hug, a counter changing or a light shift**, not as action.
 
 ---
@@ -190,9 +193,9 @@ scenes); fewer than 3 locations; duplicate shot ids; a line over 14 words; a lin
 fewer than 5 beats; emotional range < 4; first shot not the hook; undeclared beat; fewer
 than 2 setups or a payoff before its setup; a shot without a camera size; fewer than 4
 shot sizes; the lead shows fewer than 6 expressions; a shot where nothing happens;
-duration outside the `duration_s.limit` of `studio/quality-bar.json` (30–78 s); a `hold` that does not say why; fewer than 18 shots per minute; more than 165 words per minute;
+duration outside the `duration_s.limit` of `studio/quality-bar.json` (30–105 s); a `hold` that does not say why; fewer than 18 shots per minute; more than 165 words per minute;
 no line in the first 0.6 s. Warnings: unused lines, fewer than 2 emotional flips, a shot
-longer than 6 s, a hook longer than 4.5 s, a duration outside the 45–65 s target, fewer than 2.5 locations per minute,
+longer than 6 s, a hook longer than 4.5 s, a duration outside the 50–100 s target, fewer than 2.5 locations per minute,
 mispronounced takes.
 
 ### 4.7 Director's read-through (what a script cannot check)
@@ -281,7 +284,11 @@ action ended. Any action may also carry `"expr"` (with optional `expr_delay`) an
 | `crouch` / `uncrouch` | `dur` | |
 | `look` | `at` actor, point, `[x, y, z]`, `cam`, `none` | eyes lead, head follows in 0.38 s |
 | `badge` | `text`, `sfx` | counter pops, sparkles, chimes |
-| `fx` | `kind: ripple`, `at` | invisible-wall ripple |
+| `fx` | `kind` (a library effect: `steam`, `fire`, `sparks`, `magic_orb`, `power_blast`, `fog_bank`...; or `ripple`, `sparkle`), `at`, `to`, `dur`, `scale`, `color`, `opts`, `wait` | effects anchored to an actor or prop point follow it |
+| `pick_up` / `put_down` | `prop`, `spot`, `hands` / `prop`, `on`, `let_go`, `yaw` | library props with real grips |
+| `give` | `prop`, `to`, `spot` | hand-over without the prop spinning |
+| `hold`, `drink`, `eat`, `pour`, `show`, `read`, `offer`, `call`, `hug_prop` | `prop`, `spot`, `tilt`, `dur` | spot + tilt presets (`offer`/`show` without a prop are gestures) |
+| `stir` | `at`, `prop`, `hand` | the hand circles over a point |
 | `release` | `gesture` | ends a long gesture now |
 | `sfx` | `kind` | adds a sound event |
 | gestures | `dur`, plus per gesture: | |
@@ -292,6 +299,7 @@ action ended. Any action may also carry `"expr"` (with optional `expr_delay`) an
 | `point`, `reach` | `at` / `to`, `hand` | |
 | `wave`, `offer` | `hand`, `both` | |
 | `hands_face`, `sob`, `head_down` (`amount`, `lean`), `nod`, `shake_head`, `shrug`, `flinch`, `hand_chest`, `think`, `look_around`, `lean_forward` (`amount`), `hands_behind`, `blocked_hug` (`stop`), `crouch` | | |
+| library clips (`knock`, `cower`, `cheer`, `clap`, `punch`, `kneel`, `salute`... 30 in `library/motions`) | `dur`, `at`, `mirror` | `studio.py catalog actions` lists every verb |
 
 Expressions: neutral, calm, happy, joy, tender, sad, hurt, teary, cry, sob, cry_smile,
 teary_smile, shock, surprise, worried, scared, angry, grumpy, determined, sleepy, smirk,
@@ -436,7 +444,7 @@ then runs the listening gate. Details and recipes in `02-sound.md`.
    screenplay may freeze on purpose. **Artistic** notes never block but each needs a
    disposition in the picture review: < 18 cuts per minute, median shot > 3.2 s, longest
    > 6 s, > 15 % static shots, first-second motion < 1.0, mean motion < 2.0, duration outside
-   45–65 s, loudness outside −15.5 to −12.5 LUFS. (Reference reels: 13–41 cuts/min, mean motion
+   50–100 s, loudness outside −15.5 to −12.5 LUFS. (Reference reels: 13–41 cuts/min, mean motion
    3.6–10.6. One Hug Left: 21.7 cuts/min, median 2.25 s, mean motion 3.1, first second 0.65
    — below target, the one open pacing miss.)
 5. Contact sheet `frames.jpg`, one frame per shot.
@@ -476,7 +484,7 @@ measured numbers, and an honest list of open issues.
 
 - [ ] Brief and constraints in `notes.md`
 - [ ] 10–20 premises → 3 → 1; rule test; character sheet with want/need/lie
-- [ ] Beat sheet with emotions; ≥ 2 setups/payoffs; ≥ 3 locations; 20–28 shots
+- [ ] Beat sheet with emotions; ≥ 2 setups/payoffs; ≥ 3 locations; 18+ shots a minute
 - [ ] Lines last; ≤ 14 words; ~90–140 wpm; hook line at 0 s
 - [ ] Critic pass in a fresh context ≥ 2 each, ≥ 2.5 mean
 - [ ] Story gate passes

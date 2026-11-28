@@ -1,0 +1,49 @@
+{
+ "id": "kitchen_knife",
+ "category": "kitchen",
+ "desc": "Chef's knife",
+ "tags": [
+  "knife",
+  "cooking"
+ ],
+ "hold": "tool",
+ "solid": false,
+ "surface": null,
+ "attach": null,
+ "grip": {
+  "one": [
+   0,
+   0,
+   0.0
+  ]
+ },
+ "points": {
+  "tip": [
+   0,
+   0,
+   0.3
+  ]
+ },
+ "seats": [],
+ "variants": {},
+ "bbox": [
+  [
+   -0.013,
+   -0.01,
+   -0.055
+  ],
+  [
+   0.013,
+   0.03,
+   0.3
+  ]
+ ],
+ "size": [
+  0.026,
+  0.04,
+  0.355
+ ],
+ "polys": 65,
+ "builder": "kitchen.kitchen_knife",
+ "fingerprint": "a1befc19c6eb"
+}

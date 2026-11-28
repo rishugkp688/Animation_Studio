@@ -1,0 +1,48 @@
+{
+ "id": "bow_hair",
+ "category": "accessory",
+ "desc": "Big hair bow",
+ "tags": [
+  "bow",
+  "girl",
+  "hair",
+  "cute"
+ ],
+ "hold": null,
+ "solid": false,
+ "surface": null,
+ "attach": {
+  "anchor": "head_top",
+  "at": [
+   0.12,
+   0.02,
+   -0.03
+  ]
+ },
+ "grip": null,
+ "points": {},
+ "seats": [],
+ "variants": {
+  "color": "#F28CB1"
+ },
+ "bbox": [
+  [
+   -0.1199,
+   -0.035,
+   -0.0492
+  ],
+  [
+   0.1199,
+   0.027,
+   0.0492
+  ]
+ ],
+ "size": [
+  0.2398,
+  0.062,
+  0.0984
+ ],
+ "polys": 1008,
+ "builder": "accessory.bow_hair",
+ "fingerprint": "133057f2bf3a"
+}

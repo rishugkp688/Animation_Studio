@@ -1,0 +1,141 @@
+{
+ "worst": 0.8,
+ "lines": {
+  "n01": {
+   "match": 1.0,
+   "heard": "The night the lighthouse went dark, only I knew the way up."
+  },
+  "n02": {
+   "match": 1.0,
+   "heard": "Our lighthouse doesn't guide ships. It holds back the fog."
+  },
+  "n03": {
+   "match": 1.0,
+   "heard": "If it goes out, the fog rolls in."
+  },
+  "n04": {
+   "match": 1.0,
+   "heard": "Whatever it touches, it keeps."
+  },
+  "n05": {
+   "match": 0.818,
+   "heard": "It kept a fishing boat once, two goats, Mrs. Pearls shared."
+  },
+  "n06": {
+   "match": 1.0,
+   "heard": "She still waves at it"
+  },
+  "n07": {
+   "match": 0.875,
+   "heard": "One man keeps a light. Old Mr. Brand."
+  },
+  "n08": {
+   "match": 1.0,
+   "heard": "He's 90, he says one thing."
+  },
+  "b01": {
+   "match": 1.0,
+   "heard": "Off my rocks!"
+  },
+  "n09": {
+   "match": 0.857,
+   "heard": "I'm Edda. I'm scared of the dark."
+  },
+  "n10": {
+   "match": 1.0,
+   "heard": "Every day, mom sends me up with soup."
+  },
+  "b02": {
+   "match": 1.0,
+   "heard": "Off my rocks!"
+  },
+  "n11": {
+   "match": 1.0,
+   "heard": "And every day, I come back."
+  },
+  "n12": {
+   "match": 1.0,
+   "heard": "He climbs 112 stairs every night."
+  },
+  "n13": {
+   "match": 1.0,
+   "heard": "The light comes after the dark, he says."
+  },
+  "n14": {
+   "match": 1.0,
+   "heard": "Here's the weird part. He asked me to light his stove."
+  },
+  "n15": {
+   "match": 1.0,
+   "heard": "Then he poured tea onto the table and didn't notice."
+  },
+  "n16": {
+   "match": 1.0,
+   "heard": "Friday, the storm came. The light stayed dark."
+  },
+  "n17": {
+   "match": 0.857,
+   "heard": "I found him by the coat stove."
+  },
+  "b03": {
+   "match": 1.0,
+   "heard": "Can't see the stairs anymore, Ada."
+  },
+  "n18": {
+   "match": 0.875,
+   "heard": "The fog was coming, straight from mom's house."
+  },
+  "n19": {
+   "match": 1.0,
+   "heard": "Inside, the tower was pitch black."
+  },
+  "n20": {
+   "match": 0.8,
+   "heard": "I howled to the rail and I counted."
+  },
+  "n21": {
+   "match": 1.0,
+   "heard": "1, 2, 40, I kept climbing."
+  },
+  "n22": {
+   "match": 1.0,
+   "heard": "112"
+  },
+  "n23": {
+   "match": 0.857,
+   "heard": "I pulled the hendo like he did."
+  },
+  "n24": {
+   "match": 1.0,
+   "heard": "The light came after the dark."
+  },
+  "n25": {
+   "match": 1.0,
+   "heard": "The fog stopped at the wall and rolled back out."
+  },
+  "n26": {
+   "match": 0.889,
+   "heard": "Every kid in his village has climbed his rocks."
+  },
+  "n27": {
+   "match": 1.0,
+   "heard": "He yelled, they all ran, except one."
+  },
+  "n28": {
+   "match": 1.0,
+   "heard": "He wasn't chasing me off. He was counting who came back."
+  },
+  "n29": {
+   "match": 1.0,
+   "heard": "Now I keep the light."
+  },
+  "a01": {
+   "match": 1.0,
+   "heard": "Off my rocks!"
+  },
+  "n30": {
+   "match": 1.0,
+   "heard": "Then I count who comes back."
+  }
+ }
+}

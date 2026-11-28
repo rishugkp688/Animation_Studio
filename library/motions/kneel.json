@@ -1,0 +1,52 @@
+{
+ "desc": "Drop low on one knee (a deep crouch with a lean): proposals, oaths, grief",
+ "tags": [
+  "kneel",
+  "propose",
+  "oath",
+  "grief"
+ ],
+ "dur": 1.8,
+ "blend_in": 0.35,
+ "blend_out": 0.3,
+ "keys": [
+  {
+   "u": 0.0,
+   "crouch": 0.0,
+   "lean": [
+    0,
+    0
+   ]
+  },
+  {
+   "u": 0.3,
+   "crouch": 1.0,
+   "lean": [
+    0.12,
+    0
+   ],
+   "neck": [
+    0.15,
+    0,
+    0
+   ]
+  },
+  {
+   "u": 1.0,
+   "crouch": 1.0,
+   "lean": [
+    0.1,
+    0
+   ],
+   "neck": [
+    0.1,
+    0,
+    0
+   ]
+  }
+ ],
+ "loop": [
+  0.3,
+  0.9
+ ]
+}

@@ -1,0 +1,59 @@
+{
+ "id": "cat",
+ "category": "creature",
+ "desc": "Grey tabby cat sitting with its tail curled",
+ "tags": [
+  "cat",
+  "pet",
+  "kitten"
+ ],
+ "hold": "upright",
+ "solid": false,
+ "surface": null,
+ "attach": null,
+ "grip": {
+  "two": [
+   [
+    -0.1,
+    0,
+    0.15
+   ],
+   [
+    0.1,
+    0,
+    0.15
+   ]
+  ]
+ },
+ "points": {
+  "head": [
+   0,
+   -0.08,
+   0.36
+  ]
+ },
+ "seats": [],
+ "variants": {
+  "fur": "#8E8A86"
+ },
+ "bbox": [
+  [
+   -0.1304,
+   -0.172,
+   0.0
+  ],
+  [
+   0.1756,
+   0.14,
+   0.4474
+  ]
+ ],
+ "size": [
+  0.3061,
+  0.312,
+  0.4474
+ ],
+ "polys": 1991,
+ "builder": "creature.cat",
+ "fingerprint": "956e0abdfbd2"
+}

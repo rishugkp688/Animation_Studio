@@ -126,14 +126,17 @@ class Frames(Sandbox):
         self.assertTrue(any("missing" in p and "0002, 0003" in p for p in studio.check_frames(self.out, 6)))
 
     def test_predicted_plan_matches_what_the_build_writes(self):
-        """The resume logic relies on studio predicting plan.json byte for byte."""
-        written = ROOT / "renders/three-words/preview/plan.json"
-        if not written.exists():
-            self.skipTest("no Three Words build on this machine")
+        """The resume logic relies on studio predicting the frame key of the next build: plan.json
+        byte for byte as blender_build writes it (json.dumps(summary, indent=1)) plus the render code."""
+        sys.path.insert(0, str(ROOT / "scripts"))
+        from kit.layout import compile_plan, load_timing
+        ep = ROOT / "episodes/three-words"
+        sp = json.loads((ep / "screenplay.json").read_text())
+        (self.out / "plan.json").write_text(json.dumps(compile_plan(sp, load_timing(ep)).summary(), indent=1))
         saved = studio.EPISODES
         studio.EPISODES = ROOT / "episodes"
         try:
-            self.assertEqual(studio.predicted_plan_hash("three-words"), studio.fingerprint(written))
+            self.assertEqual(studio.predicted_plan_hash("three-words"), studio.frame_key(self.out))
         finally:
             studio.EPISODES = saved
 
@@ -171,6 +174,9 @@ class Pacing(unittest.TestCase):
     def codes(self, items):
         return sorted(i["code"] for i in items)
 
+    def too_long(self):
+        return self.bar["duration_s"]["target"][1] + 5     # past the target, so the length note fires
+
     def test_clean_cut_passes(self):
         self.assertEqual(video_audit.judge(report(), self.bar), ([], [], []))
 
@@ -182,14 +188,14 @@ class Pacing(unittest.TestCase):
 
     def test_taste_is_artistic_not_hard(self):
         hard, art, _ = video_audit.judge(report(cuts_per_minute=9, median_shot_s=5, longest_shot_s=9, static_shot_ratio=0.5,
-                                                mean_motion=0.5, first_second_motion=0.1, duration=70, lufs=-17), self.bar)
+                                                mean_motion=0.5, first_second_motion=0.1, duration=self.too_long(), lufs=-17), self.bar)
         self.assertEqual(hard, [])
         self.assertEqual(self.codes(art), sorted(self.bar["pacing"]["artistic"]))
 
     def test_codes_match_the_quality_bar(self):
         hard, art, _ = video_audit.judge(report(frozen_spans=[(1, 3)], flash_frames=[1], black_frames_s=[0], peak_dbfs=0,
                                                 cuts_per_minute=1, median_shot_s=9, longest_shot_s=9, static_shot_ratio=1,
-                                                mean_motion=0, first_second_motion=0, duration=99, lufs=-30), self.bar)
+                                                mean_motion=0, first_second_motion=0, duration=self.too_long(), lufs=-30), self.bar)
         self.assertEqual(self.codes(hard), sorted(self.bar["pacing"]["hard"]))
         self.assertEqual(self.codes(art), sorted(self.bar["pacing"]["artistic"]))
 
@@ -317,6 +323,24 @@ class Staleness(Sandbox):
         self.assertEqual((st("voice"), st("render.preview"), st("sound.preview")), ([], ["engine.kit"], []))
         (kit / "voice.py").write_text("x = 2\n")
         self.assertEqual(st("voice"), ["engine.kit"])
+
+    def test_editing_a_library_item_the_film_uses_makes_it_stale(self):
+        lib = Path(self.tmp.name) / "library"
+        for kind in ("characters", "models", "motions", "effects"):
+            (lib / kind).mkdir(parents=True)
+        (lib / "characters/mom_warm.json").write_text("{}")
+        self.addCleanup(setattr, studio, "LIBRARY_DIR", studio.LIBRARY_DIR)
+        studio.LIBRARY_DIR = lib
+        sp_path = self.ep / "screenplay.json"
+        sp = json.loads(sp_path.read_text())
+        sp["cast"] = {"mom": {"preset": "mom_warm"}}
+        sp_path.write_text(json.dumps(sp))
+        studio.stamp("ep", "layout", True, {})
+        st = lambda: studio.changed_inputs("ep", "layout", studio.load_status("ep")["layout"])
+        (lib / "characters/teen_maya.json").write_text("{}")           # a preset this film does not use
+        self.assertEqual(st(), [])
+        (lib / "characters/mom_warm.json").write_text('{"scale": 1.1}')
+        self.assertEqual(st(), ["assets.library"])
 
     def test_every_kit_module_belongs_to_a_stage(self):
         listed = {f for files in studio.KIT_FILES.values() for f in files}

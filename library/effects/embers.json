@@ -1,0 +1,18 @@
+{
+ "type": "sparks",
+ "desc": "Glowing embers drifting up from a fire",
+ "tags": [
+  "embers",
+  "fire",
+  "night"
+ ],
+ "color": "#FF7A2A",
+ "count": 24,
+ "speed": 0.4,
+ "gravity": -0.6,
+ "life": 2.5,
+ "size": 0.01,
+ "glow": 8,
+ "cone": 25,
+ "rate": true
+}
