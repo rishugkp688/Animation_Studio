@@ -1,0 +1,73 @@
+{
+ "id": "wood_stove",
+ "category": "home",
+ "desc": "Cast-iron wood stove on legs with a window in its door",
+ "tags": [
+  "stove",
+  "fire",
+  "heat",
+  "cottage",
+  "cabin"
+ ],
+ "hold": null,
+ "solid": true,
+ "surface": 0.8,
+ "attach": null,
+ "grip": null,
+ "points": {
+  "door": [
+   0,
+   -0.28,
+   0.44
+  ],
+  "fire": [
+   0,
+   -0.05,
+   0.4
+  ],
+  "top": [
+   0,
+   0,
+   0.8
+  ],
+  "window": [
+   0,
+   -0.272,
+   0.44
+  ]
+ },
+ "seats": [],
+ "collide": [
+  [
+   0,
+   0,
+   0.44,
+   0.62,
+   0.52,
+   0.72
+  ]
+ ],
+ "variants": {},
+ "inside": null,
+ "handle": null,
+ "bbox": [
+  [
+   -0.33,
+   -0.33,
+   0.0
+  ],
+  [
+   0.33,
+   0.28,
+   1.01
+  ]
+ ],
+ "size": [
+  0.66,
+  0.61,
+  1.01
+ ],
+ "polys": 2352,
+ "builder": "home.wood_stove",
+ "fingerprint": "f43bf8daba0f"
+}

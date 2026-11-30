@@ -44,8 +44,13 @@ Timing: `"t": 1.2` (seconds into the shot), `"t": "line:n04+0.3"`, `"t": "end:g0
 | `pick_up` | `prop`, `spot`, `hands` (`two`, `r`, `l`), `reach`, `lift`, `crouch` | The arms reach for the model's grips; the prop is lifted off in an arc. |
 | `put_down` | `prop`, `on` (a set point such as `table.surface`, `{"on": ..., "at": [dx, dy]}` or `[x, y, z]`), `dur`, `let_go`, `yaw` | Tools are laid flat. Step back before `let_go` ends. |
 | `give` | `prop`, `to`, `spot`, `to_hands`, `reach`, `swap` | Both reach to a point between them; the prop does not spin. |
-| `hold`, `drink`, `eat`, `pour`, `show`, `read`, `offer`, `call`, `hug_prop` | `prop`, `spot`, `tilt`, `dur` | Spot + tilt presets. `offer`/`show` without a `prop` are the gestures. |
-| `stir` | `at`, `prop`, `hand`, `radius`, `lift`, `dur` | The hand circles over a point; a tool in that hand follows. |
+| `drink`, `eat` | `prop`, `dur` | Solved: the hold is found so the cup's rim (or the food) reaches the mouth, the cup turned in the hand and the head turned to it. Contact checked every frame. |
+| `pour` | `prop`, `into` (a container prop) or `onto` (a spot: the table beside the cup), `dur` | Solved: the spout hangs over `into`'s opening or over the `onto` spot (a miss the story wants, checked like a hit), turned to lead the tilt, arm clear of the table. With neither it just tips forward. |
+| `pull` | `prop` (a `lever_arm` standing on its hinge), `angle`, `direction` (`toward`, `away`, or `front`/`back` for a lever side-on to the puller), `reach`, `dur`, `hold` | The hand goes to the grip, then the prop turns about its hinge with the hand staying on it (contact `grip`, checked every frame). Props are placed upright at each scene start. |
+| `reach` + `"touch": true` | `to` (a point), `hand`, `dur` | The fist must arrive (an R6 arm only aims): contact `touch`, with a hint from the shoulder ("move ada 0.2 m forward"). |
+| `hold`, `show`, `read`, `offer`, `call`, `hug_prop` | `prop`, `spot`, `tilt`, `dur` | Spot + tilt presets. `offer`/`show` without a `prop` are the gestures. |
+| `strike` | `target` (a prop such as `ball`, a prop point such as `dummy.chest`, or a performer point such as `vex.chest`), `with` (a held tool, default the fist), `hand`, `windup` (s to the hit), `swing` (`side` bat, `over` chop, `under` golf, `thrust` punch), `arc`, `follow`, `power`, `loft`, `recover` | Solved backwards from the hit: the tool's striking point (`sweet`, `blade`, `tip`) or the fist touches the target's surface on one exact frame, leaning in if the arm is short. The swing eases into the hit and out at the same speed. On that frame a resting prop flies along the swing (bouncing off floor and walls), a prop target rocks away, a person flinches, and the hit is heard. |
+| `stir` | `prop` (the pot), `hand`, `radius`, `depth`, `dur`, `lean` | Solved from the spoon's working end: its bowl goes `depth` (0.03 m) under the soup and circles there; the fist slides along the handle and the cook leans over a deep pot if needed. `lift` is refused. |
 
 Props are declared once (`"props": {"pot": {"model": "soup_pot"}}`) and placed per scene
 (`"props": {"pot": "stove.burner_fl", "spoon": {"held_by": "mom", "hands": "r", "point": "down"}}`);
@@ -97,7 +102,10 @@ Evaluates every frame exactly as it will render and fails on:
 | `camera.solve` (error) | A close shot's face is blocked or out of frame | Change `side`, `height`, `size`, or restage |
 | `film.variety` | Fewer than 3 shot sizes | Vary sizes |
 | `prop.grip` | A hand is more than 7.5 cm off a held prop's grip | Move the holder closer or change the `spot` (a child's `carry` is lower than a table: use `chest`) |
-| `prop.collision` | A prop is inside furniture or a person (the holder's arms are allowed) | Restage the walk, raise the spot, or put it down somewhere clear |
+| `prop.collision` | A prop is inside furniture or a person (the holder's arms are allowed), or a tool's end goes through a pot's wall | Restage the walk, raise the spot, or put it down somewhere clear |
+| `sync.impact` | A strike out of order: the swing passes through the target before the hit, the target moves before it is hit or does not react on the impact frame, or the hit is silent | Change the swing plane or `arc`; never move the reaction by hand |
+| `motion.pop` | Something jumps between two frames far more than on the frames around it (error); a warning when a gesture snaps in on purpose (blend under 2 frames) | Lengthen the blend, slow the walk (or make it `"run": true`, the message says when), fix the look target. A warning needs a note in the picture review |
+| `prop.contact` | A use misses what it is for: the spoon's bowl out of the soup, the rim off the mouth, the spout not over the cup | Do what the message says (it names the move, e.g. "move mom 0.15 m to the left (to about [0.75, 1.40])"). Never tune a hand by numbers. |
 
 Warnings (`collision.self` corners of an arm inside its own torso, adjusted cameras,
 `cut.axis`) are listed for the director.
@@ -113,7 +121,8 @@ for reviewers who cannot see images (`kit/shotreport.py`).
 
 ### Repair: `python3 scripts/studio.py repair SLUG [--apply | --undo]`
 
-Searches for small **mechanical** staging fixes for collision and foot errors: it moves a walk
+Searches for small **mechanical** staging fixes for collision, foot and prop errors (`prop.contact`,
+`prop.grip`, `prop.collision`; a solver's "to about [x, y]" spot is tried first): it moves a walk
 target or a start mark (rings of 0.1-0.8 m, furniture-free spots only), widens an approach `gap`,
 or changes a hug's contact point and height together. Each candidate is compiled and checked
 over its scene; the smallest change that clears the earliest error group without adding new

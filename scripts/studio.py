@@ -142,7 +142,7 @@ def split_stage(stage):
 # The kit modules each stage actually runs (imports followed by hand; tests/test_studio.py
 # checks every kit module is listed somewhere). A change elsewhere in the kit does not make
 # the stage stale, so editing the story gate never asks for a 75-minute re-render.
-_LAYOUT = ["__init__.py", "mathx.py", "rig.py", "acting.py", "sets.py", "sets_coast.py", "props.py", "geom.py", "camera.py", "layout.py", "library.py", "handling.py", "sets_library.py"]
+_LAYOUT = ["__init__.py", "mathx.py", "rig.py", "acting.py", "sets.py", "sets_coast.py", "props.py", "geom.py", "camera.py", "layout.py", "library.py", "handling.py", "contact.py", "sets_library.py"]
 KIT_FILES = {
     "story": _LAYOUT + ["story.py", "catalog.py"],
     "voice": ["voice.py", "align.py"],
@@ -655,7 +655,12 @@ def cmd_legibility(a):
     plan = compile_plan(sp, timing, solve_cameras=False)
     frames = [plan.frame(sh["t0"] + (sh["t1"] - sh["t0"]) * sh["cam"].get("key", 0.6)) for sh in plan.shots]
     missing = [sh["id"] for sh in plan.shots if not sh["spec"].get("show")]
-    out = blender_build(a.slug, "preview", ["--stills", ",".join(map(str, frames))])
+    stills = out_dir(a.slug, "preview") / "stills"
+    for old in stills.glob("contact_*.png") if stills.exists() else ():
+        old.unlink()
+    (stills / "contacts.json").unlink(missing_ok=True)
+    extra = ["--contacts"] if plan.contacts else []
+    out = blender_build(a.slug, "preview", ["--stills", ",".join(map(str, frames))] + extra)
     stills = out / "stills"
     regular, _ = fonts.require("regular")
     bold, _ = fonts.require("bold")
@@ -687,6 +692,39 @@ sheet.save('{sheet}', quality=88)
         print(f"NOTE [legibility] shots without a \"show\" sentence: {', '.join(missing)}")
     print(f"CHECKPOINT [legibility] look at {sheet}: for every shot, would a viewer with the sound off understand its sentence? "
           f"Write pass / weak / fail per shot in episodes/{a.slug}/notes.md and restage the weak and failed shots.")
+    if plan.contacts:
+        csheet = contact_sheet(a.slug, stills, regular, bold)
+        print(f"CHECKPOINT [legibility] look at {csheet}: one close-up per prop use (the spoon in the soup, the rim at the lips, "
+              f"the spout over the cup). QC measures each on every frame; this is where you see it.")
+
+
+def contact_sheet(slug, stills, regular, bold):
+    """Contact close-ups (blender_build --contacts) on one sheet, each captioned with what the use
+    must achieve and how far QC measured it off at that frame."""
+    rows = json.loads((stills / "contacts.json").read_text())
+    sheet = out_dir(slug, "preview") / "contacts.jpg"
+    script = f"""
+import json, textwrap
+from PIL import Image, ImageDraw, ImageFont
+rows = json.loads({json.dumps(json.dumps(rows))})
+W, H, cols = 360, 640, 3
+n = max(1, len(rows))
+sheet = Image.new('RGB', (min(cols, n) * W, ((n + cols - 1) // cols) * (H + 84)), (18, 18, 22))
+d = ImageDraw.Draw(sheet)
+font, small = ImageFont.truetype({bold!r}, 16), ImageFont.truetype({regular!r}, 14)
+for k, c in enumerate(rows):
+    x, y = (k % cols) * W, (k // cols) * (H + 84)
+    sheet.paste(Image.open('{stills}/' + c['file']).convert('RGB').resize((W, H)), (x, y))
+    ok = c['miss'] is not None and c['miss'] <= 0.015
+    d.text((x + 6, y + H + 4), c['shot'] + '  ' + c['what'] + '  f' + str(c['frame']) + ('  ok' if ok else '  MISS %s m' % c['miss']),
+           fill=(140, 220, 140) if ok else (255, 120, 110), font=font)
+    d.text((x + 6, y + H + 24), "\\n".join(textwrap.wrap(c['text'], 44)[:3]), fill=(230, 230, 230), font=small)
+sheet.save('{sheet}', quality=88)
+"""
+    r = run([BLENDER, "-b", "--factory-startup", "--python-exit-code", "1", "--python-expr", script], capture_output=True, text=True)
+    if r.returncode:
+        print(r.stdout[-1500:], r.stderr[-800:])
+    return sheet
 
 
 def cmd_board(a):

@@ -1,0 +1,196 @@
+[
+ {
+  "id": "sh01",
+  "beat": null,
+  "t0": 0.0,
+  "t1": 2.0,
+  "key_t": 1.2,
+  "size": "ws",
+  "subjects": [
+   "kai"
+  ],
+  "side": 35,
+  "move": "push",
+  "lines": [],
+  "actors": [
+   {
+    "id": "kai",
+    "fill": 0.215,
+    "height": 0.38,
+    "eyes": [
+     0.5,
+     0.47
+    ],
+    "face_in_frame": true,
+    "facing": "three-quarter",
+    "facing_deg": 53,
+    "face_blocked_by": null,
+    "expr": "determined",
+    "subject": true
+   }
+  ],
+  "flags": []
+ },
+ {
+  "id": "sh02",
+  "beat": null,
+  "t0": 2.0,
+  "t1": 3.8,
+  "key_t": 2.72,
+  "size": "fs",
+  "subjects": [
+   "kai"
+  ],
+  "side": 70,
+  "move": "static",
+  "lines": [],
+  "actors": [
+   {
+    "id": "kai",
+    "fill": 0.497,
+    "height": 0.7,
+    "eyes": [
+     0.5,
+     0.65
+    ],
+    "face_in_frame": true,
+    "facing": "profile",
+    "facing_deg": 90,
+    "face_blocked_by": null,
+    "expr": "determined",
+    "subject": true
+   }
+  ],
+  "flags": []
+ },
+ {
+  "id": "sh03",
+  "beat": null,
+  "t0": 3.8,
+  "t1": 6.2,
+  "key_t": 5.24,
+  "size": "ws",
+  "subjects": [
+   "kai"
+  ],
+  "side": 150,
+  "move": "drift",
+  "lines": [],
+  "actors": [
+   {
+    "id": "kai",
+    "fill": 0.168,
+    "height": 0.36,
+    "eyes": [
+     0.5,
+     0.48
+    ],
+    "face_in_frame": true,
+    "facing": "profile",
+    "facing_deg": 80,
+    "face_blocked_by": null,
+    "expr": "joy",
+    "subject": true
+   }
+  ],
+  "flags": []
+ },
+ {
+  "id": "sh04",
+  "beat": null,
+  "t0": 6.2,
+  "t1": 8.0,
+  "key_t": 7.28,
+  "size": "fs",
+  "subjects": [
+   "nova"
+  ],
+  "side": -60,
+  "move": "push",
+  "lines": [],
+  "actors": [
+   {
+    "id": "nova",
+    "fill": 0.423,
+    "height": 0.66,
+    "eyes": [
+     0.5,
+     0.7
+    ],
+    "face_in_frame": true,
+    "facing": "three-quarter",
+    "facing_deg": 46,
+    "face_blocked_by": null,
+    "expr": "determined",
+    "subject": true
+   }
+  ],
+  "flags": []
+ },
+ {
+  "id": "sh05",
+  "beat": null,
+  "t0": 8.0,
+  "t1": 9.6,
+  "key_t": 8.8,
+  "size": "ms",
+  "subjects": [
+   "nova"
+  ],
+  "side": -80,
+  "move": "static",
+  "lines": [],
+  "actors": [
+   {
+    "id": "nova",
+    "fill": 0.511,
+    "height": 0.85,
+    "eyes": [
+     0.5,
+     0.72
+    ],
+    "face_in_frame": true,
+    "facing": "three-quarter",
+    "facing_deg": 62,
+    "face_blocked_by": null,
+    "expr": "determined",
+    "subject": true
+   }
+  ],
+  "flags": []
+ },
+ {
+  "id": "sh06",
+  "beat": null,
+  "t0": 9.6,
+  "t1": 11.4,
+  "key_t": 10.68,
+  "size": "mcu",
+  "subjects": [
+   "nova"
+  ],
+  "side": 65,
+  "move": "push",
+  "lines": [],
+  "actors": [
+   {
+    "id": "nova",
+    "fill": 0.579,
+    "height": 0.83,
+    "eyes": [
+     0.5,
+     0.66
+    ],
+    "face_in_frame": true,
+    "facing": "profile",
+    "facing_deg": 71,
+    "face_blocked_by": null,
+    "expr": "smirk",
+    "subject": true
+   }
+  ],
+  "flags": [
+   "subject nova seen profile in a mcu"
+  ]
+ }
+]

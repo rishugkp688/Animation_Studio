@@ -1,0 +1,37 @@
+SHOT REPORT soup-test
+Measured from the plan at each shot's key moment (the storyboard frame).
+It cannot judge lighting, composition or emotion: look at the storyboard if you can.
+
+8 shots, 0 flagged.
+
+sh01  fs   on mom  [None]  0.0-3.4s  side -90  push
+    mom        centre 0.50,0.64     fills 33% (height 64%), face three-quarter, calm
+    off screen: ada
+
+sh02  ms   on ada  [None]  3.4-6.4s  side 13  track
+    ada        centre 0.50,0.72     fills 77% (height 84%), face three-quarter, hopeful
+    off screen: mom
+
+sh03  insert on   [None]  6.4-8.4s  side 0  push
+    mom        left 0.18,0.67       fills 77% (height 100%), face front, determined
+    off screen: ada
+
+sh04  ms   on mom  [None]  8.4-11.4s  side 25  drift
+    mom        centre 0.50,0.72     fills 79% (height 79%), face front, tender
+    ada        face off screen      fills 58% (height 58%), face back of head, peaceful
+
+sh05  two  on mom+ada  [None]  11.4-14.6s  side -25  drift
+    ada        centre 0.59,0.59     fills 32% (height 51%), face three-quarter, determined
+    mom        centre 0.40,0.65     fills 31% (height 60%), face profile, tender
+
+sh06  ms   on ada  [None]  14.6-16.8s  side 65  push
+    ada        centre 0.50,0.72     fills 78% (height 83%), face three-quarter, happy
+    mom        left 0.02,0.79       fills 18% (height 100%), face profile, tender
+
+sh07  ws   on ada  [None]  16.8-21.8s  side 32  track
+    ada        centre 0.50,0.46     fills 18% (height 37%), face front, determined
+    mom        face off screen      fills 3% (height 49%), face profile, tender
+
+sh08  two  on ada+mom  [None]  21.8-24.4s  side -15  push
+    ada        left 0.28,0.62       fills 25% (height 43%), face profile, joy
+    mom        right 0.70,0.66      fills 21% (height 45%), face three-quarter, joy

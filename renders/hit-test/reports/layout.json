@@ -1,0 +1,55 @@
+{
+ "duration": 11.4,
+ "shots": 6,
+ "errors": [],
+ "warns": [
+  {
+   "rule": "collision.self",
+   "severity": "warn",
+   "shot": "sh05",
+   "msg": "nova.arm_r inside own torso",
+   "depth": 0.26,
+   "t0": 8.542,
+   "t1": 9.0,
+   "count": 12
+  }
+ ],
+ "cameras": {
+  "sh01": {
+   "size": "ws",
+   "side": 35,
+   "report": [],
+   "hide": []
+  },
+  "sh02": {
+   "size": "fs",
+   "side": 70,
+   "report": [],
+   "hide": []
+  },
+  "sh03": {
+   "size": "ws",
+   "side": 150,
+   "report": [],
+   "hide": []
+  },
+  "sh04": {
+   "size": "fs",
+   "side": -60,
+   "report": [],
+   "hide": []
+  },
+  "sh05": {
+   "size": "ms",
+   "side": -80,
+   "report": [],
+   "hide": []
+  },
+  "sh06": {
+   "size": "mcu",
+   "side": 65,
+   "report": [],
+   "hide": []
+  }
+ }
+}

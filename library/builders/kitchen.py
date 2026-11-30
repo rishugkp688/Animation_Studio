@@ -20,7 +20,8 @@ def _handles(m, r_body, z, mat=BLACK, reach=0.05, gap=0.05, r=0.012):
 @model("soup_pot", "kitchen", "Enamel soup pot with two loop handles, full of golden soup",
        tags=["pot", "cooking", "soup", "stew"], grip={"two": [(-0.225, 0, 0.165), (0.225, 0, 0.165)]}, hold="upright",
        points={"top": (0, 0, 0.21), "steam": (0, 0, 0.2), "soup": (0, 0, 0.17)},
-       variants={"color": "#B8392B", "soup": "#E0A23A", "lid": False})
+       variants={"color": "#B8392B", "soup": "#E0A23A", "lid": False},
+       inside={"r": 0.162, "bottom": 0.016, "rim": 0.2, "fill": 0.166, "wall": 0.008})
 def soup_pot(m, color="#B8392B", soup="#E0A23A", lid=False):
     R, H, t = 0.17, 0.2, 0.008
     m.lathe([(0, 0), (R - 0.015, 0), (R - 0.004, 0.006), (R, 0.02), (R, H - 0.01), (R + 0.008, H), (R + 0.006, H + 0.006),
@@ -56,7 +57,7 @@ def frying_pan(m):
 
 
 @model("ladle", "kitchen", "Steel soup ladle", tags=["ladle", "cooking", "soup"], grip={"one": (0, 0, 0.0)}, hold="tool",
-       points={"bowl": (0, -0.03, 0.34)})
+       points={"bowl": (0, -0.03, 0.34)}, handle=(-0.03, 0.12))
 def ladle(m):
     m.tube([(0, 0, -0.06), (0, 0, 0.22), (0, -0.015, 0.31), (0, -0.05, 0.345)], 0.009, STEEL)
     m.lathe([(0, -0.055), (0.04, -0.045), (0.06, -0.015), (0.062, 0.0), (0.056, 0.0), (0.035, -0.04), (0, -0.048)], STEEL, loc=(0, -0.1, 0.35), rot=(-15, 0, 0), smooth_profile=2)
@@ -64,7 +65,7 @@ def ladle(m):
 
 
 @model("wooden_spoon", "kitchen", "Wooden cooking spoon", tags=["spoon", "cooking", "stir"], grip={"one": (0, 0, 0.0)}, hold="tool",
-       points={"tip": (0, 0, 0.36)})
+       points={"tip": (0, 0, 0.36), "bowl": (0, 0, 0.31)}, handle=(-0.04, 0.15))
 def wooden_spoon(m):
     m.tube([(0, 0, -0.07), (0, 0, 0.27)], 0.011, "wood:#C99A62", radii=[0.012, 0.009])
     m.sphere(0.04, "wood:#C99A62", loc=(0, 0, 0.31), scale=(0.75, 0.35, 1.1))
@@ -72,7 +73,8 @@ def wooden_spoon(m):
 
 @model("bowl", "kitchen", "Ceramic soup bowl", tags=["bowl", "soup", "food", "dish"],
        grip={"two": [(-0.1, 0, 0.04), (0.1, 0, 0.04)]}, hold="upright", points={"top": (0, 0, 0.08), "steam": (0, 0, 0.07)},
-       variants={"color": "#E9E1D2", "band": "#3C6E9E", "soup": None})
+       variants={"color": "#E9E1D2", "band": "#3C6E9E", "soup": None},
+       inside={"r": 0.07, "bottom": 0.02, "rim": 0.078, "fill": None, "wall": 0.01})
 def bowl(m, color="#E9E1D2", band="#3C6E9E", soup=None):
     m.lathe([(0, 0), (0.045, 0), (0.05, 0.012), (0.085, 0.045), (0.1, 0.075), (0.098, 0.08), (0.09, 0.075), (0.078, 0.048), (0.04, 0.02), (0, 0.02)], f"ceramic:{color}", segs=40)
     m.lathe([(0.093, 0.058), (0.1, 0.068), (0.1, 0.07), (0.094, 0.06)], f"ceramic:{band}", segs=40)
@@ -88,7 +90,8 @@ def plate(m, color="#F4F0E8", rim="#7FA3B8"):
 
 
 @model("mug", "kitchen", "Mug with handle", tags=["mug", "cup", "drink", "coffee", "tea"], grip={"one": (0.085, 0, 0.06)}, hold="upright",
-       points={"top": (0, 0, 0.12), "steam": (0, 0, 0.115), "lip": (0, -0.05, 0.12)}, variants={"color": "#D9654B", "drink": "#5A3420"})
+       points={"top": (0, 0, 0.12), "steam": (0, 0, 0.115), "lip": (0, -0.05, 0.12)}, variants={"color": "#D9654B", "drink": "#5A3420"},
+       inside={"r": 0.046, "bottom": 0.01, "rim": 0.118, "fill": 0.095, "wall": 0.006})
 def mug(m, color="#D9654B", drink="#5A3420"):
     m.lathe([(0, 0), (0.048, 0), (0.052, 0.006), (0.052, 0.115), (0.046, 0.118), (0.046, 0.01), (0, 0.01)], f"ceramic:{color}", segs=36)
     m.cyl(0.046, 0.002, f"ceramic:{drink}", loc=(0, 0, 0.095))
@@ -96,7 +99,8 @@ def mug(m, color="#D9654B", drink="#5A3420"):
 
 
 @model("teacup", "kitchen", "Teacup on a saucer", tags=["cup", "tea", "drink"], grip={"one": (0.07, 0, 0.05)}, hold="upright",
-       points={"top": (0, 0, 0.08), "steam": (0, 0, 0.075)})
+       points={"top": (0, 0, 0.08), "steam": (0, 0, 0.075), "lip": (0, -0.054, 0.077)},
+       inside={"r": 0.046, "bottom": 0.02, "rim": 0.077, "fill": 0.062, "wall": 0.006})
 def teacup(m):
     m.lathe([(0, 0), (0.06, 0), (0.075, 0.01), (0.07, 0.014), (0, 0.008)], "ceramic:#F3EEE4", segs=36)
     m.lathe([(0, 0.012), (0.025, 0.012), (0.048, 0.04), (0.056, 0.075), (0.052, 0.077), (0.044, 0.042), (0, 0.02)], "ceramic:#F3EEE4", segs=36)

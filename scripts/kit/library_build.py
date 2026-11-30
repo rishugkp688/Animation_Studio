@@ -67,6 +67,9 @@ def describe(mid, ob):
     d["seats"] = [list(s) for s in meta["seats"]]
     d["collide"] = [list(c) for c in meta["collide"]] if meta.get("collide") else None
     d["variants"] = meta["variants"]
+    # what using the prop needs (kit/contact.py): a container's hollow, the stretch of a tool's handle a fist may hold
+    d["inside"] = {k: (r(v) if isinstance(v, (list, tuple)) else (None if v is None else round(v, 4))) for k, v in meta["inside"].items()} if meta.get("inside") else None
+    d["handle"] = r(meta["handle"]) if meta.get("handle") else None
     d["bbox"] = [r(lo), r(hi)]
     d["size"] = r([hi[i] - lo[i] for i in range(3)])
     d["polys"] = len(ob.data.polygons)

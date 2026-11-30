@@ -128,10 +128,13 @@ def write(path, x):
 def step(surface, run=False, scale=1.0):
     n = int(0.16 * RATE)
     t = t_axis(n)
-    body = {"concrete": (95, 0.02), "wood": (120, 0.05), "vinyl": (140, 0.025)}.get(surface, (110, 0.03))
+    body = {"concrete": (95, 0.02), "wood": (120, 0.05), "vinyl": (140, 0.025), "grass": (70, 0.03)}.get(surface, (110, 0.03))
     thump = np.sin(2 * math.pi * body[0] / max(scale, 0.6) * t) * np.exp(-t / body[1])
     grit = fft_filter(noise(n), lo=900 if surface != "vinyl" else 1500, hi=6000 if surface == "concrete" else 4000) * np.exp(-t / 0.018)
     x = thump * 0.7 + grit * (0.55 if surface == "concrete" else 0.3)
+    if surface == "grass":
+        # soft: a muffled thump and a brush of blades, no grit
+        x = thump * 0.45 + fft_filter(noise(n, "pink"), lo=400, hi=2500) * np.exp(-t / 0.05) * 0.18
     if surface == "vinyl":
         x += 0.12 * np.sin(2 * math.pi * 2400 * t) * np.exp(-t / 0.01) * rng.uniform(0.3, 1)
     x *= (1.5 if run else 1.0) * rng.uniform(0.75, 1.0) * (0.6 + 0.4 * scale)
@@ -249,10 +252,45 @@ def set_down():
     return tap + body
 
 
+def whoosh():
+    """A bat or a fist cutting the air: band-passed noise that sweeps up and fades."""
+    n = int(0.35 * RATE)
+    t = t_axis(n)
+    env = np.sin(np.pi * np.clip(t / 0.3, 0, 1)) ** 2
+    return fft_filter(noise(n, "pink"), lo=300, hi=2500) * env * 0.6
+
+
+def hit_crack():
+    """Wood on a ball: a sharp crack with a short hollow ring."""
+    n = int(0.4 * RATE)
+    t = t_axis(n)
+    crack = fft_filter(noise(n), lo=1500, hi=9000) * np.exp(-t / 0.006) * 0.9
+    ring = np.sin(2 * math.pi * 820 * t) * np.exp(-t / 0.04) * 0.35
+    return crack + ring
+
+
+def hit_thud():
+    """A fist on padding: a low, dull thump."""
+    n = int(0.35 * RATE)
+    t = t_axis(n)
+    body = np.sin(2 * math.pi * 85 * t) * np.exp(-t / 0.06) * 0.9
+    slap = fft_filter(noise(n), lo=300, hi=2500) * np.exp(-t / 0.01) * 0.4
+    return body + slap
+
+
+def bounce():
+    """A rubber ball hitting grass or a fence: a soft, short pock."""
+    n = int(0.2 * RATE)
+    t = t_axis(n)
+    return np.sin(2 * math.pi * 240 * t) * np.exp(-t / 0.025) * 0.5 + fft_filter(noise(n), lo=500, hi=3000) * np.exp(-t / 0.008) * 0.2
+
+
 SFX = {"creak": (creak, 0.9), "click": (click, 0.8), "door": (door, 0.6),
        "thunder": (thunder, 1.0), "lever": (lever, 0.8), "match": (match, 0.7),
        # prop handling events from kit/layout.py
-       "pickup": (lambda: cloth(0.5), 0.4), "handover": (lambda: cloth(0.6), 0.45), "putdown": (set_down, 0.6)}   # kind -> (generator, gain)
+       "pickup": (lambda: cloth(0.5), 0.4), "handover": (lambda: cloth(0.6), 0.45), "putdown": (set_down, 0.6),
+       # strikes (kit/layout._strike): the swing, the impact on its frame, a struck ball's bounces
+       "whoosh": (whoosh, 0.5), "hit_crack": (hit_crack, 0.9), "hit_thud": (hit_thud, 0.9), "bounce": (bounce, 0.5)}   # kind -> (generator, gain)
 # library effects that make a sound when they start (the rest are silent)
 FX_SOUNDS = {"ripple": (ripple, 0.7), "lightning_flash": (thunder, 0.9), "lightning_bolt": (thunder, 0.9), "explosion": (thunder, 1.0)}
 

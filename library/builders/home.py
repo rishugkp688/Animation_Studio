@@ -179,7 +179,8 @@ def broom(m):
 
 
 @model("bucket", "home", "Tin bucket with a wire handle", tags=["bucket", "water", "carry", "well"], grip={"one": (0, 0, 0.36)}, hold="upright",
-       points={"top": (0, 0, 0.27), "water": (0, 0, 0.22)})
+       points={"top": (0, 0, 0.27), "water": (0, 0, 0.22)},
+       inside={"r": 0.115, "bottom": 0.012, "rim": 0.27, "fill": 0.215, "wall": 0.008})
 def bucket(m):
     m.lathe([(0, 0), (0.11, 0), (0.115, 0.01), (0.14, 0.26), (0.146, 0.27), (0.14, 0.272), (0.132, 0.26), (0.106, 0.012), (0, 0.012)], "metal:#9AA3A8", segs=40)
     for z in (0.06, 0.2):
@@ -228,6 +229,49 @@ def baby_bundle(m):
 def ball(m):
     m.sphere(0.1, "plastic:#D9342B", loc=(0, 0, 0.1), segs=32, rings=18)
     m.torus(0.1, 0.012, "plastic:#F2EEE6", loc=(0, 0, 0.1), rot=(70, 0, 20), scale=1.002)
+
+
+@model("baseball_bat", "home", "Wooden baseball bat with a black grip", tags=["bat", "baseball", "sport", "hit", "weapon"],
+       grip={"one": (0, 0, 0.0)}, hold="tool", points={"sweet": (0, 0, 0.6), "tip": (0, 0, 0.79)}, handle=(-0.06, 0.16))
+def baseball_bat(m):
+    # a tool: the handle runs along +Z from the fist; "sweet" is the middle of the barrel, where a hit lands
+    m.tube([(0, 0, -0.08), (0, 0, 0.2), (0, 0, 0.45), (0, 0, 0.78)], 0.016, "wood:#D8B27A", radii=[0.015, 0.017, 0.032, 0.04])
+    m.sphere(0.04, "wood:#D8B27A", loc=(0, 0, 0.78), scale=(1, 1, 0.5))
+    m.cyl(0.026, 0.02, "wood:#D8B27A", loc=(0, 0, -0.1), bevel=0.006)
+    m.tube([(0, 0, -0.08), (0, 0, 0.16)], 0.018, "rubber:#1E1E1E")
+
+
+@model("wood_stove", "home", "Cast-iron wood stove on legs with a window in its door", tags=["stove", "fire", "heat", "cottage", "cabin"],
+       points={"door": (0, -0.28, 0.44), "fire": (0, -0.05, 0.4), "top": (0, 0, 0.8), "window": (0, -0.272, 0.44)},
+       solid=True, surface=0.8, collide=[(0, 0, 0.44, 0.62, 0.52, 0.72)])
+def wood_stove(m):
+    # the door's window is an open recess: the set puts the glow (a light-following emission) in it
+    IRON, DARK = "iron:#2A2522", "iron:#1A1715"
+    m.box((0.6, 0.5, 0.6), IRON, loc=(0, 0, 0.14), bevel=0.03, base=True)
+    m.box((0.66, 0.56, 0.05), DARK, loc=(0, 0, 0.74), bevel=0.012, base=True)
+    m.box((0.64, 0.54, 0.04), DARK, loc=(0, 0, 0.12), bevel=0.01, base=True)
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            m.cyl(0.03, 0.13, DARK, loc=(sx * 0.25, sy * 0.19, 0.0), r2=0.022)
+    m.box((0.44, 0.03, 0.34), DARK, loc=(0, -0.255, 0.27), bevel=0.012, base=True)       # door
+    m.box((0.32, 0.02, 0.2), "paint:#0B0806", loc=(0, -0.268, 0.34), bevel=0.004, base=True)   # window recess
+    for sx in (-1, 1):
+        m.box((0.03, 0.02, 0.24), DARK, loc=(sx * 0.11, -0.272, 0.32), base=True)        # grate bars
+    m.cyl(0.018, 0.08, "metal:#B89A5A", loc=(0.19, -0.29, 0.44), rot=(90, 0, 0), base=False)  # handle
+    for sx in (-1, 1):
+        for z in (0.2, 0.68):
+            m.sphere(0.012, "metal:#6A6560", loc=(sx * 0.27, -0.252, z))
+    m.cyl(0.08, 0.22, IRON, loc=(0, 0.1, 0.79))                                        # pipe collar
+    m.box((0.18, 0.03, 0.06), DARK, loc=(0, -0.265, 0.17), bevel=0.006, base=True)       # ash lip
+
+
+@model("batting_tee", "home", "T-ball batting tee: a rubber post on a weighted base", tags=["tee", "baseball", "sport", "ball"],
+       points={"top": (0, 0, 0.6)}, solid=True, collide=[(0, 0, 0.3, 0.06, 0.06, 0.6), (0, 0, 0.015, 0.36, 0.36, 0.03)])
+def batting_tee(m):
+    # a ball sits on "top"; the post is solid, so a swing that clips the tee instead of the ball is a QC error
+    m.cyl(0.18, 0.03, "rubber:#1E1E1E", bevel=0.01)
+    m.cyl(0.022, 0.55, "rubber:#2A2A2A", loc=(0, 0, 0.03))
+    m.cyl(0.032, 0.03, "rubber:#D9342B", loc=(0, 0, 0.57), r2=0.045)
 
 
 @model("shovel", "outdoor", "Garden spade", tags=["shovel", "dig", "garden", "grave"], grip={"one": (0, 0, 0.0)}, hold="tool",

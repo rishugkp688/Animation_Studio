@@ -1,0 +1,14 @@
+{
+ "type": "sparks",
+ "desc": "A thin stream of liquid falling from a spout (tea, milk, water: set \"color\"); put it at \"pot.spout\"",
+ "tags": ["pour", "liquid", "tea", "water", "drip"],
+ "color": "#8A5A2B",
+ "count": 36,
+ "speed": 0.12,
+ "gravity": 9.0,
+ "life": 0.32,
+ "size": 0.013,
+ "glow": 0.2,
+ "cone": 20,
+ "rate": true
+}

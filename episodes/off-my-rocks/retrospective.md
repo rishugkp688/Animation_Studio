@@ -79,6 +79,39 @@ and nothing in the engine could show either.
 - **Preview render:** about an hour, run twice. The interrupted first run lost its 1,932 frames, because frames are recorded only when Blender exits (a bug noted for fixing).
 - **Final render:** about 2 hours.
 
+## Library rebuild (2026-11-29)
+
+The creator found the box-built film hard to read and asked for libraries, then for actions that
+really land (the spoon in the pot, the cup at the lips). The film was rebuilt on both.
+
+- **Library models used:** a rowboat (sh04), a lidded soup pot (sh11, sh13), a teapot and a teacup
+  (sh19), and four new ones made for this film: `wood_stove`, `fresnel_lens`, `lever_mount` and
+  `lever_arm`.
+- **Real actions instead of mime:**
+  - Mom `give`s Ada the soup, and Ada carries it.
+  - Brand and Ada `pull` the lever about its hinge.
+  - Ada `reach`es to touch the stove's door, and the fire starts.
+  - Brand `pour`s tea `onto` the table beside the cup, a miss the story wants, checked like a hit.
+- **Every shot has a "show" sentence** and passes the legibility stills. Of the four inserts that
+  failed with the sound off (the rope, the stove, the tea, the lever), all four now read.
+- **Engine changes it needed (by design):**
+  - `pull`, `reach` with `touch`, `pour` with `onto`, and the contact kinds `grip`, `touch` and `over_pt`.
+  - Hints that measure from the shoulder.
+  - `repair` handles prop errors and tries the solvers' hints first.
+- **Engine bugs it found:**
+  - A walk's `face` toward a point was computed from where the walk started.
+  - A prop's tilt carried into the next scene, so Ada pulled a lever that was already down.
+  - Inserts never checked their sightline (a sleeve filled the stove insert).
+  - Contact close-ups sat inside walls and glass.
+  - In a corner, the camera solver forced the stove shot behind the stove.
+- **Set changes:**
+  - The stove stands on a stone hearth, which puts its door within a crouching child's reach.
+  - The lever is mounted side-on and low (knob at 0.91 m).
+  - The stale points `cup` and `tea_reach` and the static tea spill are gone (the spill was
+    visible before the pour).
+- **Layout:** 27 errors on the first pass, then 18, 3 and 0. Most were fixed by following the
+  solvers' hints in short searches.
+
 ## Measured
 
 <!-- measured:start -->

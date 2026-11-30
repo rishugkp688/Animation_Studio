@@ -76,6 +76,10 @@ other, and can be undone with `repair SLUG --undo`.
 | `prop.grip` | a hand is off the prop's handle: out of reach | stand closer (an R6 arm reaches ~0.4 m), or use spot `chest` |
 | `prop.collision` with furniture | the carried or moving prop goes through it | lift with spot `chest`, approach square-on, step back before turning |
 | `prop.collision` with a person | someone walks into the carried prop | route around it: people plus a held pot are ~0.6 m wide each side |
+| `prop.contact` that names a spot ("to about [x, y]") | the solver's own answer | run `studio.py repair SLUG`: it tries that spot first, then rings round it, and proposes the change; `--apply` takes it |
+| `sync.impact` | a strike is out of order (touches early, target moves early or not at all, silent) | change `swing`/`arc` or the striker's mark; reactions are automatic, never key them by hand |
+| `motion.pop` (error) | a limb, head or prop jumps in one frame | do what the message says (a too-fast walk becomes `"run": true` or a longer `dur`); a warning means a gesture snaps on purpose: note it in the picture review |
+| `prop.contact` | a use misses its target: spoon not in the soup, cup not at the mouth, spout not over the cup | do what the message says (it names how far to move whom, and to where); an R6 shoulder is ~0.5 m off the body's centre, so a pot in front of the chest is *across* the body from the right hand. Then look at `contacts.jpg` from `legibility` |
 | CompileError "is not holding it" | put_down/give before pick_up | order the actions; check the prop's scene placement |
 | CompileError "has no spot" / "hands must be" / "point must be" | a spot the hold cannot take (`mouth` is one-handed) or a typo | use a spot from the list in the message; tools take `point`, not `spot` |
 | CompileError "props [...] are not declared" | a scene places a prop missing from the top-level `"props"` | declare it with a `model`, or fix the name |

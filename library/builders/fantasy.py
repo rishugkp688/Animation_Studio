@@ -184,6 +184,62 @@ def haunted_mirror(m):
     m.sphere(0.06, "wood:#1E1614", loc=(0, -0.02, 2.06))
 
 
+@model("training_dummy", "hero", "Padded training dummy on a post, a target painted on its chest",
+       tags=["dummy", "training", "fight", "punch", "target", "hero"],
+       points={"chest": (0, -0.205, 1.0), "head": (0, -0.165, 1.5), "top": (0, 0, 1.67)},
+       collide=[(0, 0, 0.035, 0.6, 0.6, 0.07), (0, 0, 0.36, 0.1, 0.1, 0.58), (0, 0, 0.98, 0.4, 0.4, 0.7), (0, 0, 1.5, 0.33, 0.33, 0.35)])
+def training_dummy(m):
+    # "chest" and "head" sit on the front surfaces (-Y): that is where a punch lands
+    m.cyl(0.3, 0.07, "metal:#4A4F55", bevel=0.015)
+    m.cyl(0.05, 0.6, "wood:#7A5232", loc=(0, 0, 0.07))
+    m.cyl(0.2, 0.68, "fabric:#B98C57", loc=(0, 0, 0.64), bevel=0.05)
+    for z in (0.75, 1.12):
+        m.cyl(0.205, 0.04, "leather:#5A3A22", loc=(0, 0, z))
+    m.cyl(0.11, 0.012, "paint:#F2EEE6", loc=(0, -0.199, 1.0), rot=(90, 0, 0), base=False)
+    m.cyl(0.07, 0.014, "paint:#C23B30", loc=(0, -0.2, 1.0), rot=(90, 0, 0), base=False)
+    m.cyl(0.03, 0.016, "paint:#F2EEE6", loc=(0, -0.201, 1.0), rot=(90, 0, 0), base=False)
+    m.sphere(0.165, "fabric:#B98C57", loc=(0, 0, 1.5), scale=(1, 1, 1.05))
+
+
+@model("fresnel_lens", "fantasy", "A lighthouse's great lens: rings of glass prisms in a brass cage round a lamp",
+       tags=["lighthouse", "lens", "lamp", "beacon", "sea"], points={"core": (0, 0, 0.62), "top": (0, 0, 1.38)},
+       solid=True, collide=[(0, 0, 0.66, 1.0, 1.0, 1.32)])
+def fresnel_lens(m):
+    # the core is left hollow: the set puts the lamp's glow (an emission that follows the light) there
+    BRASS = "metal:#C9A24A"
+    for k in range(9):
+        z = 0.08 + k * 0.13
+        r = 0.48 - abs(k - 4) * 0.045
+        m.lathe([(r - 0.07, 0.0), (r, 0.03), (r - 0.02, 0.11), (r - 0.08, 0.1)], "clearglass:#E6F0F8", loc=(0, 0, z), segs=40)
+        m.torus(r - 0.01, 0.008, BRASS, loc=(0, 0, z + 0.115), segs=40)
+    for i in range(8):
+        a = math.tau * i / 8
+        m.tube([(0.5 * math.cos(a), 0.5 * math.sin(a), 0.04), (0.52 * math.cos(a), 0.52 * math.sin(a), 0.62), (0.5 * math.cos(a), 0.5 * math.sin(a), 1.24)],
+               0.014, BRASS)
+    m.cyl(0.52, 0.06, BRASS, loc=(0, 0, 0.0), bevel=0.01)
+    m.lathe([(0.5, 0.0), (0.42, 0.06), (0.12, 0.16), (0.0, 0.18)], BRASS, loc=(0, 0, 1.22), segs=40)
+    m.sphere(0.05, BRASS, loc=(0, 0, 1.42))
+
+
+@model("lever_mount", "fantasy", "Iron post with a brass hinge boss, the fixed half of a big lever", tags=["lever", "machine", "lighthouse"],
+       points={"hinge": (0, -0.1, 1.0)}, solid=True, collide=[(0, 0, 0.5, 0.14, 0.14, 1.0)])
+def lever_mount(m):
+    m.box((0.14, 0.14, 1.0), "iron:#2A2622", bevel=0.015, base=True)
+    m.box((0.26, 0.26, 0.05), "iron:#2A2622", bevel=0.01, base=True)
+    m.cyl(0.06, 0.06, "metal:#C9A24A", loc=(0, -0.07, 1.0), rot=(90, 0, 0), base=False)
+    m.box((0.18, 0.04, 0.14), "iron:#2A2622", loc=(0, -0.07, 0.93), bevel=0.01, base=True)
+
+
+@model("lever_arm", "fantasy", "The moving half of a big lever: a brass rod with a red knob, pivoting at its foot",
+       tags=["lever", "handle", "machine", "lighthouse"], grip={"one": (0, 0, 0.44)}, hold="upright",
+       points={"knob": (0, 0, 0.46)}, solid=False)
+def lever_arm(m):
+    # origin at the hinge: a prop turned about its own X axis (PropTrack.tilt) swings like a lever
+    m.cyl(0.035, 0.05, "metal:#C9A24A", loc=(0, 0, -0.025), rot=(0, 90, 0), base=False)
+    m.tube([(0, 0, 0.0), (0, 0, 0.42)], 0.018, "metal:#C9A24A")
+    m.sphere(0.05, "plastic:#C23B30", loc=(0, 0, 0.46))
+
+
 @model("hero_emblem", "hero", "Glowing chest emblem badge (a star in a shield)", tags=["emblem", "superhero", "badge"],
        attach={"anchor": "chest", "at": (0, -0.012, 0), "rot": (90, 0, 0)}, variants={"color": "#F2C94C"})
 def hero_emblem(m, color="#F2C94C"):

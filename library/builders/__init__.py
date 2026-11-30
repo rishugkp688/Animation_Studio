@@ -20,6 +20,12 @@ of the footprint, front facing -Y):
           shoulders_back, waist_front, neck, hand_r, hand_l), offset by `at` and turned by `rot`.
           Accessories are modelled for a scale-1 character (1 stud = 0.33 m, head radius
           0.215 m, torso 0.66 x 0.33 x 0.66 m) and scale with the wearer.
+  inside  the hollow of an open container (pots, bowls, cups, buckets): {"r": inner radius,
+          "bottom": inner floor z, "rim": rim z, "fill": liquid surface z or None, "wall": wall
+          thickness}. Stirring, pouring into, drinking from and dipping into it are measured
+          against this (kit/contact.py), so a spoon in the soup is a fact QC checks every frame.
+  handle  for a tool, the stretch of its +Z axis a fist may hold: (lo, hi) in metres. The hand
+          chokes up or down the handle so the working end lands where the action needs it.
 
 `kit/library_build.py` builds every model, measures its real bounding box and writes
 `library/models/<id>.json`, which pure-Python code (kit/library.py) reads without Blender.
@@ -34,7 +40,7 @@ CATEGORIES = ("kitchen", "home", "furniture", "outdoor", "fantasy", "horror", "h
 
 
 def model(mid, category, desc, tags=(), grip=None, hold=None, points=None, solid=False, surface=None,
-          seats=None, attach=None, variants=None, collide=None):
+          seats=None, attach=None, variants=None, collide=None, inside=None, handle=None):
     assert category in CATEGORIES, category
     if grip and hold not in ("upright", "tool"):
         raise ValueError(f"{mid}: a model with a grip needs hold='upright' or 'tool'")
@@ -42,7 +48,8 @@ def model(mid, category, desc, tags=(), grip=None, hold=None, points=None, solid
     def deco(fn):
         MODELS[mid] = dict(id=mid, category=category, desc=desc, tags=list(tags), grip=grip, hold=hold,
                            points=points or {}, solid=solid, surface=surface, seats=seats or [],
-                           attach=attach, variants=variants or {}, collide=collide, fn=fn, module=fn.__module__)
+                           attach=attach, variants=variants or {}, collide=collide, inside=inside, handle=handle,
+                           fn=fn, module=fn.__module__)
         return fn
     return deco
 

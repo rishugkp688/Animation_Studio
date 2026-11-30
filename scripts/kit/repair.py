@@ -4,6 +4,10 @@
     python3 scripts/studio.py repair SLUG --apply    # apply the proposal, keep an undo record
     python3 scripts/studio.py repair SLUG --undo     # revert the last applied repair
 
+Prop errors are repaired the same way (`prop.contact`, `prop.grip`, `prop.collision`): the
+solvers already say where the actor should stand ("move ada 0.2 m forward (to about [x, y])"),
+so that spot, and small rings round it, are tried before the generic rings.
+
 What it may change (mechanical staging only):
   - a coordinate an actor walks, approaches, stands up or starts at (`to`, scene cast `at`)
   - the `gap` of an approach
@@ -25,10 +29,11 @@ import copy
 import hashlib
 import json
 import math
+import re
 import time
 from multiprocessing import get_context
 
-RULES = ("collision.actor", "collision.set", "feet.sink", "feet.slide")
+RULES = ("collision.actor", "collision.set", "feet.sink", "feet.slide", "prop.contact", "prop.grip", "prop.collision")
 POSITION_VERBS = ("walk", "approach", "stand", "sit", "run")
 RINGS = (0.1, 0.15, 0.2, 0.3, 0.4, 0.5, 0.65, 0.8)
 DIRS = 8
@@ -77,10 +82,33 @@ def _eval_job(args):
 
 
 def _actor(msg):
+    """Who to move for an error: the actor a solver's hint names ("move ada ..."), the one whose
+    hand is off ("ada's hand ..."), the person a prop is inside ("prop lever inside ada.torso"),
+    else the first word ("ada.arm_r inside ...")."""
+    m = re.search(r"\bmove (\w+)", msg)
+    if m:
+        return m.group(1)
+    m = re.match(r"(?:\w+: )?(\w+)'s hand", msg)
+    if m:
+        return m.group(1)
+    m = re.match(r"prop \w+ inside (\w+)\.", msg)
+    if m:
+        return m.group(1)
     return msg.split(".")[0].split(" ")[0]
 
 
+def _hint_point(msgs, who):
+    """The spot a solver's hint gives for `who` ("move ada ... (to about [0.3, -1.1])")."""
+    for m in msgs:
+        h = re.search(r"move " + re.escape(who) + r" [^(]*\(to about \[(-?[\d.]+), (-?[\d.]+)\]\)", m)
+        if h:
+            return [float(h.group(1)), float(h.group(2))]
+    return None
+
+
 def _other(msg):
+    if msg.startswith("prop ") or "'s hand" in msg or msg.split(":")[0] in ("stir", "drink", "eat", "pour", "reach", "pull", "strike"):
+        return None
     if " inside " not in msg:
         return None
     rhs = msg.split(" inside ", 1)[1].strip()
@@ -220,6 +248,7 @@ def groups_of(errs, spans, sp):
             g.update(shot=e["shot"], t0=e["t0"], other=e["other"] or g["other"])
         if len(g["msgs"]) < 3:
             g["msgs"].append(f"{e['shot']} {e['msg']}")
+        g.setdefault("all_msgs", []).append(e["msg"])
     return sorted(gs.values(), key=lambda g: g["t0"])
 
 
@@ -252,6 +281,12 @@ def propose(sp, timing, max_evals=240, workers=2, log=print, max_seconds=None):
                 if evals >= max_evals:
                     break
                 cands = list(candidates(work, knob))
+                hp = _hint_point(g.get("all_msgs", []), knob["who"]) if knob["kind"] == "point" and knob["who"] == g["actor"] else None
+                if hp:
+                    # the solver's own answer first, then a little round it (size < 0: tried before the rings)
+                    seeded = [(hp, -1.0)] + [([round(hp[0] + r * math.cos(2 * math.pi * d / DIRS), 3), round(hp[1] + r * math.sin(2 * math.pi * d / DIRS), 3)], -1.0 + r)
+                                              for r in (0.05, 0.1) for d in range(DIRS)]
+                    cands = seeded + cands
                 if knob["kind"] == "point" and free:
                     cands = [(v, r) for v, r in cands if free(v)]
                 # Candidates of one size are tried together (a "tier": one ring of 8 points, or
@@ -317,7 +352,7 @@ def propose(sp, timing, max_evals=240, workers=2, log=print, max_seconds=None):
     return dict(ok=not errs, base=sp_hash(sp), stopped="time limit" if out_of_time() and errs else None, result=sp_hash(work), errors_before=before, errors_after=len(errs),
                 remaining=[f"{e['shot']} {e['rule']} {e['msg']}" for e in errs[:20]], unresolved=skipped,
                 changes=changes, evaluations=evals, seconds=round(time.time() - t_start, 1),
-                note="collision/foot errors only, cameras not solved; run the layout gate to validate")
+                note="collision, foot and prop errors, cameras not solved; run the layout gate to validate")
 
 
 def apply(sp, proposal):

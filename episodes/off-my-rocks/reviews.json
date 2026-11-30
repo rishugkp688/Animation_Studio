@@ -24,5 +24,31 @@
   "artifacts": {
    "storyboard.jpg": "e149d74aab23"
   }
+ },
+ {
+  "kind": "board",
+  "preset": null,
+  "verdict": "approve",
+  "reviewer": "director",
+  "at": "2026-11-29 13:40:45",
+  "saw": "Viewed storyboard.jpg (all 39 tiles), shots.txt and the lit legibility stills full size for the rebuilt beats. Library rebuild reads with the sound off: sh04 a rowboat swallowed by a fog bank (was a post and a rope coil); sh11 Mom hands Ada a red lidded soup pot and sh13 she carries it up the rocks; sh15/sh29 a brass lever on an iron mount, hand on the red knob (sh29 lit by a lightning flash in the dark lamp room); sh18 full shot from behind her right shoulder: her hand on the cast-iron stove's lit door, pipe visible; sh19 the teapot tipped over the table right beside the teacup. Flags: sh04 has no actors by design (insert); sh20 profile CU is motivated (she watches him spill). Layout 0 errors; all 5 contacts measured ok on every frame.",
+  "notes": {},
+  "required": [],
+  "artifacts": {
+   "storyboard.jpg": "0421e1725abd"
+  }
+ },
+ {
+  "kind": "board",
+  "preset": null,
+  "verdict": "approve",
+  "reviewer": "director",
+  "at": "2026-11-29 14:00:31",
+  "saw": "Viewed the rebuilt storyboard.jpg (39 tiles), shots.txt and full-size lit stills after the lever fix. The lever now starts upright in every scene (a prop's tilt used to carry over from sc07, so Ada pulled a lever that was already down); it is mounted lower and side-on so a child can reach it, and both pulls keep the hand on the knob all through (contacts.jpg: fists on the brass rod in sh15 and sh29). sh04 rowboat in fog, sh11/sh13 the soup pot handed over and carried, sh18 Ada's hand on the lit stove door, sh19 teapot tipped over the table beside the cup, sh26 fist on the newel post. Flags: sh04 insert without actors by design; sh20 profile CU motivated. Layout 0 errors; 5 contacts ok.",
+  "notes": {},
+  "required": [],
+  "artifacts": {
+   "storyboard.jpg": "ddd1477a3250"
+  }
  }
 ]

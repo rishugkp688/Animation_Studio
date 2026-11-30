@@ -6,6 +6,33 @@
   {
    "rule": "camera.solve",
    "severity": "warn",
+   "shot": "sh04",
+   "msg": "camera adjusted by -12 deg, +0 deg up, distance x0.72 to clear the view",
+   "t0": 11.654,
+   "t1": 11.654,
+   "count": 1
+  },
+  {
+   "rule": "motion.pop",
+   "severity": "warn",
+   "shot": "sh09",
+   "msg": "ada.arm_r snaps 26.6 deg in one frame on purpose ('flinch' blends in over 0.05 s): say in the picture review that the snap is meant",
+   "t0": 26.625,
+   "t1": 26.625,
+   "count": 1
+  },
+  {
+   "rule": "motion.pop",
+   "severity": "warn",
+   "shot": "sh09",
+   "msg": "ada.arm_l snaps 26.6 deg in one frame on purpose ('flinch' blends in over 0.05 s): say in the picture review that the snap is meant",
+   "t0": 26.625,
+   "t1": 26.625,
+   "count": 1
+  },
+  {
+   "rule": "camera.solve",
+   "severity": "warn",
    "shot": "sh11",
    "msg": "camera adjusted by -36 deg, +0 deg up, distance x1.0 to clear the view",
    "t0": 30.162,
@@ -50,58 +77,19 @@
    "count": 1
   },
   {
-   "rule": "collision.self",
-   "severity": "warn",
-   "shot": "sh15",
-   "msg": "brand.arm_r inside own torso",
-   "depth": 0.303,
-   "t0": 40.0,
-   "t1": 40.875,
-   "count": 6
-  },
-  {
-   "rule": "collision.self",
-   "severity": "warn",
-   "shot": "sh17",
-   "msg": "brand.arm_r inside own torso",
-   "depth": 0.301,
-   "t0": 43.625,
-   "t1": 44.833,
-   "count": 30
-  },
-  {
    "rule": "camera.solve",
    "severity": "warn",
    "shot": "sh18",
-   "msg": "camera adjusted by +0 deg, +0 deg up, distance x0.72 to clear the view",
+   "msg": "camera adjusted by -12 deg, +10 deg up, distance x1.0 to clear the view",
    "t0": 47.11,
    "t1": 47.11,
    "count": 1
   },
   {
-   "rule": "cut.jump",
-   "severity": "warn",
-   "shot": "sh19",
-   "msg": "same size and angle as sh18 on []",
-   "t0": 48.11,
-   "t1": 48.11,
-   "count": 1
-  },
-  {
-   "rule": "collision.self",
-   "severity": "warn",
-   "shot": "sh19",
-   "msg": "brand.arm_r inside own torso",
-   "depth": 0.261,
-   "t0": 48.458,
-   "t1": 50.292,
-   "count": 4
-  },
-  {
    "rule": "camera.solve",
    "severity": "warn",
    "shot": "sh20",
-   "msg": "camera adjusted by +0 deg, +0 deg up, distance x0.72 to clear the view",
+   "msg": "camera adjusted by -36 deg, +0 deg up, distance x0.72 to clear the view",
    "t0": 51.884,
    "t1": 51.884,
    "count": 1
@@ -175,7 +163,7 @@
    "rule": "camera.solve",
    "severity": "warn",
    "shot": "sh26",
-   "msg": "camera adjusted by +24 deg, +0 deg up, distance x1.0 to clear the view",
+   "msg": "camera adjusted by +36 deg, +0 deg up, distance x0.72 to clear the view",
    "t0": 67.416,
    "t1": 67.416,
    "count": 1
@@ -184,7 +172,7 @@
    "rule": "camera.solve",
    "severity": "warn",
    "shot": "sh29",
-   "msg": "camera adjusted by +65 deg, +0 deg up, distance x0.72 to clear the view",
+   "msg": "ada face out of frame at t=75.97",
    "t0": 75.946,
    "t1": 75.946,
    "count": 1
@@ -194,20 +182,10 @@
    "severity": "warn",
    "shot": "sh29",
    "msg": "ada.arm_r inside own torso",
-   "depth": 0.228,
-   "t0": 77.708,
+   "depth": 0.208,
+   "t0": 77.75,
    "t1": 77.792,
-   "count": 3
-  },
-  {
-   "rule": "collision.self",
-   "severity": "warn",
-   "shot": "sh30",
-   "msg": "ada.arm_r inside own torso",
-   "depth": 0.23,
-   "t0": 78.667,
-   "t1": 78.75,
-   "count": 3
+   "count": 2
   },
   {
    "rule": "collision.self",
@@ -255,6 +233,24 @@
    "t0": 98.372,
    "t1": 98.372,
    "count": 1
+  },
+  {
+   "rule": "motion.pop",
+   "severity": "warn",
+   "shot": "sh38",
+   "msg": "kid3.arm_r snaps 32.0 deg in one frame on purpose ('flinch' blends in over 0.05 s): say in the picture review that the snap is meant",
+   "t0": 98.417,
+   "t1": 98.417,
+   "count": 1
+  },
+  {
+   "rule": "motion.pop",
+   "severity": "warn",
+   "shot": "sh38",
+   "msg": "kid3.arm_l snaps 32.0 deg in one frame on purpose ('flinch' blends in over 0.05 s): say in the picture review that the snap is meant",
+   "t0": 98.417,
+   "t1": 98.417,
+   "count": 1
   }
  ],
  "cameras": {
@@ -278,8 +274,10 @@
   },
   "sh04": {
    "size": "insert",
-   "side": 0.0,
-   "report": [],
+   "side": -12.0,
+   "report": [
+    "camera adjusted by -12 deg, +0 deg up, distance x0.72 to clear the view"
+   ],
    "hide": []
   },
   "sh05": {
@@ -348,8 +346,8 @@
    "hide": []
   },
   "sh15": {
-   "size": "mcu",
-   "side": 85,
+   "size": "ms",
+   "side": 70,
    "report": [
     "camera adjusted by +0 deg, +0 deg up, distance x0.85 to clear the view"
    ],
@@ -368,10 +366,10 @@
    "hide": []
   },
   "sh18": {
-   "size": "insert",
-   "side": 0.0,
+   "size": "fs",
+   "side": -152,
    "report": [
-    "camera adjusted by +0 deg, +0 deg up, distance x0.72 to clear the view"
+    "camera adjusted by -12 deg, +10 deg up, distance x1.0 to clear the view"
    ],
    "hide": []
   },
@@ -383,9 +381,9 @@
   },
   "sh20": {
    "size": "cu",
-   "side": -15,
+   "side": -51,
    "report": [
-    "camera adjusted by +0 deg, +0 deg up, distance x0.72 to clear the view"
+    "camera adjusted by -36 deg, +0 deg up, distance x0.72 to clear the view"
    ],
    "hide": []
   },
@@ -434,20 +432,22 @@
   },
   "sh26": {
    "size": "ms",
-   "side": -6,
+   "side": 6,
    "report": [
-    "camera adjusted by +24 deg, +0 deg up, distance x1.0 to clear the view"
+    "camera adjusted by +36 deg, +0 deg up, distance x0.72 to clear the view"
    ],
    "hide": [
-    "wall6",
-    "wall7"
+    "wall6"
    ]
   },
   "sh27": {
    "size": "ecu",
    "side": 10,
    "report": [],
-   "hide": []
+   "hide": [
+    "wall6",
+    "wall7"
+   ]
   },
   "sh28": {
    "size": "ms",
@@ -456,10 +456,10 @@
    "hide": []
   },
   "sh29": {
-   "size": "ms",
-   "side": -20,
+   "size": "fs",
+   "side": 86,
    "report": [
-    "camera adjusted by +65 deg, +0 deg up, distance x0.72 to clear the view"
+    "ada face out of frame at t=75.97"
    ],
    "hide": []
   },

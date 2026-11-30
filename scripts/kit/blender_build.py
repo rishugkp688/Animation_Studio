@@ -1,7 +1,7 @@
 """Build, bake and render an episode in Blender from its screenplay.
 
     blender -b -P scripts/kit/blender_build.py -- EPISODE_DIR --preset board|preview|final \
-        [--out DIR] [--render] [--frames A-B] [--stills 12,48,...]
+        [--out DIR] [--render] [--frames A-B] [--stills 12,48,...] [--contacts]
 
 Compiles the same plan QC checked (kit.layout), builds R6 characters, sets, lights,
 cameras and FX, bakes every frame, saves episode.blend and optionally renders PNG
@@ -17,7 +17,7 @@ from pathlib import Path
 
 import bpy
 import bmesh
-from mathutils import Vector
+from mathutils import Euler, Vector
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -1897,6 +1897,114 @@ def film_grade(scene):
     scene.render.use_compositing = True
 
 
+def render_contacts(scene, plan, cams_by_shot, out):
+    """A close-up still of every prop contact (kit/contact.py) at the middle of its working window:
+    the spoon in the soup, the rim at the lips, the spout over the cup. The camera comes in from the
+    side the shot's own camera sees it from, a little higher, so the still shows what the shot shows,
+    only close enough to judge. Writes stills/contact_NN.png and stills/contacts.json."""
+    from kit import contact as C
+    rows = []
+    markers = [(m, m.camera) for m in scene.timeline_markers]
+    for m, _ in markers:
+        m.camera = None                     # a bound marker would switch the camera back on frame_set
+    cd = bpy.data.cameras.new("CONTACT")
+    cam = bpy.data.objects.new("CONTACT", cd)
+    scene.collection.objects.link(cam)
+    cd.lens = 40
+    cast = bpy.data.collections.get("CAST")
+    cast_names = {c.name for c in cast.children_recursive} if cast else set()
+    # an inspection light on the camera: a close-up is for checking a contact, and the lamp room at
+    # dusk is black (these stills are never part of the film)
+    ld = bpy.data.lights.new("CONTACT LIGHT", "POINT")
+    ld.energy, ld.shadow_soft_size = 60.0, 0.3
+    lamp = bpy.data.objects.new("CONTACT LIGHT", ld)
+    scene.collection.objects.link(lamp)
+    cd.sensor_fit = "VERTICAL"
+    cd.clip_start = 0.02
+    for i, c in enumerate(plan.contacts):
+        t = (c["t0"] + c["t1"]) / 2
+        f = plan.frame(t)
+        scene.frame_set(f)
+        props = plan.stage.props
+        if c["kind"] in ("in", "over", "over_pt"):
+            focus = props[c["prop"]].point(c["point"], t)
+        elif c["kind"] == "touch":
+            focus = tuple(c["target"]) if isinstance(c["target"], list) else C.body_point(plan, c["target"], t)
+        elif c["kind"] == "grip":
+            focus = props[c["prop"]].grip_world(t)[0]
+        elif c["kind"] == "hit":
+            # between the working end and the target, seen side-on to the line of the strike
+            tp, wp = C.target_point(plan, c["target"], t), C.work_point(plan, c, t)
+            focus = tuple((x + y) / 2 for x, y in zip(tp, wp))
+        else:
+            focus = C.body_point(plan, c["target"], t)
+        shot_cam = cams_by_shot.get(c["shot"], (None,))[0]
+        src = shot_cam.matrix_world.translation if shot_cam else Vector(focus) + Vector((0, -1, 0.5))
+        d = Vector(focus) - Vector(src)
+        d.z = 0
+        d = d.normalized() if d.length > 1e-6 else Vector((0, 1, 0))
+        # from the shot's side first, then swinging round: the first view whose line to the working
+        # end is clear (an arm or a head in the way would hide exactly what the still is for)
+        dg = bpy.context.evaluated_depsgraph_get()
+        own = c.get("who") if c["kind"] in ("touch", "grip", "hit") else None
+
+        def blocked(cand):
+            """How many of a fan of rays round the working end something stops before it gets there:
+            a person, a wall, the lens's glass, the room's ceiling (a hit within 0.15 m of the
+            working end is the thing itself, such as the soup's surface over a spoon's bowl)."""
+            n = 0
+            for ox, oy, oz in ((0, 0, 0), (0, 0, 0.12), (0.1, 0, 0.05), (-0.1, 0, 0.05), (0, 0.1, 0.05), (0, -0.1, 0.05),
+                               (0.18, 0, 0.15), (-0.18, 0, 0.15), (0, 0.18, 0.15), (0, -0.18, 0.15)):
+                tgt = Vector(focus) + Vector((ox, oy, oz))
+                ray = tgt - cand
+                hit, hloc, _, _, hob, _ = scene.ray_cast(dg, cand, ray.normalized(), distance=ray.length)
+                if hit and (hloc - tgt).length > 0.15:
+                    # the one making the contact is part of the picture (his hand on the grip)
+                    if own and hob.original.name.startswith(own + "."):
+                        continue
+                    n += 2 if any(c.name == "CAST" or c.name in cast_names for c in hob.original.users_collection) else 1
+            return n
+
+        dirs = []
+        if c["kind"] == "hit":
+            line = Vector(tp) - Vector(wp)
+            line.z = 0
+            side = Vector((-line.y, line.x, 0)).normalized() if line.length > 1e-6 else d
+            dirs = [side if side.dot(d) > 0 else -side, -side if side.dot(d) > 0 else side]
+        for swing in (0, 35, -35, 70, -70, 110, -110, 150, -150, 180):
+            dd = d.copy()
+            dd.rotate(Euler((0, 0, math.radians(swing))))
+            dirs.append(dd)
+        best = None
+        for dist, up in ((0.85, 0.6), (0.6, 0.45), (1.1, 0.75), (0.45, 0.3)):
+            for dd in dirs:
+                cand = Vector(focus) - dd * dist + Vector((0, 0, up))
+                b = blocked(cand)
+                if best is None or b < best[0]:
+                    best = (b, cand)
+                if b == 0:
+                    break
+            if best[0] == 0:
+                break
+        loc = best[1]
+        cam.location = loc
+        lamp.location = loc + Vector((0, 0, 0.15))
+        cam.rotation_euler = (Vector(focus) - loc).to_track_quat("-Z", "Y").to_euler()
+        scene.camera = cam
+        path = out / "stills" / f"contact_{i:02d}.png"
+        scene.render.filepath = str(path)
+        bpy.ops.render.render(write_still=True)
+        miss = C.measure(plan, c, t)
+        rows.append(dict(i=i, shot=c["shot"], what=c["what"], frame=f, text=C.describe(c), miss=None if miss is None else round(miss, 3),
+                         file=path.name))
+        print(f"[contact] {c['shot']} {c['what']} frame {f}: miss {miss}", flush=True)
+    for m, co in markers:
+        m.camera = co
+    bpy.data.objects.remove(lamp)
+    (out / "stills").mkdir(exist_ok=True)
+    (out / "stills" / "contacts.json").write_text(json.dumps(rows, indent=1))
+
+
 def main():
     argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
     ap = argparse.ArgumentParser()
@@ -1906,6 +2014,7 @@ def main():
     ap.add_argument("--render", action="store_true")
     ap.add_argument("--frames")
     ap.add_argument("--stills")
+    ap.add_argument("--contacts", action="store_true", help="a close-up still of every prop contact (stills/contact_NN.png)")
     ap.add_argument("--fast-bake", action="store_true", help="bake every 2nd frame (boards)")
     a = ap.parse_args(argv)
     t_start = time.time()
@@ -2374,6 +2483,9 @@ def main():
             t0 = time.time()
             bpy.ops.render.render(write_still=True)
             print(f"[still] frame {f} in {time.time() - t0:.1f}s", flush=True)
+        r.filepath = str(out / "frames" / "f_")
+    if a.contacts:
+        render_contacts(scene, plan, cams_by_shot, out)
         r.filepath = str(out / "frames" / "f_")
     if a.render:
         if a.frames:

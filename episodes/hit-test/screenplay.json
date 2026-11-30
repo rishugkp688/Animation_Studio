@@ -1,0 +1,220 @@
+{
+ "title": "Hit Test",
+ "logline": "Strike test scene: a boy bats a ball off a tee across the backyard; a hero punches a training dummy.",
+ "theme": "Contact you can believe: the bat meets the ball, the fist meets the target.",
+ "audience": "Engine test (impacts, timing and smoothness).",
+ "style": "roblox-r6",
+ "look": "cinematic",
+ "fps": 24,
+ "narrator": null,
+ "cast": {
+  "kai": {
+   "preset": "boy_kai",
+   "name": "Kai"
+  },
+  "nova": {
+   "preset": "hero_nova",
+   "name": "Nova"
+  }
+ },
+ "voices": {},
+ "lines": [],
+ "beats": [],
+ "setups": [],
+ "music": [],
+ "props": {
+  "bat": {
+   "model": "baseball_bat"
+  },
+  "ball": {
+   "model": "ball"
+  },
+  "dummy": {
+   "model": "training_dummy"
+  }
+ },
+ "scenes": [
+  {
+   "id": "sc1",
+   "set": "backyard_day",
+   "time": "afternoon",
+   "ambience": "schoolyard",
+   "cast": {
+    "kai": {
+     "at": [
+      0.85,
+      -0.3
+     ],
+     "yaw": -90
+    }
+   },
+   "props": {
+    "bat": {
+     "held_by": "kai",
+     "hands": "r",
+     "point": "along",
+     "ready": [
+      -0.525,
+      0.769,
+      0.0
+     ]
+    },
+    "ball": "tee.top"
+   },
+   "start_expr": {
+    "kai": "determined"
+   },
+   "start_look": {
+    "kai": "ball"
+   },
+   "shots": [
+    {
+     "id": "sh01",
+     "dur": 2.0,
+     "show": "In a sunny backyard, a boy with a bat lines up a ball on a tee.",
+     "cam": {
+      "size": "ws",
+      "on": "kai",
+      "side": 35,
+      "height": "slight_high",
+      "move": "push"
+     },
+     "act": []
+    },
+    {
+     "id": "sh02",
+     "dur": 1.8,
+     "show": "He swings and the bat smacks the ball off the tee.",
+     "cam": {
+      "size": "fs",
+      "on": "kai",
+      "side": 70,
+      "move": "static",
+      "key": 0.4
+     },
+     "act": [
+      {
+       "who": "kai",
+       "t": 0.1,
+       "do": "strike",
+       "with": "bat",
+       "target": "ball",
+       "windup": 0.7,
+       "power": 6,
+       "follow": 50
+      }
+     ]
+    },
+    {
+     "id": "sh03",
+     "dur": 2.4,
+     "show": "The ball sails across the lawn and bounces off the fence; he cheers.",
+     "cam": {
+      "size": "ws",
+      "on": "kai",
+      "side": 150,
+      "height": "high",
+      "move": "drift"
+     },
+     "act": [
+      {
+       "who": "kai",
+       "t": 0.2,
+       "look": "ball"
+      },
+      {
+       "who": "kai",
+       "t": 0.9,
+       "expr": "joy"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sc2",
+   "set": "backyard_day",
+   "time": "afternoon",
+   "ambience": "schoolyard",
+   "cast": {
+    "nova": {
+     "at": [
+      -2.07,
+      -2.51
+     ],
+     "yaw": 180
+    }
+   },
+   "props": {
+    "dummy": {
+     "at": [
+      -2.0,
+      -2.0,
+      0.0
+     ],
+     "yaw": 0
+    }
+   },
+   "start_expr": {
+    "nova": "determined"
+   },
+   "start_look": {
+    "nova": "dummy.head"
+   },
+   "shots": [
+    {
+     "id": "sh04",
+     "dur": 1.8,
+     "show": "A superhero squares up to a padded training dummy.",
+     "cam": {
+      "size": "fs",
+      "on": "nova",
+      "side": -60,
+      "move": "push"
+     },
+     "act": []
+    },
+    {
+     "id": "sh05",
+     "dur": 1.6,
+     "show": "Her punch lands on the target and the dummy rocks back.",
+     "cam": {
+      "size": "ms",
+      "on": "nova",
+      "side": -80,
+      "move": "static",
+      "key": 0.5
+     },
+     "act": [
+      {
+       "who": "nova",
+       "t": 0.1,
+       "do": "strike",
+       "target": "dummy.chest",
+       "windup": 0.5,
+       "recover": 0.3
+      }
+     ]
+    },
+    {
+     "id": "sh06",
+     "dur": 1.8,
+     "show": "She grins as the dummy settles.",
+     "cam": {
+      "size": "mcu",
+      "on": "nova",
+      "side": 65,
+      "move": "push"
+     },
+     "act": [
+      {
+       "who": "nova",
+       "t": 0.2,
+       "expr": "smirk"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

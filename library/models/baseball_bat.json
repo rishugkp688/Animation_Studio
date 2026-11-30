@@ -1,0 +1,63 @@
+{
+ "id": "baseball_bat",
+ "category": "home",
+ "desc": "Wooden baseball bat with a black grip",
+ "tags": [
+  "bat",
+  "baseball",
+  "sport",
+  "hit",
+  "weapon"
+ ],
+ "hold": "tool",
+ "solid": false,
+ "surface": null,
+ "attach": null,
+ "grip": {
+  "one": [
+   0,
+   0,
+   0.0
+  ]
+ },
+ "points": {
+  "sweet": [
+   0,
+   0,
+   0.6
+  ],
+  "tip": [
+   0,
+   0,
+   0.79
+  ]
+ },
+ "seats": [],
+ "collide": null,
+ "variants": {},
+ "inside": null,
+ "handle": [
+  -0.06,
+  0.16
+ ],
+ "bbox": [
+  [
+   -0.04,
+   -0.04,
+   -0.1
+  ],
+  [
+   0.04,
+   0.04,
+   0.8
+  ]
+ ],
+ "size": [
+  0.08,
+  0.08,
+  0.9
+ ],
+ "polys": 720,
+ "builder": "home.baseball_bat",
+ "fingerprint": "d9a50fb7e2bf"
+}

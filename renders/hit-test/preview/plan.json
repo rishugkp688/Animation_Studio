@@ -1,0 +1,194 @@
+{
+ "title": "Hit Test",
+ "narrator": null,
+ "fps": 24,
+ "duration": 11.4,
+ "screenplay": "f39bb31015be",
+ "frames": 274,
+ "scratch_timing": true,
+ "shots": [
+  {
+   "id": "sh01",
+   "scene": "sc1",
+   "set": "backyard_day",
+   "time": "afternoon",
+   "beat": null,
+   "t0": 0.0,
+   "t1": 2.0,
+   "f0": 1,
+   "f1": 48,
+   "size": "ws",
+   "ambience": "schoolyard",
+   "reverb": [
+    0.4,
+    0.03
+   ],
+   "subjects": [
+    "kai"
+   ]
+  },
+  {
+   "id": "sh02",
+   "scene": "sc1",
+   "set": "backyard_day",
+   "time": "afternoon",
+   "beat": null,
+   "t0": 2.0,
+   "t1": 3.8,
+   "f0": 49,
+   "f1": 91,
+   "size": "fs",
+   "ambience": "schoolyard",
+   "reverb": [
+    0.4,
+    0.03
+   ],
+   "subjects": [
+    "kai"
+   ]
+  },
+  {
+   "id": "sh03",
+   "scene": "sc1",
+   "set": "backyard_day",
+   "time": "afternoon",
+   "beat": null,
+   "t0": 3.8,
+   "t1": 6.2,
+   "f0": 92,
+   "f1": 149,
+   "size": "ws",
+   "ambience": "schoolyard",
+   "reverb": [
+    0.4,
+    0.03
+   ],
+   "subjects": [
+    "kai"
+   ]
+  },
+  {
+   "id": "sh04",
+   "scene": "sc2",
+   "set": "backyard_day",
+   "time": "afternoon",
+   "beat": null,
+   "t0": 6.2,
+   "t1": 8.0,
+   "f0": 150,
+   "f1": 192,
+   "size": "fs",
+   "ambience": "schoolyard",
+   "reverb": [
+    0.4,
+    0.03
+   ],
+   "subjects": [
+    "nova"
+   ]
+  },
+  {
+   "id": "sh05",
+   "scene": "sc2",
+   "set": "backyard_day",
+   "time": "afternoon",
+   "beat": null,
+   "t0": 8.0,
+   "t1": 9.6,
+   "f0": 193,
+   "f1": 230,
+   "size": "ms",
+   "ambience": "schoolyard",
+   "reverb": [
+    0.4,
+    0.03
+   ],
+   "subjects": [
+    "nova"
+   ]
+  },
+  {
+   "id": "sh06",
+   "scene": "sc2",
+   "set": "backyard_day",
+   "time": "afternoon",
+   "beat": null,
+   "t0": 9.6,
+   "t1": 11.4,
+   "f0": 231,
+   "f1": 274,
+   "size": "mcu",
+   "ambience": "schoolyard",
+   "reverb": [
+    0.4,
+    0.03
+   ],
+   "subjects": [
+    "nova"
+   ]
+  }
+ ],
+ "lines": [],
+ "events": [
+  {
+   "t": 2.5517,
+   "kind": "whoosh",
+   "who": "kai",
+   "surface": "grass",
+   "set": "backyard_day",
+   "shot": "sh02",
+   "scale": 0.82
+  },
+  {
+   "t": 2.7917,
+   "kind": "hit_crack",
+   "who": "kai",
+   "surface": "grass",
+   "set": "backyard_day",
+   "shot": "sh02",
+   "scale": 0.82
+  },
+  {
+   "t": 3.3792,
+   "kind": "bounce",
+   "who": "kai",
+   "surface": "grass",
+   "set": "backyard_day",
+   "shot": "sh02",
+   "scale": 0.82
+  },
+  {
+   "t": 3.7083,
+   "kind": "bounce",
+   "who": "kai",
+   "surface": "grass",
+   "set": "backyard_day",
+   "shot": "sh02",
+   "scale": 0.82
+  },
+  {
+   "t": 3.7375,
+   "kind": "bounce",
+   "who": "kai",
+   "surface": "grass",
+   "set": "backyard_day",
+   "shot": "sh02",
+   "scale": 0.82
+  },
+  {
+   "t": 8.5833,
+   "kind": "hit_thud",
+   "who": "nova",
+   "surface": "grass",
+   "set": "backyard_day",
+   "shot": "sh05",
+   "scale": 1.0
+  }
+ ],
+ "fx": [],
+ "music": [],
+ "notes": [
+  "scene sc1 at backyard_day afternoon: 0.00-6.20s",
+  "scene sc2 at backyard_day afternoon: 6.20-11.40s"
+ ]
+}

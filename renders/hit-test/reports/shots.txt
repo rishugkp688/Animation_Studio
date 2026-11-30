@@ -1,0 +1,24 @@
+SHOT REPORT hit-test
+Measured from the plan at each shot's key moment (the storyboard frame).
+It cannot judge lighting, composition or emotion: look at the storyboard if you can.
+
+6 shots, 1 flagged.
+
+sh01  ws   on kai  [None]  0.0-2.0s  side 35  push
+    kai        centre 0.50,0.47     fills 22% (height 38%), face three-quarter, determined
+
+sh02  fs   on kai  [None]  2.0-3.8s  side 70  static
+    kai        centre 0.50,0.65     fills 50% (height 70%), face profile, determined
+
+sh03  ws   on kai  [None]  3.8-6.2s  side 150  drift
+    kai        centre 0.50,0.48     fills 17% (height 36%), face profile, joy
+
+sh04  fs   on nova  [None]  6.2-8.0s  side -60  push
+    nova       centre 0.50,0.70     fills 42% (height 66%), face three-quarter, determined
+
+sh05  ms   on nova  [None]  8.0-9.6s  side -80  static
+    nova       centre 0.50,0.72     fills 51% (height 85%), face three-quarter, determined
+
+sh06  mcu  on nova  [None]  9.6-11.4s  side 65  push
+    nova       centre 0.50,0.66     fills 58% (height 83%), face profile, smirk
+    !  subject nova seen profile in a mcu

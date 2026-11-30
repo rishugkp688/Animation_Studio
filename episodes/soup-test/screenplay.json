@@ -39,7 +39,7 @@
    "cast": {
     "mom": {
      "at": [
-      0.9,
+      0.72,
       1.4
      ],
      "yaw": 180
@@ -95,10 +95,9 @@
        "at": "pot.soup",
        "hand": "r",
        "radius": 0.05,
-       "lift": 0.32,
        "dur": 6.35,
        "prop": "pot",
-       "blend_in": 0.01
+       "blend_in": 0.0
       }
      ]
     },
@@ -167,7 +166,7 @@
        "on": {
         "on": "stove.surface",
         "at": [
-         0.2,
+         0.05,
          -0.3
         ]
        },
@@ -181,7 +180,8 @@
        "do": "pick_up",
        "prop": "pot",
        "spot": "chest",
-       "expr": "determined"
+       "expr": "determined",
+       "lift": 0.45
       }
      ]
     },

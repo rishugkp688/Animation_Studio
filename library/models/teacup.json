@@ -28,10 +28,24 @@
    0,
    0,
    0.075
+  ],
+  "lip": [
+   0,
+   -0.054,
+   0.077
   ]
  },
  "seats": [],
+ "collide": null,
  "variants": {},
+ "inside": {
+  "r": 0.046,
+  "bottom": 0.02,
+  "rim": 0.077,
+  "fill": 0.062,
+  "wall": 0.006
+ },
+ "handle": null,
  "bbox": [
   [
    -0.075,
@@ -51,5 +65,5 @@
  ],
  "polys": 710,
  "builder": "kitchen.teacup",
- "fingerprint": "820aa2ff7a8a"
+ "fingerprint": "10cf7b8845d6"
 }

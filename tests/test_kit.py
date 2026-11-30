@@ -186,7 +186,7 @@ class Generality(unittest.TestCase):
     def test_every_library_set_declares_sound(self):
         for sid in sets.LIBRARY:
             s = sets.load(sid)
-            self.assertIn(s.surface, ("concrete", "wood", "vinyl"))
+            self.assertIn(s.surface, ("concrete", "wood", "vinyl", "grass"))
             self.assertEqual(len(s.reverb), 2)
 
 
@@ -869,6 +869,300 @@ class Handling(unittest.TestCase):
         plan = compile_plan(sp, None)
         errs = [m for m in qc.run(plan).merged() if m["severity"] == "error"]
         self.assertEqual(errs, [])
+
+
+class Contacts(unittest.TestCase):
+    """Uses solved from the prop's working end and checked every frame (kit/contact.py)."""
+
+    def _soup(self, edit=None):
+        sp = json.loads((ROOT / "episodes/soup-test/screenplay.json").read_text())
+        if edit:
+            edit(sp)
+        return compile_plan(sp, None, solve_cameras=False)
+
+    def _use(self, props, scene_props, acts, cast):
+        sp = {"title": "t", "fps": 24, "narrator": None, "voices": {}, "lines": [], "beats": [], "setups": [], "music": [],
+              "cast": {"mom": {"preset": "mom_warm"}, "ada": {"preset": "girl_ada"}}, "props": props,
+              "scenes": [{"id": "s", "set": "kitchen_warm", "cast": cast, "props": scene_props,
+                          "shots": [{"id": "a", "dur": 6.0, "cam": {"size": "ws", "on": list(cast)[0]}, "act": acts}]}]}
+        return compile_plan(sp, None, solve_cameras=False)
+
+    def _misses(self, plan):
+        from kit import contact as C
+        out = []
+        for c in plan.contacts:
+            for k in range(int(c["t0"] * 24) + 1, int(c["t1"] * 24)):
+                out.append(C.measure(plan, c, k / 24))
+        return out
+
+    def test_the_spoons_bowl_is_in_the_soup_on_every_frame(self):
+        from kit import contact as C
+        plan = self._soup()
+        stir = [c for c in plan.contacts if c["what"] == "stir"]
+        self.assertEqual(len(stir), 1)
+        self.assertTrue(stir[0]["wet"])
+        self.assertLessEqual(max(self._misses(plan)), C.TOL)
+        pot, spoon = plan.stage.props["pot"], plan.stage.props["spoon"]
+        t = (stir[0]["t0"] + stir[0]["t1"]) / 2
+        self.assertEqual(C.miss_in(pot, spoon.point("bowl", t), t, wet=True), 0.0)
+
+    def test_a_cook_out_of_reach_is_a_contact_error_that_says_where_to_stand(self):
+        def far(sp):
+            sp["scenes"][0]["cast"]["mom"]["at"] = [0.2, 1.4]
+        plan = self._soup(far)
+        self.assertIn("move mom", plan.contacts[0]["hint"])
+        errs = [m for m in qc.run(plan, step=6, window=(0, 3), shot_checks=False).merged() if m["rule"] == "prop.contact"]
+        self.assertTrue(errs)
+        self.assertIn("move mom", errs[0]["msg"])
+        self.assertIn("to about [", errs[0]["msg"])
+
+    def test_a_pot_moved_away_after_the_solve_is_caught(self):
+        plan = self._soup()
+        st = plan.stage.props["pot"].segs[0][2]
+        st["pos"] = (st["pos"][0] + 0.45, st["pos"][1], st["pos"][2])
+        plan.stage.props["pot"]._cache.clear()
+        rules = {m["rule"] for m in qc.run(plan, step=6, window=(0.5, 3), shot_checks=False).merged()}
+        self.assertIn("prop.contact", rules)
+
+    def test_hand_tuned_lift_and_toolless_stirs_are_refused(self):
+        from kit.layout import CompileError
+
+        def lift(sp):
+            sp["scenes"][0]["shots"][0]["act"][1]["lift"] = 0.32
+        with self.assertRaises(CompileError) as e:
+            self._soup(lift)
+        self.assertIn("lift", str(e.exception))
+
+        def no_spoon(sp):
+            sp["scenes"][0]["props"].pop("spoon")
+            sh = sp["scenes"][0]["shots"][2]
+            sh["act"] = [a for a in sh["act"] if a.get("prop") != "spoon"]
+        with self.assertRaises(CompileError) as e:
+            self._soup(no_spoon)
+        self.assertIn("holds no tool", str(e.exception))
+
+    def test_a_tool_through_a_pot_wall_is_a_collision(self):
+        from kit import contact as C
+        plan = self._soup()
+        pot = plan.stage.props["pot"]
+        r, o = pot.xf(1.0)
+        ins = C.hollow(pot)
+        wall = (o[0] + ins["r"] + ins["wall"] / 2, o[1], o[2] + 0.1)        # in the wall, half way up
+        inside = (o[0], o[1], o[2] + 0.1)
+        self.assertGreater(C.wall_depth(pot, wall, 1.0), 0.0)
+        self.assertEqual(C.wall_depth(pot, inside, 1.0), 0.0)
+        self.assertGreater(C.wall_depth(pot, (o[0], o[1], o[2] + 0.008), 1.0), 0.0)   # in the floor
+
+    def test_a_drink_brings_the_rim_to_the_mouth(self):
+        from kit import contact as C
+        for model in ("mug", "teacup"):
+            for who, at in (("ada", [1.35, 0.23]), ("mom", [0.9, 1.0])):
+                plan = self._use({"cup": {"model": model}}, {"cup": {"held_by": who, "hands": "r", "spot": "carry"}},
+                                 [{"who": who, "t": 0.5, "do": "drink", "prop": "cup", "dur": 2.0}], {who: {"at": at, "yaw": 180}})
+                self.assertEqual([c["kind"] for c in plan.contacts], ["rim_at"])
+                self.assertLessEqual(max(self._misses(plan)), C.TOL, f"{who} drinking from a {model}")
+                errs = [m for m in qc.run(plan, step=3, shot_checks=False).merged() if m["severity"] == "error"]
+                self.assertEqual(errs, [], f"{who} drinking from a {model}")
+
+    def test_a_pour_into_a_cup_puts_the_spout_over_it(self):
+        from kit import contact as C
+        plan = self._use({"pot": {"model": "teapot"}, "cup": {"model": "teacup"}},
+                         {"pot": {"held_by": "mom", "hands": "r", "spot": "read"}, "cup": "table.surface"},
+                         [{"who": "mom", "t": 0.5, "do": "pour", "prop": "pot", "into": "cup", "dur": 2.2}], {"mom": {"at": [0.4, 0.05], "yaw": 0}})
+        self.assertEqual(plan.contacts[0]["kind"], "over")
+        self.assertLessEqual(max(self._misses(plan)), C.TOL)
+        self.assertEqual([m for m in qc.run(plan, step=3, shot_checks=False).merged() if m["severity"] == "error"], [])
+        # a cup out of reach across the table: an error with a move
+        far = self._use({"pot": {"model": "kettle"}, "cup": {"model": "teacup"}},
+                        {"pot": {"held_by": "ada", "hands": "r", "spot": "read"}, "cup": "table.surface"},
+                        [{"who": "ada", "t": 0.5, "do": "pour", "prop": "pot", "into": "cup", "dur": 2.2}], {"ada": {"at": [0.4, 0.05], "yaw": 0}})
+        self.assertIn("move ada", far.contacts[0]["hint"])
+        with self.assertRaises(Exception):
+            self._use({"pot": {"model": "teapot"}, "cup": {"model": "plate"}},
+                      {"pot": {"held_by": "mom", "hands": "r", "spot": "read"}, "cup": "table.surface"},
+                      [{"who": "mom", "t": 0.5, "do": "pour", "prop": "pot", "into": "cup", "dur": 2.2}], {"mom": {"at": [0.4, 0.05], "yaw": 0}})
+
+    def test_a_held_prop_starts_in_the_hand(self):
+        plan = self._use({"cup": {"model": "mug"}}, {"cup": {"held_by": "ada", "hands": "r", "spot": "carry"}}, [],
+                         {"ada": {"at": [1.35, 0.23], "yaw": 180}})
+        self.assertFalse([m for m in qc.run(plan, step=1, window=(0, 0.5), shot_checks=False).merged() if m["rule"] == "prop.grip"])
+
+    def test_a_strike_lands_on_its_frame_and_the_target_reacts_then(self):
+        from kit import contact as C
+        sp = json.loads((ROOT / "episodes/hit-test/screenplay.json").read_text())
+        plan = compile_plan(sp, None, solve_cameras=False)
+        self.assertEqual(len(plan.impacts), 2)
+        dt = 1 / plan.fps
+        for im, c in zip(plan.impacts, [c for c in plan.contacts if c["kind"] == "hit"]):
+            self.assertAlmostEqual(im["t"] * plan.fps, round(im["t"] * plan.fps), places=6)     # on a frame
+            self.assertLessEqual(C.measure(plan, c, im["t"]), C.TOL, im)
+        ball = plan.stage.props["ball"]
+        th = plan.impacts[0]["t"]
+        self.assertEqual(ball.xf(th - dt)[1], ball.xf(th - 0.5)[1])           # still until the hit
+        self.assertGreater(math.dist(ball.xf(th + 3 * dt)[1], ball.xf(th - dt)[1]), 0.05)
+        self.assertTrue(ball.bounces())
+        ys = [ball.xf(th + k * dt)[1][1] for k in range(int(3 / dt))]
+        self.assertGreater(min(ys), -5.1)                                       # off the fence, not through it
+        dummy = plan.stage.props["dummy"]
+        tp = plan.impacts[1]["t"]
+        self.assertEqual(dummy._tilt_at(tp - dt), 0.0)
+        before, after = dummy.point("top", tp - dt), dummy.point("top", tp + 3 * dt)
+        nova = plan.stage.performers["nova"].base(tp)["root"]
+        self.assertGreater(math.dist(after[:2], nova[:2]), math.dist(before[:2], nova[:2]))   # rocks away from her
+        rep = qc.run(plan, shot_checks=False)
+        self.assertEqual([m for m in rep.merged() if m["severity"] == "error"], [])
+
+    def test_impact_sync_catches_a_target_that_moves_early_or_a_silent_hit(self):
+        sp = json.loads((ROOT / "episodes/hit-test/screenplay.json").read_text())
+        plan = compile_plan(sp, None, solve_cameras=False)
+        ball = plan.stage.props["ball"]
+        segs = [list(s) for s in ball.segs]
+        for sg in segs:
+            if sg[2]["kind"] == "flight":
+                sg[0] -= 3 / plan.fps                                           # the ball leaves 3 frames early
+                sg[2] = dict(sg[2], t0=sg[0])
+        ball.segs = [tuple(s) for s in segs]
+        ball._cache.clear()
+        kai = plan.stage.performers["kai"]
+        kai.events = [e for e in kai.events if not e[1].startswith("hit")]
+        msgs = [m["msg"] for m in qc.run(plan, step=1, shot_checks=False).merged() if m["rule"] == "sync.impact"]
+        self.assertTrue(any("moves before it is hit" in m for m in msgs), msgs)
+        self.assertTrue(any("no sound" in m for m in msgs), msgs)
+
+    def test_a_punch_on_a_person_makes_them_flinch_on_the_frame(self):
+        sp = {"title": "t", "fps": 24, "narrator": None, "voices": {}, "lines": [], "beats": [], "setups": [], "music": [],
+              "cast": {"nova": {"preset": "hero_nova"}, "vex": {"preset": "villain_vex"}}, "props": {},
+              "scenes": [{"id": "s", "set": "backyard_day", "cast": {"nova": {"at": [-1.5, -2.0], "yaw": 180}, "vex": {"at": [-1.5, -1.25], "yaw": 0}},
+                          "shots": [{"id": "a", "dur": 3.0, "cam": {"size": "two", "on": ["nova", "vex"]},
+                                     "act": [{"who": "nova", "t": 0.4, "do": "strike", "target": "vex.chest", "windup": 0.5}]}]}]}
+        plan = compile_plan(sp, None, solve_cameras=False)
+        th = plan.impacts[0]["t"]
+        self.assertTrue(any(n == "flinch" and abs(g0 - th) < 1e-6 for g0, _, n, _ in plan.stage.performers["vex"].gestures))
+        rules = {m["rule"] for m in qc.run(plan, step=1, shot_checks=False).merged() if m["severity"] == "error"}
+        self.assertNotIn("sync.impact", rules)
+        if plan.contacts[0]["hint"] == "":
+            self.assertNotIn("prop.contact", rules)
+        else:
+            self.assertIn("move nova", plan.contacts[0]["hint"])
+
+    def test_a_bat_in_the_grass_is_caught(self):
+        sp = json.loads((ROOT / "episodes/hit-test/screenplay.json").read_text())
+        sp["scenes"][0]["props"]["bat"].pop("ready")                              # arm hanging: the bat points into the lawn
+        plan = compile_plan(sp, None, solve_cameras=False)
+        msgs = [m["msg"] for m in qc.run(plan, step=4, window=(0, 1.5), shot_checks=False).merged() if m["rule"] == "prop.collision"]
+        self.assertTrue(any("into the floor" in m for m in msgs), msgs)
+
+    def test_motion_pop_flags_a_jump_and_lets_an_authored_snap_through_as_a_warning(self):
+        sp = json.loads((ROOT / "episodes/hit-test/screenplay.json").read_text())
+        plan = compile_plan(sp, None, solve_cameras=False)
+        ball = plan.stage.props["ball"]
+        rest = [s for s in ball.segs if s[2]["kind"] == "world"][0][2]
+        ball.add(0.5, dict(rest, pos=(rest["pos"][0] + 0.4, rest["pos"][1], rest["pos"][2])))      # a teleport
+        ball.add(0.55, dict(rest))
+        kai = plan.stage.performers["kai"]
+        kai.gesture(1.6, 1.9, "flinch", blend_in=0.0)                                              # a snap on purpose
+        pops = [m for m in qc.run(plan, step=1, window=(0, 2.2), shot_checks=False).merged() if m["rule"] == "motion.pop"]
+        self.assertTrue(any(m["severity"] == "error" and m["msg"].startswith("ball jumps") for m in pops), pops)
+        self.assertTrue(any(m["severity"] == "warn" and "on purpose" in m["msg"] for m in pops), pops)
+
+    def test_walking_over_a_spot_you_look_at_does_not_snap_the_head(self):
+        from kit import mathx as mx
+        sp = {"title": "t", "fps": 24, "narrator": None, "voices": {}, "lines": [], "beats": [], "setups": [], "music": [],
+              "cast": {"kai": {"preset": "boy_kai"}}, "props": {},
+              "scenes": [{"id": "s", "set": "backyard_day", "cast": {"kai": {"at": [-2.0, -2.0], "yaw": 90}},
+                          "shots": [{"id": "a", "dur": 4.0, "cam": {"size": "ws", "on": "kai"},
+                                     "act": [{"who": "kai", "t": 0.0, "look": [-1.0, -2.0, 0.05]},
+                                             {"who": "kai", "t": 0.3, "do": "walk", "to": [0.5, -2.0], "direct": True}]}]}]}
+        plan = compile_plan(sp, None, solve_cameras=False)
+        p = plan.stage.performers["kai"]
+        prev, worst = None, 0.0
+        for f in range(0, 96):
+            v = mx.rotate(p.pose(f / 24)["mats"]["neck"], (0, -1, 0))
+            if prev:
+                worst = max(worst, math.degrees(math.acos(max(-1, min(1, mx.v_dot(prev, v))))))
+            prev = v
+        self.assertLess(worst, 12.0)
+
+    def _omr(self):
+        return json.loads((ROOT / "episodes/off-my-rocks/screenplay.json").read_text())
+
+    def test_a_lever_is_pulled_about_its_hinge_with_the_hand_on_it(self):
+        from kit import contact as C
+        plan = compile_plan(self._omr(), load_timing(ROOT / "episodes/off-my-rocks"), solve_cameras=False)
+        pulls = [c for c in plan.contacts if c["kind"] == "grip"]
+        self.assertEqual(len(pulls), 2)
+        lever = plan.stage.props["lever"]
+        for c in pulls:
+            for k in range(int(c["t0"] * 24) + 1, int(c["t1"] * 24)):
+                self.assertLessEqual(C.measure(plan, c, k / 24), C.TOL, (c["who"], k / 24))
+            # it turned: the knob moved, the hinge did not
+            a, b = c["t0"] - 0.05, c["t1"]
+            self.assertGreater(math.dist(lever.grip_world(a)[0], lever.grip_world(b)[0]), 0.1)
+            self.assertLess(math.dist(lever.xf(a)[1], lever.xf(b)[1]), 1e-9)
+
+    def test_a_reach_that_must_touch_is_checked_and_hinted_from_the_shoulder(self):
+        sp = self._omr()
+        T = {sh["id"]: sh for s in sp["scenes"] for sh in s["shots"]}
+        for a in T["sh17"]["act"]:
+            if a.get("who") == "ada" and a.get("do") == "walk" and a.get("to") == [1.72, 1.0]:
+                a["to"] = [1.2, 0.5]                               # stops well short of the stove
+        plan = compile_plan(sp, load_timing(ROOT / "episodes/off-my-rocks"), solve_cameras=False)
+        c = [c for c in plan.contacts if c["kind"] == "touch" and c["shot"] == "sh18"][0]
+        self.assertIn("move ada", c["hint"])
+        self.assertNotIn("moving cannot fix", c["hint"])           # a reach is fixed by standing closer
+
+    def test_a_pour_onto_a_spot_beside_the_cup_is_a_checked_miss(self):
+        from kit import contact as C
+        plan = compile_plan(self._omr(), load_timing(ROOT / "episodes/off-my-rocks"), solve_cameras=False)
+        c = [c for c in plan.contacts if c["kind"] == "over_pt"][0]
+        tm = (c["t0"] + c["t1"]) / 2
+        self.assertLessEqual(C.measure(plan, c, tm), C.TOL)
+        cup = plan.stage.props["cup"]
+        spout = plan.stage.props["teapot"].point("spout", tm)
+        self.assertGreater(C.miss_over(cup, spout, tm), 0.05)       # and it really is not over the cup
+
+    def test_a_walk_that_faces_a_point_faces_it_from_where_it_ends(self):
+        sp = {"title": "t", "fps": 24, "narrator": None, "voices": {}, "lines": [], "beats": [], "setups": [], "music": [],
+              "cast": {"kai": {"preset": "boy_kai"}}, "props": {},
+              "scenes": [{"id": "s", "set": "backyard_day", "cast": {"kai": {"at": [-3.0, -2.0], "yaw": 0}},
+                          "shots": [{"id": "a", "dur": 4.0, "cam": {"size": "ws", "on": "kai"},
+                                     "act": [{"who": "kai", "t": 0.0, "do": "walk", "to": [0.5, -1.0], "direct": True, "face": "tee.top"}]}]}]}
+        plan = compile_plan(sp, None, solve_cameras=False)
+        b = plan.stage.performers["kai"].base(3.9)
+        fwd = (math.sin(b["yaw"]), -math.cos(b["yaw"]))
+        to_tee = (0.0 - b["root"][0], 0.0 - b["root"][1])
+        n = math.hypot(*to_tee)
+        self.assertGreater((fwd[0] * to_tee[0] + fwd[1] * to_tee[1]) / n, 0.99)
+
+    def test_repair_reads_prop_errors_and_the_solvers_hint(self):
+        from kit import repair
+        self.assertEqual(repair._actor("pull: ada's hand must stay on lever's grip; it misses by 0.3 m: move ada 0.2 m forward (to about [0.1, -1.0])"), "ada")
+        self.assertEqual(repair._actor("prop lever inside brand.torso"), "brand")
+        self.assertEqual(repair._actor("ada's hand is 0.32 m off soup's grip (out of reach)"), "ada")
+        self.assertEqual(repair._actor("stir: spoon.bowl must be inside pot; it misses by 0.04 m: move mom 0.19 m forward (to about [0.75, 1.59])"), "mom")
+        self.assertEqual(repair._hint_point(["x: move mom 0.19 m forward and 0.15 m to the left (to about [0.75, 1.59])"], "mom"), [0.75, 1.59])
+        self.assertIsNone(repair._other("prop lever inside brand.torso"))
+
+    def test_containers_and_tools_say_how_they_are_used(self):
+        from kit import library as lib
+        for mid in ("soup_pot", "bowl", "mug", "teacup", "bucket"):
+            ins = lib.model(mid)["inside"]
+            self.assertTrue(ins and 0 < ins["bottom"] < ins["rim"], mid)
+            self.assertLess(ins["r"], lib.model(mid)["size"][0] / 2, mid)
+            if ins["fill"] is not None:
+                self.assertTrue(ins["bottom"] < ins["fill"] < ins["rim"], mid)
+        for mid in ("wooden_spoon", "ladle"):
+            m = lib.model(mid)
+            lo, hi = m["handle"]
+            self.assertTrue(m["bbox"][0][2] <= lo < hi < max(p[2] for p in m["points"].values()), mid)
+        for mid in ("kettle", "teapot", "milk_bottle", "watering_can"):
+            self.assertIn("spout", lib.model(mid)["points"], mid)
+        bat = lib.model("baseball_bat")
+        self.assertEqual(bat["hold"], "tool")
+        self.assertIn("sweet", bat["points"])
+        self.assertTrue(bat["handle"][1] < bat["points"]["sweet"][2])
+        self.assertEqual(len(lib.model("training_dummy")["collide"]), 4)
+        self.assertTrue(lib.model("batting_tee")["solid"])
 
 
 if __name__ == "__main__":

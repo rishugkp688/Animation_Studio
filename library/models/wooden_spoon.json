@@ -23,10 +23,21 @@
    0,
    0,
    0.36
+  ],
+  "bowl": [
+   0,
+   0,
+   0.31
   ]
  },
  "seats": [],
+ "collide": null,
  "variants": {},
+ "inside": null,
+ "handle": [
+  -0.04,
+  0.15
+ ],
  "bbox": [
   [
    -0.03,
@@ -46,5 +57,5 @@
  ],
  "polys": 350,
  "builder": "kitchen.wooden_spoon",
- "fingerprint": "567995fc179e"
+ "fingerprint": "d12da11f9a91"
 }

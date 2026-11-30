@@ -37,5 +37,21 @@ flat), pick_up, give, put_down; clips sniff, cheer, clap; effect steam anchored 
 - Staging rule learned: a person's arms span ~0.45 m each side of their path (0.6 m with a carried
   pot); a side-on walk past a table edge needs that clearance.
 
+## 2026-11-29: the spoon was not in the pot
+
+The creator saw it: while Mom stirred, the spoon was not in the pot. The stir aimed her *fist* at
+the soup plus a hand-tuned `"lift": 0.32`, but an R6 arm aims a direction, not a point. Measured,
+the spoon's tip sat 0.19 m from the pot's centre (the pot is 0.162 m inside: through its wall)
+and 13-15 cm under the soup's surface, and on frame 1 it was 0.75 m down, inside the stove. QC
+passed it with 0 errors, because it only checked that nothing went through furniture or people.
+
+Fixed in the kit (`kit/contact.py`, rule `prop.contact`): the stir is now solved from the spoon's
+bowl (under the soup, circling) back to the fist. The solver showed the real cause: Mom stood
+0.5 m to the side of her own right shoulder's reach (an R6 shoulder is 0.5 m off the body's
+centre). Restaged: Mom at [0.72, 1.40] (was [0.90, 1.40]), `lift` removed, the stir at full weight
+from frame 1 (`blend_in` 0), the spoon put down at `[0.05, -0.3]` on the stove (it was out of reach
+from the new mark), the pot lifted in 0.45 s (a slower lift clipped her head for a frame).
+Layout: 0 errors. `contacts.jpg` (from `legibility`) shows the spoon going down into the soup.
+
 Rebuild: `blender -b --factory-startup -P scripts/kit/blender_build.py -- episodes/soup-test --preset preview --render`
 or `python3 scripts/studio.py legibility soup-test` for the captioned stills.

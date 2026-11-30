@@ -56,3 +56,24 @@ The creator raised the length limit to 105 s for this kind of story (Nov 2026).
 - **"Off my rocks!" shots put the camera on the side away from the pointing arm,** so the face reads (sh09, sh12, sh37).
 - **The fog glows faintly.** At night nothing lights a fog bank, but on screen it has to read as a pale wall.
 - **Lines respelled after the voice gate:** "rowboat" was heard as "rope boat", "lever" as "liver" and "shook" as "shoot". They became "fishing boat", "handle" and "I kept climbing". The checks now accept digits for spoken numbers ("112").
+
+## Library rebuild (2026-11-29)
+
+| Shot | Before (sound off) | Now |
+| --- | --- | --- |
+| sh04 | a brown post and a rope coil | a rowboat sinking into a fog bank (deep focus, 35 mm) |
+| sh11 | Mom mimes an offer | Mom hands Ada a red lidded soup pot; sh13 she carries it |
+| sh15 | a reach toward a red ball on a stick | Brand's fist on the brass lever, which turns about its hinge |
+| sh18 | an orange glowing rectangle | full shot over Ada's right shoulder: her hand on the lit stove's door |
+| sh19 | a white cylinder on a dark square | the teapot tipped over the table, spout beside the cup |
+| sh29 | Ada's back in the dark | Ada in profile at the lever, lit by a lightning flash as she grabs it |
+
+Staging changes:
+
+- Ada's flinch in sh13 became a wince: she is carrying the soup.
+- Brand points at the stove with his free left hand.
+- Ada reaches the stove square-on, from just left of its door.
+- The rail is taken with her right shoulder leading.
+- The lever pulls are 35 degrees (Brand) and 25 degrees (Ada, turned 20 degrees towards it).
+
+Contacts (every frame): sh15 pull, sh18 touch, sh19 pour onto, sh26 touch, sh29 pull, all ok.

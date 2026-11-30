@@ -79,6 +79,13 @@ class Body:
             x *= self.build
         return parent, (x * self.s, y * self.s, z * self.s)
 
+    def limb_matrix(self, parent_mat, joint, direction, roll=0.0):
+        """World matrix of a limb joint pointing along `direction` (in its parent's frame), for
+        solvers that try candidate poses (kit/layout strike) without knowing the rig's angles."""
+        _, off = self.joint_offset(joint)
+        a, b, _ = aim_euler(direction)
+        return mat_mul(parent_mat, compose(off, (a, b, roll)))
+
     def part(self, name):
         joint, centre, size = PARTS[name]
         sx = size[0] * (self.build if name == "torso" else 1.0)
@@ -151,6 +158,7 @@ def points(body, mats):
         "head": transform(head, (0, 0, 0.66 * s)),
         "eyes": transform(head, (0, -0.6 * s, 0.70 * s)),
         "face": transform(head, (0, -0.66 * s, 0.62 * s)),
+        "mouth": transform(head, (0, -0.64 * s, 0.40 * s)),
         "top": transform(head, (0, 0, 1.35 * s)),
         "chest": transform(mats["pelvis"], (0, -0.5 * s, 1.45 * s)),
         "hips": transform(mats["pelvis"], (0, 0, 0.1 * s)),

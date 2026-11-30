@@ -1,0 +1,65 @@
+{
+ "id": "batting_tee",
+ "category": "home",
+ "desc": "T-ball batting tee: a rubber post on a weighted base",
+ "tags": [
+  "tee",
+  "baseball",
+  "sport",
+  "ball"
+ ],
+ "hold": null,
+ "solid": true,
+ "surface": null,
+ "attach": null,
+ "grip": null,
+ "points": {
+  "top": [
+   0,
+   0,
+   0.6
+  ]
+ },
+ "seats": [],
+ "collide": [
+  [
+   0,
+   0,
+   0.3,
+   0.06,
+   0.06,
+   0.6
+  ],
+  [
+   0,
+   0,
+   0.015,
+   0.36,
+   0.36,
+   0.03
+  ]
+ ],
+ "variants": {},
+ "inside": null,
+ "handle": null,
+ "bbox": [
+  [
+   -0.18,
+   -0.18,
+   0.0
+  ],
+  [
+   0.18,
+   0.18,
+   0.6
+  ]
+ ],
+ "size": [
+  0.36,
+  0.36,
+  0.6
+ ],
+ "polys": 416,
+ "builder": "home.batting_tee",
+ "fingerprint": "512f24d9c8e3"
+}

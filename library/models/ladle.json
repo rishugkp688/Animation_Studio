@@ -26,7 +26,13 @@
   ]
  },
  "seats": [],
+ "collide": null,
  "variants": {},
+ "inside": null,
+ "handle": [
+  -0.03,
+  0.12
+ ],
  "bbox": [
   [
    -0.0626,
@@ -46,5 +52,5 @@
  ],
  "polys": 724,
  "builder": "kitchen.ladle",
- "fingerprint": "f4bfa04ce41e"
+ "fingerprint": "07b53f8b7aa6"
 }

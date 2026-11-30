@@ -39,11 +39,20 @@
   ]
  },
  "seats": [],
+ "collide": null,
  "variants": {
   "color": "#E9E1D2",
   "band": "#3C6E9E",
   "soup": null
  },
+ "inside": {
+  "r": 0.07,
+  "bottom": 0.02,
+  "rim": 0.078,
+  "fill": null,
+  "wall": 0.01
+ },
+ "handle": null,
  "bbox": [
   [
    -0.1,
@@ -63,5 +72,5 @@
  ],
  "polys": 480,
  "builder": "kitchen.bowl",
- "fingerprint": "da3def433b23"
+ "fingerprint": "89bc727a78cf"
 }

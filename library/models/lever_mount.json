@@ -1,0 +1,56 @@
+{
+ "id": "lever_mount",
+ "category": "fantasy",
+ "desc": "Iron post with a brass hinge boss, the fixed half of a big lever",
+ "tags": [
+  "lever",
+  "machine",
+  "lighthouse"
+ ],
+ "hold": null,
+ "solid": true,
+ "surface": null,
+ "attach": null,
+ "grip": null,
+ "points": {
+  "hinge": [
+   0,
+   -0.1,
+   1.0
+  ]
+ },
+ "seats": [],
+ "collide": [
+  [
+   0,
+   0,
+   0.5,
+   0.14,
+   0.14,
+   1.0
+  ]
+ ],
+ "variants": {},
+ "inside": null,
+ "handle": null,
+ "bbox": [
+  [
+   -0.13,
+   -0.13,
+   0.0
+  ],
+  [
+   0.13,
+   0.13,
+   1.07
+  ]
+ ],
+ "size": [
+  0.26,
+  0.26,
+  1.07
+ ],
+ "polys": 258,
+ "builder": "fantasy.lever_mount",
+ "fingerprint": "6e26eb7c8369"
+}

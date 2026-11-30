@@ -84,6 +84,13 @@ class Solver:
                     pad = 0.18 * p.body.s
                     b = OBB(b.name, mx.v_add(b.centre, mx.v_scale(b.axes[2], pad * 0.6)), b.axes, (b.half[0] + pad * 0.5, b.half[1] + pad * 0.5, b.half[2] + pad * 0.6))
                 out.append((cid + ":" + name, b))
+        # props big enough to hide a face (a training dummy, a treasure chest), unless an excluded
+        # subject is holding it (a cup at the lips is part of the shot)
+        for pid, tr in getattr(self.plan.stage, "props", {}).items():
+            if tr.holder(t) in exclude or max(tr.meta.get("size", (0, 0, 0))) * tr.scale < 0.3:
+                continue
+            for b in tr.obbs(t):
+                out.append(("prop:" + pid, b))
         return out
 
     def subject_points(self, subjects, t):
@@ -290,6 +297,19 @@ class Solver:
                 if not (x0 <= loc[0] - set_.offset[0] <= x1 and y0 <= loc[1] - set_.offset[1] <= y1):
                     problems.append("camera outside the set's camera bounds")
             if sol["size"] == "insert":
+                # an insert is for one thing: nothing may stand between the lens and it (a reaching
+                # arm in front of the stove's door made a blur of sleeve)
+                tgt = mx.v_lerp(aim, loc, 0.08)
+                for e, b in solids:
+                    if not (e.get("cut") or e.get("see_through")) and segment_hits_obb(loc, tgt, b, shrink=0.01):
+                        problems.append(f"'{e['name']}' blocks the insert at t={t:.2f}")
+                        break
+                for name, b in self.actor_boxes(t):
+                    if point_in_obb(aim, b, 0.05):
+                        continue            # the insert's own subject (the cup it is of)
+                    if segment_hits_obb(loc, tgt, b, shrink=0.01):
+                        problems.append(f"{name} blocks the insert at t={t:.2f}")
+                        break
                 continue
             # Line of sight to every subject's face.
             excl = set(subjects)

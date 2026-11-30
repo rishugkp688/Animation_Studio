@@ -287,8 +287,13 @@ action ended. Any action may also carry `"expr"` (with optional `expr_delay`) an
 | `fx` | `kind` (a library effect: `steam`, `fire`, `sparks`, `magic_orb`, `power_blast`, `fog_bank`...; or `ripple`, `sparkle`), `at`, `to`, `dur`, `scale`, `color`, `opts`, `wait` | effects anchored to an actor or prop point follow it |
 | `pick_up` / `put_down` | `prop`, `spot`, `hands` / `prop`, `on`, `let_go`, `yaw` | library props with real grips |
 | `give` | `prop`, `to`, `spot` | hand-over without the prop spinning |
-| `hold`, `drink`, `eat`, `pour`, `show`, `read`, `offer`, `call`, `hug_prop` | `prop`, `spot`, `tilt`, `dur` | spot + tilt presets (`offer`/`show` without a prop are gestures) |
-| `stir` | `at`, `prop`, `hand` | the hand circles over a point |
+| `drink`, `eat` | `prop`, `dur` | solved: rim (food) at the mouth, checked every frame (`prop.contact`) |
+| `pour` | `prop`, `into` or `onto`, `dur` | solved: spout over the container `into`, or over the `onto` spot (a miss the story wants) |
+| `pull` | `prop` (a `lever_arm` on its hinge), `angle`, `direction` (`toward`/`away`/`front`/`back`), `reach`, `dur`, `hold` | the prop turns about its hinge with the hand on its grip (contact `grip`) |
+| `reach` + `"touch": true` | `to` (a point), `hand`, `dur` | the fist must arrive (contact `touch`); the hint says where to stand |
+| `hold`, `show`, `read`, `offer`, `call`, `hug_prop` | `prop`, `spot`, `tilt`, `dur` | spot + tilt presets (`offer`/`show` without a prop are gestures) |
+| `stir` | `prop` (the pot), `hand`, `depth`, `radius`, `dur`, `lean` | solved from the spoon's bowl: it circles under the soup |
+| `strike` | `target`, `with`, `hand`, `windup`, `swing` (`side`/`over`/`under`/`thrust`), `arc`, `follow`, `power`, `loft`, `recover` | a hit on one exact frame, solved backwards from the contact; the target reacts on that frame |
 | `release` | `gesture` | ends a long gesture now |
 | `sfx` | `kind` | adds a sound event |
 | gestures | `dur`, plus per gesture: | |
@@ -393,6 +398,10 @@ Every frame is evaluated exactly as it will render. Errors (block rendering):
 | `collision.actor` | two actors interpenetrate outside a declared contact | `approach` for embraces; open arms first; release in order |
 | `feet.slide` | a planted foot moved > 2.2 cm in a frame | no teleports mid-shot |
 | `feet.sink` | feet > 3 cm under the floor | floor height, crouch |
+| `prop.grip` / `prop.collision` | a hand off a prop's grip; a prop inside furniture, a person or the floor, a tool through a pot's wall | the message says what to move; `repair` tries it |
+| `prop.contact` | a use misses what it is for (spoon out of the soup, rim off the mouth, spout off the cup, bat off the ball, hand off the rail) | follow the hint (where to stand); never hand-tune the prop |
+| `motion.pop` | a limb, head, body or prop jumps in one frame far more than the frames around it | longer `dur`, `"run": true`, a blend; an authored snap is a warning to note |
+| `sync.impact` | a strike out of order: touches early, target moves early or not at all, no sound on the hit | change `swing`/`arc` or the mark; reactions are automatic |
 | `camera.solve` | a close shot's face blocked/out of frame, or the lens inside geometry | change `side`, `height`, `size`, or restage |
 | `film.variety` | fewer than 3 shot sizes | vary sizes |
 

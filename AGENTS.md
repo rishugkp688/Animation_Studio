@@ -54,8 +54,8 @@ director against the critique checklist before building anything.
 ## The libraries (`library/`)
 
 Recognisable things come from libraries made once and reused by every film, never from boxes
-generated per film: 121 **models** (props, furniture, outdoor, vehicles, creatures, wearable
-accessories), 30 **motion clips** (knock, cower, cheer, punch, power_blast...), 27 **effects**
+generated per film: 128 **models** (props, furniture, outdoor, vehicles, creatures, wearable
+accessories), 30 **motion clips** (knock, cower, cheer, punch, power_blast...), 28 **effects**
 (steam, fire, sparks, confetti, magic, beams, fog banks) and 20 **cast presets**. Sets place
 models (`kit/library.place_model`), scenes put props on surfaces, actors `pick_up`, `give`,
 `put_down`, `drink`, `pour`... (`kit/handling.py`), and effects follow props or people.

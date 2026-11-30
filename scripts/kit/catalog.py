@@ -72,9 +72,14 @@ def actions_catalog():
                "sfx": "sound effect", "release": "end a hug",
                "pick_up": "take a prop resting in the set (prop, spot, hands)", "put_down": "set a held prop on a surface (prop, on, let_go)",
                "give": "hand a held prop to another actor (prop, to, spot)", "hold": "move a held prop to a spot (prop, spot, dur, tilt)",
-               "drink": "held cup to the mouth and tip it", "eat": "held food to the mouth", "pour": "tip a held jug/kettle forward",
+               "drink": "held cup's rim to the mouth (solved, contact-checked)", "eat": "held food to the mouth (solved, contact-checked)",
+               "pour": "tip a held jug/kettle; with into: the spout over that container (solved, contact-checked)",
                "show": "raise a held prop overhead", "read": "hold a book/letter up to read", "offer": "hold a prop out at arm's length",
-               "call": "hold a phone to the ear", "hug_prop": "hug a held prop to the chest"}
+               "call": "hold a phone to the ear", "hug_prop": "hug a held prop to the chest",
+               "pull": "pull a hinged prop (a lever_arm) about its hinge, the hand staying on its grip (prop, angle, direction: toward/away/front/back; contact-checked)",
+               "stir": "stir a pot with the tool in one hand (prop = the pot; solved from the spoon's bowl, contact-checked)",
+               "strike": "hit a target on one exact frame (with: a held tool or fist; target: a prop, prop point or performer; "
+                         "swing: side/over/under/thrust); the target reacts on that frame (solved, contact- and sync-checked)"}
     params = {}
     for slug, sp in films().items():
         for sc in sp.get("scenes", []):
@@ -179,7 +184,8 @@ def schema():
         on={"oneOf": [{"type": "string"}, {"type": "array", "items": {"type": "string"}}]})
     # An insert frames a set point ("at": "cake") rather than an actor ("on").
     cam = {"oneOf": [dict(type="object", required=["size", "on"], properties=cam_props),
-                     dict(type="object", required=["size", "at"], properties=dict(cam_props, size={"enum": ["insert"]}, at={"type": "string"}))]}
+                     dict(type="object", required=["size", "at"], properties=dict(cam_props, size={"enum": ["insert"]},
+                                                                                                      at={"oneOf": [{"type": "string"}, {"type": "array", "items": {"type": "number"}, "minItems": 3, "maxItems": 3}]}))]}
     shot = dict(type="object", required=["id", "cam"], properties=dict(
         id={"type": "string"}, beat={"type": "string"}, lines={"type": "array"}, cam=cam,
         act={"type": "array", "items": act}, hold={"type": "string", "minLength": 10}, dur={"type": "number"},

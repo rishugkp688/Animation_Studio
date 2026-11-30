@@ -609,7 +609,8 @@
        "look": "tower_door",
        "expr": "determined"
       }
-     ]
+     ],
+     "show": "In a storm at night, a small girl stands at the foot of a dark lighthouse."
     }
    ]
   },
@@ -694,7 +695,8 @@
        "t": 0.0,
        "look": "far_lamp"
       }
-     ]
+     ],
+     "show": "A harbour village at dusk; out at sea a lighthouse beam sweeps over a wall of fog."
     },
     {
      "id": "sh03",
@@ -721,7 +723,8 @@
        ],
        "expr": "worried"
       }
-     ]
+     ],
+     "show": "The girl watches the fog from the quay, worried."
     },
     {
      "id": "sh04",
@@ -732,18 +735,32 @@
      "pad": 0.05,
      "cam": {
       "size": "insert",
-      "at": "mooring",
+      "at": "rowboat",
       "yaw": -35,
-      "dist": 1.3,
-      "height": "high"
+      "dist": 3.2,
+      "height": "high",
+      "lens": 35,
+      "fstop": 8,
+      "key": 0.7
      },
      "act": [
       {
        "who": "ada",
        "t": 0.2,
        "look": "mooring"
+      },
+      {
+       "who": "ada",
+       "t": 0.0,
+       "do": "fx",
+       "kind": "fog_bank",
+       "at": "fog_behind_boat",
+       "to": "rowboat",
+       "dur": 2.0,
+       "scale": 1.6
       }
-     ]
+     ],
+     "show": "A thick bank of fog rolls over a little rowboat by the pier and swallows it."
     },
     {
      "id": "sh05",
@@ -767,7 +784,8 @@
        "t": 0.0,
        "look": "pell_garden"
       }
-     ]
+     ],
+     "show": "An old woman stands in an empty garden where her shed used to be."
     },
     {
      "id": "sh06",
@@ -792,7 +810,8 @@
        "dur": 1.3,
        "expr": "happy"
       }
-     ]
+     ],
+     "show": "She smiles and waves out at the fog."
     }
    ]
   },
@@ -857,7 +876,8 @@
        "dur": 40,
        "expr": "grumpy"
       }
-     ]
+     ],
+     "show": "On the rocks below the lighthouse stands a grumpy old keeper."
     },
     {
      "id": "sh08",
@@ -881,7 +901,8 @@
        "look": "ada",
        "expr": "grumpy"
       }
-     ]
+     ],
+     "show": "Close on the old keeper's stern, wrinkled face."
     },
     {
      "id": "sh09",
@@ -913,7 +934,8 @@
        "dur": 0.6,
        "expr": "scared"
       }
-     ]
+     ],
+     "show": "He points and yells at the girl, and she flinches."
     }
    ]
   },
@@ -960,7 +982,8 @@
        "look": "nightlight",
        "expr": "shy"
       }
-     ]
+     ],
+     "show": "Alone in her bedroom at night, she hugs her knees beside a little night-light."
     }
    ]
   },
@@ -1021,18 +1044,12 @@
      "act": [
       {
        "who": "mom",
-       "t": 0.1,
-       "do": "offer",
-       "dur": 1.4,
-       "both": true,
+       "t": 0.2,
+       "do": "give",
+       "prop": "soup",
+       "to": "ada",
+       "spot": "chest",
        "expr": "tender"
-      },
-      {
-       "who": "ada",
-       "t": 0.5,
-       "do": "reach",
-       "to": "mom.chest",
-       "dur": 0.9
       },
       {
        "who": "ada",
@@ -1045,9 +1062,17 @@
        "dur": 1.8,
        "expr": "determined"
       }
-     ]
+     ],
+     "show": "Mom hands her a pot of soup at the cottage door, and she sets off with it."
     }
-   ]
+   ],
+   "props": {
+    "soup": {
+     "held_by": "mom",
+     "hands": "two",
+     "spot": "chest"
+    }
+   }
   },
   {
    "id": "sc06",
@@ -1109,7 +1134,8 @@
        "dur": 1.2,
        "expr": "angry"
       }
-     ]
+     ],
+     "show": "The keeper yells again, pointing her away."
     },
     {
      "id": "sh13",
@@ -1129,8 +1155,6 @@
       {
        "who": "ada",
        "t": 0.0,
-       "do": "flinch",
-       "dur": 0.5,
        "expr": "scared"
       },
       {
@@ -1145,7 +1169,8 @@
        "expr": "determined",
        "look": "brand"
       }
-     ]
+     ],
+     "show": "She winces, then keeps walking towards him with the soup."
     },
     {
      "id": "sh14",
@@ -1181,9 +1206,17 @@
        "look": "brand",
        "expr": "hopeful"
       }
-     ]
+     ],
+     "show": "The keeper walks to the lighthouse door to climb the tower."
     }
-   ]
+   ],
+   "props": {
+    "soup": {
+     "held_by": "ada",
+     "hands": "two",
+     "spot": "chest"
+    }
+   }
   },
   {
    "id": "sc07",
@@ -1194,8 +1227,8 @@
    "cast": {
     "brand": {
      "at": [
-      0.0,
-      -1.3
+      -0.4,
+      -1.12
      ],
      "yaw": 180
     }
@@ -1213,21 +1246,23 @@
      "lines": [],
      "pad": 0.05,
      "cam": {
-      "size": "mcu",
+      "size": "ms",
       "on": "brand",
-      "side": 85,
-      "height": "eye",
-      "move": "push",
-      "relative": "body"
+      "side": 70,
+      "height": "slight_high",
+      "key": 0.8,
+      "move": "push"
      },
      "act": [
       {
        "who": "brand",
        "t": 0.05,
-       "do": "reach",
-       "to": "lever",
-       "dur": 0.8,
-       "expr": "calm"
+       "do": "pull",
+       "dur": 0.6,
+       "expr": "calm",
+       "prop": "lever",
+       "angle": 35,
+       "direction": "front"
       },
       {
        "who": "brand",
@@ -1236,7 +1271,8 @@
        "kind": "lever"
       }
      ],
-     "dur": 1.1
+     "dur": 1.1,
+     "show": "At the top of the tower he pulls the big lever beside the lens."
     },
     {
      "id": "sh16",
@@ -1264,9 +1300,16 @@
      ],
      "lights": {
       "lens": 1
-     }
+     },
+     "show": "The great lens blazes with light."
     }
-   ]
+   ],
+   "props": {
+    "lever": {
+     "on": "lever_mount.hinge",
+     "yaw": 90
+    }
+   }
   },
   {
    "id": "sc08",
@@ -1280,8 +1323,8 @@
    "cast": {
     "brand": {
      "at": [
-      -0.1,
-      1.05
+      0.1,
+      0.84
      ],
      "yaw": 0
     },
@@ -1324,7 +1367,8 @@
        "do": "point",
        "at": "stove",
        "dur": 1.2,
-       "expr": "neutral"
+       "expr": "neutral",
+       "hand": "l"
       },
       {
        "who": "ada",
@@ -1337,13 +1381,26 @@
        "t": 2.2,
        "do": "walk",
        "to": [
-        1.88,
-        0.87
+        1.2,
+        0.45
        ],
-       "dur": 1.5,
-       "face": "stove"
+       "direct": true,
+       "dur": 0.7
+      },
+      {
+       "who": "ada",
+       "t": "+0.0",
+       "do": "walk",
+       "to": [
+        1.72,
+        1.0
+       ],
+       "direct": true,
+       "face": 180,
+       "dur": 0.8
       }
-     ]
+     ],
+     "show": "In his cottage the keeper points at the stove; the girl goes over to it."
     },
     {
      "id": "sh18",
@@ -1351,29 +1408,49 @@
      "lines": [],
      "pad": 0.05,
      "cam": {
-      "size": "insert",
-      "at": "stove",
-      "yaw": 70,
-      "dist": 1.0,
-      "height": "slight_high"
+      "size": "fs",
+      "on": "ada",
+      "side": -140,
+      "height": "slight_high",
+      "key": 0.85,
+      "move": "push"
      },
      "act": [
       {
        "who": "ada",
-       "t": 0.0,
+       "t": 0.1,
+       "look": "stove"
+      },
+      {
+       "who": "ada",
+       "t": 0.1,
+       "do": "reach",
+       "to": "stove.door",
+       "touch": true,
+       "dur": 1.2,
+       "expr": "determined"
+      },
+      {
+       "who": "ada",
+       "t": 0.7,
        "do": "sfx",
        "kind": "match"
       },
       {
        "who": "ada",
-       "t": 0.1,
-       "look": "stove"
+       "t": 0.8,
+       "do": "fx",
+       "kind": "fire",
+       "at": "stove.fire",
+       "dur": 30.0,
+       "scale": 0.6
       }
      ],
      "dur": 1.0,
      "lights": {
       "stove": 1
-     }
+     },
+     "show": "She reaches to the stove's door and a fire starts inside."
     },
     {
      "id": "sh19",
@@ -1384,24 +1461,44 @@
      "pad": 0.05,
      "cam": {
       "size": "insert",
-      "at": "cup",
+      "at": [
+       -0.2,
+       0.31,
+       0.98
+      ],
       "yaw": 25,
-      "dist": 0.75,
-      "height": "high"
+      "dist": 0.95,
+      "height": "high",
+      "key": 0.55,
+      "fstop": 5.6
      },
      "act": [
       {
        "who": "brand",
        "t": 0.2,
-       "do": "reach",
-       "to": "tea_reach",
-       "dur": 1.8,
-       "expr": "calm"
+       "do": "pour",
+       "dur": 2.0,
+       "expr": "calm",
+       "prop": "teapot",
+       "onto": [
+        -0.1,
+        0.32,
+        0.915
+       ]
+      },
+      {
+       "who": "brand",
+       "t": 0.95,
+       "do": "fx",
+       "kind": "liquid_pour",
+       "at": "teapot.spout",
+       "dur": 1.0
       }
      ],
      "lights": {
       "stove": 1
-     }
+     },
+     "show": "He pours tea onto the table, right beside the cup."
     },
     {
      "id": "sh20",
@@ -1426,9 +1523,24 @@
      "dur": 1.1,
      "lights": {
       "stove": 1
-     }
+     },
+     "show": "The girl notices, puzzled and worried."
     }
-   ]
+   ],
+   "props": {
+    "teapot": {
+     "held_by": "brand",
+     "hands": "r",
+     "spot": "read"
+    },
+    "cup": {
+     "at": [
+      -0.3,
+      0.3,
+      0.915
+     ]
+    }
+   }
   },
   {
    "id": "sc09",
@@ -1485,7 +1597,8 @@
        "look": "far_lamp",
        "expr": "worried"
       }
-     ]
+     ],
+     "show": "A storm hits the village; Mom looks up at the dark lighthouse."
     }
    ]
   },
@@ -1552,7 +1665,8 @@
        "expr": "scared",
        "look": "brand"
       }
-     ]
+     ],
+     "show": "The girl runs into the dark cottage, where the keeper sits alone."
     },
     {
      "id": "sh23",
@@ -1590,7 +1704,8 @@
        "t": 0.6,
        "expr": "teary"
       }
-     ]
+     ],
+     "show": "He reaches out for her blindly; he can't see."
     }
    ]
   },
@@ -1679,7 +1794,8 @@
        "do": "hand_chest",
        "dur": 1.2
       }
-     ]
+     ],
+     "show": "The fog rolls in from the sea towards the houses; Mom watches from her door."
     }
    ]
   },
@@ -1737,7 +1853,8 @@
        "do": "sfx",
        "kind": "thunder"
       }
-     ]
+     ],
+     "show": "Inside the tower: a spiral stair climbing into pitch black."
     },
     {
      "id": "sh26",
@@ -1759,11 +1876,13 @@
        "t": 0.0,
        "do": "walk",
        "to": [
-        0.1,
-        -0.45
+        0.32,
+        -0.74
        ],
        "dur": 1.0,
-       "face": "rail"
+       "face": "rail",
+       "direct": true,
+       "face_offset": 30
       },
       {
        "who": "ada",
@@ -1771,9 +1890,11 @@
        "do": "reach",
        "to": "rail",
        "dur": 2.0,
-       "expr": "determined"
+       "expr": "determined",
+       "touch": true
       }
-     ]
+     ],
+     "show": "She takes hold of the rail at the bottom of the stairs."
     },
     {
      "id": "sh27",
@@ -1802,7 +1923,8 @@
        "t": 1.6,
        "expr": "determined"
       }
-     ]
+     ],
+     "show": "Close on her face in the dark, counting, scared but going on."
     }
    ]
   },
@@ -1857,7 +1979,8 @@
        "t": 1.3,
        "look": "lens"
       }
-     ]
+     ],
+     "show": "She comes up into the lamp room at the top and looks round."
     },
     {
      "id": "sh29",
@@ -1867,12 +1990,12 @@
      ],
      "pad": 0.05,
      "cam": {
-      "size": "ms",
+      "size": "fs",
       "on": "ada",
-      "side": -85,
-      "height": "eye",
-      "move": "push",
-      "relative": "body"
+      "side": 50,
+      "height": "slight_high",
+      "key": 0.95,
+      "move": "push"
      },
      "act": [
       {
@@ -1880,27 +2003,40 @@
        "t": 0.0,
        "do": "walk",
        "to": [
-        0.0,
-        -1.3
+        -0.12,
+        -0.94
        ],
        "dur": 1.5,
        "face": "lever",
-       "expr": "determined"
+       "expr": "determined",
+       "face_offset": 20
       },
       {
        "who": "ada",
        "t": 1.6,
-       "do": "reach",
-       "to": "lever",
-       "dur": 1.0
+       "do": "pull",
+       "dur": 0.6,
+       "prop": "lever",
+       "angle": 25,
+       "direction": "front",
+       "reach": 0.6
       },
       {
        "who": "ada",
        "t": 2.1,
        "do": "sfx",
        "kind": "lever"
+      },
+      {
+       "who": "ada",
+       "t": 1.85,
+       "do": "fx",
+       "kind": "lightning_flash",
+       "at": "lens",
+       "dur": 0.5
       }
-     ]
+     ],
+     "show": "She walks to the lever and pulls it, like he did."
     },
     {
      "id": "sh30",
@@ -1933,9 +2069,16 @@
      ],
      "lights": {
       "lens": 1
-     }
+     },
+     "show": "The lens blazes and she lights up with it."
     }
-   ]
+   ],
+   "props": {
+    "lever": {
+     "on": "lever_mount.hinge",
+     "yaw": 90
+    }
+   }
   },
   {
    "id": "sc14",
@@ -1989,7 +2132,8 @@
        "expr": "teary_smile"
       }
      ],
-     "dur": 2.0
+     "dur": 2.0,
+     "show": "Below, the keeper stands in the storm as the beam sweeps out over the sea."
     }
    ]
   },
@@ -2083,7 +2227,8 @@
        "do": "hand_chest",
        "dur": 1.5
       }
-     ]
+     ],
+     "show": "The fog stops at the harbour wall and rolls back; Mom smiles with relief."
     }
    ]
   },
@@ -2179,7 +2324,8 @@
        "dur": 2.4,
        "expr": "scared"
       }
-     ]
+     ],
+     "show": "The keeper yells at two kids on his rocks and they run away."
     }
    ]
   },
@@ -2237,7 +2383,8 @@
        "t": 1.4,
        "expr": "happy"
       }
-     ]
+     ],
+     "show": "At dawn the girl sits with the keeper on a bench; he smiles at her."
     },
     {
      "id": "sh35",
@@ -2265,7 +2412,8 @@
        "t": 1.4,
        "expr": "teary_smile"
       }
-     ]
+     ],
+     "show": "Close on her face as she understands, moved."
     }
    ]
   },
@@ -2333,7 +2481,8 @@
        "dur": 2.5,
        "expr": "calm"
       }
-     ]
+     ],
+     "show": "Years on, she stands on the keeper's rocks with her hands behind her back."
     },
     {
      "id": "sh37",
@@ -2358,7 +2507,8 @@
        "dur": 1.2,
        "expr": "angry"
       }
-     ]
+     ],
+     "show": "She points and yells at a boy, just like he did."
     },
     {
      "id": "sh38",
@@ -2393,7 +2543,8 @@
        "look": "ada"
       }
      ],
-     "dur": 1.6
+     "dur": 1.6,
+     "show": "The boy flinches, then walks back towards her."
     },
     {
      "id": "sh39",
@@ -2422,9 +2573,28 @@
        "t": 1.0,
        "expr": "happy"
       }
-     ]
+     ],
+     "show": "She smiles as he comes back."
     }
    ]
   }
- ]
+ ],
+ "props": {
+  "soup": {
+   "model": "soup_pot",
+   "variant": {
+    "lid": true
+   }
+  },
+  "teapot": {
+   "model": "teapot"
+  },
+  "cup": {
+   "model": "teacup"
+  },
+  "lever": {
+   "model": "lever_arm",
+   "scale": 0.8
+  }
+ }
 }

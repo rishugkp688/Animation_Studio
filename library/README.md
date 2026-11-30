@@ -43,8 +43,13 @@ the model declares (a table is its top and four legs, not one block), so people 
 | `put_down` (prop, on, let_go, yaw) | the prop is lowered onto a surface point; tools are laid flat |
 | `give` (prop, to, spot) | both reach to a point between them, the prop changes hands without spinning |
 | `hold` (prop, spot, dur, tilt) | move the held prop to a spot for a while |
-| `drink`, `eat`, `pour`, `show`, `read`, `offer`, `call`, `hug_prop` | spot + tilt presets |
-| `stir` (at, prop, hand) | the hand circles over a point (the spoon in that hand follows) |
+| `drink`, `eat` (prop) | solved so the cup's rim (food) reaches the mouth; contact checked every frame |
+| `pour` (prop, into) | solved so the spout hangs over the container `into`; contact checked every frame |
+| `show`, `read`, `offer`, `call`, `hug_prop` | spot + tilt presets |
+| `stir` (prop = the pot, hand, depth, radius) | solved from the spoon's working end: its bowl circles under the soup |
+| `pull` (prop, angle, direction) | a hinged prop (lever_arm) turned about its hinge, the hand on its grip all the way |
+| `reach` with `"touch": true` | the fist must arrive at the point (contact-checked, hinted from the shoulder) |
+| `strike` (target, with, swing, windup, power) | a hit on one exact frame: bat on ball, fist on dummy or person; the target reacts on that frame |
 
 A prop a scene does not mention is off stage in that scene, so list a carried prop again in the
 next scene (`{"held_by": "ada", "spot": "chest"}`). A scene that names an undeclared prop, a spot
@@ -59,7 +64,24 @@ the arm's length decides the distance. A child's `carry` is lower than an adult'
 
 Props are QC'd like bodies: `prop.grip` (a hand more than 7.5 cm off its grip once held: out of
 reach) and `prop.collision` (through furniture or a person; the holder's arms are allowed, a
-carried pot may rest 5 cm into the holder's belly). Effects anchored to a prop point follow it.
+carried pot may rest 5 cm into the holder's belly; a tool's end through a pot's wall). Effects
+anchored to a prop point follow it.
+
+**Uses are contacts, not poses.** `stir`, `drink`, `eat` and `pour into` are solved from the
+prop's working end and record what they must achieve (`kit/contact.py`): the spoon's bowl inside
+the pot under the soup, the cup's rim at the mouth, the spout over the cup. QC measures that on
+every frame (`prop.contact`) and the message says what to move. `studio.py legibility` also
+renders one close-up per contact (`contacts.jpg`). For this to work a model must say how it is
+used: a container needs `inside` (its hollow: `r`, `bottom`, `rim`, `fill`, `wall`), a tool a
+working-end point (`bowl`, `tip`, `blade`) and a `handle` range, a pourer a `spout`. A use whose
+prop lacks them is a compile error or a note, never a silent guess.
+
+**Strikes are impacts, checked in order.** A striking tool needs a striking point (`sweet`,
+`blade` or `tip`; the bat's is mid-barrel); a target prop's `collide` boxes are its honest shape
+(the training dummy is a post and a padded body, not the box round its base). QC checks each hit
+(`prop.contact` on the impact frame), its order (`sync.impact`: nothing touches early, the target
+is still until the hit and reacts on it, the hit is heard), that a held tool never goes into the
+floor, and smoothness everywhere (`motion.pop`).
 
 ## Adding to a library (the library builder's job)
 
@@ -67,7 +89,8 @@ One item at a time, made once, used by every later film:
 
 1. **Model**: add a function to the right `builders/<category>.py` with `@model(...)`: id,
    category, description, tags, and what layout needs (`grip` + `hold`, `points`, `solid`,
-   `surface`, `seats`, `collide`, `attach` for wearables). Model it with `builders/mk.py` (lathe,
+   `surface`, `seats`, `collide`, `attach` for wearables; `inside` for an open container, a
+   working-end point and `handle` for a tool, `spout` for a pourer, so uses can be solved). Model it with `builders/mk.py` (lathe,
    tube, extrude, bevelled boxes, blobs; materials are the set material specs). Conventions:
    metres, origin at the footprint centre on the floor, front faces -Y, hand props about 1.3x
    real size so they read on a phone.

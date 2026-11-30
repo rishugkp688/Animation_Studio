@@ -91,4 +91,44 @@ def kitchen_warm():
     return s
 
 
-LIBRARY = {"kitchen_warm": kitchen_warm}
+SUNNY_DAY = dict(sky=("#5FA8E8", "#D7EAF7"), strength=0.9, sun=dict(elev=38, azim=-40, color="#FFEBCC", power=4.2))
+
+
+def backyard_day():
+    """A family backyard on a sunny afternoon: grass, the back of the house with its door and a
+    window, a wooden fence round three sides, an oak in the corner, flower beds along the fence,
+    a bench, and a batting tee in the open middle where a child practises."""
+    s = Set("backyard_day", "Backyard (sunny afternoon)", "exterior")
+    s.surface, s.reverb = "grass", (0.4, 0.03)
+    s.bounds = (-5.0, -5.0, 5.0, 4.5)
+    s.default_time = "afternoon"
+    s.times = {"afternoon": dict(SUNNY_DAY)}
+    s.box("lawn", -12, -12, -0.05, 12, 12, 0.0, "grass:#6FA34A", solid=False, nav=False)
+    s.box("path", -0.6, 2.6, 0.0, 0.6, 4.4, 0.012, "pavers:#CFCAC0", solid=False, nav=False)
+    # the back of the house
+    s.wall_with_openings("house_back", "x", 4.5, -6.0, 6.0, 3.2, 0.3, "wall:#E9D8B8", openings=[(-0.5, 0.5, 0.0, 2.1), (1.6, 2.8, 1.0, 2.2)])
+    window(s, "house_window", "x", 4.5, 2.2, 1.0, 1.2, 1.2, outside="window_class:#F2E2B8", frame="paint:#F5F2EA")
+    s.add("back_door", "box", (0, 4.52, 1.05), (0.98, 0.06, 2.1), "paint:#5A7FA8", bevel=0.01)
+    s.box("step", -0.7, 4.0, 0.0, 0.7, 4.35, 0.16, "concrete:#D9D3C7")
+    s.add("roof_edge", "box", (0, 4.4, 3.3), (12.4, 0.8, 0.25), "roof:#6E4B3E", solid=False)
+    # fence round three sides
+    for i, x in enumerate((-4.0, -2.0, 0.0, 2.0, 4.0)):
+        place_model(s, f"fence_front{i}", "fence_section", x, -5.0, yaw=0)
+    for i, y in enumerate((-4.0, -2.0, 0.0, 2.0)):
+        place_model(s, f"fence_left{i}", "fence_section", -5.0, y, yaw=90)
+        place_model(s, f"fence_right{i}", "fence_section", 5.0, y, yaw=90)
+    place_model(s, "oak", "tree_oak", -3.6, 2.9, yaw=20)
+    place_model(s, "bush_a", "bush_round", 3.9, -3.9)
+    place_model(s, "bush_b", "bush_round", 4.1, 2.9, scale=0.8)
+    for i, x in enumerate((-3.0, -1.6, 1.6, 3.0)):
+        place_model(s, f"flowers{i}", "flower_bed", x, -4.6, yaw=0)
+    place_model(s, "bench", "park_bench", 3.9, 0.5, yaw=-90)
+    place_model(s, "tee", "batting_tee", 0.0, 0.0)
+    s.mark("batter", -0.75, 0.25, 180)
+    s.mark("by_door", 0.0, 3.2, 180)
+    s.mark("watch", 2.3, 1.6, 135)
+    s.mark("open_lawn", -1.5, -2.0, 0)
+    return s
+
+
+LIBRARY = {"kitchen_warm": kitchen_warm, "backyard_day": backyard_day}

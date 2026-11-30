@@ -1,0 +1,18 @@
+{
+ "layout": {
+  "ok": true,
+  "at": "2026-11-29 12:25:00",
+  "t": 1795935300.8,
+  "seconds": 4.7,
+  "inputs": {
+   "screenplay": "cf1bb9029843",
+   "voice.timing": "efd1e1ae7048",
+   "engine.kit": "1a1067162574",
+   "engine.studio": "99cc939e5d46",
+   "assets.library": "910e8319ef67"
+  },
+  "errors": 0,
+  "error_rules": [],
+  "warns": 6
+ }
+}

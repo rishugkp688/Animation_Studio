@@ -9,6 +9,7 @@ Coordinates follow sets.py: metres, floor z = 0, cameras usually look from -Y to
 import math
 
 from . import props as P
+from .library import place_model
 from .mathx import hash01
 from .sets import Set, window, chair, NIGHT_HOUSE
 
@@ -56,7 +57,10 @@ def harbour():
         s.add(f"pier_post{i}", "cyl", (-3.5, y, 0.8), (0.06, 0, 1.6), "wood:#4A3828", solid=False)
         P.lantern(s, f"pier_lamp{i}", -3.5, y, 1.62, power=18)
     P.boat(s, "boat_red", -7.2, -7.5, yaw=12, color="#C94A3A", z=-1.45)
-    P.boat(s, "boat_blue", -0.8, -9.5, yaw=-20, length=3.6, color="#2F6B8C", z=-1.45)
+    # the little rowboat the fog takes (a library model: it must read in an insert)
+    place_model(s, "rowboat", "rowboat", -0.9, -10.5, z=-1.42, yaw=-20, solid=False)
+    s.points["rowboat"] = (-0.9, -10.5, -0.95)
+    s.points["fog_behind_boat"] = (-0.9, -17.0, -0.9)
     P.boat(s, "boat_green", -9.5, -12.0, yaw=35, length=2.8, color="#4E7A4A", z=-1.45)
     # bollards and the empty mooring (a cut rope where a rowboat used to be)
     for i, x in enumerate((-10.0, -1.0, 6.0, 11.0)):
@@ -204,7 +208,13 @@ def keeper_cottage_room():
     P.trim(s, "trim_left", "y", -2.9, -2.6, 2.1, 1, H, gaps=[(-1.3, -0.25)], base="wood:#3E2A1E", crown="wood:#3E2A1E")
     s.box("rug", -1.6, -1.5, 0.0, 0.8, 0.6, 0.012, "rug:#7A2E2A:#D9B45A", solid=False, nav=False)
     # the stove in the back-right corner, its pipe up through the ceiling
-    P.wood_stove(s, "stove", 2.1, 1.55, yaw=0, ceiling=H, power=45)
+    # on a raised stone hearth, as cottage stoves are: it also brings the door within a child's reach
+    hz = 0.24
+    s.box("stove_plinth", 1.7, 1.2, 0.0, 2.5, 1.95, hz, "stone:#8E8478", bevel=0.02)
+    place_model(s, "stove", "wood_stove", 2.1, 1.55, z=hz, yaw=0)
+    s.add("stove.window", "box", (2.1, 1.55 - 0.27, hz + 0.48), (0.3, 0.012, 0.18), "emit:#FF7A2A:9", solid=False, glow="stove")
+    s.add("stove.pipe", "cyl", (2.1, 1.65, (hz + 0.9 + H) / 2), (0.075, 0, H - hz - 0.9), "iron:#26221F", solid=False)
+    s.light(name="stove", type="point", at=(2.1, 0.95, hz + 0.45), color="#FF8A3A", power=45, radius=0.2)
     s.box("hearth", 1.6, 1.05, 0.0, 2.7, 2.1, 0.03, "tile_floor:#7A3B2E", solid=False, nav=False)
     s.add("log_basket", "cyl", (1.25, 1.75, 0.18), (0.22, 0, 0.36), "wood:#6E5232", solid=False)
     for i in range(4):
@@ -213,18 +223,14 @@ def keeper_cottage_room():
     P.table(s, "table", -0.5, 0.0, w=1.3, d=1.0, h=0.86, mat="wood:#6E4730", cloth="fabric:#C9C3B6")
     chair(s, "chair_w", -1.7, 0.0, yaw=90, mat="wood:#5A3B28")
     zt = 0.86 + 0.055
-    P.teapot(s, "teapot", -0.75, 0.15, zt)
-    P.mug(s, "mug0", -0.3, -0.15, zt, "#E8DCC6")
-    P.mug(s, "mug1", -0.15, 0.2, zt, "#3D5A78")
+    # the teapot and the teacup are props in the screenplay (he pours, and misses the cup)
+    P.mug(s, "mug1", -1.0, 0.3, zt, "#3D5A78")
     P.candle(s, "candle", -0.95, -0.2, zt, power=3)
     s.add("radio", "box", (0.0, 0.25, zt + 0.09), (0.3, 0.14, 0.18), "wood:#4A3426", bevel=0.02, solid=False)
     s.add("radio_dial", "cyl", (0.06, 0.175, zt + 0.1), (0.04, 0, 0.01), "emit:#FFD27A:2", rx=90, solid=False)
     s.add("pipe", "cyl", (-0.2, 0.05, zt + 0.02), (0.012, 0, 0.16), "wood:#3A2418", ry=90, solid=False)
-    s.add("tea_spill", "box", (-0.22, -0.2, zt + 0.003), (0.24, 0.17, 0.004), "glass:#6B3A1E", rot=15, solid=False)
     s.points["table"] = (-0.5, 0.0, zt + 0.05)
-    s.points["stove"] = (2.1, 1.3, 0.45)
-    s.points["tea_reach"] = (-0.35, 0.15, 1.12)     # groping for the cup
-    s.points["cup"] = (-0.3, -0.15, zt + 0.06)
+    s.points["stove"] = (2.1, 1.27, 0.24 + 0.46)   # the stove's door (stove.door is the library point)
     P.lantern(s, "lantern", -0.5, 0.0, 1.55, power=40, hang=True)
     # the armchair by the stove
     P.armchair(s, "armchair", 2.05, -0.9, yaw=-90, color="#6E3A2E")
@@ -351,19 +357,13 @@ def lamp_room():
     # the lens: brass pedestal, a stack of glass rings round a glowing core
     s.add("pedestal", "cyl", (0, 0, 0.45), (0.42, 0, 0.9), "iron:#3A3632")
     s.add("pedestal_ring", "cyl", (0, 0, 0.9), (0.55, 0, 0.06), "metal:#B89A5A", solid=False)
-    s.add("lens_core", "cyl", (0, 0, 1.6), (0.18, 0, 1.0), "emit:#FFE2A0:9", solid=False, glow="lens")
-    for k in range(7):
-        z = 1.08 + k * 0.16
-        r = 0.55 - abs(k - 3) * 0.05
-        s.add(f"lens_ring{k}", "cyl", (0, 0, z), (r, 0, 0.12), "clearglass:#E8F0F8", solid=False)
-        s.add(f"lens_band{k}", "cyl", (0, 0, z + 0.07), (r + 0.01, 0, 0.015), "metal:#B89A5A", solid=False)
-    s.add("lens_cap", "cone", (0, 0, 2.3), (0.5, 0.1, 0.25), "metal:#B89A5A", solid=False)
-    s.points["lens"] = (0, 0, 1.6)
-    # the lever on the pedestal
-    s.add("lever_post", "box", (0.0, -0.62, 0.55), (0.12, 0.12, 1.1), "iron:#26221F", solid=False)
-    s.add("lever", "box", (0.0, -0.66, 1.22), (0.04, 0.04, 0.4), "metal:#B89A5A", rx=-20, solid=False)
-    s.add("lever_knob", "sphere", (0.0, -0.73, 1.4), 0.05, "plastic:#C23B30", solid=False)
-    s.points["lever"] = (0.0, -0.72, 1.35)
+    place_model(s, "lens_cage", "fresnel_lens", 0.0, 0.0, z=0.93, solid=False)
+    s.add("lens_core", "cyl", (0, 0, 0.93 + 0.62), (0.13, 0, 0.8), "emit:#FFE2A0:9", solid=False, glow="lens")
+    s.points["lens"] = (0, 0, 1.55)
+    # the lever beside the pedestal: a fixed mount; its arm is a prop (lever_arm) on lever_mount.hinge
+    # low enough for a child: the knob must come within an eight-year-old's arm all through the pull
+    place_model(s, "lever_mount", "lever_mount", 0.0, -0.75, scale=0.54)
+    s.points["lever"] = (0.0, -0.75 - 0.054, 0.54 + 0.37)       # where the knob is before the pull
     # the hatch up from the stair
     s.box("hatch", -2.0, 0.45, 0.0, -1.2, 1.25, 0.012, "paint:#0A0A0A", solid=False, nav=True)
     s.box("hatch_lid", -2.0, 1.25, 0.0, -1.2, 1.3, 0.8, "iron:#3A3632", solid=False)

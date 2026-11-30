@@ -1,13 +1,13 @@
 {
- "worst": 0.8,
+ "worst": 0.818,
  "lines": {
   "n01": {
    "match": 1.0,
    "heard": "The night the lighthouse went dark, only I knew the way up."
   },
   "n02": {
-   "match": 1.0,
-   "heard": "Our lighthouse doesn't guide ships. It holds back the fog."
+   "match": 0.952,
+   "heard": "Our lighthouse doesn't guide the ships. It holds back the fog."
   },
   "n03": {
    "match": 1.0,
@@ -19,27 +19,27 @@
   },
   "n05": {
    "match": 0.818,
-   "heard": "It kept a fishing boat once, two goats, Mrs. Pearls shared."
+   "heard": "It kept a fishing boat once. Two goats, Mrs. Pels shared."
   },
   "n06": {
    "match": 1.0,
-   "heard": "She still waves at it"
+   "heard": "She still waves at it."
   },
   "n07": {
-   "match": 0.875,
-   "heard": "One man keeps a light. Old Mr. Brand."
+   "match": 1.0,
+   "heard": "One man keeps the light. Old Mr. Brand."
   },
   "n08": {
    "match": 1.0,
-   "heard": "He's 90, he says one thing."
+   "heard": "He's 90,\" he says one thing."
   },
   "b01": {
    "match": 1.0,
    "heard": "Off my rocks!"
   },
   "n09": {
-   "match": 0.857,
-   "heard": "I'm Edda. I'm scared of the dark."
+   "match": 1.0,
+   "heard": "I'm Ada. I'm scared of the dark."
   },
   "n10": {
    "match": 1.0,
@@ -67,15 +67,15 @@
   },
   "n15": {
    "match": 1.0,
-   "heard": "Then he poured tea onto the table and didn't notice."
+   "heard": "Then, he poured tea onto the table and didn't notice."
   },
   "n16": {
    "match": 1.0,
    "heard": "Friday, the storm came. The light stayed dark."
   },
   "n17": {
-   "match": 0.857,
-   "heard": "I found him by the coat stove."
+   "match": 1.0,
+   "heard": "I found him alone, in the dark."
   },
   "b03": {
    "match": 1.0,
@@ -90,20 +90,20 @@
    "heard": "Inside, the tower was pitch black."
   },
   "n20": {
-   "match": 0.8,
-   "heard": "I howled to the rail and I counted."
+   "match": 1.0,
+   "heard": "I grabbed the rail and I counted."
   },
   "n21": {
    "match": 1.0,
-   "heard": "1, 2, 40, I kept climbing."
+   "heard": "1, 2, 40. I kept climbing."
   },
   "n22": {
    "match": 1.0,
-   "heard": "112"
+   "heard": "One Hundred and Twelve"
   },
   "n23": {
    "match": 0.857,
-   "heard": "I pulled the hendo like he did."
+   "heard": "I pulled the Hendo like he did."
   },
   "n24": {
    "match": 1.0,
@@ -114,12 +114,12 @@
    "heard": "The fog stopped at the wall and rolled back out."
   },
   "n26": {
-   "match": 0.889,
-   "heard": "Every kid in his village has climbed his rocks."
+   "match": 1.0,
+   "heard": "Every kid in this village has climbed his rocks."
   },
   "n27": {
    "match": 1.0,
-   "heard": "He yelled, they all ran, except one."
+   "heard": "He yelled. They all ran. Except one."
   },
   "n28": {
    "match": 1.0,

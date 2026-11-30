@@ -1,39 +1,41 @@
 {
- "ok": true,
- "base": "29cdd02352c6",
- "stopped": null,
- "result": "c92e4da0e211",
- "errors_before": 1,
- "errors_after": 0,
- "remaining": [],
- "unresolved": [],
- "changes": [
+ "ok": false,
+ "base": "c331d3ca8b9f",
+ "stopped": "time limit",
+ "result": "c331d3ca8b9f",
+ "errors_before": 3,
+ "errors_after": 3,
+ "remaining": [
+  "sh18 prop.contact reach: ada's hand must reach [282.1, 1.27, 0.44]; it misses by 0.29 m: move ada 0.46 m forward and 0.38 m to the left (to about [1.77, 1.45]); even then it is 0.03 m too low for the arm: a crouch, a lower spot or a bigger actor",
+  "sh19 prop.contact pour: teapot.spout must hang over the spot [279.9, 0.32, 0.92]; it misses by 0.29 m: move brand 0.21 m forward and 0.20 m to the left (to about [0.10, 0.84]); it is still 0.02 m too low, which moving cannot fix: another spot, a crouch, or a higher or lower surface",
+  "sh26 prop.contact reach: ada's hand must reach [350.38, -1.05, 1.0]; it misses by 0.24 m: move ada 0.27 m forward and 0.20 m to the left (to about [0.54, -0.78])"
+ ],
+ "unresolved": [
   {
-   "path": [
-    "scenes",
-    7,
-    "shots",
-    0,
-    "act",
-    2,
-    "to"
+   "group": [
+    "sc08",
+    "ada",
+    "sh18"
    ],
-   "kind": "point",
-   "who": "ada",
-   "old": [
-    1.95,
-    0.8
+   "errors": 1,
+   "examples": [
+    "sh18 reach: ada's hand must reach [282.1, 1.27, 0.44]; it misses by 0.29 m: move ada 0.46 m forward and 0.38 m to the left (to about [1.77, 1.45]); even then it is 0.03 m too low for the arm: a crouch, a lower spot or a bigger actor"
+   ]
+  },
+  {
+   "group": [
+    "sc08",
+    "brand",
+    "sh19"
    ],
-   "absent": false,
-   "new": [
-    1.879,
-    0.871
-   ],
-   "size": 0.1,
-   "why": "1 errors: sh17 ada.arm_l inside brand.arm_l"
+   "errors": 1,
+   "examples": [
+    "sh19 pour: teapot.spout must hang over the spot [279.9, 0.32, 0.92]; it misses by 0.29 m: move brand 0.21 m forward and 0.20 m to the left (to about [0.10, 0.84]); it is still 0.02 m too low, which moving cannot fix: another spot, a crouch, or a higher or lower surface"
+   ]
   }
  ],
- "evaluations": 8,
- "seconds": 22.7,
- "note": "collision/foot errors only, cameras not solved; run the layout gate to validate"
+ "changes": [],
+ "evaluations": 136,
+ "seconds": 241.8,
+ "note": "collision, foot and prop errors, cameras not solved; run the layout gate to validate"
 }

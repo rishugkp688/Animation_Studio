@@ -1,0 +1,378 @@
+[
+ {
+  "id": "sh01",
+  "beat": null,
+  "t0": 0.0,
+  "t1": 3.4,
+  "key_t": 2.04,
+  "size": "fs",
+  "subjects": [
+   "mom"
+  ],
+  "side": -90,
+  "move": "push",
+  "lines": [],
+  "actors": [
+   {
+    "id": "mom",
+    "fill": 0.333,
+    "height": 0.64,
+    "eyes": [
+     0.5,
+     0.64
+    ],
+    "face_in_frame": true,
+    "facing": "three-quarter",
+    "facing_deg": 43,
+    "face_blocked_by": null,
+    "expr": "calm",
+    "subject": true
+   },
+   {
+    "id": "ada",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": [
+     -0.3,
+     0.65
+    ],
+    "face_in_frame": false,
+    "facing": "front",
+    "facing_deg": 15,
+    "face_blocked_by": null,
+    "expr": "neutral",
+    "subject": false
+   }
+  ],
+  "flags": []
+ },
+ {
+  "id": "sh02",
+  "beat": null,
+  "t0": 3.4,
+  "t1": 6.4,
+  "key_t": 5.2,
+  "size": "ms",
+  "subjects": [
+   "ada"
+  ],
+  "side": 13,
+  "move": "track",
+  "lines": [],
+  "actors": [
+   {
+    "id": "ada",
+    "fill": 0.772,
+    "height": 0.84,
+    "eyes": [
+     0.5,
+     0.72
+    ],
+    "face_in_frame": true,
+    "facing": "three-quarter",
+    "facing_deg": 49,
+    "face_blocked_by": null,
+    "expr": "hopeful",
+    "subject": true
+   },
+   {
+    "id": "mom",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": [
+     122.55,
+     9.44
+    ],
+    "face_in_frame": false,
+    "facing": "back of head",
+    "facing_deg": 126,
+    "face_blocked_by": null,
+    "expr": "calm",
+    "subject": false
+   }
+  ],
+  "flags": []
+ },
+ {
+  "id": "sh03",
+  "beat": null,
+  "t0": 6.4,
+  "t1": 8.4,
+  "key_t": 7.6,
+  "size": "insert",
+  "subjects": [],
+  "side": 0,
+  "move": "push",
+  "lines": [],
+  "actors": [
+   {
+    "id": "mom",
+    "fill": 0.769,
+    "height": 1.0,
+    "eyes": [
+     0.18,
+     0.67
+    ],
+    "face_in_frame": true,
+    "facing": "front",
+    "facing_deg": 26,
+    "face_blocked_by": null,
+    "expr": "determined",
+    "subject": false
+   },
+   {
+    "id": "ada",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": [
+     -5.37,
+     0.67
+    ],
+    "face_in_frame": false,
+    "facing": "front",
+    "facing_deg": 5,
+    "face_blocked_by": null,
+    "expr": "hopeful",
+    "subject": false
+   }
+  ],
+  "flags": []
+ },
+ {
+  "id": "sh04",
+  "beat": null,
+  "t0": 8.4,
+  "t1": 11.4,
+  "key_t": 10.2,
+  "size": "ms",
+  "subjects": [
+   "mom"
+  ],
+  "side": 25,
+  "move": "drift",
+  "lines": [],
+  "actors": [
+   {
+    "id": "mom",
+    "fill": 0.786,
+    "height": 0.79,
+    "eyes": [
+     0.5,
+     0.72
+    ],
+    "face_in_frame": true,
+    "facing": "front",
+    "facing_deg": 14,
+    "face_blocked_by": null,
+    "expr": "tender",
+    "subject": true
+   },
+   {
+    "id": "ada",
+    "fill": 0.584,
+    "height": 0.58,
+    "eyes": [
+     -0.03,
+     0.43
+    ],
+    "face_in_frame": false,
+    "facing": "back of head",
+    "facing_deg": 147,
+    "face_blocked_by": null,
+    "expr": "peaceful",
+    "subject": false
+   }
+  ],
+  "flags": []
+ },
+ {
+  "id": "sh05",
+  "beat": null,
+  "t0": 11.4,
+  "t1": 14.6,
+  "key_t": 13.32,
+  "size": "two",
+  "subjects": [
+   "mom",
+   "ada"
+  ],
+  "side": -25,
+  "move": "drift",
+  "lines": [],
+  "actors": [
+   {
+    "id": "ada",
+    "fill": 0.315,
+    "height": 0.51,
+    "eyes": [
+     0.59,
+     0.59
+    ],
+    "face_in_frame": true,
+    "facing": "three-quarter",
+    "facing_deg": 56,
+    "face_blocked_by": null,
+    "expr": "determined",
+    "subject": true
+   },
+   {
+    "id": "mom",
+    "fill": 0.313,
+    "height": 0.6,
+    "eyes": [
+     0.4,
+     0.65
+    ],
+    "face_in_frame": true,
+    "facing": "profile",
+    "facing_deg": 108,
+    "face_blocked_by": null,
+    "expr": "tender",
+    "subject": true
+   }
+  ],
+  "flags": []
+ },
+ {
+  "id": "sh06",
+  "beat": null,
+  "t0": 14.6,
+  "t1": 16.8,
+  "key_t": 15.92,
+  "size": "ms",
+  "subjects": [
+   "ada"
+  ],
+  "side": 65,
+  "move": "push",
+  "lines": [],
+  "actors": [
+   {
+    "id": "ada",
+    "fill": 0.78,
+    "height": 0.83,
+    "eyes": [
+     0.5,
+     0.72
+    ],
+    "face_in_frame": true,
+    "facing": "three-quarter",
+    "facing_deg": 62,
+    "face_blocked_by": null,
+    "expr": "happy",
+    "subject": true
+   },
+   {
+    "id": "mom",
+    "fill": 0.175,
+    "height": 1.0,
+    "eyes": [
+     0.02,
+     0.79
+    ],
+    "face_in_frame": true,
+    "facing": "profile",
+    "facing_deg": 98,
+    "face_blocked_by": null,
+    "expr": "tender",
+    "subject": false
+   }
+  ],
+  "flags": []
+ },
+ {
+  "id": "sh07",
+  "beat": null,
+  "t0": 16.8,
+  "t1": 21.8,
+  "key_t": 19.8,
+  "size": "ws",
+  "subjects": [
+   "ada"
+  ],
+  "side": 32,
+  "move": "track",
+  "lines": [],
+  "actors": [
+   {
+    "id": "ada",
+    "fill": 0.185,
+    "height": 0.37,
+    "eyes": [
+     0.5,
+     0.46
+    ],
+    "face_in_frame": true,
+    "facing": "front",
+    "facing_deg": 22,
+    "face_blocked_by": null,
+    "expr": "determined",
+    "subject": true
+   },
+   {
+    "id": "mom",
+    "fill": 0.031,
+    "height": 0.49,
+    "eyes": [
+     1.03,
+     0.54
+    ],
+    "face_in_frame": false,
+    "facing": "profile",
+    "facing_deg": 72,
+    "face_blocked_by": null,
+    "expr": "tender",
+    "subject": false
+   }
+  ],
+  "flags": []
+ },
+ {
+  "id": "sh08",
+  "beat": null,
+  "t0": 21.8,
+  "t1": 24.4,
+  "key_t": 23.36,
+  "size": "two",
+  "subjects": [
+   "ada",
+   "mom"
+  ],
+  "side": -15,
+  "move": "push",
+  "lines": [],
+  "actors": [
+   {
+    "id": "ada",
+    "fill": 0.254,
+    "height": 0.43,
+    "eyes": [
+     0.28,
+     0.62
+    ],
+    "face_in_frame": true,
+    "facing": "profile",
+    "facing_deg": 73,
+    "face_blocked_by": null,
+    "expr": "joy",
+    "subject": true
+   },
+   {
+    "id": "mom",
+    "fill": 0.213,
+    "height": 0.45,
+    "eyes": [
+     0.7,
+     0.66
+    ],
+    "face_in_frame": true,
+    "facing": "three-quarter",
+    "facing_deg": 57,
+    "face_blocked_by": null,
+    "expr": "joy",
+    "subject": true
+   }
+  ],
+  "flags": []
+ }
+]

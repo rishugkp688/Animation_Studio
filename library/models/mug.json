@@ -38,10 +38,19 @@
   ]
  },
  "seats": [],
+ "collide": null,
  "variants": {
   "color": "#D9654B",
   "drink": "#5A3420"
  },
+ "inside": {
+  "r": 0.046,
+  "bottom": 0.01,
+  "rim": 0.118,
+  "fill": 0.095,
+  "wall": 0.006
+ },
+ "handle": null,
  "bbox": [
   [
    -0.052,
@@ -61,5 +70,5 @@
  ],
  "polys": 506,
  "builder": "kitchen.mug",
- "fingerprint": "af939cecd779"
+ "fingerprint": "3aac6df5ba6c"
 }

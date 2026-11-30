@@ -145,10 +145,10 @@
   "beat": "world",
   "t0": 11.65,
   "t1": 13.8,
-  "key_t": 12.94,
+  "key_t": 13.15,
   "size": "insert",
   "subjects": [],
-  "side": 0,
+  "side": -12,
   "move": "drift",
   "lines": [
    {
@@ -163,12 +163,12 @@
     "fill": 0.0,
     "height": 0,
     "eyes": [
-     -2.58,
-     1.39
+     -0.42,
+     1.09
     ],
     "face_in_frame": false,
-    "facing": "front",
-    "facing_deg": 29,
+    "facing": "three-quarter",
+    "facing_deg": 61,
     "face_blocked_by": null,
     "expr": "worried",
     "subject": false
@@ -178,12 +178,12 @@
     "fill": 0.0,
     "height": 0,
     "eyes": [
-     -0.1,
-     1.27
+     -0.21,
+     1.03
     ],
     "face_in_frame": false,
     "facing": "back of head",
-    "facing_deg": 156,
+    "facing_deg": 154,
     "face_blocked_by": null,
     "expr": "peaceful",
     "subject": false
@@ -504,7 +504,7 @@
   "actors": [
    {
     "id": "mom",
-    "fill": 0.225,
+    "fill": 0.172,
     "height": 0.53,
     "eyes": [
      0.32,
@@ -519,7 +519,7 @@
    },
    {
     "id": "ada",
-    "fill": 0.114,
+    "fill": 0.142,
     "height": 0.36,
     "eyes": [
      0.66,
@@ -607,7 +607,7 @@
   "actors": [
    {
     "id": "ada",
-    "fill": 0.209,
+    "fill": 0.232,
     "height": 0.41,
     "eyes": [
      0.49,
@@ -693,34 +693,32 @@
   "beat": "mystery",
   "t0": 39.81,
   "t1": 40.91,
-  "key_t": 40.47,
-  "size": "mcu",
+  "key_t": 40.69,
+  "size": "ms",
   "subjects": [
    "brand"
   ],
-  "side": 85,
+  "side": 70,
   "move": "push",
   "lines": [],
   "actors": [
    {
     "id": "brand",
-    "fill": 0.737,
-    "height": 0.94,
+    "fill": 0.876,
+    "height": 1.0,
     "eyes": [
      0.5,
-     0.66
+     0.73
     ],
     "face_in_frame": true,
-    "facing": "profile",
-    "facing_deg": 79,
+    "facing": "back of head",
+    "facing_deg": 117,
     "face_blocked_by": null,
     "expr": "calm",
     "subject": true
    }
   ],
-  "flags": [
-   "subject brand seen profile in a mcu"
-  ]
+  "flags": []
  },
  {
   "id": "sh16",
@@ -744,15 +742,15 @@
   "actors": [
    {
     "id": "brand",
-    "fill": 0.654,
-    "height": 0.81,
+    "fill": 0.645,
+    "height": 0.83,
     "eyes": [
      0.5,
      0.7
     ],
     "face_in_frame": true,
     "facing": "three-quarter",
-    "facing_deg": 41,
+    "facing_deg": 59,
     "face_blocked_by": null,
     "expr": "peaceful",
     "subject": true
@@ -782,7 +780,7 @@
   "actors": [
    {
     "id": "brand",
-    "fill": 0.189,
+    "fill": 0.194,
     "height": 0.37,
     "eyes": [
      0.5,
@@ -790,22 +788,22 @@
     ],
     "face_in_frame": true,
     "facing": "three-quarter",
-    "facing_deg": 51,
+    "facing_deg": 50,
     "face_blocked_by": null,
     "expr": "neutral",
     "subject": true
    },
    {
     "id": "ada",
-    "fill": 0.046,
-    "height": 0.39,
+    "fill": 0.095,
+    "height": 0.37,
     "eyes": [
-     1.18,
-     0.34
+     1.0,
+     0.36
     ],
-    "face_in_frame": false,
+    "face_in_frame": true,
     "facing": "front",
-    "facing_deg": 13,
+    "facing_deg": 5,
     "face_blocked_by": null,
     "expr": "surprise",
     "subject": false
@@ -818,54 +816,54 @@
   "beat": "mystery",
   "t0": 47.11,
   "t1": 48.11,
-  "key_t": 47.71,
-  "size": "insert",
-  "subjects": [],
-  "side": 0,
-  "move": "drift",
+  "key_t": 47.96,
+  "size": "fs",
+  "subjects": [
+   "ada"
+  ],
+  "side": -152,
+  "move": "push",
   "lines": [],
   "actors": [
    {
     "id": "ada",
-    "fill": 0.0,
-    "height": 0,
+    "fill": 0.595,
+    "height": 0.71,
     "eyes": [
-     -0.58,
-     1.97
+     0.5,
+     0.67
     ],
-    "face_in_frame": false,
-    "facing": "three-quarter",
-    "facing_deg": 57,
+    "face_in_frame": true,
+    "facing": "profile",
+    "facing_deg": 93,
     "face_blocked_by": null,
-    "expr": "surprise",
-    "subject": false
+    "expr": "determined",
+    "subject": true
    },
    {
     "id": "brand",
     "fill": 0.0,
     "height": 0,
     "eyes": [
-     -0.75,
-     1.42
+     -0.85,
+     0.9
     ],
     "face_in_frame": false,
     "facing": "front",
-    "facing_deg": 26,
-    "face_blocked_by": "ada's torso",
+    "facing_deg": 15,
+    "face_blocked_by": null,
     "expr": "neutral",
     "subject": false
    }
   ],
-  "flags": [
-   "mostly set: actors fill 0% of the frame"
-  ]
+  "flags": []
  },
  {
   "id": "sh19",
   "beat": "mystery",
   "t0": 48.11,
   "t1": 51.88,
-  "key_t": 50.37,
+  "key_t": 50.19,
   "size": "insert",
   "subjects": [],
   "side": 0,
@@ -880,15 +878,15 @@
   "actors": [
    {
     "id": "brand",
-    "fill": 0.487,
+    "fill": 0.891,
     "height": 1.0,
     "eyes": [
-     2.29,
-     1.49
+     2.38,
+     1.48
     ],
     "face_in_frame": false,
     "facing": "three-quarter",
-    "facing_deg": 63,
+    "facing_deg": 51,
     "face_blocked_by": null,
     "expr": "calm",
     "subject": false
@@ -898,14 +896,14 @@
     "fill": 0.0,
     "height": 0,
     "eyes": [
-     9.18,
-     0.77
+     8.5,
+     0.57
     ],
     "face_in_frame": false,
     "facing": "back of head",
-    "facing_deg": 159,
+    "facing_deg": 172,
     "face_blocked_by": null,
-    "expr": "surprise",
+    "expr": "determined",
     "subject": false
    }
   ],
@@ -921,42 +919,44 @@
   "subjects": [
    "ada"
   ],
-  "side": -15,
+  "side": -51,
   "move": "push",
   "lines": [],
   "actors": [
    {
     "id": "ada",
-    "fill": 0.866,
-    "height": 0.87,
+    "fill": 0.905,
+    "height": 0.91,
     "eyes": [
      0.5,
      0.6
     ],
     "face_in_frame": true,
-    "facing": "front",
-    "facing_deg": 22,
+    "facing": "profile",
+    "facing_deg": 91,
     "face_blocked_by": null,
     "expr": "worried",
     "subject": true
    },
    {
     "id": "brand",
-    "fill": 0.0,
-    "height": 0,
+    "fill": 0.194,
+    "height": 0.96,
     "eyes": [
-     1.9,
+     1.19,
      0.75
     ],
     "face_in_frame": false,
     "facing": "three-quarter",
-    "facing_deg": 39,
+    "facing_deg": 60,
     "face_blocked_by": null,
     "expr": "calm",
     "subject": false
    }
   ],
-  "flags": []
+  "flags": [
+   "subject ada seen profile in a cu"
+  ]
  },
  {
   "id": "sh21",
@@ -1163,15 +1163,15 @@
   "actors": [
    {
     "id": "ada",
-    "fill": 0.334,
-    "height": 0.54,
+    "fill": 0.322,
+    "height": 0.53,
     "eyes": [
      0.5,
      0.51
     ],
     "face_in_frame": true,
     "facing": "front",
-    "facing_deg": 34,
+    "facing_deg": 7,
     "face_blocked_by": null,
     "expr": "scared",
     "subject": true
@@ -1189,7 +1189,7 @@
   "subjects": [
    "ada"
   ],
-  "side": -6,
+  "side": 6,
   "move": "push",
   "lines": [
    {
@@ -1201,15 +1201,15 @@
   "actors": [
    {
     "id": "ada",
-    "fill": 0.816,
-    "height": 0.82,
+    "fill": 0.835,
+    "height": 0.83,
     "eyes": [
      0.5,
      0.72
     ],
     "face_in_frame": true,
     "facing": "front",
-    "facing_deg": 10,
+    "facing_deg": 4,
     "face_blocked_by": null,
     "expr": "determined",
     "subject": true
@@ -1239,8 +1239,8 @@
   "actors": [
    {
     "id": "ada",
-    "fill": 0.794,
-    "height": 0.79,
+    "fill": 0.776,
+    "height": 0.78,
     "eyes": [
      0.5,
      0.55
@@ -1277,7 +1277,7 @@
   "actors": [
    {
     "id": "ada",
-    "fill": 0.671,
+    "fill": 0.67,
     "height": 0.82,
     "eyes": [
      0.5,
@@ -1298,12 +1298,12 @@
   "beat": "choice",
   "t0": 75.95,
   "t1": 78.15,
-  "key_t": 77.27,
-  "size": "ms",
+  "key_t": 78.04,
+  "size": "fs",
   "subjects": [
    "ada"
   ],
-  "side": -20,
+  "side": 86,
   "move": "push",
   "lines": [
    {
@@ -1315,15 +1315,15 @@
   "actors": [
    {
     "id": "ada",
-    "fill": 0.879,
-    "height": 0.88,
+    "fill": 0.402,
+    "height": 0.74,
     "eyes": [
      0.5,
-     0.72
+     0.76
     ],
     "face_in_frame": true,
     "facing": "three-quarter",
-    "facing_deg": 47,
+    "facing_deg": 66,
     "face_blocked_by": null,
     "expr": "determined",
     "subject": true
@@ -1353,7 +1353,7 @@
   "actors": [
    {
     "id": "ada",
-    "fill": 0.651,
+    "fill": 0.654,
     "height": 0.79,
     "eyes": [
      0.5,
@@ -1361,7 +1361,7 @@
     ],
     "face_in_frame": true,
     "facing": "front",
-    "facing_deg": 15,
+    "facing_deg": 28,
     "face_blocked_by": null,
     "expr": "joy",
     "subject": true

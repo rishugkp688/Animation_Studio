@@ -1,0 +1,63 @@
+{
+ "id": "fresnel_lens",
+ "category": "fantasy",
+ "desc": "A lighthouse's great lens: rings of glass prisms in a brass cage round a lamp",
+ "tags": [
+  "lighthouse",
+  "lens",
+  "lamp",
+  "beacon",
+  "sea"
+ ],
+ "hold": null,
+ "solid": true,
+ "surface": null,
+ "attach": null,
+ "grip": null,
+ "points": {
+  "core": [
+   0,
+   0,
+   0.62
+  ],
+  "top": [
+   0,
+   0,
+   1.38
+  ]
+ },
+ "seats": [],
+ "collide": [
+  [
+   0,
+   0,
+   0.66,
+   1.0,
+   1.0,
+   1.32
+  ]
+ ],
+ "variants": {},
+ "inside": null,
+ "handle": null,
+ "bbox": [
+  [
+   -0.534,
+   -0.534,
+   0.0
+  ],
+  [
+   0.534,
+   0.534,
+   1.47
+  ]
+ ],
+ "size": [
+  1.068,
+  1.068,
+  1.47
+ ],
+ "polys": 19824,
+ "builder": "fantasy.fresnel_lens",
+ "fingerprint": "e2211705e80f"
+}

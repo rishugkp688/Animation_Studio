@@ -714,20 +714,25 @@ class Performer:
         def angles(target):
             p = self._target_point(target, t)
             if p is None:
-                return (0.0, 0.0)
+                return (0.0, 0.0, 1.0)
             neck = mats["neck"]
             piv = (neck[0][3], neck[1][3], neck[2][3] + 0.66 * self.body.s)
             d = to_local_dir(mats["pelvis"], mx.v_sub(p, piv))
+            hd = math.hypot(d[0], d[1])
             yaw = math.atan2(d[0], -d[1])
-            pitch = math.atan2(-d[2], math.hypot(d[0], d[1]))
-            return (pitch, yaw)
+            pitch = math.atan2(-d[2], hd)
+            # how far off vertical: a target almost straight below (or above) has no meaningful
+            # left or right, and walking over a spot on the floor flips it from front to behind
+            # in one frame (which snapped the head). soft() keeps its pitch and drops its turn.
+            k = mx.smooth(min(1.0, hd / (0.5 * abs(d[2]) + 1e-6)))
+            return (pitch, yaw, k)
 
         def soft(a):
             """Clamp to what a neck can do; a target behind fades the head back to centre
             instead of flipping from one shoulder to the other as it crosses straight behind."""
-            pitch, yaw = a
+            pitch, yaw, k = a
             w = 1.0 - mx.smooth((abs(yaw) - 1.5) / 0.9)
-            return mx.clamp(pitch, -0.55, 0.6) * w, mx.clamp(yaw, -1.15, 1.15) * w
+            return mx.clamp(pitch, -0.55, 0.6) * max(w, 1.0 - k), mx.clamp(yaw, -1.15, 1.15) * w * k
 
         def head(i, depth=0):
             """Head angles at t for the look that started at looks[i], blended from where the head
@@ -747,6 +752,7 @@ class Performer:
             return mx.lerp(old[0], new[0], u), mx.lerp(old[1], new[1], u)
 
         raw = angles(self.looks[idx][1])
+        raw = (raw[0], raw[1] * raw[2])
         cp, cy = head(idx)
         # Eyes lead: they reach the new target immediately; the head catches up.
         gx = mx.clamp((raw[1] - cy) / 0.55, -1, 1) * (1.0 - mx.smooth((abs(raw[1]) - 1.6) / 0.8))

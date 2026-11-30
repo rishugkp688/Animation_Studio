@@ -476,6 +476,42 @@ register as gestures; effect presets built by `kit/fx_build.py`; cast presets re
 *base* pose and the arms aim at its grips (no recursion); R6 arms are rigid, so a carry spot is a
 direction on the circle the fists can reach. QC adds `prop.grip` and `prop.collision`.
 
+**Uses are solved from the working end and checked as contacts** (`kit/contact.py`). Soup Test's
+first stir aimed Mom's *fist* at the soup plus a hand-tuned `"lift": 0.32`; an R6 arm aims a
+direction, not a point, so the spoon's tip ended 0.19 m from the pot's centre (through its wall)
+and QC, which only checked collisions, passed it. Now `stir` places the spoon's bowl under the
+soup and works back to the fist (sliding along the handle, leaning over a deep pot, aiming for the
+nearest reachable point in the soup); `drink`/`eat` solve the hold so the rim reaches the mouth
+(turning the cup in the hand and the head to it: an R6 shoulder is 0.59 m from the mouth, the arm
+and cup reach 0.55 m); `pour` with `into` puts the spout over the cup while keeping the arm off the
+table. Each records a contact, `prop.contact` measures it on every frame, and its message carries
+the solver's hint (what to move, where). `legibility` renders a close-up of each contact.
+
+**Strikes** (`strike`, test scene `episodes/hit-test`) follow the same idea for one exact frame: the
+arm direction at the impact frame is solved first (the bat's sweet spot or the fist on the target's
+surface, leaning in when short), then a wind-up and follow-through are built round it in a swing
+plane, eased so the angular speed is the same either side of the hit. On that frame the target
+reacts: a resting prop takes a ballistic `flight` (bouncing off the floor and solid set pieces), a
+prop target rocks away, a person flinches; the hit, the swing and each bounce make a sound. QC adds
+`sync.impact` (no early touch, no early or missing reaction, no silent hit), a held tool below the
+floor (`prop.collision`: the bat in the grass) and `motion.pop` (smoothness: a frame where a limb,
+head or prop jumps far more than on its neighbours; a warning when a gesture snaps in on purpose).
+`motion.pop` found two old defects on its first run: a head snap in The Last Slice (a look at a spot
+on the floor flipped from front to behind as Milo walked over it; fixed in `acting._look_angles`) and
+Leo's walk in Three Words (2.8 m/s as a walk, which the message now says to make a run). Props also
+block faces for the camera solver now (`camera.actor_boxes`).
+
+**Rebuilding Off My Rocks on the library** added `pull` (a hinged `lever_arm` turned about its hinge
+with the hand on its grip), `reach` with `"touch": true` (the fist must arrive), and `pour` with
+`onto` (a checked deliberate miss: tea beside the cup). It found five engine bugs: a walk's `face` at
+a point was computed from where the walk started; a prop's tilt carried into the next scene (Ada
+pulled a lever already down); insert shots never checked that something stood between the lens and
+their subject (a sleeve filled the stove insert); contact close-ups sat inside walls and glass; and
+reach hints measured from the fist, not the shoulder. `repair` now handles prop errors and tries the
+solvers' "to about [x, y]" first. Staging lessons: a stove door at 0.44 m is below a crouching child's
+reach (cottage stoves stand on a hearth); a lever pulled towards the puller swings into them (mount it
+side-on); a child needs the knob within ~0.9 m and a lead with the right shoulder.
+
 Lessons from the test scene (`episodes/soup-test/notes.md`): an aimed raised arm comes out of
 `aim_euler` with Y near 180 deg and an Euler lerp to a hand-keyed pose swings it through the body,
 so new gestures (props, clips) blend arms by direction (`dir_blend`), while the hand-tuned old
@@ -492,8 +528,13 @@ edge; a hand-over keeps the prop's facing; tools are laid flat; short moves near
 - **Storyboards have no faces** (Workbench ignores the face shader): draw a simple face in
   board mode or use Eevee at low samples for boards.
 - **14 sets**: still missing a classroom, a street, a park and a bus stop.
+- **Spills and puddles** cannot appear mid-film (set elements are static); the tea's stream is a
+  `liquid_pour` effect, but no puddle is left behind.
 - **Props**: picking up from the floor needs a kneel/lean in the base pose (only crouch exists);
-  climbing stairs and carrying on the back are not done; prop-to-prop collisions are not checked.
+  climbing stairs and carrying on the back are not done; prop-to-prop collisions are not checked
+  beyond a tool's end through a container's wall. Contacts cover stir, drink, eat and pour; open
+  a door by its handle, turn a key, cut on a board and write on paper still use plain poses;
+  kicks (a strike with a foot), two-handed swings and hinged props (doors, levers, chests) are next.
 - **Creatures** are static models; animated rigs (a dog that walks, a dragon that flies) are next.
 - **Nobody has listened by ear or watched on a phone.** The creator must do it before posting.
 - Longer films (2–3 min, episodes): the plan already handles any number of scenes; budget
