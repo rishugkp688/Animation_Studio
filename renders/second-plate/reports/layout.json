@@ -1,0 +1,178 @@
+{
+ "duration": 48.49999999999999,
+ "shots": 15,
+ "errors": [],
+ "warns": [
+  {
+   "rule": "camera.solve",
+   "severity": "warn",
+   "shot": "sh01",
+   "msg": "camera adjusted by +24 deg, +0 deg up, distance x1.0 to clear the view",
+   "t0": 0.0,
+   "t1": 0.0,
+   "count": 1
+  },
+  {
+   "rule": "camera.solve",
+   "severity": "warn",
+   "shot": "sh02",
+   "msg": "camera adjusted by +0 deg, +0 deg up, distance x0.72 to clear the view",
+   "t0": 4.14,
+   "t1": 4.14,
+   "count": 1
+  },
+  {
+   "rule": "camera.solve",
+   "severity": "warn",
+   "shot": "sh08",
+   "msg": "camera adjusted by +0 deg, +10 deg up, distance x1.0 to clear the view",
+   "t0": 23.1,
+   "t1": 23.1,
+   "count": 1
+  },
+  {
+   "rule": "camera.solve",
+   "severity": "warn",
+   "shot": "sh10",
+   "msg": "camera adjusted by +50 deg, +0 deg up, distance x1.0 to clear the view",
+   "t0": 28.9,
+   "t1": 28.9,
+   "count": 1
+  },
+  {
+   "rule": "camera.solve",
+   "severity": "warn",
+   "shot": "sh12",
+   "msg": "camera adjusted by +0 deg, +10 deg up, distance x0.85 to clear the view",
+   "t0": 33.7,
+   "t1": 33.7,
+   "count": 1
+  }
+ ],
+ "cameras": {
+  "sh01": {
+   "size": "fs",
+   "side": -16,
+   "report": [
+    "camera adjusted by +24 deg, +0 deg up, distance x1.0 to clear the view"
+   ],
+   "hide": [
+    "console",
+    "vase"
+   ]
+  },
+  "sh02": {
+   "size": "cu",
+   "side": -15,
+   "report": [
+    "camera adjusted by +0 deg, +0 deg up, distance x0.72 to clear the view"
+   ],
+   "hide": []
+  },
+  "sh03": {
+   "size": "ws",
+   "side": -30,
+   "report": [],
+   "hide": []
+  },
+  "sh04": {
+   "size": "fs",
+   "side": -40,
+   "report": [],
+   "hide": []
+  },
+  "sh05": {
+   "size": "insert",
+   "side": 0.0,
+   "report": [],
+   "hide": []
+  },
+  "sh06": {
+   "size": "mcu",
+   "side": -15,
+   "report": [],
+   "hide": []
+  },
+  "sh07": {
+   "size": "ews",
+   "side": 0,
+   "report": [],
+   "hide": [
+    "ceiling",
+    "trim_r.crown",
+    "trim_r.skirt0",
+    "wall_right.0"
+   ]
+  },
+  "sh08": {
+   "size": "cu",
+   "side": -15,
+   "report": [
+    "camera adjusted by +0 deg, +10 deg up, distance x1.0 to clear the view"
+   ],
+   "hide": []
+  },
+  "sh09": {
+   "size": "ews",
+   "side": 180,
+   "report": [],
+   "hide": [
+    "ceiling"
+   ]
+  },
+  "sh10": {
+   "size": "cu",
+   "side": 65,
+   "report": [
+    "camera adjusted by +50 deg, +0 deg up, distance x1.0 to clear the view"
+   ],
+   "hide": [
+    "trim_l.crown",
+    "trim_l.skirt0",
+    "trim_l.skirt1",
+    "wall_left.0",
+    "wall_left.1",
+    "wall_left.2"
+   ]
+  },
+  "sh11": {
+   "size": "fs",
+   "side": -45,
+   "report": [],
+   "hide": []
+  },
+  "sh12": {
+   "size": "fs",
+   "side": 80,
+   "report": [
+    "camera adjusted by +0 deg, +10 deg up, distance x0.85 to clear the view"
+   ],
+   "hide": [
+    "trim_l.crown",
+    "trim_l.skirt0",
+    "trim_l.skirt1",
+    "wall_left.0",
+    "wall_left.1",
+    "wall_left.2"
+   ]
+  },
+  "sh13": {
+   "size": "mcu",
+   "side": -15,
+   "report": [],
+   "hide": []
+  },
+  "sh14": {
+   "size": "cu",
+   "side": -15,
+   "report": [],
+   "hide": []
+  },
+  "sh15": {
+   "size": "ws",
+   "side": 0,
+   "report": [],
+   "hide": []
+  }
+ }
+}

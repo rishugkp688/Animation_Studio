@@ -551,8 +551,243 @@ def fx_symbols(c, pr):
         _hide_outside(o, c.f0, c.f1, c.n_frames)
 
 
+# ---------------------------------------------------------------------- motion and emotion marks
+def _anchor_t(c, t):
+    """The effect's anchor at any time t (not only on a frame)."""
+    spec = c.fx["at"]
+    if isinstance(spec, (list, tuple)):
+        return tuple(c.set_.world(tuple(spec)))
+    try:
+        p = c.plan.point(spec, c.set_, t)
+    except Exception:
+        p = None
+    return tuple(p) if p else None
+
+
+def _env(c, f, fade=4.0):
+    return max(0.0, min(1.0, (f - c.f0 + 1) / fade, (c.f1 - f + 1) / fade))
+
+
+def fx_trail(c, pr):
+    """A whoosh behind something thrown or dashing: soft glowing beads along where it just
+    was, stretched along its path, fading towards the tail; nothing shows while it is still."""
+    col = _col(pr["color"], c.fx.get("color"))
+    mat = _mat_glow(f"fx{c.i}.trail", col, pr.get("glow", 3.0))
+    n, lag = pr["count"], pr["lag"]
+    for k in range(1, n + 1):
+        o = _ico(f"FX {c.i} trail{k}", 1.0, c.coll, subdiv=1)
+        o.data.materials.append(mat)
+        o.rotation_mode = "QUATERNION"
+        locs, scales, cols, rots = [], [], [], []
+        for f in c.frames:
+            t = c.t(f)
+            a = _anchor_t(c, t - k * lag)
+            b = _anchor_t(c, t - (k - 1) * lag)
+            if a is None or b is None:
+                locs.append((0, 0, -100)), scales.append((0.001,) * 3), cols.append((*col, 0.0)), rots.append((1, 0, 0, 0))
+                continue
+            seg = Vector(b) - Vector(a)
+            speed = seg.length / lag
+            u = k / n
+            vis = max(0.0, min(1.0, (speed - pr.get("min_speed", 0.8)) / 1.5))
+            r = pr["size"] * c.scale * (1.0 - 0.65 * u)
+            locs.append(tuple((Vector(a) + Vector(b)) / 2))
+            scales.append((r, r, max(r, seg.length * 0.55)))
+            q = seg.normalized().to_track_quat("Z", "Y") if seg.length > 1e-4 else Vector((0, 0, 1)).to_track_quat("Z", "Y")
+            rots.append(tuple(q))
+            cols.append((*col, pr.get("opacity", 0.8) * (1 - u) ** 1.4 * vis * _env(c, f)))
+        B.bake_channels(o, "location", c.frames, locs)
+        B.bake_channels(o, "scale", c.frames, scales)
+        B.bake_channels(o, "rotation_quaternion", c.frames, rots)
+        B.bake_channels(o, "color", c.frames, cols)
+        _hide_outside(o, c.f0, c.f1, c.n_frames)
+
+
+def fx_speed_lines(c, pr):
+    """Speed lines: thin streaks around and behind a fast mover, parallel to its motion, each
+    redrawn every few frames somewhere new (the cartoon shorthand for speed)."""
+    col = _col(pr["color"], c.fx.get("color"))
+    mat = _mat_glow(f"fx{c.i}.speed", col, pr.get("glow", 1.5))
+    dt = 1.0 / c.fps
+    for k in range(pr["count"]):
+        o = bpy.data.objects.new(f"FX {c.i} speed{k}", B.box_mesh(f"spd{c.i}{k}", (1.0, 1.0, 1.0)))
+        c.coll.objects.link(o)
+        o.data.materials.append(mat)
+        o.rotation_mode = "QUATERNION"
+        locs, scales, cols, rots = [], [], [], []
+        life = pr["life"]
+        for f in c.frames:
+            t = c.t(f)
+            a0, a1 = _anchor_t(c, t - 2 * dt), _anchor_t(c, t)
+            if a0 is None or a1 is None:
+                locs.append((0, 0, -100)), scales.append((0.001,) * 3), cols.append((*col, 0.0)), rots.append((1, 0, 0, 0))
+                continue
+            v = (Vector(a1) - Vector(a0)) / (2 * dt)
+            speed = v.length
+            d = v.normalized() if speed > 1e-3 else Vector((0, 1, 0))
+            cyc = int((t + _h(c.i, k, 5) * life) / life)
+            age = ((t + _h(c.i, k, 5) * life) % life) / life
+            side = d.cross(Vector((0, 0, 1)))
+            if side.length < 1e-3:
+                side = Vector((1, 0, 0))
+            side.normalize()
+            up = side.cross(d).normalized()
+            ang = _h(c.i, k, cyc, 1) * math.tau
+            rad = pr["radius"] * c.scale * (0.55 + 0.45 * _h(c.i, k, cyc, 2))
+            back = pr["length"] * c.scale * (0.2 + 0.8 * _h(c.i, k, cyc, 3))
+            pos = Vector(a1) + side * math.cos(ang) * rad + up * math.sin(ang) * rad * 0.8 - d * back
+            L = pr["length"] * c.scale * (0.5 + 0.5 * _h(c.i, k, cyc, 4))
+            vis = max(0.0, min(1.0, (speed - pr.get("min_speed", 2.5)) / 2.0))
+            locs.append(tuple(pos))
+            scales.append((pr["width"] * c.scale, pr["width"] * c.scale, L))
+            rots.append(tuple(d.to_track_quat("Z", "Y")))
+            cols.append((*col, pr.get("opacity", 0.7) * math.sin(math.pi * age) * vis * _env(c, f)))
+        B.bake_channels(o, "location", c.frames, locs)
+        B.bake_channels(o, "scale", c.frames, scales)
+        B.bake_channels(o, "rotation_quaternion", c.frames, rots)
+        B.bake_channels(o, "color", c.frames, cols)
+        _hide_outside(o, c.f0, c.f1, c.n_frames)
+
+
+def _glyph_mesh(ch, name):
+    """A character ("!", "?") from the studio's bold font as a thick, centred mesh whose front
+    faces -Y (like _symbol_mesh)."""
+    from kit import fonts
+    path, _ = fonts.find("extrabold")
+    cu = bpy.data.curves.new(name, "FONT")
+    cu.body = ch
+    cu.extrude = 0.08
+    cu.align_x, cu.align_y = "CENTER", "CENTER"
+    if path:
+        cu.font = bpy.data.fonts.load(str(path), check_existing=True)
+    ob = bpy.data.objects.new(name, cu)
+    bpy.context.scene.collection.objects.link(ob)
+    dg = bpy.context.evaluated_depsgraph_get()
+    me = bpy.data.meshes.new_from_object(ob.evaluated_get(dg))
+    bpy.data.objects.remove(ob)
+    bm = bmesh.new()
+    bm.from_mesh(me)
+    bmesh.ops.rotate(bm, verts=bm.verts, cent=(0, 0, 0), matrix=__import__("mathutils").Matrix.Rotation(math.pi / 2, 3, "X"))
+    vs = [v.co for v in bm.verts]
+    c = Vector((sum(v.x for v in vs) / len(vs), sum(v.y for v in vs) / len(vs), sum(v.z for v in vs) / len(vs)))
+    h = max(v.z for v in vs) - min(v.z for v in vs) or 1.0
+    for v in bm.verts:
+        v.co = (v.co - c) / h
+    bm.to_mesh(me)
+    bm.free()
+    return me
+
+
+def _mark_mesh(shape, name):
+    from library.builders.mk import star
+    if shape in ("!", "?"):
+        return _glyph_mesh(shape, name)
+    if shape == "drop":
+        pts = [(0.42 * math.sin(a), -0.15 - 0.42 * math.cos(a)) for a in [math.pi * (i / 16 - 0.5) * 2 * 0.75 for i in range(17)]]
+        pts = [(x, y) for x, y in pts] + [(0.0, 0.62)]
+    elif shape == "burst":
+        pts = []
+        for i in range(16):
+            a = math.tau * i / 16
+            r = 0.5 if i % 2 == 0 else 0.24 + 0.06 * (i % 4 == 1)
+            pts.append((r * math.cos(a), r * math.sin(a)))
+    elif shape == "vein":
+        bm = bmesh.new()
+        for qx, qy in ((-1, 1), (1, 1), (1, -1), (-1, -1)):
+            ox, oy = qx * 0.26, qy * 0.26
+            a0 = math.atan2(-qy, -qx)
+            inner, outer = [], []
+            for i in range(9):
+                a = a0 - 0.8 + 1.6 * i / 8
+                inner.append((ox + 0.16 * math.cos(a), oy + 0.16 * math.sin(a)))
+                outer.append((ox + 0.27 * math.cos(a), oy + 0.27 * math.sin(a)))
+            ring = inner + outer[::-1]
+            vs = [bm.verts.new((u, 0.0, v)) for u, v in ring]
+            f = bm.faces.new(vs)
+            r = bmesh.ops.extrude_face_region(bm, geom=[f])
+            bmesh.ops.translate(bm, vec=(0, 0.12, 0), verts=[e for e in r["geom"] if isinstance(e, bmesh.types.BMVert)])
+        bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+        me = bpy.data.meshes.new(name)
+        bm.to_mesh(me)
+        bm.free()
+        return me
+    else:
+        pts = star(0.5, 0.22)
+    bm = bmesh.new()
+    vs = [bm.verts.new((u, 0.0, v)) for u, v in pts]
+    f = bm.faces.new(vs)
+    r = bmesh.ops.extrude_face_region(bm, geom=[f])
+    bmesh.ops.translate(bm, vec=(0, 0.12, 0), verts=[e for e in r["geom"] if isinstance(e, bmesh.types.BMVert)])
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    me = bpy.data.meshes.new(name)
+    bm.to_mesh(me)
+    bm.free()
+    return me
+
+
+def fx_pop(c, pr):
+    """A comic mark that pops in beside a head (! ? a sweat drop, an anger vein, an impact
+    burst): it springs up past full size, wobbles, holds, and shrinks away. It always faces
+    the camera and sits to the side of the anchor so it never covers the face."""
+    col = _col(pr["color"], c.fx.get("color"))
+    mat = _mat_glow(f"fx{c.i}.pop", col, pr.get("glow", 1.2))
+    ink = _mat_glow(f"fx{c.i}.ink", B.rgb(pr.get("outline", "#1E1418")), 0.2)
+    me = _mark_mesh(pr["shape"], f"pop{c.i}")
+    front = bpy.data.objects.new(f"FX {c.i} pop", me)
+    c.coll.objects.link(front)
+    front.data.materials.append(mat)
+    back = bpy.data.objects.new(f"FX {c.i} pop ink", me.copy())
+    c.coll.objects.link(back)
+    back.data.materials.clear()
+    back.data.materials.append(ink)
+    back.parent = front
+    back.location = (0.0, 0.05, 0.0)
+    back.scale = (1.22, 1.0, 1.22)
+    back.color = (*B.rgb(pr.get("outline", "#1E1418")), 1.0)
+    life = max(0.3, c.fx["dur"])
+    locs, scales, rots, cols = [], [], [], []
+    for f in c.frames:
+        t = c.t(f)
+        a = _anchor_t(c, t)
+        lt = t - c.fx["t"]
+        if a is None:
+            locs.append((0, 0, -100)), scales.append((0.001,) * 3), rots.append((0, 0, 0)), cols.append((*col, 0.0))
+            continue
+        cam = c.cam(f)
+        dv = cam - Vector(a)
+        yaw = math.atan2(dv.x, -dv.y)
+        right = Vector((math.cos(yaw), math.sin(yaw), 0.0))
+        p = Vector(a) + right * pr.get("side", 0.22) * c.scale + Vector((0, 0, pr.get("up", 0.12) * c.scale))
+        if pr.get("slide"):
+            p += Vector((0, 0, -pr["slide"] * c.scale * min(1.0, lt / life)))
+        # scale: spring past full size, settle, hold, shrink away
+        pop_t = 0.14
+        if lt < pop_t:
+            k = math.sin(lt / pop_t * math.pi / 2) * 1.3
+        elif lt < pop_t + 0.12:
+            k = 1.3 - 0.3 * math.sin((lt - pop_t) / 0.12 * math.pi / 2)
+        else:
+            k = 1.0
+        k *= max(0.0, min(1.0, (life - lt) / 0.15))
+        if pr.get("pulse"):
+            k *= 1.0 + 0.12 * math.sin(lt * math.tau * pr["pulse"])
+        wob = pr.get("wobble", 0.18) * math.sin(lt * 14) * math.exp(-lt * 3.5)
+        sz = pr["size"] * c.scale * k
+        locs.append(tuple(p))
+        scales.append((max(sz, 0.001),) * 3)
+        rots.append((0.0, wob + pr.get("tilt", 0.0), yaw))
+        cols.append((*col, 1.0 if k > 0.01 else 0.0))
+    for o in (front,):
+        B.bake_channels(o, "location", c.frames, locs)
+        B.bake_channels(o, "scale", c.frames, scales)
+        B.bake_channels(o, "rotation_euler", c.frames, rots)
+        B.bake_channels(o, "color", c.frames, cols)
+    for o in (front, back):
+        _hide_outside(o, c.f0, c.f1, c.n_frames)
+
+
 TYPES = {"puffs": fx_puffs, "flame": fx_flame, "sparks": fx_sparks, "glow": fx_glow, "beam": fx_beam, "fog_move": fx_fog_move,
-         "ring": fx_ring, "flash": fx_flash, "symbols": fx_symbols}
+         "ring": fx_ring, "flash": fx_flash, "symbols": fx_symbols, "trail": fx_trail, "speed_lines": fx_speed_lines, "pop": fx_pop}
 
 
 def build(blender_build, plan, fx_items, cams_by_shot, coll, n_frames):

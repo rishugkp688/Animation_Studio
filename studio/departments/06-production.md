@@ -46,13 +46,19 @@ is engine changes per film: it should fall until a film needs only a screenplay.
 | `rig.py` | true R6 body (1 stud = 0.33 m), forward kinematics, part boxes, key points | anywhere |
 | `acting.py` | `Performer`: walk (planted feet), turn, sit, stand, crouch, gestures, looks, talk, blinks, expressions, counters | anywhere |
 | `sets.py` | the set library as data: geometry, marks, seats, lights, time of day | anywhere |
-| `props.py`, `sets_coast.py`, `sets_library.py` | set dressing (furniture, shelves, practicals, cottages, boats); the coastal sets; sets dressed with library models | anywhere |
+| `props.py`, `sets_coast.py`, `sets_town.py`, `sets_library.py` | set dressing (furniture, shelves, practicals, cottages, boats); the coastal sets; the sunset town (street, park, crossing, cottage); sets dressed with library models | anywhere |
+| `dressing.py` | zone + rule set dressing from library placement rules, keep-clear passes, background life (extras) | anywhere |
 | `library.py` | reads `library/` (models, motion clips, effects, cast presets); `place_model`, `resolve_cast`, clips as gestures | anywhere |
-| `handling.py` | props in hands: pick up, carry, hand over, put down, use; the `handle`/`stir` gestures | anywhere |
+| `handling.py`, `contact.py` | props in hands: pick up, carry, hand over, put down, use; the `handle`/`stir` gestures; what each use must achieve, measured every frame | anywhere |
+| `attitude.py` | moods as posture + gait (walk styles) | anywhere |
+| `creature.py` | four-legged animals: gait from speed, sit/lie/groom, looks, tail | anywhere |
 | `hair.py` | hair as layered tapered locks (geometry only) | anywhere |
 | `geom.py` | oriented boxes, overlap depth, ray tests, navigation (A*) around furniture | anywhere |
 | `camera.py` | 9:16 shot sizes in studs, angle search around blocked faces, moves, wild walls | anywhere |
 | `layout.py` | compiles the screenplay into a timed plan: placements, actions, shots, music cues | anywhere |
+| `choreo.py` | named cues (`@name[.moment][+/-s]`) shared by actors, props, camera, sound and effects | anywhere |
+| `intent.py`, `direction.py` | shot purpose and attention (camera defaults from intent); what is in each frame and where it stands (blocking, foreground cheats) | anywhere |
+| `vfx.py` | effects that follow from what happens (`"vfx": "auto"`: face marks, trails, landings, speed lines) | anywhere |
 | `qc.py` | per-frame collision, foot, framing and cut checks | anywhere |
 | `story.py` | the story gate | anywhere |
 | `catalog.py`, `shotreport.py`, `repair.py` | the catalog and schema; the text shot report; bounded staging repair | anywhere |

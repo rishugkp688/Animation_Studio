@@ -54,5 +54,65 @@
  ],
  "polys": 2057,
  "builder": "home.spell_book",
- "fingerprint": "90fc7a9a7de2"
+ "fingerprint": "90fc7a9a7de2",
+ "license": {
+  "source": "own",
+  "spdx": "own",
+  "author": "Blocky Studio procedural builder home.spell_book",
+  "url": null
+ },
+ "style": "blocky",
+ "placement": {
+  "on": "surface",
+  "clearance": 0.05,
+  "indoor": true,
+  "outdoor": false,
+  "zones": [
+   "any"
+  ],
+  "near": [],
+  "avoid": [],
+  "scale": [
+   0.9,
+   1.1
+  ]
+ },
+ "affordances": {
+  "hold": {
+   "grip": {
+    "two": [
+     [
+      -0.13,
+      0,
+      0.0
+     ],
+     [
+      0.13,
+      0,
+      0.0
+     ]
+    ]
+   },
+   "hold": "upright",
+   "hands": "two"
+  },
+  "carry": {
+   "grip": {
+    "two": [
+     [
+      -0.13,
+      0,
+      0.0
+     ],
+     [
+      0.13,
+      0,
+      0.0
+     ]
+    ]
+   },
+   "hands": "two"
+  },
+  "read": {}
+ }
 }

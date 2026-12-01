@@ -1,0 +1,265 @@
+{
+ "plan": {
+  "duration": 40.68,
+  "frames": 976,
+  "shots": [
+   "sh01",
+   "sh02",
+   "sh03",
+   "sh04",
+   "sh05",
+   "sh06",
+   "sh07",
+   "sh08",
+   "sh09",
+   "sh10",
+   "sh11",
+   "sh12",
+   "sh13",
+   "sh14"
+  ],
+  "beats": [
+   "hook",
+   "chase",
+   "danger",
+   "turn",
+   "button"
+  ],
+  "shot_beats": {
+   "sh01": "hook",
+   "sh02": "hook",
+   "sh03": "chase",
+   "sh04": "chase",
+   "sh05": "chase",
+   "sh06": "chase",
+   "sh07": "chase",
+   "sh08": "chase",
+   "sh09": "danger",
+   "sh10": "turn",
+   "sh11": "turn",
+   "sh12": "turn",
+   "sh13": "button",
+   "sh14": "button"
+  },
+  "scratch_timing": false,
+  "digest": "f0e54e224e56ffd9"
+ },
+ "effort": {
+  "shots": 14,
+  "coords": 18,
+  "coords_per_shot": 1.29,
+  "abs_times": 16,
+  "abs_times_per_shot": 1.14,
+  "hand_placed": 0,
+  "fields": 260,
+  "fields_per_shot": 18.57
+ },
+ "qc": {
+  "errors": 0,
+  "warns": 6,
+  "error_rules": {},
+  "warn_rules": {
+   "camera.solve": 3,
+   "cut.axis": 1,
+   "prop.face": 2
+  },
+  "issues": [
+   {
+    "rule": "camera.solve",
+    "severity": "warn",
+    "shot": "sh07",
+    "t0": 19.34,
+    "t1": 19.34,
+    "msg": "camera adjusted by +0 deg, +0 deg up, distance x0.85 to clear the view"
+   },
+   {
+    "rule": "prop.face",
+    "severity": "warn",
+    "shot": "sh07",
+    "t0": 21.042,
+    "t1": 21.25,
+    "msg": "prop bin hides kai's eyes from the camera: move the prop or the actor, or turn the camera (side)"
+   },
+   {
+    "rule": "prop.face",
+    "severity": "warn",
+    "shot": "sh07",
+    "t0": 21.042,
+    "t1": 21.333,
+    "msg": "prop bin hides life_town_park_0's eyes from the camera: move the prop or the actor, or turn the camera (side)"
+   },
+   {
+    "rule": "cut.axis",
+    "severity": "warn",
+    "shot": "sh08",
+    "t0": 21.74,
+    "t1": 21.74,
+    "msg": "kai and life_town_park_0 swap screen sides across the cut from sh07"
+   },
+   {
+    "rule": "camera.solve",
+    "severity": "warn",
+    "shot": "sh09",
+    "t0": 23.54,
+    "t1": 23.54,
+    "msg": "camera adjusted by -12 deg, +0 deg up, distance x1.0 to clear the view"
+   },
+   {
+    "rule": "camera.solve",
+    "severity": "warn",
+    "shot": "sh13",
+    "t0": 34.14,
+    "t1": 34.14,
+    "msg": "camera adjusted by +0 deg, +0 deg up, distance x0.85 to clear the view"
+   }
+  ]
+ },
+ "seconds": {
+  "compile": 12.56,
+  "qc": 8.69
+ },
+ "blocking": {
+  "fg_eligible": 12,
+  "fg_eligible_with_fg": 4,
+  "dressed": {
+   "town_street": 19,
+   "town_park": 15
+  },
+  "shots_with_fg": 4,
+  "flagged": 2,
+  "flagged_shots": [
+   "sh10",
+   "sh12"
+  ],
+  "excused": 0,
+  "excused_shots": [],
+  "attention": {
+   "shots": 14,
+   "on_target": 14,
+   "off": []
+  },
+  "scenes_with_atmosphere": 3,
+  "scenes": 3,
+  "auto_fx": 13,
+  "per_shot": {
+   "sh01": {
+    "bare": 0.451,
+    "things": 10,
+    "fg": 1,
+    "mid": 1,
+    "bg": 8,
+    "flags": []
+   },
+   "sh02": {
+    "bare": 0.632,
+    "things": 5,
+    "fg": 0,
+    "mid": 1,
+    "bg": 4,
+    "flags": []
+   },
+   "sh03": {
+    "bare": 0.285,
+    "things": 6,
+    "fg": 0,
+    "mid": 1,
+    "bg": 5,
+    "flags": []
+   },
+   "sh04": {
+    "bare": 0.208,
+    "things": 17,
+    "fg": 1,
+    "mid": 1,
+    "bg": 15,
+    "flags": []
+   },
+   "sh05": {
+    "bare": 0.125,
+    "things": 9,
+    "fg": 0,
+    "mid": 7,
+    "bg": 2,
+    "flags": []
+   },
+   "sh06": {
+    "bare": 0.292,
+    "things": 8,
+    "fg": 1,
+    "mid": 1,
+    "bg": 6,
+    "flags": []
+   },
+   "sh07": {
+    "bare": 0.493,
+    "things": 5,
+    "fg": 0,
+    "mid": 2,
+    "bg": 3,
+    "flags": []
+   },
+   "sh08": {
+    "bare": 0.396,
+    "things": 3,
+    "fg": 0,
+    "mid": 1,
+    "bg": 2,
+    "flags": []
+   },
+   "sh09": {
+    "bare": 0.667,
+    "things": 3,
+    "fg": 0,
+    "mid": 1,
+    "bg": 2,
+    "flags": []
+   },
+   "sh10": {
+    "bare": 0.757,
+    "things": 5,
+    "fg": 0,
+    "mid": 3,
+    "bg": 2,
+    "flags": [
+     "empty frame: 76% sky or bare surface, 5 things in view (dress the set, add a \"frame\" cheat, or find an angle with the world behind)"
+    ]
+   },
+   "sh11": {
+    "bare": 0.375,
+    "things": 1,
+    "fg": 0,
+    "mid": 1,
+    "bg": 0,
+    "flags": []
+   },
+   "sh12": {
+    "bare": 0.757,
+    "things": 4,
+    "fg": 1,
+    "mid": 3,
+    "bg": 0,
+    "flags": [
+     "empty frame: 76% sky or bare surface, 4 things in view (dress the set, add a \"frame\" cheat, or find an angle with the world behind)"
+    ]
+   },
+   "sh13": {
+    "bare": 0.25,
+    "things": 1,
+    "fg": 0,
+    "mid": 1,
+    "bg": 0,
+    "flags": []
+   },
+   "sh14": {
+    "bare": 0.424,
+    "things": 3,
+    "fg": 0,
+    "mid": 2,
+    "bg": 1,
+    "flags": []
+   }
+  }
+ },
+ "slug": "hill-street",
+ "measured": "2026-12-01"
+}

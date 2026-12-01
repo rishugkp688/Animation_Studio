@@ -1,0 +1,92 @@
+SHOT REPORT hill-street
+Measured from the plan at each shot's key moment (the storyboard frame).
+It cannot judge lighting, composition or emotion: look at the storyboard if you can.
+
+14 shots, 4 flagged.
+
+sh01  ws   on kai  [hook]  0.0-2.9s  side -30  drift
+    says  kai: "On Hill Street, everything rolls downhill."
+    kai        centre 0.50,0.50     fills 19% (height 39%), face front, happy
+    life_town_street_0 left 0.10,0.51       fills 1% (height 7%), face front
+    off screen: grimes, life_town_street_1
+    frame  45% sky/bare surface, 10 things; fg 1 mid 1 bg 8; cheats: lamp_post at fg_left
+
+sh02  insert on   [hook]  2.9-7.2s  side 0  track
+    says  kai: "Bikes. Trash cans. Today, my brand-new ball."
+    off screen: kai, grimes, life_town_street_0, life_town_street_1
+    frame  63% sky/bare surface, 5 things; fg 0 mid 1 bg 4
+    !  mostly set: actors fill 0% of the frame
+
+sh03  mcu  on kai  [chase]  7.2-9.8s  side -15  track
+    says  kai: "No, no, no, no!"
+    kai        centre 0.50,0.66     fills 80% (height 80%), face front, scared
+    life_town_street_0 left 0.29,0.54       fills 3% (height 16%), face front, face blocked by kai's head
+    off screen: grimes, life_town_street_1
+    frame  28% sky/bare surface, 6 things; fg 0 mid 1 bg 5
+
+sh04  fs   on kai  [chase]  9.8-12.6s  side -70  track
+    kai        centre 0.50,0.70     fills 41% (height 67%), face three-quarter, scared
+    grimes     right 0.86,0.65      fills 13% (height 36%), face front, angry
+    off screen: life_town_street_0, life_town_street_1
+    frame  21% sky/bare surface, 17 things; fg 1 mid 1 bg 15; cheats: trash_can at fg_right
+
+sh05  mcu  on grimes  [chase]  12.6-16.5s  side 40  track
+    says  kai: "Past Mr. Grimes, who hates noise. And kids."
+    grimes     centre 0.50,0.66     fills 80% (height 80%), face front, angry
+    off screen: kai, life_town_street_0, life_town_street_1
+    frame  12% sky/bare surface, 9 things; fg 0 mid 7 bg 2
+
+sh06  ws   on kai  [chase]  16.5-19.3s  side -40  track
+    says  kai: "Through the park, faster than me."
+    kai        centre 0.50,0.49     fills 20% (height 37%), face three-quarter, determined
+    life_town_park_0 right 0.89,0.53      fills 4% (height 20%), face three-quarter
+    off screen: dozer
+    frame  29% sky/bare surface, 8 things; fg 1 mid 1 bg 6; cheats: bush_round at fg_left
+
+sh07  fs   on kai  [chase]  19.3-21.7s  side -25  track
+    kai        centre 0.49,0.77     fills 63% (height 72%), face front, determined
+    life_town_park_0 centre 0.51,0.57     fills 3% (height 14%), face front, face blocked by kai's torso
+    off screen: dozer
+    frame  49% sky/bare surface, 5 things; fg 0 mid 2 bg 3; cheats: flower_bed at fg_right
+
+sh08  mcu  on kai  [chase]  21.7-23.5s  side -15  track
+    kai        centre 0.49,0.66     fills 79% (height 79%), face front, determined+extra:sweat
+    life_town_park_0 centre 0.56,0.40     fills 3% (height 15%), face front, face blocked by lamp1.post
+    off screen: dozer
+    frame  40% sky/bare surface, 3 things; fg 0 mid 1 bg 2
+
+sh09  insert on   [danger]  23.5-26.1s  side -25  track
+    says  kai: "Straight for the busy road."
+    off screen: kai, grimes
+    frame  52% sky/bare surface, 3 things; fg 0 mid 1 bg 2
+    !  mostly set: actors fill 0% of the frame
+
+sh10  ws   on grimes  [turn]  26.1-28.5s  side 20  pull
+    says  grimes: "Got you!"
+    kai        right 0.69,0.43      fills 29% (height 47%), face back of head, surprise
+    grimes     centre 0.50,0.47     fills 16% (height 35%), face front, proud
+    frame  76% sky/bare surface, 5 things; fg 0 mid 3 bg 2
+    !  empty frame: 76% sky or bare surface, 5 things in view (dress the set, add a "frame" cheat, or find an angle with the world behind)
+
+sh11  mcu  on kai  [turn]  28.5-30.5s  side -15  push
+    kai        centre 0.50,0.66     fills 79% (height 79%), face front, surprise
+    off screen: grimes
+    frame  38% sky/bare surface, 1 things; fg 0 mid 1 bg 0
+
+sh12  two  on grimes+kai  [turn]  30.5-34.1s  side 0  drift
+    says  kai: "Mr. Grimes had run all the way down the hill."
+    grimes     left 0.28,0.63       fills 20% (height 40%), face three-quarter, proud
+    kai        right 0.72,0.65      fills 12% (height 36%), face profile, relieved
+    frame  76% sky/bare surface, 4 things; fg 1 mid 3 bg 0
+    !  empty frame: 76% sky or bare surface, 4 things in view (dress the set, add a "frame" cheat, or find an angle with the world behind)
+
+sh13  mcu  on grimes  [button]  34.1-36.3s  side -15  push
+    grimes     centre 0.50,0.65     fills 89% (height 89%), face front, laugh
+    kai        face off screen      fills 0% (height 100%), face profile, relieved
+    frame  25% sky/bare surface, 1 things; fg 0 mid 1 bg 0
+
+sh14  ms   on kai  [button]  36.3-40.7s  side -20  drift
+    says  kai: "Everything rolls downhill. Even grumpy old men."
+    kai        centre 0.50,0.71     fills 83% (height 83%), face three-quarter, joy
+    off screen: grimes
+    frame  42% sky/bare surface, 3 things; fg 0 mid 2 bg 1

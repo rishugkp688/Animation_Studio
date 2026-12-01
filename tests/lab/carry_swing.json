@@ -1,0 +1,18 @@
+{
+ "_lab": "Secondary motion: a girl walks with a lantern, stops, turns and walks on; the lantern swings on from her hand and settles (follow-through), her arms and head overlap the stop and the turn. Hands stay on the grip (prop.grip), nothing slides.",
+ "title": "Lab: carry swing",
+ "fps": 24,
+ "cast": {"hero": {"preset": "girl_ada"}},
+ "props": {"lamp": {"model": "lantern_hand"}},
+ "lines": [],
+ "scenes": [
+  {"id": "sc1", "set": "town_park", "cast": {"hero": {"at": [-6.0, 0.0], "yaw": 90}},
+   "props": {"lamp": {"held_by": "hero"}},
+   "shots": [
+    {"id": "sh1", "dur": 5.0, "show": "A girl walks with a lantern, stops short, then turns back.",
+     "intent": {"purpose": "follow", "attention": "hero"},
+     "act": [{"who": "hero", "t": 0.2, "do": "walk", "to": [-2.0, 0.0], "direct": true},
+             {"who": "hero", "t": "+0.6", "do": "walk", "to": [-4.0, 0.0], "direct": true}]}
+   ]}
+ ]
+}

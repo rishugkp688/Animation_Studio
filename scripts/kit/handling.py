@@ -35,6 +35,13 @@ FIST = 1.30          # studs from the shoulder pivot to the centre of the fist
 FIST_IN = 0.30       # studs from the arm's axis to the inner face of the fist (two-hand grips)
 GRIP_TOL = 0.075     # metres a fist may sit off its grip once the prop is held
 ARC = 0.1            # metres a prop rises above the straight line when lifted off or set down
+# The library bicycle in its own frame (front wheel towards +Y, metres at scale 1): where the
+# rider sits, the crank the pedals turn round, the handlebar grips (x = +-bar[0]), pedal radius
+# and how far each pedal sits out from the frame. kit/acting.py poses a rider from these.
+BIKE = dict(saddle=(0.0, -0.17, 0.90), crank=(0.0, -0.05, 0.32), bar=(0.25, 0.40, 0.92), pedal=0.16, pedal_lat=0.13)
+SADDLE = BIKE["saddle"]
+BIKE_DIVE = 0.014    # radians the bike's nose dips per m/s^2 of braking, about the front tyre's contact
+BIKE_DIVE_MAX = 0.07   # ~4 degrees: more would push the saddle up into the rider
 SINK_OK = 0.04       # metres a solved use may press a prop's box into the holder (kit/qc.py allows 0.05)
 
 # Spot directions from the shoulder, in the holder's pelvis frame: (lateral outward, forward, up).
@@ -43,7 +50,7 @@ SPOTS_TWO = {
     "carry": (0.0, 2.2, -0.75),
     "chest": (0.0, 2.0, -0.05),
     "out": (0.0, 2.0, 0.35),
-    "read": (0.0, 2.0, 0.75),
+    "read": (0.0, 2.0, 0.0),        # chest high, head bowed: R6 arms meet close in front, higher is over the eyes
     "up": (0.0, 0.5, 2.6),
     "low": (0.0, 1.0, -2.0),
     "pour": (0.0, 2.0, 0.2),
@@ -118,6 +125,94 @@ def grips_of(meta):
     return None, []
 
 
+# Follow-through on carried props: a damped spring driven by what carries them (the same spring
+# as the body's overlap, kit/acting.SECONDARY_*). Pure and QC-visible: it is part of xf().
+FOLLOW_DT = 1.0 / 48
+FOLLOW_HZ = 2.2
+FOLLOW_DAMP = 0.3
+FOLLOW_WINDOW = 1.0
+FOLLOW_PITCH = 0.9        # radians of rock per (m/s^2 / (rad/s)^2): a hard brake tips a parcel ~3 degrees
+FOLLOW_PITCH_MAX = 0.09
+FOLLOW_BUMP = 0.006       # metres a carried thing jiggles up on its own while what carries it rolls
+FOLLOW_SPEED = 4.0        # m/s at which the jiggle is full
+
+
+def _follow_through(ptr, t):
+    """(pitch radians, lift metres) a thing riding on prop `ptr` adds at t."""
+    dt = FOLLOW_DT
+    i0 = int(math.floor(t / dt))
+    cache = ptr.__dict__.setdefault("_follow_cache", {})
+
+    def at(i):
+        if i not in cache:
+            if len(cache) > 40000:
+                cache.clear()
+            x = ptr.xf(i * dt)
+            cache[i] = None if x is None else (x[1], (x[0][0][1], x[0][1][1]))   # origin, local +Y in the world
+        return cache[i]
+    cur = at(i0)
+    if cur is None:
+        return 0.0, 0.0
+    w = mx.TAU * FOLLOW_HZ
+    z = FOLLOW_DAMP
+    wd = w * math.sqrt(1 - z * z)
+    fy = cur[1]
+    y = 0.0
+    nxt = at(i0 + 1)
+    for k in range(int(FOLLOW_WINDOW / dt)):
+        a, b, e = at(i0 - k - 1), at(i0 - k), nxt
+        if a is None or b is None or e is None or math.dist(a[0], b[0]) > 0.5 or math.dist(b[0], e[0]) > 0.5:
+            break
+        acc = [(e[0][j] - 2 * b[0][j] + a[0][j]) / (dt * dt) for j in range(2)]
+        s_ = (k + 0.5) * dt
+        y += (acc[0] * fy[0] + acc[1] * fy[1]) * math.exp(-z * w * s_) * math.sin(wd * s_) / wd * dt
+        nxt = b
+    nx = at(i0 + 1)
+    speed = math.dist(cur[0][:2], nx[0][:2]) / dt if nx is not None and math.dist(cur[0], nx[0]) < 0.5 else 0.0
+    # braking (acceleration backwards) tips the top forward: forward is the parent's +Y, so a
+    # positive rotation about +X lifts the front; the inertia rocks it the other way
+    pitch = mx.clamp(-FOLLOW_PITCH * y, -FOLLOW_PITCH_MAX, FOLLOW_PITCH_MAX)
+    bump = FOLLOW_BUMP * min(1.0, speed / FOLLOW_SPEED) * 0.5 * (1.0 + mx.noise1(t * 7.0, 31))
+    return pitch, bump
+
+
+SWING_GAIN = 2.5          # radians per (m/s^2 / (rad/s)^2): a walk stop swings a lantern ~8 degrees
+SWING_MAX = 0.35
+
+
+def _axis_rot(axis, a):
+    x, y, z = axis
+    c, s_ = math.cos(a), math.sin(a)
+    C = 1 - c
+    return [[c + x * x * C, x * y * C - z * s_, x * z * C + y * s_], [y * x * C + z * s_, c + y * y * C, y * z * C - x * s_],
+            [z * x * C - y * s_, z * y * C + x * s_, c + z * z * C]]
+
+
+def _holder_swing(perf, t):
+    """Swing angle (radians about the holder's left axis: + swings the bottom back) of a thing hanging from perf's hand at t:
+    the holder's forward acceleration through a damped spring (kit/acting.Performer._kin samples)."""
+    dt = FOLLOW_DT          # the grid Performer._kin samples on (acting.SECONDARY_DT)
+    i0 = int(math.floor(t / dt))
+    cur = perf._kin(i0)
+    if cur is None or cur[4]:
+        return 0.0
+    w = mx.TAU * FOLLOW_HZ * 0.6
+    z = FOLLOW_DAMP
+    wd = w * math.sqrt(1 - z * z)
+    c, sn = math.cos(cur[2]), math.sin(cur[2])
+    y = 0.0
+    nxt = perf._kin(i0 + 1)
+    for k in range(int(FOLLOW_WINDOW * 1.5 / dt)):
+        a, b, e = perf._kin(i0 - k - 1), perf._kin(i0 - k), nxt
+        if a is None or b is None or e is None or a[3] != e[3] or math.hypot(e[0] - a[0], e[1] - a[1]) > 0.5:
+            break
+        af = ((e[0] - 2 * b[0] + a[0]) * sn - (e[1] - 2 * b[1] + a[1]) * c) / (dt * dt)
+        s_ = (k + 0.5) * dt
+        y += af * math.exp(-z * w * s_) * math.sin(wd * s_) / wd * dt
+        nxt = b
+    return mx.clamp(SWING_GAIN * y, -SWING_MAX, SWING_MAX)    # it lags: speeding up swings it back
+
+
 class PropTrack:
     """Where one prop is at every moment of the film."""
 
@@ -126,17 +221,31 @@ class PropTrack:
         self.variant = variant or {}
         self.mode, self.grips = grips_of(meta)
         self.hold = meta.get("hold")
-        self.segs = []          # (t, blend, state); state kind: off | world | held
+        self.segs = []          # (t, blend, state); state kind: off | world | held | flight | path | on | ridden
         self.tilts = []         # (t, degrees, blend)
         self.slides = []        # (t, metres up the handle, blend): where a tool's fist holds it
         self.stage = None
         self._cache = {}
+        self._roll = None       # cumulative rolled distance for spinning parts (see spin_angle)
+        # an animal (a model with a rig) walks, sits and looks about on top of where it goes
+        from .creature import Creature
+        self.creature = Creature(self, meta["rig"]) if meta.get("rig") else None
 
     # ------------------------------------------------------------ timeline
     def add(self, t, state, blend=0.0):
         self.segs.append((t, blend, state))
         self.segs.sort(key=lambda x: x[0])
         self._cache.clear()
+        self._roll = None
+        if self.creature is not None:
+            self.creature.reset()
+        # a prop riding on this one ("on") caches where it was: forget that too
+        for other in (self.stage.props.values() if self.stage is not None else ()):
+            if other is not self:
+                other._cache.clear()
+                other._roll = None
+                if other.creature is not None:
+                    other.creature.reset()
 
     def tilt(self, t, deg, blend=0.4):
         self.tilts.append((t, deg, blend))
@@ -202,6 +311,15 @@ class PropTrack:
         if self.hold == "tool":
             side = hands if hands in ("r", "l") else "r"
             return self.tool_xf(p.pose(t)["mats"]["arm_" + side], bp["yaw"], st.get("point", "up"), s, t)
+        if st.get("fist"):
+            # riding in the fist through a throw's wind-up (kit/layout._throw): the grip on the fist.
+            # The hold that lets go of it blends out towards the plain hold (`grip_world(plain=True)`),
+            # so posing the arm never reads this.
+            side = hands if hands in ("r", "l") else "r"
+            fist = fist_world(p, p.pose(t)["mats"], side)
+            rot = _m3mul(_mat3(pm), _rz(math.radians(st.get("yaw", 0.0))))
+            g = tuple(c * self.scale for c in self.grips[0]) if self.grips else (0.0, 0.0, 0.0)
+            return rot, mx.v_sub(fist, _m3vec(rot, g))
         # tipped about the body's own sideways axis whatever way the prop is turned in the hand
         # (a mug turned round so its handle points out still tips towards the mouth)
         rel = _m3mul(_rx(tilt), _rz(math.radians(st.get("yaw", 0.0))))
@@ -229,7 +347,20 @@ class PropTrack:
             fist = (sg * lat + FIST * s * d[0] / n, FIST * s * d[1] / n, sh_z + FIST * s * d[2] / n)
             g = tuple(c * self.scale for c in self.grips[0]) if self.grips else (0.0, 0.0, 0.0)
             o_local = mx.v_sub(fist, _m3vec(rel, g))
-        return rot, mx.transform(pm, o_local)
+        org = mx.transform(pm, o_local)
+        if self.meta.get("swing"):
+            # a hanging thing (a lantern, a bucket, a bag) swings on from the hand when its holder
+            # starts, stops or turns: rotate about the holder's sideways axis through the grip
+            ang = _holder_swing(p, t)
+            if ang:
+                yaw = bp["yaw"]
+                axis = (math.cos(yaw), math.sin(yaw), 0.0)
+                ra = _axis_rot(axis, ang)
+                g = tuple(c * self.scale for c in self.grips[0]) if self.grips else (0.0, 0.0, 0.0)
+                gw = mx.v_add(org, _m3vec(rot, g))
+                rot = _m3mul(ra, rot)
+                org = mx.v_sub(gw, _m3vec(rot, g))
+        return rot, org
 
     def tool_xf(self, am, yaw, point, s, t):
         """(rotation, origin) of this tool in a fist at the end of the arm matrix `am` (the strike
@@ -314,19 +445,183 @@ class PropTrack:
                 out += self._cache[("flight", id(st))][2]
         return out
 
+    def _path(self, st, t):
+        """A driven, carried-off or thrown move from p0 to p1 between t0 and t1 (eased), with an
+        optional arc (height at mid-flight) and a trot (`hop` metres, `hop_hz` bounces a second)."""
+        span = max(st["t1"] - st["t0"], 1e-6)
+        u = mx.clamp((t - st["t0"]) / span)
+        e = st.get("ease", "both")
+        q = {"none": u, "in": u * u, "out": 1 - (1 - u) ** 2}.get(e, mx.smooth(u))
+        pos = mx.v_lerp(st["p0"], st["p1"], q)
+        z = pos[2] + st.get("arc", 0.0) * math.sin(math.pi * u)
+        if st.get("hop") and 0.0 < u < 1.0:
+            z += st["hop"] * abs(math.sin(math.pi * st.get("hop_hz", 3.0) * (t - st["t0"])))
+        yaw = mx.angle_lerp(st["yaw0"], st["yaw1"], mx.smooth(min(1.0, u / max(st.get("turn", 1.0), 1e-3))))
+        r = _m3mul(_rz(yaw), _rx(self._tilt_at(t) + math.radians(st.get("spin", 0.0)) * u))
+        if st.get("spin") and self.meta.get("shape") == "sphere":
+            # a ball's origin is its base: it rolls about its middle, not the floor point (a tumbling
+            # box keeps its base as the pivot so it lands base-first where it was aimed)
+            lo, hi = self.meta["bbox"]
+            c = tuple(0.5 * (lo[i] + hi[i]) * self.scale for i in range(3))
+            r0 = _m3mul(_rz(yaw), _rx(self._tilt_at(t)))
+            d = mx.v_sub(_m3vec(r0, c), _m3vec(r, c))
+            return r, (pos[0] + d[0], pos[1] + d[1], z + d[2])
+        return r, (pos[0], pos[1], z)
+
+    def _topple(self, st, t):
+        """Knocked over (kit/layout._knock): tips about the bottom edge on the far side of the push
+        under gravity (slowly, then fast), the edge skidding on a little, lands on its side with
+        one small rebound, and lies there."""
+        dur = max(st["dur"], 1e-3)
+        u = mx.clamp((t - st["t0"]) / dur)
+        ang = 0.5 * math.pi * (0.3 * u + 0.7 * u * u)
+        if t > st["t0"] + dur:
+            tb = t - st["t0"] - dur
+            ang -= math.radians(7.0) * math.exp(-tb * 7.0) * abs(math.sin(min(tb * 14.0, math.pi)))
+        ra = _axis_rot(st["axis"], ang)
+        e = st["push"]
+        sl = st.get("slide", 0.0) * (1 - (1 - u) ** 2)
+        pv = (st["pivot"][0] + e[0] * sl, st["pivot"][1] + e[1] * sl, st["pivot"][2])
+        rot = _m3mul(ra, st["r0"])
+        org = mx.v_add(pv, _m3vec(ra, mx.v_sub(st["o0"], st["pivot"])))
+        return rot, org
+
+    def _on(self, st, t):
+        """Carried by another prop (a parcel in the truck's bin): its pose relative to the parent,
+        plus follow-through: it rocks on its base when the parent speeds up or brakes, and jiggles
+        a little with the road while the parent moves (FOLLOW_*)."""
+        ptr = self.stage.props[st["to"]]
+        parent = ptr.xf(t)
+        if parent is None:
+            return None
+        pr, po = parent
+        rot = _m3mul(pr, st["rel"])
+        org = mx.v_add(po, _m3vec(pr, st["off"]))
+        if st.get("follow", True) and FOLLOW_PITCH:
+            pitch, bump = _follow_through(ptr, t)
+            if pitch or bump:
+                # rock about the parent's sideways axis, through the prop's own base (its origin)
+                rot = _m3mul(_m3mul(pr, _rx(pitch)), st["rel"])
+                org = (org[0], org[1], org[2] + bump)
+        return rot, org
+
+    def _ridden(self, st, t):
+        """A bicycle under its rider: the frame follows the rider's root and heading."""
+        p = self.stage.performers[st["who"]]
+        bs = p.base(t)
+        if bs is None:
+            return None
+        seat = bs.get("seat") or {}
+        x, y = (seat["x"], seat["y"]) if seat.get("kind") == "ride" else bs["root"][:2]
+        yaw = (seat.get("yaw", bs["yaw"]) if seat.get("kind") == "ride" else bs["yaw"]) + math.pi
+        lean = seat.get("lean", 0.0) if seat.get("kind") == "ride" else 0.0
+        dive = mx.clamp(-seat.get("acc", 0.0) * BIKE_DIVE, 0.0, BIKE_DIVE_MAX) if seat.get("kind") == "ride" else 0.0
+        r = _m3mul(_m3mul(_rz(yaw), mx.euler_matrix(0.0, lean, 0.0)), _rx(-dive))
+        k = self.scale
+        # the saddle sits SADDLE behind the frame's origin: put the saddle over the rider's seat
+        off = _m3vec(_rz(yaw), (0.0, SADDLE[1] * k, 0.0))
+        o = (x - off[0], y - off[1], bs["floor"])
+        if dive:
+            # pitch about the front tyre's contact, so the back wheel lifts instead of sinking
+            front = (0.0, 0.52 * k, 0.0)
+            r0 = _m3mul(_rz(yaw), mx.euler_matrix(0.0, lean, 0.0))
+            o = mx.v_add(o, mx.v_sub(_m3vec(r0, front), _m3vec(r, front)))
+        return r, o
+
     def _state_xf(self, st, t):
         if st is None or st["kind"] == "off":
             return None
         if st["kind"] == "flight":
             return self._flight(st, t)
+        if st["kind"] == "path":
+            return self._path(st, t)
+        if st["kind"] == "on":
+            return self._on(st, t)
+        if st["kind"] == "ridden":
+            return self._ridden(st, t)
+        if st["kind"] == "topple":
+            return self._topple(st, t)
         if st["kind"] == "world":
             yaw = math.radians(st.get("yaw", 0.0))
             r = _m3mul(_rz(yaw), _rx(self._tilt_at(t) + math.radians(st.get("lie", 0.0))))
             return r, tuple(st["pos"])
         return self._held(st, t)
 
+    # ------------------------------------------------------------ moving parts
+    ROLL_HZ = 48
+
+    def _skidding(self, t):
+        st = self.state_at(t)
+        if not st or st["kind"] != "ridden":
+            return False
+        bs = self.stage.performers[st["who"]].base(t) if self.stage else None
+        return bool(((bs or {}).get("seat") or {}).get("skid"))
+
+    def rolled(self, t, locked=False):
+        """Metres the prop has rolled forward (its own +Y) by t; `locked`: not counting skids,
+        when a braked wheel slides instead of turning. Jumps (a cut to a new scene) do not roll."""
+        if self._roll is None:
+            self._roll = {False: [0.0], True: [0.0]}
+            self._roll_last = self._xf_base(0.0)
+        n = int(t * self.ROLL_HZ)
+        free, lock = self._roll[False], self._roll[True]
+        while len(free) <= n + 1:
+            i = len(free)
+            ti = i / self.ROLL_HZ
+            cur = self._xf_base(ti)
+            prev = self._roll_last
+            d = 0.0
+            if cur is not None and prev is not None:
+                step = mx.v_sub(cur[1], prev[1])
+                if mx.v_len(step) < 1.0:
+                    d = mx.v_dot(step, _m3vec(cur[0], (0.0, 1.0, 0.0)))
+            free.append(free[-1] + d)
+            lock.append(lock[-1] + (0.0 if self._skidding(ti) else d))
+            self._roll_last = cur
+        arr = self._roll[bool(locked)]
+        u = t * self.ROLL_HZ - n
+        return arr[n] + (arr[n + 1] - arr[n]) * u
+
+    def spin_angle(self, part, t):
+        """Radians a spinning part (a wheel) has turned about its axis by t, from the distance rolled."""
+        sp = (self.meta.get("spin") or {})[part]
+        return -self.rolled(t, locked=bool(sp.get("lock"))) / max(1e-3, sp["r"] * self.scale)
+
+    def part_euler(self, part, t):
+        """Euler angles (radians, model axes) of an animal's moving part (a leg, the head, the
+        tail) at t, from kit/creature.py; None for a part that is not rigged."""
+        if self.creature is None or part not in (self.creature.rig.get("parts") or {}):
+            return None
+        st = self._creature_state(t)
+        return None if st is None else st[3].get(part)
+
+    def _creature_state(self, t):
+        key = ("creature", round(t, 4))
+        if key not in self._cache:
+            base = self._xf_base(t)
+            self._cache[key] = None if base is None else self.creature.state(t, base)
+        return self._cache[key]
+
     def xf(self, t):
-        """(3x3 rotation, origin) in world space at t, or None when the prop is not on stage."""
+        """(3x3 rotation, origin) in world space at t, or None when the prop is not on stage.
+        An animal's body pose (sitting back on its haunches, lying down, the bob of a trot) is
+        part of where it is."""
+        if self.creature is None:
+            return self._xf_base(t)
+        key = ("body", round(t, 4))
+        if key in self._cache:
+            return self._cache[key]
+        base = self._xf_base(t)
+        out = None
+        if base is not None:
+            pitch, roll, lift, _ = self._creature_state(t)
+            r, o = base
+            out = (_m3mul(r, _m3mul(_rx(pitch), mx.euler_matrix(0.0, roll, 0.0))), mx.v_add(o, _m3vec(r, (0.0, 0.0, lift))))
+        self._cache[key] = out
+        return out
+
+    def _xf_base(self, t):
+        """Where the prop is from its timeline alone (for an animal: before its body pose)."""
         key = round(t, 4)
         if key in self._cache:
             return self._cache[key]
@@ -373,8 +668,15 @@ class PropTrack:
         r, o = x
         return mx.v_add(o, _m3vec(r, self.local_point(name)))
 
-    def grip_world(self, t):
-        x = self.xf(t)
+    def grip_world(self, t, plain=False):
+        """World grip points at t. `plain`: where the grips are in the holder's plain hold even while
+        the prop rides in a throwing fist (what the hold reaching for it reads; no loop through the arm)."""
+        x = None
+        if plain:
+            st = self.state_at(t)
+            if st and st["kind"] == "held" and st.get("fist"):
+                x = self._held(dict(st, fist=False), t)
+        x = x or self.xf(t)
         if x is None:
             return []
         r, o = x
@@ -390,6 +692,9 @@ class PropTrack:
         c_local = tuple((a + b) / 2 * self.scale for a, b in zip(lo, hi))
         half = tuple(max(0.002, (b - a) / 2 * self.scale - shrink) for a, b in zip(lo, hi))
         ax = [(r[0][i], r[1][i], r[2][i]) for i in range(3)]
+        if self.meta.get("shape") == "sphere":
+            # a ball looks the same however it has rolled: its box stays upright round its centre
+            ax = [(1.0, 0.0, 0.0), (0.0, 1.0, 0.0), (0.0, 0.0, 1.0)]
         return OBB(f"prop:{self.id}", mx.v_add(o, _m3vec(r, c_local)), ax, half)
 
     def obbs(self, t, shrink=0.01):
@@ -413,8 +718,10 @@ class PropTrack:
         st = self.state_at(t)
         if st is None or st["kind"] == "off":
             return None
-        if st["kind"] in ("world", "flight"):
+        if st["kind"] in ("world", "flight", "path", "topple"):
             return st.get("set")
+        if st["kind"] == "on":
+            return self.stage.props[st["to"]].where(t)
         p = self.stage.performers[st["who"]]
         return p.where(t)
 
@@ -574,7 +881,7 @@ def g_handle(ctx, lt, dur, p):
             return {"arm_" + side: ctx.aim("arm_" + side, ctx.target(p["aim"]))}
         sg = 1 if side == "r" else -1
         return {"arm_" + side: tuple(p.get("ready", (-0.12, -0.08 * sg, 0.0)))}
-    grips = tr.grip_world(ctx.t)
+    grips = tr.grip_world(ctx.t, plain=True)
     if not grips:
         return {}
     pm = ctx.mats["pelvis"]

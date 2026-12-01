@@ -1,0 +1,71 @@
+{
+ "_lab": "Injected fault: the cat trots straight through the boy's legs: creature.collision must fire.",
+ "_expect": {
+  "rules": [
+   "creature.collision"
+  ],
+  "twin": "cat"
+ },
+ "title": "Lab",
+ "fps": 24,
+ "cast": {
+  "hero": {
+   "preset": "boy_kai"
+  }
+ },
+ "props": {
+  "cat": {
+   "model": "cat"
+  }
+ },
+ "lines": [],
+ "scenes": [
+  {
+   "id": "sc1",
+   "set": "town_park",
+   "cast": {
+    "hero": {
+     "at": [
+      0.0,
+      0.0
+     ],
+     "yaw": 180
+    }
+   },
+   "props": {
+    "cat": {
+     "at": [
+      -2.0,
+      0.0
+     ],
+     "yaw": -90
+    }
+   },
+   "shots": [
+    {
+     "id": "sh1",
+     "dur": 4.0,
+     "show": "A grey cat crosses the park path.",
+     "cam": {
+      "size": "ws",
+      "on": "hero",
+      "side": -20,
+      "height": "eye"
+     },
+     "act": [
+      {
+       "who": "cat",
+       "t": 0.3,
+       "do": "move",
+       "to": [
+        2.0,
+        0.0
+       ],
+       "speed": 1.2
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

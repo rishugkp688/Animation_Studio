@@ -1,7 +1,10 @@
 {
  "errors": [],
  "warns": [
-  "duration 68.0s is outside the 45-65 s target; the picture review must justify it"
+  "picture: line m01 names 'eat' but does not show it on purpose: Made before the picture gate: the question is about Dad's lie and no food is staged.",
+  "picture: line d01 names 'ate' but does not show it on purpose: Dad's answer is the lie, so there is nothing to show; made before the picture gate.",
+  "picture: line n06 names 'night' but does not show it on purpose: Made before the picture gate: grandpa_living only has an afternoon look.",
+  "picture: line n07 names 'night' but does not show it on purpose: Made before the picture gate: grandpa_living only has an afternoon look."
  ],
  "facts": {
   "locations": 3,
@@ -34,6 +37,7 @@
   "duration": 68.03,
   "shots_per_minute": 22.9,
   "longest_shot": 4.39,
-  "words_per_minute": 108.5
+  "words_per_minute": 108.5,
+  "picture_waivers": 4
  }
 }

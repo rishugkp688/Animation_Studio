@@ -56,5 +56,64 @@
  ],
  "polys": 2686,
  "builder": "creature.dog",
- "fingerprint": "25808208b5d3"
+ "fingerprint": "25808208b5d3",
+ "license": {
+  "source": "own",
+  "spdx": "own",
+  "author": "Blocky Studio procedural builder creature.dog",
+  "url": null
+ },
+ "style": "blocky",
+ "placement": {
+  "on": "floor",
+  "clearance": 0.05,
+  "indoor": true,
+  "outdoor": false,
+  "zones": [
+   "any"
+  ],
+  "near": [],
+  "avoid": [],
+  "scale": [
+   0.9,
+   1.1
+  ]
+ },
+ "affordances": {
+  "hold": {
+   "grip": {
+    "two": [
+     [
+      -0.17,
+      -0.05,
+      0.25
+     ],
+     [
+      0.17,
+      -0.05,
+      0.25
+     ]
+    ]
+   },
+   "hold": "upright",
+   "hands": "two"
+  },
+  "carry": {
+   "grip": {
+    "two": [
+     [
+      -0.17,
+      -0.05,
+      0.25
+     ],
+     [
+      0.17,
+      -0.05,
+      0.25
+     ]
+    ]
+   },
+   "hands": "two"
+  }
+ }
 }

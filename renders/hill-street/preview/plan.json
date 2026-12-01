@@ -1,0 +1,2415 @@
+{
+ "title": "Hill Street",
+ "narrator": "kai",
+ "fps": 24,
+ "duration": 40.68,
+ "screenplay": "7f2f0bceb30f",
+ "frames": 976,
+ "scratch_timing": false,
+ "shots": [
+  {
+   "id": "sh01",
+   "scene": "sc1",
+   "set": "town_street",
+   "time": "sunset",
+   "beat": "hook",
+   "t0": 0.0,
+   "t1": 2.93,
+   "f0": 1,
+   "f1": 70,
+   "size": "ws",
+   "ambience": "town",
+   "reverb": [
+    0.5,
+    0.05
+   ],
+   "subjects": [
+    "kai"
+   ]
+  },
+  {
+   "id": "sh02",
+   "scene": "sc1",
+   "set": "town_street",
+   "time": "sunset",
+   "beat": "hook",
+   "t0": 2.93,
+   "t1": 7.22,
+   "f0": 71,
+   "f1": 173,
+   "size": "insert",
+   "ambience": "town",
+   "reverb": [
+    0.5,
+    0.05
+   ],
+   "subjects": []
+  },
+  {
+   "id": "sh03",
+   "scene": "sc1",
+   "set": "town_street",
+   "time": "sunset",
+   "beat": "chase",
+   "t0": 7.22,
+   "t1": 9.75,
+   "f0": 174,
+   "f1": 234,
+   "size": "mcu",
+   "ambience": "town",
+   "reverb": [
+    0.5,
+    0.05
+   ],
+   "subjects": [
+    "kai"
+   ]
+  },
+  {
+   "id": "sh04",
+   "scene": "sc1",
+   "set": "town_street",
+   "time": "sunset",
+   "beat": "chase",
+   "t0": 9.75,
+   "t1": 12.55,
+   "f0": 235,
+   "f1": 301,
+   "size": "fs",
+   "ambience": "town",
+   "reverb": [
+    0.5,
+    0.05
+   ],
+   "subjects": [
+    "kai"
+   ]
+  },
+  {
+   "id": "sh05",
+   "scene": "sc1",
+   "set": "town_street",
+   "time": "sunset",
+   "beat": "chase",
+   "t0": 12.55,
+   "t1": 16.54,
+   "f0": 302,
+   "f1": 397,
+   "size": "mcu",
+   "ambience": "town",
+   "reverb": [
+    0.5,
+    0.05
+   ],
+   "subjects": [
+    "grimes"
+   ]
+  },
+  {
+   "id": "sh06",
+   "scene": "sc2",
+   "set": "town_park",
+   "time": "sunset",
+   "beat": "chase",
+   "t0": 16.54,
+   "t1": 19.34,
+   "f0": 398,
+   "f1": 464,
+   "size": "ws",
+   "ambience": "town",
+   "reverb": [
+    0.5,
+    0.05
+   ],
+   "subjects": [
+    "kai"
+   ]
+  },
+  {
+   "id": "sh07",
+   "scene": "sc2",
+   "set": "town_park",
+   "time": "sunset",
+   "beat": "chase",
+   "t0": 19.34,
+   "t1": 21.74,
+   "f0": 465,
+   "f1": 522,
+   "size": "fs",
+   "ambience": "town",
+   "reverb": [
+    0.5,
+    0.05
+   ],
+   "subjects": [
+    "kai"
+   ]
+  },
+  {
+   "id": "sh08",
+   "scene": "sc2",
+   "set": "town_park",
+   "time": "sunset",
+   "beat": "chase",
+   "t0": 21.74,
+   "t1": 23.54,
+   "f0": 523,
+   "f1": 565,
+   "size": "mcu",
+   "ambience": "town",
+   "reverb": [
+    0.5,
+    0.05
+   ],
+   "subjects": [
+    "kai"
+   ]
+  },
+  {
+   "id": "sh09",
+   "scene": "sc3",
+   "set": "town_crossing",
+   "time": "sunset",
+   "beat": "danger",
+   "t0": 23.54,
+   "t1": 26.14,
+   "f0": 566,
+   "f1": 627,
+   "size": "insert",
+   "ambience": "town",
+   "reverb": [
+    0.5,
+    0.05
+   ],
+   "subjects": []
+  },
+  {
+   "id": "sh10",
+   "scene": "sc3",
+   "set": "town_crossing",
+   "time": "sunset",
+   "beat": "turn",
+   "t0": 26.14,
+   "t1": 28.54,
+   "f0": 628,
+   "f1": 685,
+   "size": "ws",
+   "ambience": "town",
+   "reverb": [
+    0.5,
+    0.05
+   ],
+   "subjects": [
+    "grimes"
+   ]
+  },
+  {
+   "id": "sh11",
+   "scene": "sc3",
+   "set": "town_crossing",
+   "time": "sunset",
+   "beat": "turn",
+   "t0": 28.54,
+   "t1": 30.54,
+   "f0": 686,
+   "f1": 733,
+   "size": "mcu",
+   "ambience": "town",
+   "reverb": [
+    0.5,
+    0.05
+   ],
+   "subjects": [
+    "kai"
+   ]
+  },
+  {
+   "id": "sh12",
+   "scene": "sc3",
+   "set": "town_crossing",
+   "time": "sunset",
+   "beat": "turn",
+   "t0": 30.54,
+   "t1": 34.14,
+   "f0": 734,
+   "f1": 819,
+   "size": "two",
+   "ambience": "town",
+   "reverb": [
+    0.5,
+    0.05
+   ],
+   "subjects": [
+    "grimes",
+    "kai"
+   ]
+  },
+  {
+   "id": "sh13",
+   "scene": "sc3",
+   "set": "town_crossing",
+   "time": "sunset",
+   "beat": "button",
+   "t0": 34.14,
+   "t1": 36.34,
+   "f0": 820,
+   "f1": 872,
+   "size": "mcu",
+   "ambience": "town",
+   "reverb": [
+    0.5,
+    0.05
+   ],
+   "subjects": [
+    "grimes"
+   ]
+  },
+  {
+   "id": "sh14",
+   "scene": "sc3",
+   "set": "town_crossing",
+   "time": "sunset",
+   "beat": "button",
+   "t0": 36.34,
+   "t1": 40.68,
+   "f0": 873,
+   "f1": 976,
+   "size": "ms",
+   "ambience": "town",
+   "reverb": [
+    0.5,
+    0.05
+   ],
+   "subjects": [
+    "kai"
+   ]
+  }
+ ],
+ "lines": [
+  {
+   "id": "n01",
+   "who": "kai",
+   "kind": "vo",
+   "text": "On Hill Street, everything rolls downhill.",
+   "t0": 0.1,
+   "t1": 2.88,
+   "shot": "sh01",
+   "file": "voice/takes/n01.wav",
+   "words": [
+    {
+     "w": "On",
+     "s": 0.1,
+     "e": 0.3
+    },
+    {
+     "w": "Hill",
+     "s": 0.3,
+     "e": 0.52
+    },
+    {
+     "w": "Street,",
+     "s": 0.52,
+     "e": 0.92
+    },
+    {
+     "w": "everything",
+     "s": 1.3,
+     "e": 1.58
+    },
+    {
+     "w": "rolls",
+     "s": 1.58,
+     "e": 2.02
+    },
+    {
+     "w": "downhill.",
+     "s": 2.02,
+     "e": 2.5
+    }
+   ],
+   "gain": 0.0
+  },
+  {
+   "id": "n02",
+   "who": "kai",
+   "kind": "vo",
+   "text": "Bikes. Trash cans. Today, my brand-new ball.",
+   "t0": 3.03,
+   "t1": 7.17,
+   "shot": "sh02",
+   "file": "voice/takes/n02.wav",
+   "words": [
+    {
+     "w": "Bikes.",
+     "s": 3.03,
+     "e": 3.55
+    },
+    {
+     "w": "Trash",
+     "s": 4.15,
+     "e": 4.17
+    },
+    {
+     "w": "cans.",
+     "s": 4.17,
+     "e": 4.61
+    },
+    {
+     "w": "Today,",
+     "s": 5.23,
+     "e": 5.51
+    },
+    {
+     "w": "my",
+     "s": 6.09,
+     "e": 6.25
+    },
+    {
+     "w": "brand-new",
+     "s": 6.25,
+     "e": 6.69
+    },
+    {
+     "w": "ball.",
+     "s": 6.69,
+     "e": 6.99
+    }
+   ],
+   "gain": 0.0
+  },
+  {
+   "id": "d01",
+   "who": "kai",
+   "kind": "dialogue",
+   "text": "No, no, no, no!",
+   "t0": 7.32,
+   "t1": 9.7,
+   "shot": "sh03",
+   "file": "voice/takes/d01.wav",
+   "words": [
+    {
+     "w": "No,",
+     "s": 7.32,
+     "e": 7.82
+    },
+    {
+     "w": "no,",
+     "s": 7.98,
+     "e": 8.2
+    },
+    {
+     "w": "no,",
+     "s": 8.32,
+     "e": 8.62
+    },
+    {
+     "w": "no!",
+     "s": 8.62,
+     "e": 9.1
+    }
+   ],
+   "gain": 0.0
+  },
+  {
+   "id": "n03",
+   "who": "kai",
+   "kind": "vo",
+   "text": "Past Mr. Grimes, who hates noise. And kids.",
+   "t0": 12.75,
+   "t1": 16.49,
+   "shot": "sh05",
+   "file": "voice/takes/n03.wav",
+   "words": [
+    {
+     "w": "Past",
+     "s": 12.75,
+     "e": 13.05
+    },
+    {
+     "w": "Mr.",
+     "s": 13.05,
+     "e": 13.35
+    },
+    {
+     "w": "Grimes,",
+     "s": 13.65,
+     "e": 13.79
+    },
+    {
+     "w": "who",
+     "s": 14.29,
+     "e": 14.33
+    },
+    {
+     "w": "hates",
+     "s": 14.33,
+     "e": 14.59
+    },
+    {
+     "w": "noise.",
+     "s": 14.59,
+     "e": 15.01
+    },
+    {
+     "w": "And",
+     "s": 15.67,
+     "e": 15.83
+    },
+    {
+     "w": "kids.",
+     "s": 15.83,
+     "e": 16.19
+    }
+   ],
+   "gain": 0.0
+  },
+  {
+   "id": "n04",
+   "who": "kai",
+   "kind": "vo",
+   "text": "Through the park, faster than me.",
+   "t0": 16.74,
+   "t1": 18.72,
+   "shot": "sh06",
+   "file": "voice/takes/n04.wav",
+   "words": [
+    {
+     "w": "Through",
+     "s": 16.74,
+     "e": 16.96
+    },
+    {
+     "w": "the",
+     "s": 16.96,
+     "e": 17.04
+    },
+    {
+     "w": "park,",
+     "s": 17.04,
+     "e": 17.28
+    },
+    {
+     "w": "faster",
+     "s": 17.62,
+     "e": 17.8
+    },
+    {
+     "w": "than",
+     "s": 17.8,
+     "e": 18.22
+    },
+    {
+     "w": "me.",
+     "s": 18.22,
+     "e": 18.52
+    }
+   ],
+   "gain": 0.0
+  },
+  {
+   "id": "n05",
+   "who": "kai",
+   "kind": "vo",
+   "text": "Straight for the busy road.",
+   "t0": 23.74,
+   "t1": 25.16,
+   "shot": "sh09",
+   "file": "voice/takes/n05.wav",
+   "words": [
+    {
+     "w": "Straight",
+     "s": 23.74,
+     "e": 24.06
+    },
+    {
+     "w": "for",
+     "s": 24.06,
+     "e": 24.26
+    },
+    {
+     "w": "the",
+     "s": 24.26,
+     "e": 24.4
+    },
+    {
+     "w": "busy",
+     "s": 24.4,
+     "e": 24.64
+    },
+    {
+     "w": "road.",
+     "s": 24.64,
+     "e": 24.96
+    }
+   ],
+   "gain": 0.0
+  },
+  {
+   "id": "d02",
+   "who": "grimes",
+   "kind": "dialogue",
+   "text": "Got you!",
+   "t0": 27.14,
+   "t1": 28.39,
+   "shot": "sh10",
+   "file": "voice/takes/d02.wav",
+   "words": [
+    {
+     "w": "Got",
+     "s": 27.68,
+     "e": 27.92
+    },
+    {
+     "w": "you!",
+     "s": 27.92,
+     "e": 28.22
+    }
+   ],
+   "gain": 0.0
+  },
+  {
+   "id": "n06",
+   "who": "kai",
+   "kind": "vo",
+   "text": "Mr. Grimes had run all the way down the hill.",
+   "t0": 30.74,
+   "t1": 33.76,
+   "shot": "sh12",
+   "file": "voice/takes/n06.wav",
+   "words": [
+    {
+     "w": "Mr.",
+     "s": 30.74,
+     "e": 31.04
+    },
+    {
+     "w": "Grimes",
+     "s": 31.3,
+     "e": 31.52
+    },
+    {
+     "w": "had",
+     "s": 31.52,
+     "e": 31.8
+    },
+    {
+     "w": "run",
+     "s": 31.8,
+     "e": 32.1
+    },
+    {
+     "w": "all",
+     "s": 32.1,
+     "e": 32.52
+    },
+    {
+     "w": "the",
+     "s": 32.52,
+     "e": 32.68
+    },
+    {
+     "w": "way",
+     "s": 32.68,
+     "e": 32.86
+    },
+    {
+     "w": "down",
+     "s": 32.86,
+     "e": 33.16
+    },
+    {
+     "w": "the",
+     "s": 33.16,
+     "e": 33.34
+    },
+    {
+     "w": "hill.",
+     "s": 33.34,
+     "e": 33.56
+    }
+   ],
+   "gain": 0.0
+  },
+  {
+   "id": "n07",
+   "who": "kai",
+   "kind": "vo",
+   "text": "Everything rolls downhill. Even grumpy old men.",
+   "t0": 36.64,
+   "t1": 40.63,
+   "shot": "sh14",
+   "file": "voice/takes/n07.wav",
+   "words": [
+    {
+     "w": "Everything",
+     "s": 36.64,
+     "e": 37.2
+    },
+    {
+     "w": "rolls",
+     "s": 37.2,
+     "e": 37.7
+    },
+    {
+     "w": "downhill.",
+     "s": 37.7,
+     "e": 38.5
+    },
+    {
+     "w": "Even",
+     "s": 39.18,
+     "e": 39.4
+    },
+    {
+     "w": "grumpy",
+     "s": 39.4,
+     "e": 39.82
+    },
+    {
+     "w": "old",
+     "s": 39.82,
+     "e": 40.08
+    },
+    {
+     "w": "men.",
+     "s": 40.08,
+     "e": 40.36
+    }
+   ],
+   "gain": 0.0
+  }
+ ],
+ "events": [
+  {
+   "t": 0.4633,
+   "kind": "whoosh",
+   "who": "kai",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh01",
+   "scale": 0.82
+  },
+  {
+   "t": 0.4717,
+   "kind": "step",
+   "who": "life_town_street_0",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh01",
+   "scale": 0.97
+  },
+  {
+   "t": 0.495,
+   "kind": "step",
+   "who": "life_town_street_1",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh01",
+   "scale": 1.0
+  },
+  {
+   "t": 0.5833,
+   "kind": "release",
+   "who": "kai",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh01",
+   "scale": 0.82
+  },
+  {
+   "t": 1.035,
+   "kind": "step",
+   "who": "life_town_street_0",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh01",
+   "scale": 0.97
+  },
+  {
+   "t": 1.1051,
+   "kind": "step",
+   "who": "life_town_street_1",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh01",
+   "scale": 1.0
+  },
+  {
+   "t": 1.1667,
+   "kind": "thump",
+   "who": "ball",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh01",
+   "scale": 1.0
+  },
+  {
+   "t": 1.5983,
+   "kind": "step",
+   "who": "life_town_street_0",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh01",
+   "scale": 0.97
+  },
+  {
+   "t": 1.7152,
+   "kind": "step",
+   "who": "life_town_street_1",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh01",
+   "scale": 1.0
+  },
+  {
+   "t": 2.1617,
+   "kind": "step",
+   "who": "life_town_street_0",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh01",
+   "scale": 0.97
+  },
+  {
+   "t": 2.3253,
+   "kind": "step",
+   "who": "life_town_street_1",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh01",
+   "scale": 1.0
+  },
+  {
+   "t": 2.725,
+   "kind": "step",
+   "who": "life_town_street_0",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh01",
+   "scale": 0.97
+  },
+  {
+   "t": 2.9354,
+   "kind": "step",
+   "who": "life_town_street_1",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh02",
+   "scale": 1.0
+  },
+  {
+   "t": 3.2883,
+   "kind": "step",
+   "who": "life_town_street_0",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh02",
+   "scale": 0.97
+  },
+  {
+   "t": 3.5455,
+   "kind": "step",
+   "who": "life_town_street_1",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh02",
+   "scale": 1.0
+  },
+  {
+   "t": 3.8517,
+   "kind": "step",
+   "who": "life_town_street_0",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh02",
+   "scale": 0.97
+  },
+  {
+   "t": 4.1556,
+   "kind": "step",
+   "who": "life_town_street_1",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh02",
+   "scale": 1.0
+  },
+  {
+   "t": 4.415,
+   "kind": "step",
+   "who": "life_town_street_0",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh02",
+   "scale": 0.97
+  },
+  {
+   "t": 4.7656,
+   "kind": "step",
+   "who": "life_town_street_1",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh02",
+   "scale": 1.0
+  },
+  {
+   "t": 4.9784,
+   "kind": "step",
+   "who": "life_town_street_0",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh02",
+   "scale": 0.97
+  },
+  {
+   "t": 5.3757,
+   "kind": "step",
+   "who": "life_town_street_1",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh02",
+   "scale": 1.0
+  },
+  {
+   "t": 5.5417,
+   "kind": "step",
+   "who": "life_town_street_0",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh02",
+   "scale": 0.97
+  },
+  {
+   "t": 5.9858,
+   "kind": "step",
+   "who": "life_town_street_1",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh02",
+   "scale": 1.0
+  },
+  {
+   "t": 6.105,
+   "kind": "step",
+   "who": "life_town_street_0",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh02",
+   "scale": 0.97
+  },
+  {
+   "t": 6.5959,
+   "kind": "step",
+   "who": "life_town_street_1",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh02",
+   "scale": 1.0
+  },
+  {
+   "t": 6.6684,
+   "kind": "step",
+   "who": "life_town_street_0",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh02",
+   "scale": 0.97
+  },
+  {
+   "t": 7.206,
+   "kind": "step",
+   "who": "life_town_street_1",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh02",
+   "scale": 1.0
+  },
+  {
+   "t": 7.2317,
+   "kind": "step",
+   "who": "life_town_street_0",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh03",
+   "scale": 0.97
+  },
+  {
+   "t": 7.6382,
+   "kind": "run_step",
+   "who": "kai",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh03",
+   "scale": 0.82
+  },
+  {
+   "t": 7.795,
+   "kind": "step",
+   "who": "life_town_street_0",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh03",
+   "scale": 0.97
+  },
+  {
+   "t": 7.815,
+   "kind": "run_step",
+   "who": "kai",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh03",
+   "scale": 0.82
+  },
+  {
+   "t": 7.8161,
+   "kind": "step",
+   "who": "life_town_street_1",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh03",
+   "scale": 1.0
+  },
+  {
+   "t": 7.9851,
+   "kind": "run_step",
+   "who": "kai",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh03",
+   "scale": 0.82
+  },
+  {
+   "t": 8.1551,
+   "kind": "run_step",
+   "who": "kai",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh03",
+   "scale": 0.82
+  },
+  {
+   "t": 8.3251,
+   "kind": "run_step",
+   "who": "kai",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh03",
+   "scale": 0.82
+  },
+  {
+   "t": 8.3584,
+   "kind": "step",
+   "who": "life_town_street_0",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh03",
+   "scale": 0.97
+  },
+  {
+   "t": 8.4262,
+   "kind": "step",
+   "who": "life_town_street_1",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh03",
+   "scale": 1.0
+  },
+  {
+   "t": 8.4952,
+   "kind": "run_step",
+   "who": "kai",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh03",
+   "scale": 0.82
+  },
+  {
+   "t": 8.6652,
+   "kind": "run_step",
+   "who": "kai",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh03",
+   "scale": 0.82
+  },
+  {
+   "t": 8.8352,
+   "kind": "run_step",
+   "who": "kai",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh03",
+   "scale": 0.82
+  },
+  {
+   "t": 8.9217,
+   "kind": "step",
+   "who": "life_town_street_0",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh03",
+   "scale": 0.97
+  },
+  {
+   "t": 9.0053,
+   "kind": "run_step",
+   "who": "kai",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh03",
+   "scale": 0.82
+  },
+  {
+   "t": 9.0362,
+   "kind": "step",
+   "who": "life_town_street_1",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh03",
+   "scale": 1.0
+  },
+  {
+   "t": 9.1753,
+   "kind": "run_step",
+   "who": "kai",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh03",
+   "scale": 0.82
+  },
+  {
+   "t": 9.3453,
+   "kind": "run_step",
+   "who": "kai",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh03",
+   "scale": 0.82
+  },
+  {
+   "t": 9.485,
+   "kind": "step",
+   "who": "life_town_street_0",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh03",
+   "scale": 0.97
+  },
+  {
+   "t": 9.5154,
+   "kind": "run_step",
+   "who": "kai",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh03",
+   "scale": 0.82
+  },
+  {
+   "t": 9.6463,
+   "kind": "step",
+   "who": "life_town_street_1",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh03",
+   "scale": 1.0
+  },
+  {
+   "t": 9.6854,
+   "kind": "run_step",
+   "who": "kai",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh03",
+   "scale": 0.82
+  },
+  {
+   "t": 9.8554,
+   "kind": "run_step",
+   "who": "kai",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh04",
+   "scale": 0.82
+  },
+  {
+   "t": 9.9567,
+   "kind": "step",
+   "who": "life_town_street_0",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh04",
+   "scale": 0.97
+  },
+  {
+   "t": 10.0255,
+   "kind": "run_step",
+   "who": "kai",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh04",
+   "scale": 0.82
+  },
+  {
+   "t": 10.1414,
+   "kind": "step",
+   "who": "life_town_street_1",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh04",
+   "scale": 1.0
+  },
+  {
+   "t": 10.1955,
+   "kind": "run_step",
+   "who": "kai",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh04",
+   "scale": 0.82
+  },
+  {
+   "t": 10.3333,
+   "kind": "hit_thud",
+   "who": "bucket",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh04",
+   "scale": 1.0
+  },
+  {
+   "t": 10.3655,
+   "kind": "run_step",
+   "who": "kai",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh04",
+   "scale": 0.82
+  },
+  {
+   "t": 10.4133,
+   "kind": "react",
+   "who": "grimes",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh04",
+   "scale": 0.98
+  },
+  {
+   "t": 10.5356,
+   "kind": "run_step",
+   "who": "kai",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh04",
+   "scale": 0.82
+  },
+  {
+   "t": 10.7056,
+   "kind": "run_step",
+   "who": "kai",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh04",
+   "scale": 0.82
+  },
+  {
+   "t": 10.7458,
+   "kind": "bounce",
+   "who": "bucket",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh04",
+   "scale": 1.0
+  },
+  {
+   "t": 10.8756,
+   "kind": "run_step",
+   "who": "kai",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh04",
+   "scale": 0.82
+  },
+  {
+   "t": 11.0457,
+   "kind": "run_step",
+   "who": "kai",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh04",
+   "scale": 0.82
+  },
+  {
+   "t": 11.2157,
+   "kind": "run_step",
+   "who": "kai",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh04",
+   "scale": 0.82
+  },
+  {
+   "t": 11.3857,
+   "kind": "run_step",
+   "who": "kai",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh04",
+   "scale": 0.82
+  },
+  {
+   "t": 11.5558,
+   "kind": "run_step",
+   "who": "kai",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh04",
+   "scale": 0.82
+  },
+  {
+   "t": 11.7258,
+   "kind": "run_step",
+   "who": "kai",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh04",
+   "scale": 0.82
+  },
+  {
+   "t": 11.8958,
+   "kind": "run_step",
+   "who": "kai",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh04",
+   "scale": 0.82
+  },
+  {
+   "t": 12.0659,
+   "kind": "run_step",
+   "who": "kai",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh04",
+   "scale": 0.82
+  },
+  {
+   "t": 12.2359,
+   "kind": "run_step",
+   "who": "kai",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh04",
+   "scale": 0.82
+  },
+  {
+   "t": 12.4059,
+   "kind": "run_step",
+   "who": "kai",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh04",
+   "scale": 0.82
+  },
+  {
+   "t": 12.576,
+   "kind": "run_step",
+   "who": "kai",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh05",
+   "scale": 0.82
+  },
+  {
+   "t": 12.746,
+   "kind": "run_step",
+   "who": "kai",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh05",
+   "scale": 0.82
+  },
+  {
+   "t": 12.916,
+   "kind": "run_step",
+   "who": "kai",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh05",
+   "scale": 0.82
+  },
+  {
+   "t": 13.0861,
+   "kind": "run_step",
+   "who": "kai",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh05",
+   "scale": 0.82
+  },
+  {
+   "t": 13.2561,
+   "kind": "run_step",
+   "who": "kai",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh05",
+   "scale": 0.82
+  },
+  {
+   "t": 13.4329,
+   "kind": "run_step",
+   "who": "kai",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh05",
+   "scale": 0.82
+  },
+  {
+   "t": 13.6511,
+   "kind": "run_step",
+   "who": "kai",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh05",
+   "scale": 0.82
+  },
+  {
+   "t": 16.7562,
+   "kind": "run_step",
+   "who": "kai",
+   "surface": "grass",
+   "set": "town_park",
+   "shot": "sh06",
+   "scale": 0.82
+  },
+  {
+   "t": 16.9305,
+   "kind": "run_step",
+   "who": "kai",
+   "surface": "grass",
+   "set": "town_park",
+   "shot": "sh06",
+   "scale": 0.82
+  },
+  {
+   "t": 17.0132,
+   "kind": "step",
+   "who": "life_town_park_0",
+   "surface": "grass",
+   "set": "town_park",
+   "shot": "sh06",
+   "scale": 0.98
+  },
+  {
+   "t": 17.0974,
+   "kind": "run_step",
+   "who": "kai",
+   "surface": "grass",
+   "set": "town_park",
+   "shot": "sh06",
+   "scale": 0.82
+  },
+  {
+   "t": 17.2644,
+   "kind": "run_step",
+   "who": "kai",
+   "surface": "grass",
+   "set": "town_park",
+   "shot": "sh06",
+   "scale": 0.82
+  },
+  {
+   "t": 17.4314,
+   "kind": "run_step",
+   "who": "kai",
+   "surface": "grass",
+   "set": "town_park",
+   "shot": "sh06",
+   "scale": 0.82
+  },
+  {
+   "t": 17.5797,
+   "kind": "step",
+   "who": "life_town_park_0",
+   "surface": "grass",
+   "set": "town_park",
+   "shot": "sh06",
+   "scale": 0.98
+  },
+  {
+   "t": 17.5984,
+   "kind": "run_step",
+   "who": "kai",
+   "surface": "grass",
+   "set": "town_park",
+   "shot": "sh06",
+   "scale": 0.82
+  },
+  {
+   "t": 17.7654,
+   "kind": "run_step",
+   "who": "kai",
+   "surface": "grass",
+   "set": "town_park",
+   "shot": "sh06",
+   "scale": 0.82
+  },
+  {
+   "t": 17.9323,
+   "kind": "run_step",
+   "who": "kai",
+   "surface": "grass",
+   "set": "town_park",
+   "shot": "sh06",
+   "scale": 0.82
+  },
+  {
+   "t": 18.0993,
+   "kind": "run_step",
+   "who": "kai",
+   "surface": "grass",
+   "set": "town_park",
+   "shot": "sh06",
+   "scale": 0.82
+  },
+  {
+   "t": 18.1461,
+   "kind": "step",
+   "who": "life_town_park_0",
+   "surface": "grass",
+   "set": "town_park",
+   "shot": "sh06",
+   "scale": 0.98
+  },
+  {
+   "t": 18.2663,
+   "kind": "run_step",
+   "who": "kai",
+   "surface": "grass",
+   "set": "town_park",
+   "shot": "sh06",
+   "scale": 0.82
+  },
+  {
+   "t": 18.4333,
+   "kind": "run_step",
+   "who": "kai",
+   "surface": "grass",
+   "set": "town_park",
+   "shot": "sh06",
+   "scale": 0.82
+  },
+  {
+   "t": 18.6003,
+   "kind": "run_step",
+   "who": "kai",
+   "surface": "grass",
+   "set": "town_park",
+   "shot": "sh06",
+   "scale": 0.82
+  },
+  {
+   "t": 18.7126,
+   "kind": "step",
+   "who": "life_town_park_0",
+   "surface": "grass",
+   "set": "town_park",
+   "shot": "sh06",
+   "scale": 0.98
+  },
+  {
+   "t": 18.7672,
+   "kind": "run_step",
+   "who": "kai",
+   "surface": "grass",
+   "set": "town_park",
+   "shot": "sh06",
+   "scale": 0.82
+  },
+  {
+   "t": 18.9342,
+   "kind": "run_step",
+   "who": "kai",
+   "surface": "grass",
+   "set": "town_park",
+   "shot": "sh06",
+   "scale": 0.82
+  },
+  {
+   "t": 19.1012,
+   "kind": "run_step",
+   "who": "kai",
+   "surface": "grass",
+   "set": "town_park",
+   "shot": "sh06",
+   "scale": 0.82
+  },
+  {
+   "t": 19.2682,
+   "kind": "run_step",
+   "who": "kai",
+   "surface": "grass",
+   "set": "town_park",
+   "shot": "sh06",
+   "scale": 0.82
+  },
+  {
+   "t": 19.279,
+   "kind": "step",
+   "who": "life_town_park_0",
+   "surface": "grass",
+   "set": "town_park",
+   "shot": "sh06",
+   "scale": 0.98
+  },
+  {
+   "t": 19.4352,
+   "kind": "run_step",
+   "who": "kai",
+   "surface": "grass",
+   "set": "town_park",
+   "shot": "sh07",
+   "scale": 0.82
+  },
+  {
+   "t": 19.6021,
+   "kind": "run_step",
+   "who": "kai",
+   "surface": "grass",
+   "set": "town_park",
+   "shot": "sh07",
+   "scale": 0.82
+  },
+  {
+   "t": 19.7691,
+   "kind": "run_step",
+   "who": "kai",
+   "surface": "grass",
+   "set": "town_park",
+   "shot": "sh07",
+   "scale": 0.82
+  },
+  {
+   "t": 19.8455,
+   "kind": "step",
+   "who": "life_town_park_0",
+   "surface": "grass",
+   "set": "town_park",
+   "shot": "sh07",
+   "scale": 0.98
+  },
+  {
+   "t": 19.9361,
+   "kind": "run_step",
+   "who": "kai",
+   "surface": "grass",
+   "set": "town_park",
+   "shot": "sh07",
+   "scale": 0.82
+  },
+  {
+   "t": 20.1031,
+   "kind": "run_step",
+   "who": "kai",
+   "surface": "grass",
+   "set": "town_park",
+   "shot": "sh07",
+   "scale": 0.82
+  },
+  {
+   "t": 20.2701,
+   "kind": "run_step",
+   "who": "kai",
+   "surface": "grass",
+   "set": "town_park",
+   "shot": "sh07",
+   "scale": 0.82
+  },
+  {
+   "t": 20.4119,
+   "kind": "step",
+   "who": "life_town_park_0",
+   "surface": "grass",
+   "set": "town_park",
+   "shot": "sh07",
+   "scale": 0.98
+  },
+  {
+   "t": 20.437,
+   "kind": "run_step",
+   "who": "kai",
+   "surface": "grass",
+   "set": "town_park",
+   "shot": "sh07",
+   "scale": 0.82
+  },
+  {
+   "t": 20.604,
+   "kind": "run_step",
+   "who": "kai",
+   "surface": "grass",
+   "set": "town_park",
+   "shot": "sh07",
+   "scale": 0.82
+  },
+  {
+   "t": 20.771,
+   "kind": "run_step",
+   "who": "kai",
+   "surface": "grass",
+   "set": "town_park",
+   "shot": "sh07",
+   "scale": 0.82
+  },
+  {
+   "t": 20.938,
+   "kind": "run_step",
+   "who": "kai",
+   "surface": "grass",
+   "set": "town_park",
+   "shot": "sh07",
+   "scale": 0.82
+  },
+  {
+   "t": 20.9784,
+   "kind": "step",
+   "who": "life_town_park_0",
+   "surface": "grass",
+   "set": "town_park",
+   "shot": "sh07",
+   "scale": 0.98
+  },
+  {
+   "t": 21.105,
+   "kind": "run_step",
+   "who": "kai",
+   "surface": "grass",
+   "set": "town_park",
+   "shot": "sh07",
+   "scale": 0.82
+  },
+  {
+   "t": 21.2719,
+   "kind": "run_step",
+   "who": "kai",
+   "surface": "grass",
+   "set": "town_park",
+   "shot": "sh07",
+   "scale": 0.82
+  },
+  {
+   "t": 21.375,
+   "kind": "hit_thud",
+   "who": "bin",
+   "surface": "grass",
+   "set": "town_park",
+   "shot": "sh07",
+   "scale": 1.0
+  },
+  {
+   "t": 21.4389,
+   "kind": "run_step",
+   "who": "kai",
+   "surface": "grass",
+   "set": "town_park",
+   "shot": "sh07",
+   "scale": 0.82
+  },
+  {
+   "t": 21.455,
+   "kind": "react",
+   "who": "dozer",
+   "surface": "grass",
+   "set": "town_park",
+   "shot": "sh07",
+   "scale": 1.0
+  },
+  {
+   "t": 21.5448,
+   "kind": "step",
+   "who": "life_town_park_0",
+   "surface": "grass",
+   "set": "town_park",
+   "shot": "sh07",
+   "scale": 0.98
+  },
+  {
+   "t": 21.6059,
+   "kind": "run_step",
+   "who": "kai",
+   "surface": "grass",
+   "set": "town_park",
+   "shot": "sh07",
+   "scale": 0.82
+  },
+  {
+   "t": 21.7729,
+   "kind": "run_step",
+   "who": "kai",
+   "surface": "grass",
+   "set": "town_park",
+   "shot": "sh08",
+   "scale": 0.82
+  },
+  {
+   "t": 21.9398,
+   "kind": "run_step",
+   "who": "kai",
+   "surface": "grass",
+   "set": "town_park",
+   "shot": "sh08",
+   "scale": 0.82
+  },
+  {
+   "t": 21.9718,
+   "kind": "thump",
+   "who": "bin",
+   "surface": "grass",
+   "set": "town_park",
+   "shot": "sh08",
+   "scale": 1.0
+  },
+  {
+   "t": 22.1068,
+   "kind": "run_step",
+   "who": "kai",
+   "surface": "grass",
+   "set": "town_park",
+   "shot": "sh08",
+   "scale": 0.82
+  },
+  {
+   "t": 22.1113,
+   "kind": "step",
+   "who": "life_town_park_0",
+   "surface": "grass",
+   "set": "town_park",
+   "shot": "sh08",
+   "scale": 0.98
+  },
+  {
+   "t": 22.2738,
+   "kind": "run_step",
+   "who": "kai",
+   "surface": "grass",
+   "set": "town_park",
+   "shot": "sh08",
+   "scale": 0.82
+  },
+  {
+   "t": 22.4408,
+   "kind": "run_step",
+   "who": "kai",
+   "surface": "grass",
+   "set": "town_park",
+   "shot": "sh08",
+   "scale": 0.82
+  },
+  {
+   "t": 22.6078,
+   "kind": "run_step",
+   "who": "kai",
+   "surface": "grass",
+   "set": "town_park",
+   "shot": "sh08",
+   "scale": 0.82
+  },
+  {
+   "t": 22.6777,
+   "kind": "step",
+   "who": "life_town_park_0",
+   "surface": "grass",
+   "set": "town_park",
+   "shot": "sh08",
+   "scale": 0.98
+  },
+  {
+   "t": 22.7747,
+   "kind": "run_step",
+   "who": "kai",
+   "surface": "grass",
+   "set": "town_park",
+   "shot": "sh08",
+   "scale": 0.82
+  },
+  {
+   "t": 22.9417,
+   "kind": "run_step",
+   "who": "kai",
+   "surface": "grass",
+   "set": "town_park",
+   "shot": "sh08",
+   "scale": 0.82
+  },
+  {
+   "t": 23.1087,
+   "kind": "run_step",
+   "who": "kai",
+   "surface": "grass",
+   "set": "town_park",
+   "shot": "sh08",
+   "scale": 0.82
+  },
+  {
+   "t": 23.1509,
+   "kind": "step",
+   "who": "life_town_park_0",
+   "surface": "grass",
+   "set": "town_park",
+   "shot": "sh08",
+   "scale": 0.98
+  },
+  {
+   "t": 23.2757,
+   "kind": "run_step",
+   "who": "kai",
+   "surface": "grass",
+   "set": "town_park",
+   "shot": "sh08",
+   "scale": 0.82
+  },
+  {
+   "t": 23.4427,
+   "kind": "run_step",
+   "who": "kai",
+   "surface": "grass",
+   "set": "town_park",
+   "shot": "sh08",
+   "scale": 0.82
+  },
+  {
+   "t": 23.54,
+   "kind": "truck",
+   "who": "truck",
+   "surface": "concrete",
+   "set": "town_crossing",
+   "shot": "sh09",
+   "scale": 1.0,
+   "dur": 9.0
+  },
+  {
+   "t": 23.6096,
+   "kind": "run_step",
+   "who": "kai",
+   "surface": "concrete",
+   "set": "town_crossing",
+   "shot": "sh09",
+   "scale": 0.82
+  },
+  {
+   "t": 23.7557,
+   "kind": "run_step",
+   "who": "kai",
+   "surface": "concrete",
+   "set": "town_crossing",
+   "shot": "sh09",
+   "scale": 0.82
+  },
+  {
+   "t": 23.7766,
+   "kind": "run_step",
+   "who": "kai",
+   "surface": "concrete",
+   "set": "town_crossing",
+   "shot": "sh09",
+   "scale": 0.82
+  },
+  {
+   "t": 23.9292,
+   "kind": "run_step",
+   "who": "kai",
+   "surface": "concrete",
+   "set": "town_crossing",
+   "shot": "sh09",
+   "scale": 0.82
+  },
+  {
+   "t": 23.9436,
+   "kind": "run_step",
+   "who": "kai",
+   "surface": "concrete",
+   "set": "town_crossing",
+   "shot": "sh09",
+   "scale": 0.82
+  },
+  {
+   "t": 24.0953,
+   "kind": "run_step",
+   "who": "kai",
+   "surface": "concrete",
+   "set": "town_crossing",
+   "shot": "sh09",
+   "scale": 0.82
+  },
+  {
+   "t": 24.1106,
+   "kind": "run_step",
+   "who": "kai",
+   "surface": "concrete",
+   "set": "town_crossing",
+   "shot": "sh09",
+   "scale": 0.82
+  },
+  {
+   "t": 24.2614,
+   "kind": "run_step",
+   "who": "kai",
+   "surface": "concrete",
+   "set": "town_crossing",
+   "shot": "sh09",
+   "scale": 0.82
+  },
+  {
+   "t": 24.2776,
+   "kind": "run_step",
+   "who": "kai",
+   "surface": "concrete",
+   "set": "town_crossing",
+   "shot": "sh09",
+   "scale": 0.82
+  },
+  {
+   "t": 24.4275,
+   "kind": "run_step",
+   "who": "kai",
+   "surface": "concrete",
+   "set": "town_crossing",
+   "shot": "sh09",
+   "scale": 0.82
+  },
+  {
+   "t": 24.4445,
+   "kind": "run_step",
+   "who": "kai",
+   "surface": "concrete",
+   "set": "town_crossing",
+   "shot": "sh09",
+   "scale": 0.82
+  },
+  {
+   "t": 24.5936,
+   "kind": "run_step",
+   "who": "kai",
+   "surface": "concrete",
+   "set": "town_crossing",
+   "shot": "sh09",
+   "scale": 0.82
+  },
+  {
+   "t": 24.6115,
+   "kind": "run_step",
+   "who": "kai",
+   "surface": "concrete",
+   "set": "town_crossing",
+   "shot": "sh09",
+   "scale": 0.82
+  },
+  {
+   "t": 24.7597,
+   "kind": "run_step",
+   "who": "kai",
+   "surface": "concrete",
+   "set": "town_crossing",
+   "shot": "sh09",
+   "scale": 0.82
+  },
+  {
+   "t": 24.7785,
+   "kind": "run_step",
+   "who": "kai",
+   "surface": "concrete",
+   "set": "town_crossing",
+   "shot": "sh09",
+   "scale": 0.82
+  },
+  {
+   "t": 24.9258,
+   "kind": "run_step",
+   "who": "kai",
+   "surface": "concrete",
+   "set": "town_crossing",
+   "shot": "sh09",
+   "scale": 0.82
+  },
+  {
+   "t": 24.9455,
+   "kind": "run_step",
+   "who": "kai",
+   "surface": "concrete",
+   "set": "town_crossing",
+   "shot": "sh09",
+   "scale": 0.82
+  },
+  {
+   "t": 25.0919,
+   "kind": "run_step",
+   "who": "kai",
+   "surface": "concrete",
+   "set": "town_crossing",
+   "shot": "sh09",
+   "scale": 0.82
+  },
+  {
+   "t": 25.1125,
+   "kind": "run_step",
+   "who": "kai",
+   "surface": "concrete",
+   "set": "town_crossing",
+   "shot": "sh09",
+   "scale": 0.82
+  },
+  {
+   "t": 25.258,
+   "kind": "run_step",
+   "who": "kai",
+   "surface": "concrete",
+   "set": "town_crossing",
+   "shot": "sh09",
+   "scale": 0.82
+  },
+  {
+   "t": 25.2794,
+   "kind": "run_step",
+   "who": "kai",
+   "surface": "concrete",
+   "set": "town_crossing",
+   "shot": "sh09",
+   "scale": 0.82
+  },
+  {
+   "t": 25.4241,
+   "kind": "run_step",
+   "who": "kai",
+   "surface": "concrete",
+   "set": "town_crossing",
+   "shot": "sh09",
+   "scale": 0.82
+  },
+  {
+   "t": 25.4464,
+   "kind": "run_step",
+   "who": "kai",
+   "surface": "concrete",
+   "set": "town_crossing",
+   "shot": "sh09",
+   "scale": 0.82
+  },
+  {
+   "t": 25.5902,
+   "kind": "run_step",
+   "who": "kai",
+   "surface": "concrete",
+   "set": "town_crossing",
+   "shot": "sh09",
+   "scale": 0.82
+  },
+  {
+   "t": 25.6207,
+   "kind": "run_step",
+   "who": "kai",
+   "surface": "concrete",
+   "set": "town_crossing",
+   "shot": "sh09",
+   "scale": 0.82
+  },
+  {
+   "t": 25.7563,
+   "kind": "run_step",
+   "who": "kai",
+   "surface": "concrete",
+   "set": "town_crossing",
+   "shot": "sh09",
+   "scale": 0.82
+  },
+  {
+   "t": 25.8369,
+   "kind": "run_step",
+   "who": "kai",
+   "surface": "concrete",
+   "set": "town_crossing",
+   "shot": "sh09",
+   "scale": 0.82
+  },
+  {
+   "t": 25.9224,
+   "kind": "run_step",
+   "who": "kai",
+   "surface": "concrete",
+   "set": "town_crossing",
+   "shot": "sh09",
+   "scale": 0.82
+  },
+  {
+   "t": 26.0885,
+   "kind": "run_step",
+   "who": "kai",
+   "surface": "concrete",
+   "set": "town_crossing",
+   "shot": "sh09",
+   "scale": 0.82
+  },
+  {
+   "t": 26.2546,
+   "kind": "run_step",
+   "who": "kai",
+   "surface": "concrete",
+   "set": "town_crossing",
+   "shot": "sh10",
+   "scale": 0.82
+  },
+  {
+   "t": 26.4207,
+   "kind": "run_step",
+   "who": "kai",
+   "surface": "concrete",
+   "set": "town_crossing",
+   "shot": "sh10",
+   "scale": 0.82
+  },
+  {
+   "t": 26.5868,
+   "kind": "run_step",
+   "who": "kai",
+   "surface": "concrete",
+   "set": "town_crossing",
+   "shot": "sh10",
+   "scale": 0.82
+  },
+  {
+   "t": 26.7603,
+   "kind": "run_step",
+   "who": "kai",
+   "surface": "concrete",
+   "set": "town_crossing",
+   "shot": "sh10",
+   "scale": 0.82
+  },
+  {
+   "t": 26.9759,
+   "kind": "run_step",
+   "who": "kai",
+   "surface": "concrete",
+   "set": "town_crossing",
+   "shot": "sh10",
+   "scale": 0.82
+  },
+  {
+   "t": 32.44,
+   "kind": "pickup",
+   "who": "grimes",
+   "surface": "concrete",
+   "set": "town_crossing",
+   "shot": "sh12",
+   "scale": 0.98
+  },
+  {
+   "t": 33.69,
+   "kind": "handover",
+   "who": "grimes",
+   "surface": "concrete",
+   "set": "town_crossing",
+   "shot": "sh12",
+   "scale": 0.98
+  }
+ ],
+ "fx": [
+  {
+   "kind": "exclaim",
+   "t": 2.97,
+   "dur": 0.9,
+   "at": "kai.top",
+   "who": "kai",
+   "set": "town_street",
+   "color": null,
+   "to": null,
+   "scale": 0.82,
+   "shot": "sh02",
+   "auto": true
+  },
+  {
+   "kind": "sweat_drop",
+   "t": 7.46,
+   "dur": 1.4,
+   "at": "kai.top",
+   "who": "kai",
+   "set": "town_street",
+   "color": null,
+   "to": null,
+   "scale": 0.82,
+   "shot": "sh03",
+   "auto": true
+  },
+  {
+   "kind": "exclaim",
+   "t": 27.0159,
+   "dur": 0.9,
+   "at": "kai.top",
+   "who": "kai",
+   "set": "town_crossing",
+   "color": null,
+   "to": null,
+   "scale": 0.82,
+   "shot": "sh10",
+   "auto": true
+  },
+  {
+   "kind": "sweat_drop",
+   "t": 30.88,
+   "dur": 1.4,
+   "at": "kai.top",
+   "who": "kai",
+   "set": "town_crossing",
+   "color": null,
+   "to": null,
+   "scale": 0.82,
+   "shot": "sh12",
+   "auto": true
+  },
+  {
+   "kind": "anger_mark",
+   "t": 10.4533,
+   "dur": 1.3,
+   "at": "grimes.top",
+   "who": "grimes",
+   "set": "town_street",
+   "color": null,
+   "to": null,
+   "scale": 0.98,
+   "shot": "sh04",
+   "auto": true
+  },
+  {
+   "kind": "exclaim",
+   "t": 21.495,
+   "dur": 0.9,
+   "at": "dozer.top",
+   "who": "dozer",
+   "set": "town_park",
+   "color": null,
+   "to": null,
+   "scale": 1.0,
+   "shot": "sh07",
+   "auto": true
+  },
+  {
+   "kind": "whoosh_trail",
+   "t": 0.5833,
+   "dur": 0.8833,
+   "at": "ball",
+   "who": null,
+   "set": "town_street",
+   "color": null,
+   "to": null,
+   "scale": 1.0,
+   "shot": "sh01",
+   "auto": true
+  },
+  {
+   "kind": "whoosh_trail",
+   "t": 1.1667,
+   "dur": 6.8,
+   "at": "ball",
+   "who": null,
+   "set": "town_street",
+   "color": null,
+   "to": null,
+   "scale": 1.0,
+   "shot": "sh01",
+   "auto": true
+  },
+  {
+   "kind": "whoosh_trail",
+   "t": 16.54,
+   "dur": 7.3,
+   "at": "ball",
+   "who": null,
+   "set": "town_park",
+   "color": null,
+   "to": null,
+   "scale": 1.0,
+   "shot": "sh06",
+   "auto": true
+  },
+  {
+   "kind": "whoosh_trail",
+   "t": 23.54,
+   "dur": 3.5,
+   "at": "ball",
+   "who": null,
+   "set": "town_crossing",
+   "color": null,
+   "to": null,
+   "scale": 1.0,
+   "shot": "sh09",
+   "auto": true
+  },
+  {
+   "kind": "whoosh_trail",
+   "t": 10.3333,
+   "dur": 1.0,
+   "at": "bucket",
+   "who": null,
+   "set": "town_street",
+   "color": null,
+   "to": null,
+   "scale": 1.0,
+   "shot": "sh04",
+   "auto": true
+  },
+  {
+   "kind": "dust_puff",
+   "t": 21.9718,
+   "dur": 0.6,
+   "at": "bin",
+   "who": null,
+   "set": "town_park",
+   "color": null,
+   "to": null,
+   "scale": 0.7,
+   "shot": "sh08",
+   "auto": true
+  },
+  {
+   "kind": "speed_lines",
+   "t": 16.54,
+   "dur": 9.2969,
+   "at": "kai.chest",
+   "who": "kai",
+   "set": "town_park",
+   "color": null,
+   "to": null,
+   "scale": 0.82,
+   "shot": "sh06",
+   "auto": true
+  }
+ ],
+ "music": [
+  {
+   "at": "sh01",
+   "mood": "drive",
+   "t": 0.0
+  },
+  {
+   "at": "sh09",
+   "mood": "rise",
+   "t": 23.54
+  },
+  {
+   "at": "sh10",
+   "mood": "swell",
+   "t": 26.14
+  },
+  {
+   "at": "sh12",
+   "mood": "resolve",
+   "t": 30.54
+  }
+ ],
+ "notes": [
+  "scene sc1 at town_street sunset: 0.00-16.54s",
+  "scene sc2 at town_park sunset: 16.54-23.54s",
+  "scene sc3 at town_crossing sunset: 23.54-40.68s",
+  "dress town_street: took out dz12_walk_n_park_bench (grimes stands there at 0.0s)",
+  "vfx: 13 automatic effects (marks, trails, landings, speed lines)"
+ ]
+}

@@ -1,0 +1,41 @@
+{
+ "worst": 0.667,
+ "lines": {
+  "n01": {
+   "match": 1.0,
+   "heard": "On Hill Street, everything rolls downhill."
+  },
+  "n02": {
+   "match": 1.0,
+   "heard": "Bikes. Trash cans. Today, my brand new ball."
+  },
+  "d01": {
+   "match": 1.0,
+   "heard": "No, no, no, no!"
+  },
+  "n03": {
+   "match": 1.0,
+   "heard": "Past Mr. Grimes, who hates noise, and kids."
+  },
+  "n04": {
+   "match": 0.667,
+   "heard": "You're the part faster than me."
+  },
+  "n05": {
+   "match": 1.0,
+   "heard": "straight for the busy road"
+  },
+  "d02": {
+   "match": 0.8,
+   "heard": "Heh, got you!"
+  },
+  "n06": {
+   "match": 1.0,
+   "heard": "Mr. Grimes had run all the way down the hill."
+  },
+  "n07": {
+   "match": 1.0,
+   "heard": "Everything rolls downhill, even grumpy old men."
+  }
+ }
+}

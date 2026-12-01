@@ -1,0 +1,75 @@
+{
+ "desc": "Lean sideways to peek round a corner or past someone (mirror for the other side)",
+ "tags": [
+  "sneak",
+  "curious",
+  "hide",
+  "spy"
+ ],
+ "dur": 1.8,
+ "blend_in": 0.35,
+ "blend_out": 0.35,
+ "loop": [
+  0.3,
+  0.8
+ ],
+ "keys": [
+  {
+   "u": 0.0,
+   "plant": "rl",
+   "body": [
+    0,
+    0
+   ],
+   "neck": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "u": 0.3,
+   "body": [
+    0.06,
+    -0.26
+   ],
+   "neck": [
+    0.0,
+    0.22,
+    0.0
+   ],
+   "arm_r": [
+    -0.3,
+    -0.35,
+    0
+   ],
+   "arm_l": [
+    -0.4,
+    0.05,
+    -0.2
+   ]
+  },
+  {
+   "u": 1.0,
+   "body": [
+    0.06,
+    -0.26
+   ],
+   "neck": [
+    0.0,
+    0.22,
+    0.08
+   ],
+   "arm_r": [
+    -0.3,
+    -0.35,
+    0
+   ],
+   "arm_l": [
+    -0.4,
+    0.05,
+    -0.2
+   ]
+  }
+ ]
+}

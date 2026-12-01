@@ -34,5 +34,33 @@
  ],
  "polys": 600,
  "builder": "outdoor.fire_hydrant",
- "fingerprint": "8b2c85c4a098"
+ "fingerprint": "8b2c85c4a098",
+ "license": {
+  "source": "own",
+  "spdx": "own",
+  "author": "Blocky Studio procedural builder outdoor.fire_hydrant",
+  "url": null
+ },
+ "style": "blocky",
+ "placement": {
+  "on": "floor",
+  "clearance": 0.3,
+  "indoor": false,
+  "outdoor": true,
+  "zones": [
+   "sidewalk"
+  ],
+  "near": [
+   "lamp"
+  ],
+  "avoid": [
+   "door",
+   "doorstep"
+  ],
+  "scale": [
+   0.9,
+   1.1
+  ]
+ },
+ "affordances": {}
 }

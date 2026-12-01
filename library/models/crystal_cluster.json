@@ -43,5 +43,28 @@
  ],
  "polys": 170,
  "builder": "fantasy.crystal_cluster",
- "fingerprint": "f2735f022423"
+ "fingerprint": "f2735f022423",
+ "license": {
+  "source": "own",
+  "spdx": "own",
+  "author": "Blocky Studio procedural builder fantasy.crystal_cluster",
+  "url": null
+ },
+ "style": "blocky",
+ "placement": {
+  "on": "floor",
+  "clearance": 0.05,
+  "indoor": true,
+  "outdoor": false,
+  "zones": [
+   "any"
+  ],
+  "near": [],
+  "avoid": [],
+  "scale": [
+   0.9,
+   1.1
+  ]
+ },
+ "affordances": {}
 }

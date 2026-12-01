@@ -70,5 +70,57 @@
  ],
  "polys": 506,
  "builder": "kitchen.mug",
- "fingerprint": "3aac6df5ba6c"
+ "fingerprint": "3aac6df5ba6c",
+ "license": {
+  "source": "own",
+  "spdx": "own",
+  "author": "Blocky Studio procedural builder kitchen.mug",
+  "url": null
+ },
+ "style": "blocky",
+ "placement": {
+  "on": "surface",
+  "clearance": 0.05,
+  "indoor": true,
+  "outdoor": false,
+  "zones": [
+   "kitchen",
+   "counter",
+   "table"
+  ],
+  "near": [],
+  "avoid": [],
+  "scale": [
+   0.9,
+   1.1
+  ]
+ },
+ "affordances": {
+  "hold": {
+   "grip": {
+    "one": [
+     0.085,
+     0,
+     0.06
+    ]
+   },
+   "hold": "upright",
+   "hands": "one"
+  },
+  "contain": {
+   "inside": {
+    "r": 0.046,
+    "bottom": 0.01,
+    "rim": 0.118,
+    "fill": 0.095,
+    "wall": 0.006
+   }
+  },
+  "drink": {
+   "points": [
+    "top",
+    "lip"
+   ]
+  }
+ }
 }

@@ -52,5 +52,31 @@
  ],
  "polys": 258,
  "builder": "fantasy.lever_mount",
- "fingerprint": "6e26eb7c8369"
+ "fingerprint": "6e26eb7c8369",
+ "license": {
+  "source": "own",
+  "spdx": "own",
+  "author": "Blocky Studio procedural builder fantasy.lever_mount",
+  "url": null
+ },
+ "style": "blocky",
+ "placement": {
+  "on": "floor",
+  "clearance": 0.3,
+  "indoor": true,
+  "outdoor": false,
+  "zones": [
+   "any"
+  ],
+  "near": [],
+  "avoid": [
+   "door",
+   "doorstep"
+  ],
+  "scale": [
+   0.9,
+   1.1
+  ]
+ },
+ "affordances": {}
 }

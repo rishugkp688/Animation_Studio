@@ -11,15 +11,17 @@ failed (read its output), 3 = waiting for a review. Run them in this order; neve
 | # | Command | Passes when | When it fails, read |
 | --- | --- | --- | --- |
 | 1 | `new SLUG --title "..."` | creates `episodes/SLUG/` | — |
-| 2 | `story` | structure, length, vocabulary are valid | its FAIL lines |
+| 2 | `story` | structure, length, vocabulary are valid; every pictured word a line says is staged | its FAIL lines (`picture:` → stage it, or `"not_shown"`, below) |
 | 3 | `voice` | every line was recorded and understood | `unclear: [ids]` → respell with `"say"` on that line |
 | 4 | `layout` | 0 errors on every frame | its `erro` lines; `renders/SLUG/reports/shots.txt` |
 | 5 | `board` | the storyboard sheet is built | — |
+| — | `blocking` | floor plans per scene + how full each frame is (`renders/SLUG/reports/blocking/`) | `!` lines: empty or flat frames → dress the set, add a `"frame"` cheat, or find an angle with the world behind |
 | — | `legibility` | a lit still per shot under its `"show"` sentence (`renders/SLUG/preview/legibility.jpg`) | judge each: pass / weak / fail, restage the weak ones |
 | 6 | `review SLUG board --verdict approve\|revise --saw "..."` | you approve; **needs layout to pass first** | — |
 | 7 | `render --preset preview` · `sound` · `deliver` | all frames, mix and file QC pass | their FAIL lines |
 | 8 | `review SLUG picture --preset preview ...` | you approve, with `--note CODE="..."` per artistic note | — |
 | — | `status SLUG` | shows what is stale and why | — |
+| — | `metrics SLUG` | authoring effort, blocking and QC numbers as JSON (`renders/SLUG/reports/metrics.json`) | — |
 
 After **any** screenplay edit, run `layout` again before `board`: a sheet built from
 staging that has not passed QC is marked with a WARNING and cannot be approved.
@@ -30,9 +32,21 @@ staging that has not passed QC is marked with a WARNING and cannot be approved.
 | --- | --- | --- |
 | `leo.torso inside 'bedside'` (collision.set) | the actor stands or walks to a spot inside furniture | the walk's `to`, or the scene `cast` start `at`, by 0.2-0.6 m away from it |
 | `leo.torso inside ava.leg_r` (collision.actor) | two actors overlap | the walk's `to` (stop further away), an approach's `gap`, or a hug's `at`/`lift` |
-| `feet.slide`, `feet.sink` | a planted foot moves or sinks | an actor jumps to a new place mid-shot: move them with a `walk` instead (walking plants feet itself) |
+| `feet.slide`, `feet.sink` | a planted foot moves or sinks | an actor jumps to a new place mid-shot: move them with a `walk` instead (walking plants feet itself). During a whole-body clip (stumble, kneel, jump...) the clip's `plant` says which foot stays: `"plant": "l"` on the action plants the other one |
+| `creature.feet` | an animal's paw that is down slides, or its paws are in or over the ground | the animal's `at`/`to` z (leave it out: it stands on the floor), or a slower `speed`; never key paws by hand |
+| `creature.collision` | an animal walks through furniture or a person | route its `move` round them (another `to`, or a later `t`) |
+| `prop.float`, `prop.sink` | a prop set down hangs in the air or sits in the floor | put it on a set point (`"on": "table.surface"`) or leave out z (it lies on the floor) |
+| `continuity.place` | a prop left in a place is somewhere else the next time that place is on screen (error); people jump between back-to-back scenes in one place (warning) | start the scene with the prop where it was left; if it really was moved off screen, say so: `"props": {"parcel": {..., "moved": "she tidied it away"}}`. A scene that picks up a little later says `"later": "why"` |
+| `continuity.hold` | someone holds a prop at a cut, and the next scene (same place, straight after) opens with it put down or gone | start that scene with it held (`"held_by"`), or show it put down, or mark the scene `"later": "why"` |
+| `cut.direction` (warning) | someone travels left to right before a cut and right to left after it | keep `cam.side` on one side of their path, or cut through a neutral shot (them walking toward or away from the lens); otherwise note it in the picture review |
 | `camera.solve: X blocks ava's face` | something is between the lens and the face in a close shot | `cam.side`, `cam.height`, `cam.size`, or move the blocker |
 | `face out of frame` | the subject leaves the frame | `cam.size` wider, `cam.side`, or `cam.on` |
+| `prop.face: X holds card over their eyes` | a held prop sits in front of the holder's face (a letter read at eye level) | a lower spot (`chest`, `carry`) or `out`; one hand (`"hands": "r"`) for a narrow prop |
+| `prop.face: prop P hides X's eyes from the camera` | a held or resting prop is between the lens and a subject's eyes | `cam.side`/`cam.height`, or move the prop or the actor |
+| `prop.collision: prop A inside prop B` | two props pass through each other | move one; to carry one in another use scene props `{"in": ...}` or a move's `onto` |
+| `attention.lost` (warning) | the shot's `intent.attention` is out of frame, hidden, or far from any composition point at the key moment | `cam.side`/`size`/`key`, or `cam.on` the person the shot is about; check the intent names the right target |
+| `attention.competes` (warning) | something larger or faster on screen pulls the eye from the target | if it belongs, add it to the intent's `"with": [...]`; otherwise time it out of the shot or frame tighter |
+| `frame.lookroom`, `frame.headroom` (warnings) | a person looks into the near frame edge; a full/wide shot cuts the head | `cam.side` the other way, or `cam.lead`; a wider size or `height` |
 | shots.txt `subject X seen profile in a cu/mcu` | X turns their head to look at someone; the camera follows the body | `"relative": "face"` on that `cam`; if the person they look at is close, any front camera lands inside them: use `"relative": "body"` with `side` about ±70, or a wider size |
 
 Fix errors by hand first: read the message, change the field, rerun `layout`. Most faults
@@ -49,12 +63,101 @@ other, and can be undone with `repair SLUG --undo`.
 - `cam.size`: `ecu cu mcu ms fs ws ews two ots insert`. `cam.on`: an actor, or two for `two`/`ots`.
 - `cam.side`: degrees around the subject from the front of their face, + = toward the subject's left.
   For a `two`, 0 = square-on to the pair, on the side they face. Values near ±180 show the back of a head.
-- `cam.height`: `eye low high top worm slight_high slight_low`. `cam.move`: `push pull drift static arc track rise push_fast`.
+- `cam.height`: `eye low high top worm slight_high slight_low`. `cam.move`: `push pull drift static arc track rise push_fast`,
+  and for motion that reads: `orbit` (`arc`: degrees round the subject, default 40), `crane_down` (a reveal from high:
+  opening shots) / `crane_up` (lift away: endings), `dolly_zoom` (the realisation: the world stretches behind a face),
+  `whip` (fast pan to `"to"`: an actor or point, at `whip_at` s; focus follows). `cam.size: "pov"` with `on` (whose eyes)
+  and `at` (what they look at). `"shake": 1.2` (s into the shot) or `{"at", "amp", "dur"}` for an impact;
+  `"rack": {"to": "cat", "at": 0.8}` pulls focus. Show actions where they happen: a brake is a wide side `track`
+  of the bike with a `shake`, not a close-up of the face.
+- **Fill the frame.** Film-wide set dressing: top-level `"dress": {"granny_house": [{"model": "lamp_post", "at": [2.4, -3.4],
+  "yaw": 0}]}` (it becomes part of the set: paths and QC see it). Per-shot cheats a director adds for one angle:
+  shot `"frame": [{"model": "bush_round", "place": "fg_left"}]`, places `fg_left fg_right` (near the lens at the frame's
+  edge: depth) and `bg_left bg_right bg_centre` (behind the subject: life). A cheat is placed where it fits (never in a
+  path, a wall or between the lens and a subject's eyes); one that cannot is left out with a note in `blocking`.
+- Background life: `{"who": "passer", "do": "stroll", "between": [[x, y], "mark"], "dur": 12, "pause": 0.8}` walks back
+  and forth, glancing about, and never starts a leg it cannot finish in `dur`. Trees, bushes and flowers outdoors sway
+  by themselves (a set element or `dress` item may set `"sway": false` or degrees).
+- **Walk styles**: `"style"` on a walk or run (`tired sad happy proud hurried sneak limp heavy sprint`), or a
+  default for a character with cast `"walk_style"`. A run never takes a longer stride than normal.
+- **Whole-body moves** (library clips): `jump`, `startle`, `stumble`, `double_take`, `pant`, `head_scratch`,
+  `lean_wall`, `sit_ground`, `lie_down`, `fall_get_up`, `skid_stop`, `sigh`, `peek`, `fist_pump`.
+- **Faces** mix layers: `"expr": {"base": "sad", "brows": "angry", "extra": "tears+blush", "size": 0.8}`
+  (`studio.py catalog faces` lists eyes, brows, mouths, extras, pupils). New named faces include `ugly_cry`,
+  `gasp`, `horror`, `realise`, `nervous`, `embarrassed`, `furious`, `confused`, `excited`, `in_love`,
+  `exhausted`, `relieved`, `touched`. Eyes dart, a change of face happens inside a blink.
+- **Effects that follow the action**: top-level `"vfx": "auto"` adds a comic mark on a change of face (! ? sweat
+  drop, anger mark, hearts), a trail behind anything flung, dust where it lands and speed lines on fast movers
+  (`{"auto": true, "off": ["marks"]}` turns kinds off). `"mark": "!"` on an act adds one by hand; `"mark": false`
+  keeps the automatic one off that act.
+- **Animals**: the `cat` prop walks, trots and gallops by its speed (`move` with `dur` or `speed`, no `hop`);
+  `{"who": "cat", "do": "sit"|"lie"|"groom"|"crouch"|"stand"|"look", "at": ...}`; place it with `"pose": "sit"`.
+  Frame an insert on `"at": "cat.head"`.
 - Actions and expressions must be known names; the story gate lists the valid ones when one is not.
-  `studio.py catalog [sets|actions|expressions|camera|sound|looks|voices|library]` prints everything a
+  `studio.py catalog [sets|actions|expressions|faces|camera|sound|looks|voices|library]` prints everything a
   screenplay can use (with parameters as used in the finished films); `studio.py schema SLUG`
   checks a screenplay's structure.
 - Hugs: give `with` and `dur`; contact point, lift and head turn default by the actors' heights.
+- Bicycles (prop with `"model": "bicycle"`): start a scene riding with cast `{"at": [x, y], "yaw": 90, "rides": "bike"}`,
+  or `{"do": "mount", "prop": "bike"}` beside a parked one. `{"do": "ride", "to": [x, y], "dur": 2.6, "ease": "none"}`:
+  `ease` is `both` (start and stop), `in`, `out` (brake; `"skid": true` adds the squeal) or `none` (cruise). Chain
+  rides across cuts with `none`, ending on `out`, and keep metres/second equal so the speed never jumps. `"bell": 0.3`
+  rings the bell. `{"do": "dismount", "to": [x, y]}` leaves the bike parked upright where it stopped. Legs pedal and
+  hands hold the bars by themselves; wheels turn with the distance rolled. A `skid` brake locks the back wheel, kicks
+  up dust, dips the bike's nose and throws the rider forward (`"dust": false` to leave the dust out).
+- Props that move by themselves: the prop is the `who`: `{"who": "truck", "t": 0.0, "do": "move", "to": [x, y], "dur": 4,
+  "ease": "none", "sfx": "truck"}`. `arc` (metres up mid-flight), `spin` (degrees), `hop`/`hop_hz` (a trot bounce for a
+  sliding animal), `yaw` (end heading), `onto: "truck"` (rides on that prop afterwards). A `to` naming a prop point
+  (`"truck.lip"`) is met where it will be on arrival. `{"who": "truck", "do": "stop"}` freezes it.
+- A prop inside or on another from a scene's start: scene props `{"parcel": {"in": "bike", "at": "basket"}}`. Without
+  `at` it sits at the carrier's centre (hidden inside a box, ready to be lifted out with `pick_up`).
+- Sounds added: sfx `bell`, `brake`, `meow`, `ding`, `thump`; `truck` as a prop move's `sfx` (lasts the move);
+  ambience `town`. Riding makes its own tyre noise.
+- The town (all `sunset`): `town_street` (shops, park across the road, near lane y = -1.8 heading +X, mark
+  `cat_bush`), `town_park` (path along X, benches with seats `bench0.seat0`...), `town_crossing` (traffic light:
+  `"lights": {"signal_red": 0, "signal_green": 1}` per shot; stop line at x = -5.4), `granny_house` (marks `door`,
+  `doorstep`, `gate`, `kerb`). Doors do not open: start the person at the door.
+
+### Cues, knocks, throws and reactions (engine roadmap phase 6)
+
+- Time a sequence from one event, never from absolute times: give the action that starts it
+  `"cue": "skid"`; then `"t": "@skid.brake-0.05"`, a shake `{"at": "@parcel.land", "amp": "auto"}`
+  or a move's `"sfx_at"` hang off it. Moments: `start end arrive brake contact release land impact
+  catch bounce` (`@skid` alone is the start). `{"cue": {"lands": "land"}}` names one moment. Cues
+  live in one scene; using one before it is emitted (or a typo) is a compile error that lists the
+  known cues. Retiming the cueing action moves everything hung off it.
+- `{"who": "kid", "do": "throw", "prop": "ball", "to": "dad", "cue": "toss"}`: thrown from the
+  right hand; caught in the catcher's hands (`to` a person) or landing at a point. `speed`, `arc`.
+- `{"who": "bucket", "do": "knock", "by": "kid", "cue": "crash"}`: the prop stays put until the
+  first frame `kid` reaches it, then topples, slides or bounces (`"as"` to choose) off to the side
+  it was struck on. Route the runner's path through it; "never touches it" means it misses.
+- `{"who": "oldman", "do": "react", "to": "@crash"}` (or `"to": "cat"` for a near miss): the
+  reaction (look, flinch, startle, stumble, cower) is chosen from distance, force and posture
+  (seated people never stumble); `"as"` overrides. Or `"react": ["oldman", "vendor"]` on the
+  action itself. Worked example: `tests/lab/chase.json` (`studio.py lab chase`).
+
+### Intent, mood and dressing (engine roadmap phases 2, 3, 5)
+
+- Shot `"intent": {"purpose": "react", "attention": "rose", "feel": "intimate", "space": "dense"}`:
+  purposes `establish follow reveal react insert isolate connect transition climax`; feels `calm
+  tense intimate lonely chaotic joyful epic`; space `dense open negative`. With an intent, `cam`
+  is optional: whatever `cam` leaves out (size, height, side, lens, move, key, an insert's `at`,
+  `yaw`, `dist`) is derived; anything written wins. `"with": [...]` names things that may move in
+  frame. `space: negative` (or purpose `isolate`, or `"hold"`) excuses empty/flat/still notes.
+  `python3 scripts/studio.py catalog intent`.
+- `"mood"` on an action (from its time) or a cast member (from the start): `joy grief dread anger
+  shame pride exhausted determined shy neutral` (+ every old walk style). It colours posture,
+  later walks (a walk with no `style` walks in the mood), gesture size and breathing.
+  `{"base": "grief", "head": 0.5}` adjusts one. `catalog acting`.
+- On a gesture or clip: `"mask": "upper" | "arms" | "arm_r" | "head" | ["arms", "head"]`,
+  `"intensity": 0.6`, `"tempo": 1.5`, `"priority": 2`. A whole-body clip played while walking,
+  running or riding plays on the upper body by itself.
+- `"dress": {"town_street": {"density": "sparse|normal|busy", "seed": 3}}` dresses the set's
+  zones from the library's placement rules (no coordinates), keeps paths and sightlines clear and
+  adds a foreground piece where the intent allows (`"foreground": "off"` to stop it).
+  `"life": {"walkers": 2, "sitters": 1}` adds background extras (off by default). The old list
+  form still works. `catalog dressing` lists zoned sets; `catalog library --affords sit --zone sidewalk`
+  queries models.
 
 ## Props, clips, effects and presets (library)
 
@@ -85,11 +188,27 @@ other, and can be undone with `repair SLUG --undo`.
 | CompileError "props [...] are not declared" | a scene places a prop missing from the top-level `"props"` | declare it with a `model`, or fix the name |
 
 A prop a scene does not mention is off stage in that scene: list it again in the next scene's
-`props` (`{"held_by": "ada", "spot": "chest"}` to start it in someone's hands). Clips take
-`"mirror": true` to use the other hand. Every shot should carry `"show"`: one sentence a muted
+`props` (`{"held_by": "ada", "spot": "chest"}` to start it in someone's hands); a prop left
+somewhere stays there for the next scene in that place (QC `continuity.*`), and a scene that
+picks up a little later in the same place says `"later": "why"`. Clips take
+`"mirror": true` to use the other hand, and whole-body clips `"plant": "r"|"l"|"rl"` to choose
+the foot that stays down. Every shot should carry `"show"`: one sentence a muted
 viewer must understand.
 
 Short moves next to furniture: add `"direct": true` to the walk (navigation otherwise routes sideways).
+
+**`picture:` (story gate).** A line names something (`studio/picture-words.json`: people,
+places, objects, time of day, weather, actions, effects) that none of its shots stage. Stage it:
+put the person in the scene's `cast`, use the set or time that has it, add the prop, the action
+(`run`, `eat`, `pour`...) or the effect. If the miss is on purpose, waive it on the line:
+`{"id": "n07", "who": "leo", "text": "She never smiled.", "not_shown": {"smiled": "Negation: her cold face is the picture."}}`.
+A waiver never makes the voice, layout or render stale.
+
+**`hook.motion` (layout warning).** Nothing big moves on screen in the first second: nobody in
+frame travels half their height, no prop flies 0.7 m, no big effect fires (thresholds:
+`studio/quality-bar.json` `scene.hook`). A face change or a camera push on a still person does
+not count. Start the hook mid-action (someone runs into frame, falls, a thing crashes), or
+answer the warning in the picture review.
 
 ## Look, light and sound (screenplay fields)
 
@@ -107,8 +226,9 @@ Short moves next to furniture: add `"direct": true` to the walk (navigation othe
 - Hair styles: `messy swept spiky short long wavy bob pigtails bun bald_sides` (layered locks).
 - Seats at a table: nobody can sit down at one on camera (the approach point is under the top);
   place the actor on the seat at the scene start, or keep them standing.
-- Weather (scene field): `"weather": "rain"|"storm"|"snow"|"dust"|"embers"` or
-  `{"kind": "snow", "amount": 0.5}`. Outdoors it fills the camera area; indoors it falls only
+- Weather and atmosphere (scene field): `"rain"|"storm"|"snow"|"dust"|"embers"|"leaves"|"petals"|"ash"|
+  "fireflies"|"shafts"`, `{"kind": "snow", "amount": 0.5}`, or a list of layers: `["dust", "leaves", "shafts"]`
+  (`shafts` are soft light beams along the scene's sun). Give every scene at least one layer. Outdoors it fills the camera area; indoors it falls only
   outside the room, so it shows through the windows. Dust motes in a sunbeam, embers by a fire.
 - Fog and beams (scene fields): `"fog": {"size": [70, 16, 7], "density": 0.12, "path": [[0, x, y, z],
   [1, x, y, z]]}` moves a soft fog bank along the path over the scene (times are fractions of the

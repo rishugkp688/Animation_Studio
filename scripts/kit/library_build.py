@@ -36,6 +36,7 @@ from mathutils import Vector  # noqa: E402
 import blender_build as B  # noqa: E402
 from library import builders  # noqa: E402
 from library.builders import mk  # noqa: E402
+from kit import library as KL  # noqa: E402
 
 LIB = ROOT / "library"
 
@@ -51,7 +52,10 @@ def build_model(mid, coll=None, textures=None, name=None, **variant):
 
 
 def measure(ob):
+    # moving parts (wheels) are child objects at their pivots: they count towards the size
     pts = [ob.matrix_world @ Vector(c) for c in ob.bound_box]
+    for ch in ob.children:
+        pts += [ob.matrix_world @ (Vector(ch.location) + Vector(c)) for c in ch.bound_box]
     lo = [min(p[i] for p in pts) for i in range(3)]
     hi = [max(p[i] for p in pts) for i in range(3)]
     return lo, hi
@@ -70,9 +74,11 @@ def describe(mid, ob):
     # what using the prop needs (kit/contact.py): a container's hollow, the stretch of a tool's handle a fist may hold
     d["inside"] = {k: (r(v) if isinstance(v, (list, tuple)) else (None if v is None else round(v, 4))) for k, v in meta["inside"].items()} if meta.get("inside") else None
     d["handle"] = r(meta["handle"]) if meta.get("handle") else None
+    d["spin"] = {k: dict(v, at=r(v["at"])) for k, v in meta["spin"].items()} if meta.get("spin") else None
+    d["rig"] = dict(meta["rig"], parts={k: dict(v, at=r(v["at"])) for k, v in meta["rig"]["parts"].items()}) if meta.get("rig") else None
     d["bbox"] = [r(lo), r(hi)]
     d["size"] = r([hi[i] - lo[i] for i in range(3)])
-    d["polys"] = len(ob.data.polygons)
+    d["polys"] = len(ob.data.polygons) + sum(len(ch.data.polygons) for ch in ob.children)
     d["builder"] = f"{meta['module'].split('.')[-1]}.{meta['fn'].__name__}"
     d["fingerprint"] = fingerprint(meta)
     return d
@@ -300,7 +306,7 @@ def render_cast():
             ch["root"].location = (-2.0 + i * 1.0, 0, 0)
             ch["root"].rotation_euler = (0, 0, math.radians(-15))
             head = ch["head"]
-            head["eyes"], head["mouth"] = 1.0, 1.0          # happy eyes, smile
+            head["eyes"], head["mouth"], head["brows"] = 1.0, 1.0, 2.0          # happy eyes, smile, happy brows
         frame_camera(cam, (-2.5, -0.5, 0), (2.5, 0.5, 1.9), yaw=-12, pitch=6, lens=45)
         pth = out / f"_cast_{gi // 5}.png"
         sc.render.filepath = str(pth)
@@ -345,6 +351,12 @@ def main():
         B._MATS.clear()
         ob = build_model(mid)
         d = describe(mid, ob)
+        old = LIB / "models" / f"{mid}.json"
+        if old.exists():
+            # what a model means (licence, style, placement, affordances) is written by hand or by
+            # scripts/migrate_library.py, not measured: a rebuild keeps it
+            prev = json.loads(old.read_text())
+            d.update({k: prev[k] for k in KL.SEMANTIC_KEYS if k in prev})
         (LIB / "models" / f"{mid}.json").write_text(json.dumps(d, indent=1) + "\n")
         print(f"[library] {mid}: {d['size']} {d['polys']} faces", flush=True)
     if not a.no_render:

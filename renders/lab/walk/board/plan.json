@@ -1,0 +1,165 @@
+{
+ "title": "Lab: walk",
+ "narrator": null,
+ "fps": 24,
+ "duration": 3.0,
+ "screenplay": "1989c2eb9801",
+ "frames": 72,
+ "scratch_timing": true,
+ "shots": [
+  {
+   "id": "sh1",
+   "scene": "sc1",
+   "set": "town_park",
+   "time": "sunset",
+   "beat": null,
+   "t0": 0.0,
+   "t1": 3.0,
+   "f0": 1,
+   "f1": 72,
+   "size": "ws",
+   "ambience": null,
+   "reverb": [
+    0.5,
+    0.05
+   ],
+   "subjects": [
+    "hero"
+   ]
+  }
+ ],
+ "lines": [],
+ "events": [
+  {
+   "t": 0.5624,
+   "kind": "step",
+   "who": "hero",
+   "surface": "grass",
+   "set": "town_park",
+   "shot": "sh1",
+   "scale": 0.82
+  },
+  {
+   "t": 0.9085,
+   "kind": "step",
+   "who": "hero",
+   "surface": "grass",
+   "set": "town_park",
+   "shot": "sh1",
+   "scale": 0.82
+  },
+  {
+   "t": 1.2541,
+   "kind": "step",
+   "who": "hero",
+   "surface": "grass",
+   "set": "town_park",
+   "shot": "sh1",
+   "scale": 0.82
+  },
+  {
+   "t": 1.5998,
+   "kind": "step",
+   "who": "hero",
+   "surface": "grass",
+   "set": "town_park",
+   "shot": "sh1",
+   "scale": 0.82
+  },
+  {
+   "t": 1.9454,
+   "kind": "step",
+   "who": "hero",
+   "surface": "grass",
+   "set": "town_park",
+   "shot": "sh1",
+   "scale": 0.82
+  },
+  {
+   "t": 2.2911,
+   "kind": "step",
+   "who": "hero",
+   "surface": "grass",
+   "set": "town_park",
+   "shot": "sh1",
+   "scale": 0.82
+  },
+  {
+   "t": 2.6367,
+   "kind": "step",
+   "who": "hero",
+   "surface": "grass",
+   "set": "town_park",
+   "shot": "sh1",
+   "scale": 0.82
+  },
+  {
+   "t": 2.9824,
+   "kind": "step",
+   "who": "hero",
+   "surface": "grass",
+   "set": "town_park",
+   "shot": "sh1",
+   "scale": 0.82
+  },
+  {
+   "t": 3.328,
+   "kind": "step",
+   "who": "hero",
+   "surface": "grass",
+   "set": "town_park",
+   "shot": "sh1",
+   "scale": 0.82
+  },
+  {
+   "t": 3.6736,
+   "kind": "step",
+   "who": "hero",
+   "surface": "grass",
+   "set": "town_park",
+   "shot": "sh1",
+   "scale": 0.82
+  },
+  {
+   "t": 4.0193,
+   "kind": "step",
+   "who": "hero",
+   "surface": "grass",
+   "set": "town_park",
+   "shot": "sh1",
+   "scale": 0.82
+  },
+  {
+   "t": 4.3649,
+   "kind": "step",
+   "who": "hero",
+   "surface": "grass",
+   "set": "town_park",
+   "shot": "sh1",
+   "scale": 0.82
+  },
+  {
+   "t": 4.711,
+   "kind": "step",
+   "who": "hero",
+   "surface": "grass",
+   "set": "town_park",
+   "shot": "sh1",
+   "scale": 0.82
+  },
+  {
+   "t": 5.0734,
+   "kind": "step",
+   "who": "hero",
+   "surface": "grass",
+   "set": "town_park",
+   "shot": "sh1",
+   "scale": 0.82
+  }
+ ],
+ "fx": [],
+ "music": [],
+ "notes": [
+  "scene sc1 at town_park sunset: 0.00-3.00s"
+ ]
+}

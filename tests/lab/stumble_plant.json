@@ -1,0 +1,54 @@
+{
+ "_lab": "Injected fault: the stumble claims both feet stay planted, but its kicked leg drags one of them: feet.slide must fire.",
+ "_expect": {
+  "rules": [
+   "feet.slide"
+  ],
+  "twin": "stumble"
+ },
+ "title": "Lab",
+ "fps": 24,
+ "cast": {
+  "hero": {
+   "preset": "boy_kai"
+  }
+ },
+ "lines": [],
+ "scenes": [
+  {
+   "id": "sc1",
+   "set": "town_park",
+   "cast": {
+    "hero": {
+     "at": [
+      0.0,
+      0.0
+     ],
+     "yaw": 90
+    }
+   },
+   "shots": [
+    {
+     "id": "sh1",
+     "dur": 2.2,
+     "show": "A boy trips and catches himself.",
+     "cam": {
+      "size": "ws",
+      "on": "hero",
+      "side": -25,
+      "height": "eye"
+     },
+     "act": [
+      {
+       "who": "hero",
+       "t": 0.3,
+       "do": "stumble",
+       "dur": 1.2,
+       "plant": "rl"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

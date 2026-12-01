@@ -56,5 +56,40 @@
  ],
  "polys": 1240,
  "builder": "fantasy.potion",
- "fingerprint": "557de96af258"
+ "fingerprint": "557de96af258",
+ "license": {
+  "source": "own",
+  "spdx": "own",
+  "author": "Blocky Studio procedural builder fantasy.potion",
+  "url": null
+ },
+ "style": "blocky",
+ "placement": {
+  "on": "surface",
+  "clearance": 0.05,
+  "indoor": true,
+  "outdoor": false,
+  "zones": [
+   "any"
+  ],
+  "near": [],
+  "avoid": [],
+  "scale": [
+   0.9,
+   1.1
+  ]
+ },
+ "affordances": {
+  "hold": {
+   "grip": {
+    "one": [
+     0,
+     0,
+     0.07
+    ]
+   },
+   "hold": "upright",
+   "hands": "one"
+  }
+ }
 }

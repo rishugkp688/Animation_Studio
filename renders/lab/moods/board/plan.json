@@ -1,0 +1,772 @@
+{
+ "title": "Lab: moods",
+ "narrator": null,
+ "fps": 24,
+ "duration": 6.0,
+ "screenplay": "02d514d5c1e9",
+ "frames": 144,
+ "scratch_timing": true,
+ "shots": [
+  {
+   "id": "s1",
+   "scene": "sc1",
+   "set": "town_park",
+   "time": "sunset",
+   "beat": null,
+   "t0": 0.0,
+   "t1": 0.5,
+   "f0": 1,
+   "f1": 12,
+   "size": "fs",
+   "ambience": null,
+   "reverb": [
+    0.5,
+    0.05
+   ],
+   "subjects": [
+    "joy"
+   ]
+  },
+  {
+   "id": "s2",
+   "scene": "sc1",
+   "set": "town_park",
+   "time": "sunset",
+   "beat": null,
+   "t0": 0.5,
+   "t1": 1.0,
+   "f0": 13,
+   "f1": 24,
+   "size": "fs",
+   "ambience": null,
+   "reverb": [
+    0.5,
+    0.05
+   ],
+   "subjects": [
+    "grief"
+   ]
+  },
+  {
+   "id": "s3",
+   "scene": "sc1",
+   "set": "town_park",
+   "time": "sunset",
+   "beat": null,
+   "t0": 1.0,
+   "t1": 1.5,
+   "f0": 25,
+   "f1": 36,
+   "size": "fs",
+   "ambience": null,
+   "reverb": [
+    0.5,
+    0.05
+   ],
+   "subjects": [
+    "dread"
+   ]
+  },
+  {
+   "id": "s4",
+   "scene": "sc1",
+   "set": "town_park",
+   "time": "sunset",
+   "beat": null,
+   "t0": 1.5,
+   "t1": 2.0,
+   "f0": 37,
+   "f1": 48,
+   "size": "fs",
+   "ambience": null,
+   "reverb": [
+    0.5,
+    0.05
+   ],
+   "subjects": [
+    "anger"
+   ]
+  },
+  {
+   "id": "s5",
+   "scene": "sc1",
+   "set": "town_park",
+   "time": "sunset",
+   "beat": null,
+   "t0": 2.0,
+   "t1": 2.5,
+   "f0": 49,
+   "f1": 60,
+   "size": "fs",
+   "ambience": null,
+   "reverb": [
+    0.5,
+    0.05
+   ],
+   "subjects": [
+    "shame"
+   ]
+  },
+  {
+   "id": "s6",
+   "scene": "sc1",
+   "set": "town_park",
+   "time": "sunset",
+   "beat": null,
+   "t0": 2.5,
+   "t1": 3.0,
+   "f0": 61,
+   "f1": 72,
+   "size": "fs",
+   "ambience": null,
+   "reverb": [
+    0.5,
+    0.05
+   ],
+   "subjects": [
+    "pride"
+   ]
+  },
+  {
+   "id": "w1",
+   "scene": "sc1",
+   "set": "town_park",
+   "time": "sunset",
+   "beat": null,
+   "t0": 3.0,
+   "t1": 3.5,
+   "f0": 73,
+   "f1": 84,
+   "size": "fs",
+   "ambience": null,
+   "reverb": [
+    0.5,
+    0.05
+   ],
+   "subjects": [
+    "joy"
+   ]
+  },
+  {
+   "id": "w2",
+   "scene": "sc1",
+   "set": "town_park",
+   "time": "sunset",
+   "beat": null,
+   "t0": 3.5,
+   "t1": 4.0,
+   "f0": 85,
+   "f1": 96,
+   "size": "fs",
+   "ambience": null,
+   "reverb": [
+    0.5,
+    0.05
+   ],
+   "subjects": [
+    "grief"
+   ]
+  },
+  {
+   "id": "w3",
+   "scene": "sc1",
+   "set": "town_park",
+   "time": "sunset",
+   "beat": null,
+   "t0": 4.0,
+   "t1": 4.5,
+   "f0": 97,
+   "f1": 108,
+   "size": "fs",
+   "ambience": null,
+   "reverb": [
+    0.5,
+    0.05
+   ],
+   "subjects": [
+    "dread"
+   ]
+  },
+  {
+   "id": "w4",
+   "scene": "sc1",
+   "set": "town_park",
+   "time": "sunset",
+   "beat": null,
+   "t0": 4.5,
+   "t1": 5.0,
+   "f0": 109,
+   "f1": 120,
+   "size": "fs",
+   "ambience": null,
+   "reverb": [
+    0.5,
+    0.05
+   ],
+   "subjects": [
+    "anger"
+   ]
+  },
+  {
+   "id": "w5",
+   "scene": "sc1",
+   "set": "town_park",
+   "time": "sunset",
+   "beat": null,
+   "t0": 5.0,
+   "t1": 5.5,
+   "f0": 121,
+   "f1": 132,
+   "size": "fs",
+   "ambience": null,
+   "reverb": [
+    0.5,
+    0.05
+   ],
+   "subjects": [
+    "shame"
+   ]
+  },
+  {
+   "id": "w6",
+   "scene": "sc1",
+   "set": "town_park",
+   "time": "sunset",
+   "beat": null,
+   "t0": 5.5,
+   "t1": 6.0,
+   "f0": 133,
+   "f1": 144,
+   "size": "fs",
+   "ambience": null,
+   "reverb": [
+    0.5,
+    0.05
+   ],
+   "subjects": [
+    "pride"
+   ]
+  }
+ ],
+ "lines": [],
+ "events": [
+  {
+   "t": 3.5507,
+   "kind": "step",
+   "who": "anger",
+   "surface": "grass",
+   "set": "town_park",
+   "shot": "w2",
+   "scale": 0.82
+  },
+  {
+   "t": 3.5615,
+   "kind": "step",
+   "who": "joy",
+   "surface": "grass",
+   "set": "town_park",
+   "shot": "w2",
+   "scale": 0.82
+  },
+  {
+   "t": 3.5696,
+   "kind": "step",
+   "who": "shame",
+   "surface": "grass",
+   "set": "town_park",
+   "shot": "w2",
+   "scale": 0.82
+  },
+  {
+   "t": 3.5712,
+   "kind": "step",
+   "who": "dread",
+   "surface": "grass",
+   "set": "town_park",
+   "shot": "w2",
+   "scale": 0.82
+  },
+  {
+   "t": 3.5826,
+   "kind": "step",
+   "who": "grief",
+   "surface": "grass",
+   "set": "town_park",
+   "shot": "w2",
+   "scale": 0.82
+  },
+  {
+   "t": 3.5927,
+   "kind": "step",
+   "who": "pride",
+   "surface": "grass",
+   "set": "town_park",
+   "shot": "w2",
+   "scale": 0.82
+  },
+  {
+   "t": 3.8755,
+   "kind": "step",
+   "who": "anger",
+   "surface": "grass",
+   "set": "town_park",
+   "shot": "w2",
+   "scale": 0.82
+  },
+  {
+   "t": 3.9058,
+   "kind": "step",
+   "who": "joy",
+   "surface": "grass",
+   "set": "town_park",
+   "shot": "w2",
+   "scale": 0.82
+  },
+  {
+   "t": 3.9292,
+   "kind": "step",
+   "who": "shame",
+   "surface": "grass",
+   "set": "town_park",
+   "shot": "w2",
+   "scale": 0.82
+  },
+  {
+   "t": 3.9338,
+   "kind": "step",
+   "who": "dread",
+   "surface": "grass",
+   "set": "town_park",
+   "shot": "w2",
+   "scale": 0.82
+  },
+  {
+   "t": 3.9677,
+   "kind": "step",
+   "who": "grief",
+   "surface": "grass",
+   "set": "town_park",
+   "shot": "w2",
+   "scale": 0.82
+  },
+  {
+   "t": 3.9981,
+   "kind": "step",
+   "who": "pride",
+   "surface": "grass",
+   "set": "town_park",
+   "shot": "w2",
+   "scale": 0.82
+  },
+  {
+   "t": 4.1992,
+   "kind": "step",
+   "who": "anger",
+   "surface": "grass",
+   "set": "town_park",
+   "shot": "w3",
+   "scale": 0.82
+  },
+  {
+   "t": 4.2497,
+   "kind": "step",
+   "who": "joy",
+   "surface": "grass",
+   "set": "town_park",
+   "shot": "w3",
+   "scale": 0.82
+  },
+  {
+   "t": 4.2887,
+   "kind": "step",
+   "who": "shame",
+   "surface": "grass",
+   "set": "town_park",
+   "shot": "w3",
+   "scale": 0.82
+  },
+  {
+   "t": 4.2963,
+   "kind": "step",
+   "who": "dread",
+   "surface": "grass",
+   "set": "town_park",
+   "shot": "w3",
+   "scale": 0.82
+  },
+  {
+   "t": 4.3529,
+   "kind": "step",
+   "who": "grief",
+   "surface": "grass",
+   "set": "town_park",
+   "shot": "w3",
+   "scale": 0.82
+  },
+  {
+   "t": 4.4036,
+   "kind": "step",
+   "who": "pride",
+   "surface": "grass",
+   "set": "town_park",
+   "shot": "w3",
+   "scale": 0.82
+  },
+  {
+   "t": 4.5229,
+   "kind": "step",
+   "who": "anger",
+   "surface": "grass",
+   "set": "town_park",
+   "shot": "w4",
+   "scale": 0.82
+  },
+  {
+   "t": 4.5936,
+   "kind": "step",
+   "who": "joy",
+   "surface": "grass",
+   "set": "town_park",
+   "shot": "w4",
+   "scale": 0.82
+  },
+  {
+   "t": 4.6482,
+   "kind": "step",
+   "who": "shame",
+   "surface": "grass",
+   "set": "town_park",
+   "shot": "w4",
+   "scale": 0.82
+  },
+  {
+   "t": 4.6588,
+   "kind": "step",
+   "who": "dread",
+   "surface": "grass",
+   "set": "town_park",
+   "shot": "w4",
+   "scale": 0.82
+  },
+  {
+   "t": 4.738,
+   "kind": "step",
+   "who": "grief",
+   "surface": "grass",
+   "set": "town_park",
+   "shot": "w4",
+   "scale": 0.82
+  },
+  {
+   "t": 4.809,
+   "kind": "step",
+   "who": "pride",
+   "surface": "grass",
+   "set": "town_park",
+   "shot": "w4",
+   "scale": 0.82
+  },
+  {
+   "t": 4.8465,
+   "kind": "step",
+   "who": "anger",
+   "surface": "grass",
+   "set": "town_park",
+   "shot": "w4",
+   "scale": 0.82
+  },
+  {
+   "t": 4.9375,
+   "kind": "step",
+   "who": "joy",
+   "surface": "grass",
+   "set": "town_park",
+   "shot": "w4",
+   "scale": 0.82
+  },
+  {
+   "t": 5.0076,
+   "kind": "step",
+   "who": "shame",
+   "surface": "grass",
+   "set": "town_park",
+   "shot": "w5",
+   "scale": 0.82
+  },
+  {
+   "t": 5.0213,
+   "kind": "step",
+   "who": "dread",
+   "surface": "grass",
+   "set": "town_park",
+   "shot": "w5",
+   "scale": 0.82
+  },
+  {
+   "t": 5.1232,
+   "kind": "step",
+   "who": "grief",
+   "surface": "grass",
+   "set": "town_park",
+   "shot": "w5",
+   "scale": 0.82
+  },
+  {
+   "t": 5.1702,
+   "kind": "step",
+   "who": "anger",
+   "surface": "grass",
+   "set": "town_park",
+   "shot": "w5",
+   "scale": 0.82
+  },
+  {
+   "t": 5.2144,
+   "kind": "step",
+   "who": "pride",
+   "surface": "grass",
+   "set": "town_park",
+   "shot": "w5",
+   "scale": 0.82
+  },
+  {
+   "t": 5.2814,
+   "kind": "step",
+   "who": "joy",
+   "surface": "grass",
+   "set": "town_park",
+   "shot": "w5",
+   "scale": 0.82
+  },
+  {
+   "t": 5.3671,
+   "kind": "step",
+   "who": "shame",
+   "surface": "grass",
+   "set": "town_park",
+   "shot": "w5",
+   "scale": 0.82
+  },
+  {
+   "t": 5.3838,
+   "kind": "step",
+   "who": "dread",
+   "surface": "grass",
+   "set": "town_park",
+   "shot": "w5",
+   "scale": 0.82
+  },
+  {
+   "t": 5.495,
+   "kind": "step",
+   "who": "anger",
+   "surface": "grass",
+   "set": "town_park",
+   "shot": "w5",
+   "scale": 0.82
+  },
+  {
+   "t": 5.5083,
+   "kind": "step",
+   "who": "grief",
+   "surface": "grass",
+   "set": "town_park",
+   "shot": "w6",
+   "scale": 0.82
+  },
+  {
+   "t": 5.6198,
+   "kind": "step",
+   "who": "pride",
+   "surface": "grass",
+   "set": "town_park",
+   "shot": "w6",
+   "scale": 0.82
+  },
+  {
+   "t": 5.6257,
+   "kind": "step",
+   "who": "joy",
+   "surface": "grass",
+   "set": "town_park",
+   "shot": "w6",
+   "scale": 0.82
+  },
+  {
+   "t": 5.7266,
+   "kind": "step",
+   "who": "shame",
+   "surface": "grass",
+   "set": "town_park",
+   "shot": "w6",
+   "scale": 0.82
+  },
+  {
+   "t": 5.7464,
+   "kind": "step",
+   "who": "dread",
+   "surface": "grass",
+   "set": "town_park",
+   "shot": "w6",
+   "scale": 0.82
+  },
+  {
+   "t": 5.8457,
+   "kind": "step",
+   "who": "anger",
+   "surface": "grass",
+   "set": "town_park",
+   "shot": "w6",
+   "scale": 0.82
+  },
+  {
+   "t": 5.8935,
+   "kind": "step",
+   "who": "grief",
+   "surface": "grass",
+   "set": "town_park",
+   "shot": "w6",
+   "scale": 0.82
+  },
+  {
+   "t": 5.9872,
+   "kind": "step",
+   "who": "joy",
+   "surface": "grass",
+   "set": "town_park",
+   "shot": "w6",
+   "scale": 0.82
+  },
+  {
+   "t": 6.0252,
+   "kind": "step",
+   "who": "pride",
+   "surface": "grass",
+   "set": "town_park",
+   "shot": "w6",
+   "scale": 0.82
+  },
+  {
+   "t": 6.086,
+   "kind": "step",
+   "who": "shame",
+   "surface": "grass",
+   "set": "town_park",
+   "shot": "w6",
+   "scale": 0.82
+  },
+  {
+   "t": 6.1089,
+   "kind": "step",
+   "who": "dread",
+   "surface": "grass",
+   "set": "town_park",
+   "shot": "w6",
+   "scale": 0.82
+  },
+  {
+   "t": 6.2786,
+   "kind": "step",
+   "who": "grief",
+   "surface": "grass",
+   "set": "town_park",
+   "shot": "w6",
+   "scale": 0.82
+  },
+  {
+   "t": 6.4179,
+   "kind": "step",
+   "who": "pride",
+   "surface": "grass",
+   "set": "town_park",
+   "shot": "w6",
+   "scale": 0.82
+  },
+  {
+   "t": 6.4455,
+   "kind": "step",
+   "who": "shame",
+   "surface": "grass",
+   "set": "town_park",
+   "shot": "w6",
+   "scale": 0.82
+  },
+  {
+   "t": 6.4714,
+   "kind": "step",
+   "who": "dread",
+   "surface": "grass",
+   "set": "town_park",
+   "shot": "w6",
+   "scale": 0.82
+  },
+  {
+   "t": 6.6638,
+   "kind": "step",
+   "who": "grief",
+   "surface": "grass",
+   "set": "town_park",
+   "shot": "w6",
+   "scale": 0.82
+  },
+  {
+   "t": 6.8051,
+   "kind": "step",
+   "who": "shame",
+   "surface": "grass",
+   "set": "town_park",
+   "shot": "w6",
+   "scale": 0.82
+  },
+  {
+   "t": 6.834,
+   "kind": "step",
+   "who": "dread",
+   "surface": "grass",
+   "set": "town_park",
+   "shot": "w6",
+   "scale": 0.82
+  },
+  {
+   "t": 7.0489,
+   "kind": "step",
+   "who": "grief",
+   "surface": "grass",
+   "set": "town_park",
+   "shot": "w6",
+   "scale": 0.82
+  },
+  {
+   "t": 7.1747,
+   "kind": "step",
+   "who": "shame",
+   "surface": "grass",
+   "set": "town_park",
+   "shot": "w6",
+   "scale": 0.82
+  },
+  {
+   "t": 7.2052,
+   "kind": "step",
+   "who": "dread",
+   "surface": "grass",
+   "set": "town_park",
+   "shot": "w6",
+   "scale": 0.82
+  },
+  {
+   "t": 7.4315,
+   "kind": "step",
+   "who": "grief",
+   "surface": "grass",
+   "set": "town_park",
+   "shot": "w6",
+   "scale": 0.82
+  }
+ ],
+ "fx": [],
+ "music": [],
+ "notes": [
+  "scene sc1 at town_park sunset: 0.00-6.00s"
+ ]
+}

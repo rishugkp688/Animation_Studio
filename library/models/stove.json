@@ -87,5 +87,42 @@
  ],
  "polys": 10410,
  "builder": "kitchen.stove",
- "fingerprint": "86781c96ca2e"
+ "fingerprint": "86781c96ca2e",
+ "license": {
+  "source": "own",
+  "spdx": "own",
+  "author": "Blocky Studio procedural builder kitchen.stove",
+  "url": null
+ },
+ "style": "blocky",
+ "placement": {
+  "on": "floor",
+  "clearance": 0.3,
+  "indoor": true,
+  "outdoor": false,
+  "zones": [
+   "kitchen"
+  ],
+  "near": [],
+  "avoid": [
+   "door",
+   "doorstep"
+  ],
+  "scale": [
+   0.9,
+   1.1
+  ]
+ },
+ "affordances": {
+  "put_on": {
+   "z": 0.94
+  },
+  "open": {
+   "points": [
+    "burner_bl",
+    "burner_br",
+    "burner_fl"
+   ]
+  }
+ }
 }

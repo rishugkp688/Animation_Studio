@@ -1,0 +1,18 @@
+{
+ "type": "trail",
+ "desc": "A soft streak behind something thrown, flung or dashing (follows the anchor; shows only while it moves)",
+ "tags": [
+  "throw",
+  "fly",
+  "fast",
+  "whoosh",
+  "motion"
+ ],
+ "color": "#FFFFFF",
+ "count": 9,
+ "lag": 0.03,
+ "size": 0.05,
+ "opacity": 0.65,
+ "glow": 2.5,
+ "min_speed": 1.0
+}

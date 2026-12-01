@@ -32,6 +32,7 @@ command for the picture review. Exit codes: 2 = a gate failed, 3 = waiting for a
 | 5 | `make` skipped the storyboard. | `make` builds the board when it is not current and stops at the board review checkpoint. A full `render` also refuses to start without a current, approved board review, unless `--unreviewed "why"` is passed, which is logged as a manual intervention. |
 | 6 | Font paths were hard-coded to Arch's `/usr/share/fonts/TTF`. | `kit/fonts.py` finds fonts: first `BLOCKY_FONT_BOLD` / `_REGULAR` / `_EXTRABOLD` (and `BLOCKY_FONT_FAMILY`), then Fira Sans, Noto Sans or DejaVu Sans in the usual Arch, Debian/Ubuntu and Fedora folders, then `fc-match`. The storyboard sheet, 3D counters/props and burned-in captions all use it, and captions name the family that was found. |
 | 7 | Three places disagreed on film length (docs 45–65 s, story gate 30–78 s, pacing bar 30–75 s). | `studio/quality-bar.json` → `duration_s` is the one source: **target** (outside it the story gate and pacing audit warn, and the picture review must justify the length) and **limit** (outside it the story gate fails); 45–65 / 30–78 s then, 50–100 / 30–105 s since Nov 2026. |
+| 8 | A narrated line could name a place, person or thing the picture never showed ("since Mom got sick" over an empty room), and the opening second could be a still face; both were found only by eye after rendering. Ideas taken from the town-story-engine repo, Nov 2026. | **Picture words** (story gate, error): every word of a line listed in `studio/picture-words.json` must be staged in the shots the line plays over (cast in the scene, the set, a set element or prop by name, the time of day or weather, an action, an expression, an effect). A deliberate miss is waived on the line with `"not_shown": {"word": "why"}`; every waiver is printed, and waivers are left out of the fingerprints of every stage but story, so they never ask for new takes or a re-render. The five films finished before this gate carry waivers for the 13 misses it found. **Hook motion** (layout warning `hook.motion`): in the first second someone on screen travels half their height, a prop flies 0.7 m or a big effect fires (`quality-bar.json` `scene.hook`); measured on the plan before rendering, unlike the pacing audit's `first_second_motion`. |
 
 ## Visual review checkpoints
 
@@ -92,8 +93,8 @@ The cross-film ledger is [studio/generalization.md](../studio/generalization.md)
 ## Tests
 
 ```sh
-python3 tests/test_kit.py      # engine, libraries, every film in FILMS as a fixture (~3.5 min)
-python3 tests/test_studio.py   # pipeline, 46 tests (~20 s; the delivery tests need ffmpeg)
+python3 tests/test_kit.py      # engine, libraries, every film in FILMS as a fixture (~10 min)
+python3 tests/test_studio.py   # pipeline, about 60 tests (~2 min; the delivery tests need ffmpeg)
 ```
 
 `test_studio.py` builds a throwaway episode and proves each fix in both directions,
@@ -169,7 +170,7 @@ limit) for every film in `FILMS`.
   only rebuilds the board when its inputs changed, so an unchanged film keeps its review.
 - `make` still runs story, voice and layout every time. Voice reuses takes; layout takes about
   35 s.
-- Story-gate thresholds other than duration (shots per minute 18, words per minute 165 vs
-  the bar's 150) are still in `kit/story.py`; only length was unified.
+- Story-gate thresholds (shots per minute 18, words per minute 220) are read from the `story`
+  block of `studio/quality-bar.json` by `kit/story.py`.
 - Visual review is the only check of artistic quality. The pacing audit measures motion and
   cutting, not whether a shot is well composed or an emotion lands.

@@ -54,5 +54,72 @@
  ],
  "polys": 2488,
  "builder": "fantasy.treasure_chest",
- "fingerprint": "0fec36ffbadd"
+ "fingerprint": "0fec36ffbadd",
+ "license": {
+  "source": "own",
+  "spdx": "own",
+  "author": "Blocky Studio procedural builder fantasy.treasure_chest",
+  "url": null
+ },
+ "style": "blocky",
+ "placement": {
+  "on": "floor",
+  "clearance": 0.3,
+  "indoor": true,
+  "outdoor": false,
+  "zones": [
+   "any"
+  ],
+  "near": [],
+  "avoid": [
+   "door",
+   "doorstep"
+  ],
+  "scale": [
+   0.9,
+   1.1
+  ]
+ },
+ "affordances": {
+  "hold": {
+   "grip": {
+    "two": [
+     [
+      -0.38,
+      0,
+      0.3
+     ],
+     [
+      0.38,
+      0,
+      0.3
+     ]
+    ]
+   },
+   "hold": "upright",
+   "hands": "two"
+  },
+  "carry": {
+   "grip": {
+    "two": [
+     [
+      -0.38,
+      0,
+      0.3
+     ],
+     [
+      0.38,
+      0,
+      0.3
+     ]
+    ]
+   },
+   "hands": "two"
+  },
+  "open": {
+   "points": [
+    "gold"
+   ]
+  }
+ }
 }

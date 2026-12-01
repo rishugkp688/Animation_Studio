@@ -42,5 +42,32 @@
  ],
  "polys": 88,
  "builder": "outdoor.tent",
- "fingerprint": "4ed8c62d1bf3"
+ "fingerprint": "4ed8c62d1bf3",
+ "license": {
+  "source": "own",
+  "spdx": "own",
+  "author": "Blocky Studio procedural builder outdoor.tent",
+  "url": null
+ },
+ "style": "blocky",
+ "placement": {
+  "on": "floor",
+  "clearance": 0.3,
+  "indoor": false,
+  "outdoor": true,
+  "zones": [
+   "camp",
+   "forest"
+  ],
+  "near": [],
+  "avoid": [
+   "door",
+   "doorstep"
+  ],
+  "scale": [
+   0.9,
+   1.1
+  ]
+ },
+ "affordances": {}
 }

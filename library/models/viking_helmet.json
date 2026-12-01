@@ -42,5 +42,32 @@
  ],
  "polys": 2260,
  "builder": "accessory.viking_helmet",
- "fingerprint": "953a1006d1b8"
+ "fingerprint": "953a1006d1b8",
+ "license": {
+  "source": "own",
+  "spdx": "own",
+  "author": "Blocky Studio procedural builder accessory.viking_helmet",
+  "url": null
+ },
+ "style": "blocky",
+ "placement": {
+  "on": "worn",
+  "clearance": 0.0,
+  "indoor": true,
+  "outdoor": false,
+  "zones": [
+   "any"
+  ],
+  "near": [],
+  "avoid": [],
+  "scale": [
+   0.9,
+   1.1
+  ]
+ },
+ "affordances": {
+  "wear": {
+   "anchor": "head_top"
+  }
+ }
 }

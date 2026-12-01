@@ -62,5 +62,44 @@
  ],
  "polys": 1212,
  "builder": "furniture.wooden_chair",
- "fingerprint": "e1a1ee3981e8"
+ "fingerprint": "e1a1ee3981e8",
+ "license": {
+  "source": "own",
+  "spdx": "own",
+  "author": "Blocky Studio procedural builder furniture.wooden_chair",
+  "url": null
+ },
+ "style": "blocky",
+ "placement": {
+  "on": "floor",
+  "clearance": 0.45,
+  "indoor": true,
+  "outdoor": false,
+  "zones": [
+   "kitchen",
+   "room"
+  ],
+  "near": [],
+  "avoid": [
+   "door",
+   "doorstep"
+  ],
+  "scale": [
+   0.9,
+   1.1
+  ]
+ },
+ "affordances": {
+  "sit": [
+   {
+    "at": [
+     0,
+     0.0,
+     0.46
+    ],
+    "yaw": 0,
+    "kind": "chair"
+   }
+  ]
+ }
 }

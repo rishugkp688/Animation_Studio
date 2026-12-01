@@ -49,5 +49,40 @@
  ],
  "polys": 2450,
  "builder": "creature.bird",
- "fingerprint": "aeb9ae4e4b62"
+ "fingerprint": "aeb9ae4e4b62",
+ "license": {
+  "source": "own",
+  "spdx": "own",
+  "author": "Blocky Studio procedural builder creature.bird",
+  "url": null
+ },
+ "style": "blocky",
+ "placement": {
+  "on": "surface",
+  "clearance": 0.05,
+  "indoor": true,
+  "outdoor": false,
+  "zones": [
+   "any"
+  ],
+  "near": [],
+  "avoid": [],
+  "scale": [
+   0.9,
+   1.1
+  ]
+ },
+ "affordances": {
+  "hold": {
+   "grip": {
+    "one": [
+     0,
+     0,
+     0.03
+    ]
+   },
+   "hold": "upright",
+   "hands": "one"
+  }
+ }
 }

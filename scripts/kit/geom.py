@@ -221,3 +221,27 @@ class Nav:
             if not self.free(p):
                 return False
         return True
+
+
+def ray_obb(p, d, box, t_max=1e9):
+    """Distance along the unit ray p + t d to where it enters the box, or None (slab test).
+    A ray starting inside the box returns 0."""
+    rel = v_sub(p, box.centre)
+    tmin, tmax = 0.0, t_max
+    for i in range(3):
+        a = v_dot(rel, box.axes[i])
+        dv = v_dot(d, box.axes[i])
+        h = box.half[i]
+        if abs(dv) < 1e-12:
+            if abs(a) > h:
+                return None
+            continue
+        t0 = (-h - a) / dv
+        t1 = (h - a) / dv
+        if t0 > t1:
+            t0, t1 = t1, t0
+        tmin = max(tmin, t0)
+        tmax = min(tmax, t1)
+        if tmin > tmax:
+            return None
+    return tmin

@@ -46,5 +46,43 @@
  ],
  "polys": 366,
  "builder": "outdoor.mailbox",
- "fingerprint": "707f2b3efacb"
+ "fingerprint": "707f2b3efacb",
+ "license": {
+  "source": "own",
+  "spdx": "own",
+  "author": "Blocky Studio procedural builder outdoor.mailbox",
+  "url": null
+ },
+ "style": "blocky",
+ "placement": {
+  "on": "floor",
+  "clearance": 0.3,
+  "indoor": false,
+  "outdoor": true,
+  "zones": [
+   "sidewalk",
+   "yard"
+  ],
+  "near": [
+   "fence",
+   "house"
+  ],
+  "avoid": [
+   "door",
+   "doorstep"
+  ],
+  "scale": [
+   0.9,
+   1.1
+  ]
+ },
+ "affordances": {
+  "open": {
+   "points": [
+    "flag",
+    "slot"
+   ]
+  },
+  "read": {}
+ }
 }

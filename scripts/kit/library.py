@@ -41,7 +41,7 @@ ANCHORS = {
 }
 
 # Effect types kit/fx_build.py implements; every preset in library/effects names one.
-EFFECT_TYPES = ("puffs", "flame", "sparks", "glow", "beam", "fog_move", "ring", "flash", "symbols", "combo")
+EFFECT_TYPES = ("puffs", "flame", "sparks", "glow", "beam", "fog_move", "ring", "flash", "symbols", "combo", "trail", "speed_lines", "pop")
 
 _CACHE = {}
 
@@ -99,6 +99,202 @@ def find(text, kind="models"):
         if all(w in hay for w in words):
             out.append(k)
     return out
+
+
+# ---------------------------------------------------------------------- semantics (roadmap Phase 4)
+# What a model *means* to a dresser, a choreographer and a lawyer, beside what it measures:
+#   license      {"source": "own" | where it came from, "spdx": "own" | an SPDX id ("CC0-1.0"),
+#                 "author": who made it, "url": where (None for our own)}. Required: the library
+#                 refuses a model without one (`studio.py library add`).
+#   style        the art style it is drawn in ("blocky"), or "any" for style-free things.
+#   placement    where it may stand: {"on": floor | wall | surface | ceiling | hang | worn | held,
+#                 "clearance": metres kept free around it, "indoor": bool, "outdoor": bool,
+#                 "zones": [zone kinds it belongs in], "near": [tags it likes beside it],
+#                 "avoid": [tags it keeps away from], "scale": [lo, hi]}
+#   affordances  what a person can do with it, each with its anchor(s) in the model's frame:
+#                 sit [{at, yaw, kind}], hold {grip, hold, hands}, carry {...}, ride {seat}, open
+#                 {inside}, lean {at}, put_on {z}, wear {anchor}, pour {from}, contain {inside}...
+# The old keys (seats, grip, hold, surface, attach, inside) stay readable until every caller moves.
+STYLES = ("blocky", "any")
+PLACE_ON = ("floor", "wall", "surface", "ceiling", "hang", "worn", "held")
+ZONES = ("sidewalk", "road", "lawn", "yard", "garden", "path", "forest", "beach", "dock", "room", "kitchen", "counter",
+         "table", "bedroom", "shop", "street_corner", "cemetery", "camp", "any")
+AFFORDANCES = ("sit", "hold", "carry", "ride", "open", "lean", "put_on", "wear", "pour", "contain", "climb", "light", "read",
+               "eat", "drink", "strike", "pull", "lie", "drive")
+SEMANTIC_KEYS = ("license", "style", "placement", "affordances", "swing", "shape")   # shape "sphere": round, so its box never tumbles
+SPDX_OK = ("own", "CC0-1.0", "CC-BY-4.0", "CC-BY-SA-4.0", "MIT", "Apache-2.0", "OFL-1.1")
+
+# zone kinds by model (outdoor things a dresser puts in a street, a park, a garden...)
+_ZONES = {
+    "lamp_post": ["sidewalk", "path"], "trash_can": ["sidewalk", "street_corner", "path"], "fire_hydrant": ["sidewalk"],
+    "mailbox": ["sidewalk", "yard"], "street_sign": ["sidewalk", "street_corner"], "signpost": ["path", "street_corner"],
+    "park_bench": ["sidewalk", "lawn", "path"], "bicycle": ["sidewalk", "yard"], "car": ["road"], "garbage_truck": ["road"],
+    "tree_oak": ["lawn", "yard", "forest"], "pine_tree": ["lawn", "forest", "yard"], "bush_round": ["lawn", "yard", "garden"],
+    "flower_bed": ["yard", "garden", "lawn"], "rock_large": ["lawn", "forest", "beach"], "fence_section": ["yard", "garden"],
+    "well": ["yard", "garden"], "wheelbarrow": ["yard", "garden"], "watering_can": ["yard", "garden"], "shovel": ["yard", "garden"],
+    "campfire": ["camp", "beach", "forest"], "tent": ["camp", "forest"], "gravestone": ["cemetery"], "cross_grave": ["cemetery"],
+    "rowboat": ["beach", "dock"], "bucket": ["yard", "garden", "dock", "kitchen"], "batting_tee": ["lawn", "yard"],
+    "stool": ["kitchen", "room"], "wooden_chair": ["kitchen", "room"], "baby_bundle": ["room"], "teddy_bear": ["bedroom", "room"],
+    "ball": ["lawn", "yard", "room"], "parcel": ["room", "table"],
+}
+_NEAR = {"trash_can": ["lamp_post", "bench"], "park_bench": ["tree", "lamp", "bush"], "flower_bed": ["fence", "house", "bush"],
+         "mailbox": ["fence", "house"], "fire_hydrant": ["lamp"], "lamp_post": ["bench"], "bush_round": ["tree", "fence"]}
+_WALL = ("photo_frame", "haunted_mirror")
+_INDOOR_CATS = ("kitchen", "home", "furniture", "school")
+_OUTDOOR_CATS = ("outdoor", "nature", "vehicle")
+
+
+def derive_semantics(meta, builder=True):
+    """The semantic fields a procedural model gets from what it already declares (the migration;
+    a hand-written field in the JSON always wins). Pure: no files touched."""
+    mid, cat = meta["id"], meta["category"]
+    tags = set(meta.get("tags", []))
+    size = meta.get("size") or [0.3, 0.3, 0.3]
+    big = max(size)
+    lic = {"source": "own", "spdx": "own", "author": f"Blocky Studio procedural builder {meta.get('builder', mid)}", "url": None}
+    if meta.get("attach"):
+        on = "worn"
+    elif mid in _WALL:
+        on = "wall"
+    elif meta.get("grip") and big < 0.6 and not meta.get("solid"):
+        on = "surface"
+    elif meta.get("grip") and not meta.get("solid"):
+        on = "held" if meta.get("hold") == "tool" else "floor"
+    else:
+        on = "floor"
+    outdoor = cat in _OUTDOOR_CATS or bool(tags & {"street", "park", "garden", "road", "forest", "camping", "cemetery", "sea"})
+    indoor = cat in _INDOOR_CATS or cat in ("fantasy", "horror", "hero", "creature", "accessory") or not outdoor
+    zones = _ZONES.get(mid)
+    if zones is None:
+        if cat == "kitchen":
+            zones = ["kitchen", "counter", "table"] if on == "surface" else ["kitchen"]
+        elif cat in ("home", "school") and on == "surface":
+            zones = ["table", "counter", "room"]
+        elif cat in ("furniture", "home", "school"):
+            zones = ["bedroom", "room"] if tags & {"bed", "bedroom", "crib", "sleep"} else ["room"]
+        else:
+            zones = ["any"]
+    clearance = 0.0 if on in ("worn", "held") else (0.45 if meta.get("seats") else (0.3 if meta.get("solid") else 0.05))
+    aff = {}
+    if meta.get("seats"):
+        kind = meta["seats"][0][4]
+        aff["lie" if kind == "bed" else "sit"] = [dict(at=list(st[:3]), yaw=st[3], kind=st[4]) for st in meta["seats"]]
+    if meta.get("grip"):
+        hands = "two" if "two" in meta["grip"] else "one"
+        aff["hold"] = dict(grip=meta["grip"], hold=meta.get("hold"), hands=hands)
+        if meta.get("hold") == "upright" and big >= 0.25:
+            aff["carry"] = dict(grip=meta["grip"], hands=hands)
+        if meta.get("hold") == "tool":
+            aff["strike"] = dict(grip=meta["grip"], handle=meta.get("handle"))
+    if meta.get("surface") is not None:
+        aff["put_on"] = dict(z=meta["surface"])
+    if meta.get("attach"):
+        aff["wear"] = dict(anchor=meta["attach"].get("anchor"))
+    if meta.get("inside"):
+        aff["contain"] = dict(inside=meta["inside"])
+        if tags & {"pour", "teapot", "kettle"} or mid in ("teapot", "kettle", "watering_can", "milk_bottle"):
+            aff["pour"] = dict(points=[k for k in meta.get("points", {}) if k in ("spout", "lip", "pour")] or ["top"])
+        if tags & {"drink", "cup", "mug"}:
+            aff["drink"] = dict(points=[k for k in meta.get("points", {}) if k in ("lip", "top")] or ["top"])
+    if mid == "bicycle":
+        aff["ride"] = dict(seat="saddle", kind="bicycle")
+    if mid in ("car", "garbage_truck", "rowboat"):
+        aff["drive" if mid != "rowboat" else "ride"] = dict(kind=mid)
+    if mid in ("treasure_chest", "mailbox", "dresser", "stove") or tags & {"drawers"}:
+        aff["open"] = dict(points=sorted(meta.get("points", {}))[:3])
+    if mid in ("lever", "lever_arm"):
+        aff["pull"] = dict(points=sorted(meta.get("points", {})))
+    if mid in ("lamp_post", "tree_oak", "pine_tree", "fence_section", "street_sign", "signpost", "well", "bookcase"):
+        aff["lean"] = dict(at=[0.0, -min(size[1], size[0]) / 2, 0.0])
+    if tags & {"read", "book", "letter"}:
+        aff["read"] = {}
+    if tags & {"food", "fruit"}:
+        aff["eat"] = {}
+    if tags & {"light", "fire"} and on != "worn":
+        aff["light"] = {}
+    return dict(license=lic, style="blocky",
+                placement=dict(on=on, clearance=clearance, indoor=bool(indoor), outdoor=bool(outdoor), zones=zones,
+                               near=_NEAR.get(mid, []), avoid=["door", "doorstep"] if on == "floor" and meta.get("solid") else [],
+                               scale=[0.8, 1.3] if cat == "nature" else [0.9, 1.1]),
+                affordances=aff)
+
+
+def validate_model(meta):
+    """Problems with a model's semantic fields (empty list: valid)."""
+    out = []
+    mid = meta.get("id", "?")
+    lic = meta.get("license")
+    if not isinstance(lic, dict):
+        return [f"{mid}: no license (every model says where it came from and under what terms)"]
+    for k in ("source", "spdx", "author", "url"):
+        if k not in lic:
+            out.append(f"{mid}: license needs '{k}'")
+    if lic.get("spdx") not in SPDX_OK:
+        out.append(f"{mid}: license spdx '{lic.get('spdx')}' is not one the studio accepts ({', '.join(SPDX_OK)})")
+    if lic.get("spdx") != "own" and not lic.get("url"):
+        out.append(f"{mid}: a model from outside needs the url it came from")
+    if meta.get("style") not in STYLES:
+        out.append(f"{mid}: style '{meta.get('style')}' is not one of {STYLES}")
+    pl = meta.get("placement")
+    if not isinstance(pl, dict):
+        out.append(f"{mid}: no placement")
+    else:
+        if pl.get("on") not in PLACE_ON:
+            out.append(f"{mid}: placement.on '{pl.get('on')}' is not one of {PLACE_ON}")
+        if not isinstance(pl.get("clearance"), (int, float)) or pl["clearance"] < 0:
+            out.append(f"{mid}: placement.clearance must be metres >= 0")
+        for k in ("indoor", "outdoor"):
+            if not isinstance(pl.get(k), bool):
+                out.append(f"{mid}: placement.{k} must be true or false")
+        bad = [z for z in pl.get("zones", []) if z not in ZONES]
+        if bad or not pl.get("zones"):
+            out.append(f"{mid}: placement.zones {bad or '(none)'} must name zone kinds from {ZONES}")
+        sc = pl.get("scale")
+        if not (isinstance(sc, list) and len(sc) == 2 and 0 < sc[0] <= sc[1]):
+            out.append(f"{mid}: placement.scale must be [lo, hi]")
+    aff = meta.get("affordances")
+    if not isinstance(aff, dict):
+        out.append(f"{mid}: no affordances (an empty object is fine)")
+    else:
+        bad = [a for a in aff if a not in AFFORDANCES]
+        if bad:
+            out.append(f"{mid}: unknown affordances {bad} (valid: {', '.join(AFFORDANCES)})")
+        for a in ("sit", "lie"):
+            for st in aff.get(a, []):
+                if not (isinstance(st, dict) and len(st.get("at", [])) == 3):
+                    out.append(f"{mid}: {a} anchors need an 'at' [x, y, z]")
+    return out
+
+
+def affordance(meta, name):
+    """A model's affordance by name (None if it has none), with the old keys as a fallback."""
+    aff = meta.get("affordances")
+    if aff is None:
+        aff = derive_semantics(meta)["affordances"]
+    return aff.get(name)
+
+
+def query(affords=None, zone=None, style=None, on=None, indoor=None, outdoor=None, category=None):
+    """Model ids that match every condition given (`catalog library --affords sit --zone sidewalk`)."""
+    out = []
+    for mid, m in models().items():
+        pl = m.get("placement") or {}
+        if affords and not (m.get("affordances") or {}).get(affords):
+            continue
+        if zone and zone not in pl.get("zones", []):       # ("any" is for hand placement, not a dresser's zone)
+            continue
+        if style and m.get("style") not in (style, "any"):
+            continue
+        if on and pl.get("on") != on:
+            continue
+        if indoor is not None and pl.get("indoor") != indoor:
+            continue
+        if outdoor is not None and pl.get("outdoor") != outdoor:
+            continue
+        if category and m.get("category") != category:
+            continue
+        out.append(mid)
+    return sorted(out)
 
 
 # ---------------------------------------------------------------------- placing models in sets
@@ -196,6 +392,27 @@ def clip_sample(clip, u, channel):
     return tuple(v) if isinstance(v, list) else v
 
 
+# channels that move the whole body: a clip using any of them must say which feet stay planted
+WHOLE_BODY = ("leg_r", "leg_l", "lift", "body", "crouch")
+
+
+def whole_body(clip):
+    return any(ch in key for key in clip["keys"] for ch in WHOLE_BODY)
+
+
+def clip_plant(clip, u):
+    """The feet a clip keeps planted at normalised time u: its "plant" channel ("rl", "r", "l" or
+    "") held from the key that sets it until the next one (a step, not a blend). Both feet when
+    no key sets it yet."""
+    v = "rl"
+    for k in clip["keys"]:
+        if k["u"] > u + 1e-9:
+            break
+        if "plant" in k:
+            v = k["plant"]
+    return v
+
+
 def clip_time(clip, lt, dur):
     """Normalised clip time for local action time lt over an action lasting dur. A clip with a
     "loop": [u0, u1] plays its intro, repeats the loop while the action lasts, then its outro."""
@@ -221,6 +438,16 @@ def _mirror_turn(channel, v):
     return (v[0], -v[1], -v[2])
 
 
+def _holding_arms(ctx):
+    """The arms ("r", "l") holding a prop at this moment (a "handle" gesture)."""
+    out = set()
+    for (g0, g1, name, params) in ctx.p.gestures:
+        if name == "handle" and g0 <= ctx.t <= g1:
+            h = params.get("hands", "r")
+            out |= {"r", "l"} if h == "two" else {h}
+    return out
+
+
 def register_clips(gestures, Gesture):
     """Turn every motion clip into a gesture (name = clip id) in acting.GESTURES."""
     for cid, clip in motions().items():
@@ -233,6 +460,7 @@ def register_clips(gestures, Gesture):
             u = clip_time(clip, lt, dur)
             out = {}
             mirror = p.get("mirror", False)
+            busy = _holding_arms(ctx)
             swap = {"r": "l", "l": "r"} if mirror else {"r": "r", "l": "l"}
             for side in ("r", "l"):
                 v = clip_sample(clip, u, "arm_" + swap[side])
@@ -242,6 +470,19 @@ def register_clips(gestures, Gesture):
                 v = clip_sample(clip, u, ch)
                 if v is not None:
                     out[ch] = _mirror_turn(ch, v) if mirror else tuple(v)
+            # whole-body channels: legs (Euler offsets added to where the feet put them), hips
+            # lifted (metres at scale 1, negative drops them) and the body tilted about the feet
+            # ([forward, sideways] radians); a body that would go through the floor is raised
+            for side in ("r", "l"):
+                v = clip_sample(clip, u, "leg_" + swap[side])
+                if v is not None:
+                    out["leg_" + side] = (v[0], -v[1], -v[2]) if mirror else tuple(v)
+            v = clip_sample(clip, u, "lift")
+            if v is not None:
+                out["lift"] = v
+            v = clip_sample(clip, u, "body")
+            if v is not None:
+                out["body"] = (v[0], -v[1]) if mirror else tuple(v)
             # aim channels: an arm points at the action's target ("at"), with an optional offset
             spec = p.get("at")
             if spec is None and clip.get("self_target"):
@@ -256,6 +497,9 @@ def register_clips(gestures, Gesture):
                     aimed = ctx.aim("arm_" + side, tgt)
                     cur = out.get("arm_" + side, ctx.pose["arm_" + side])
                     out["arm_" + side] = _lerp(cur, aimed, w)
+            for side in busy:
+                # a hand holding a prop keeps holding it: the clip plays on the rest of the body
+                out.pop("arm_" + side, None)
             return out
 
         def lean(lt, dur, p, clip=clip):
@@ -270,13 +514,43 @@ def register_clips(gestures, Gesture):
             v = clip_sample(clip, u, "crouch")
             return v or 0.0
 
+        def plant(lt, dur, p, clip=clip):
+            # the action may say otherwise ("plant": "r"): keep this foot down this time
+            v = p["plant"] if "plant" in p else clip_plant(clip, clip_time(clip, lt, dur))
+            return {{"r": "l", "l": "r"}[c] for c in v} if p.get("mirror") else set(v)
+
         contacts = clip.get("contacts")
         g = Gesture(fn, clip.get("blend_in", 0.2), clip.get("blend_out", 0.3),
                     lean=lean if any("lean" in k for k in clip["keys"]) else None,
                     contacts=(lambda p, c=contacts: [tuple(x) for x in c]) if contacts else None,
-                    crouch=crouch if any("crouch" in k for k in clip["keys"]) else None)
+                    crouch=crouch if any("crouch" in k for k in clip["keys"]) else None,
+                    plant=plant if any("plant" in k for k in clip["keys"]) or whole_body(clip) else None)
         g.clip = True
+        g.whole_body = whole_body(clip)
         g.dir_blend = True
+        # acted (wind-up, overshoot, settle) unless the clip must land exactly or says not to
+        g.acting = clip.get("acting", not contacts and not any(k.startswith("aim_") for key in clip["keys"] for k in key))
         g.doc = clip.get("desc", "")
         gestures[cid] = g
     return gestures
+
+
+# ---------------------------------------------------------------------- wind
+# Outdoors, plants move: a frozen tree is what makes a still frame look like a model kit.
+# (degrees of lean either way, frames per gust) by tag; the first matching tag wins.
+SWAY = (("tree", (1.1, 60)), ("pine", (1.0, 70)), ("palm", (1.6, 55)), ("bush", (2.2, 34)), ("hedge", (1.4, 40)),
+        ("flowers", (3.5, 26)), ("plant", (3.0, 30)), ("grass", (4.0, 22)), ("reeds", (4.5, 24)), ("flag", (6.0, 14)))
+
+
+def sway_for(meta, exterior=True, override=None):
+    """(degrees, frames per gust) a placed model sways in the wind, or None. `override`: a set
+    element's own "sway" (degrees, or false)."""
+    if override is False:
+        return None
+    tags = set(meta.get("tags", ())) | {meta.get("id", "")}
+    base = next((v for k, v in SWAY if k in tags), None)
+    if isinstance(override, (int, float)):
+        return (float(override), base[1] if base else 40)
+    if base is None or not exterior:
+        return None
+    return base

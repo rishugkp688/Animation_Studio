@@ -53,5 +53,66 @@
  ],
  "polys": 1216,
  "builder": "kitchen.cutting_board",
- "fingerprint": "449a888b1dfa"
+ "fingerprint": "449a888b1dfa",
+ "license": {
+  "source": "own",
+  "spdx": "own",
+  "author": "Blocky Studio procedural builder kitchen.cutting_board",
+  "url": null
+ },
+ "style": "blocky",
+ "placement": {
+  "on": "surface",
+  "clearance": 0.05,
+  "indoor": true,
+  "outdoor": false,
+  "zones": [
+   "kitchen",
+   "counter",
+   "table"
+  ],
+  "near": [],
+  "avoid": [],
+  "scale": [
+   0.9,
+   1.1
+  ]
+ },
+ "affordances": {
+  "hold": {
+   "grip": {
+    "two": [
+     [
+      -0.2,
+      0,
+      0.02
+     ],
+     [
+      0.2,
+      0,
+      0.02
+     ]
+    ]
+   },
+   "hold": "upright",
+   "hands": "two"
+  },
+  "carry": {
+   "grip": {
+    "two": [
+     [
+      -0.2,
+      0,
+      0.02
+     ],
+     [
+      0.2,
+      0,
+      0.02
+     ]
+    ]
+   },
+   "hands": "two"
+  }
+ }
 }

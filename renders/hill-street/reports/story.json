@@ -1,0 +1,36 @@
+{
+ "errors": [],
+ "warns": [
+  "duration 40.7s is outside the 50-100 s target; the picture review must justify it",
+  "picture: line n06 names 'run' but does not show it on purpose: Told after the fact: his panting on screen is the evidence of the run."
+ ],
+ "facts": {
+  "locations": 3,
+  "scenes": 3,
+  "shots": 14,
+  "beats": 5,
+  "shot_sizes": [
+   "fs",
+   "insert",
+   "mcu",
+   "ms",
+   "two",
+   "ws"
+  ],
+  "lead_expressions": [
+   "determined",
+   "determined+extra:sweat",
+   "happy",
+   "joy",
+   "relieved",
+   "scared",
+   "shock",
+   "surprise"
+  ],
+  "duration": 40.68,
+  "shots_per_minute": 20.6,
+  "longest_shot": 4.34,
+  "words_per_minute": 82.6,
+  "picture_waivers": 1
+ }
+}

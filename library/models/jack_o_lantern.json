@@ -54,5 +54,64 @@
  ],
  "polys": 2813,
  "builder": "fantasy.jack_o_lantern",
- "fingerprint": "09507d8a0295"
+ "fingerprint": "09507d8a0295",
+ "license": {
+  "source": "own",
+  "spdx": "own",
+  "author": "Blocky Studio procedural builder fantasy.jack_o_lantern",
+  "url": null
+ },
+ "style": "blocky",
+ "placement": {
+  "on": "surface",
+  "clearance": 0.05,
+  "indoor": true,
+  "outdoor": false,
+  "zones": [
+   "any"
+  ],
+  "near": [],
+  "avoid": [],
+  "scale": [
+   0.9,
+   1.1
+  ]
+ },
+ "affordances": {
+  "hold": {
+   "grip": {
+    "two": [
+     [
+      -0.2,
+      0,
+      0.13
+     ],
+     [
+      0.2,
+      0,
+      0.13
+     ]
+    ]
+   },
+   "hold": "upright",
+   "hands": "two"
+  },
+  "carry": {
+   "grip": {
+    "two": [
+     [
+      -0.2,
+      0,
+      0.13
+     ],
+     [
+      0.2,
+      0,
+      0.13
+     ]
+    ]
+   },
+   "hands": "two"
+  }
+ }
 }

@@ -1,0 +1,66 @@
+{
+ "_lab": "A boy walks across two shots filmed from the same side of his path: he keeps his screen direction (clean twin of cut_direction).",
+ "title": "Lab",
+ "fps": 24,
+ "cast": {
+  "hero": {
+   "preset": "boy_kai"
+  }
+ },
+ "lines": [],
+ "scenes": [
+  {
+   "id": "sc1",
+   "set": "town_park",
+   "cast": {
+    "hero": {
+     "at": [
+      -4.0,
+      0.0
+     ],
+     "yaw": 90
+    }
+   },
+   "shots": [
+    {
+     "id": "sh1",
+     "dur": 2.4,
+     "show": "A boy hurries along the path.",
+     "cam": {
+      "size": "ws",
+      "on": "hero",
+      "side": -75,
+      "height": "eye",
+      "move": "track",
+      "locked": true
+     },
+     "act": [
+      {
+       "who": "hero",
+       "t": 0.0,
+       "do": "walk",
+       "to": [
+        4.0,
+        0.0
+       ],
+       "dur": 4.4
+      }
+     ]
+    },
+    {
+     "id": "sh2",
+     "dur": 2.0,
+     "show": "He keeps going.",
+     "cam": {
+      "size": "fs",
+      "on": "hero",
+      "side": -60,
+      "height": "eye",
+      "move": "track",
+      "locked": true
+     }
+    }
+   ]
+  }
+ ]
+}

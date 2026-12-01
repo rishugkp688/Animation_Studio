@@ -4,6 +4,25 @@
  "errors": [],
  "warns": [
   {
+   "rule": "hook.motion",
+   "severity": "warn",
+   "shot": "sh01",
+   "msg": "nothing big moves on screen in the first 1.0 s (kai travels 0.0 of their height, bat moves 0.0 m); a face change or a camera push on a still person reads as a still photo to a scrolling viewer. Start mid-action: someone runs, falls or is launched 0.5 of their height, a prop flies 0.7 m, or a big effect fires (quality bar scene.hook.big_fx)",
+   "t0": 0.0,
+   "t1": 0.0,
+   "count": 1
+  },
+  {
+   "rule": "prop.face",
+   "severity": "warn",
+   "shot": "sh02",
+   "msg": "prop ball hides kai's eyes from the camera: move the prop or the actor, or turn the camera (side)",
+   "t0": 3.0,
+   "t1": 3.042,
+   "count": 2,
+   "depth": 0
+  },
+  {
    "rule": "collision.self",
    "severity": "warn",
    "shot": "sh05",

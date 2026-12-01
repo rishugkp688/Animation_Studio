@@ -30,7 +30,27 @@
    "chair"
   ]
  ],
+ "collide": [
+  [
+   0,
+   0.0,
+   0.225,
+   1.62,
+   0.46,
+   0.45
+  ],
+  [
+   0,
+   0.24,
+   0.74,
+   1.8,
+   0.08,
+   0.5
+  ]
+ ],
  "variants": {},
+ "inside": null,
+ "handle": null,
  "bbox": [
   [
    -0.9,
@@ -50,5 +70,58 @@
  ],
  "polys": 918,
  "builder": "outdoor.park_bench",
- "fingerprint": "1b8038d84e53"
+ "fingerprint": "48f7f03b2c9c",
+ "license": {
+  "source": "own",
+  "spdx": "own",
+  "author": "Blocky Studio procedural builder outdoor.park_bench",
+  "url": null
+ },
+ "style": "blocky",
+ "placement": {
+  "on": "floor",
+  "clearance": 0.45,
+  "indoor": false,
+  "outdoor": true,
+  "zones": [
+   "sidewalk",
+   "lawn",
+   "path"
+  ],
+  "near": [
+   "tree",
+   "lamp",
+   "bush"
+  ],
+  "avoid": [
+   "door",
+   "doorstep"
+  ],
+  "scale": [
+   0.9,
+   1.1
+  ]
+ },
+ "affordances": {
+  "sit": [
+   {
+    "at": [
+     -0.45,
+     -0.02,
+     0.46
+    ],
+    "yaw": 0,
+    "kind": "chair"
+   },
+   {
+    "at": [
+     0.45,
+     -0.02,
+     0.46
+    ],
+    "yaw": 0,
+    "kind": "chair"
+   }
+  ]
+ }
 }

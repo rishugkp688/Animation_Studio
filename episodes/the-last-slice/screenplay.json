@@ -115,7 +115,10 @@
    "id": "n01",
    "who": "milo",
    "kind": "vo",
-   "text": "Two in the morning. One slice of birthday cake left."
+   "text": "Two in the morning. One slice of birthday cake left.",
+   "not_shown": {
+    "cake": "The cake is the goal the hook names; it is revealed in the kitchen at sh09."
+   }
   },
   {
    "id": "n02",

@@ -84,5 +84,35 @@
  ],
  "polys": 1132,
  "builder": "furniture.kitchen_table",
- "fingerprint": "34ff3693d01f"
+ "fingerprint": "34ff3693d01f",
+ "license": {
+  "source": "own",
+  "spdx": "own",
+  "author": "Blocky Studio procedural builder furniture.kitchen_table",
+  "url": null
+ },
+ "style": "blocky",
+ "placement": {
+  "on": "floor",
+  "clearance": 0.3,
+  "indoor": true,
+  "outdoor": false,
+  "zones": [
+   "room"
+  ],
+  "near": [],
+  "avoid": [
+   "door",
+   "doorstep"
+  ],
+  "scale": [
+   0.9,
+   1.1
+  ]
+ },
+ "affordances": {
+  "put_on": {
+   "z": 0.79
+  }
+ }
 }

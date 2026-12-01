@@ -61,5 +61,32 @@
  ],
  "polys": 416,
  "builder": "home.batting_tee",
- "fingerprint": "512f24d9c8e3"
+ "fingerprint": "512f24d9c8e3",
+ "license": {
+  "source": "own",
+  "spdx": "own",
+  "author": "Blocky Studio procedural builder home.batting_tee",
+  "url": null
+ },
+ "style": "blocky",
+ "placement": {
+  "on": "floor",
+  "clearance": 0.3,
+  "indoor": true,
+  "outdoor": false,
+  "zones": [
+   "lawn",
+   "yard"
+  ],
+  "near": [],
+  "avoid": [
+   "door",
+   "doorstep"
+  ],
+  "scale": [
+   0.9,
+   1.1
+  ]
+ },
+ "affordances": {}
 }

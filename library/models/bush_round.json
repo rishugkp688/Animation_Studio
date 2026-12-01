@@ -34,5 +34,36 @@
  ],
  "polys": 3344,
  "builder": "outdoor.bush_round",
- "fingerprint": "c6687ac46473"
+ "fingerprint": "c6687ac46473",
+ "license": {
+  "source": "own",
+  "spdx": "own",
+  "author": "Blocky Studio procedural builder outdoor.bush_round",
+  "url": null
+ },
+ "style": "blocky",
+ "placement": {
+  "on": "floor",
+  "clearance": 0.3,
+  "indoor": false,
+  "outdoor": true,
+  "zones": [
+   "lawn",
+   "yard",
+   "garden"
+  ],
+  "near": [
+   "tree",
+   "fence"
+  ],
+  "avoid": [
+   "door",
+   "doorstep"
+  ],
+  "scale": [
+   0.8,
+   1.3
+  ]
+ },
+ "affordances": {}
 }

@@ -1,0 +1,180 @@
+{
+ "story": {
+  "ok": true,
+  "at": "2026-12-01 21:52:56",
+  "t": 1796142176.2,
+  "seconds": 1.3,
+  "inputs": {
+   "screenplay": "3d943d753776",
+   "voice.timing": "bead3bf2f43f",
+   "config.quality_bar": "c179fe99d3ac",
+   "config.picture_words": "564244f254d7",
+   "engine.kit": "fd81242667dc",
+   "engine.studio": "e294575e960a",
+   "assets.library": "7004caf21049"
+  },
+  "facts": {
+   "locations": 3,
+   "scenes": 5,
+   "shots": 15,
+   "beats": 6,
+   "shot_sizes": [
+    "cu",
+    "ews",
+    "fs",
+    "insert",
+    "mcu",
+    "ws"
+   ],
+   "lead_expressions": [
+    "calm",
+    "determined",
+    "happy",
+    "hopeful",
+    "peaceful",
+    "realise",
+    "relieved",
+    "sad",
+    "smirk",
+    "teary",
+    "tender",
+    "touched"
+   ],
+   "duration": 48.5,
+   "shots_per_minute": 18.6,
+   "longest_shot": 5.6,
+   "words_per_minute": 71.8,
+   "picture_waivers": 2
+  },
+  "n_errors": 0,
+  "n_warns": 3
+ },
+ "layout": {
+  "ok": true,
+  "at": "2026-12-01 21:56:04",
+  "t": 1796142365.0,
+  "seconds": 7.9,
+  "inputs": {
+   "screenplay": "53bcd2e7f9a9",
+   "voice.timing": "bead3bf2f43f",
+   "config.hook": "39dc74ab2434",
+   "engine.kit": "58a07f1d64d4",
+   "engine.studio": "e294575e960a",
+   "assets.library": "7004caf21049"
+  },
+  "errors": 0,
+  "error_rules": [],
+  "warns": 5
+ },
+ "voice": {
+  "ok": true,
+  "at": "2026-12-01 13:29:53",
+  "t": 1796111993.2,
+  "seconds": 30.2,
+  "inputs": {
+   "screenplay.lines_and_voices": "75343b74abba",
+   "tools.tts": "dddde31a800c",
+   "engine.kit": "652321c3e70c"
+  },
+  "lines": 7,
+  "unclear": []
+ },
+ "board": {
+  "ok": true,
+  "at": "2026-12-01 21:36:30",
+  "t": 1796141190.3,
+  "seconds": 11.7,
+  "inputs": {
+   "screenplay": "53bcd2e7f9a9",
+   "voice.timing": "bead3bf2f43f",
+   "assets.fonts": "04a01412a140",
+   "tools.blender": "2002a4b8ca13",
+   "engine.kit": "037cc1c46508",
+   "engine.studio": "e294575e960a",
+   "assets.library": "c25d12ba344f"
+  },
+  "sheet": "/home/rishabh/D/Codes/Roblox/renders/second-plate/board/storyboard.jpg",
+  "layout_current": true
+ },
+ "review.board": {
+  "ok": true,
+  "at": "2026-12-01 21:37:46",
+  "t": 1796141266.4,
+  "seconds": 0.0,
+  "inputs": {
+   "board.sheet": "8a5a3419349e"
+  },
+  "verdict": "approve"
+ },
+ "render.preview": {
+  "ok": true,
+  "at": "2026-12-01 21:38:02",
+  "t": 1796141283.0,
+  "seconds": 13.5,
+  "inputs": {
+   "screenplay": "53bcd2e7f9a9",
+   "voice.timing": "bead3bf2f43f",
+   "assets.fonts": "04a01412a140",
+   "tools.blender": "2002a4b8ca13",
+   "engine.kit": "037cc1c46508",
+   "assets.library": "c25d12ba344f"
+  },
+  "frames": 1164,
+  "expected": 1164,
+  "partial": null,
+  "render_seconds": 8.3,
+  "unreviewed": null,
+  "problems": []
+ },
+ "sound.preview": {
+  "ok": true,
+  "at": "2026-12-01 21:38:32",
+  "t": 1796141312.3,
+  "seconds": 29.2,
+  "inputs": {
+   "screenplay": "53bcd2e7f9a9",
+   "render.plan": "9495bc0ad0f7",
+   "assets.voice_takes": "4859bf5e171f",
+   "tools.audio": "dddde31a800c",
+   "tools.asr": "172ed25f3205",
+   "engine.kit": "072a9d8b35bd"
+  },
+  "worst_line_match": 0.9
+ },
+ "deliver.preview": {
+  "ok": true,
+  "at": "2026-12-01 21:38:48",
+  "t": 1796141328.9,
+  "seconds": 16.4,
+  "inputs": {
+   "screenplay": "53bcd2e7f9a9",
+   "render.plan": "9495bc0ad0f7",
+   "render.frames": "a37100d0fba8",
+   "sound.mix": "6afd95985aac",
+   "config.quality_bar": "c179fe99d3ac",
+   "engine.audit": "4a5a77b94aad",
+   "assets.fonts": "04a01412a140",
+   "tools.ffmpeg": "426f2e3a3843",
+   "engine.kit": "7565918f7400",
+   "engine.studio": "e294575e960a"
+  },
+  "movie": "/home/rishabh/D/Codes/Roblox/renders/second-plate/preview/second-plate-preview.mp4",
+  "failed": [],
+  "hard": [],
+  "artistic": [
+   "cuts_per_minute",
+   "duration"
+  ]
+ },
+ "review.picture.preview": {
+  "ok": true,
+  "at": "2026-12-01 21:40:12",
+  "t": 1796141412.5,
+  "seconds": 0.0,
+  "inputs": {
+   "deliver.movie": "6d3565535b1c",
+   "deliver.sheet": "230194e1b6ce"
+  },
+  "verdict": "approve"
+ }
+}

@@ -285,12 +285,104 @@ def bounce():
     return np.sin(2 * math.pi * 240 * t) * np.exp(-t / 0.025) * 0.5 + fft_filter(noise(n), lo=500, hi=3000) * np.exp(-t / 0.008) * 0.2
 
 
+def bell():
+    """A bicycle bell: two bright rings of a struck metal dome."""
+    n = int(0.9 * RATE)
+    t = t_axis(n)
+    out = np.zeros(n)
+    for t0 in (0.0, 0.16):
+        i = int(t0 * RATE)
+        tt = t[: n - i]
+        ring = sum(np.sin(2 * math.pi * f * tt) * a for f, a in ((2350, 0.5), (3610, 0.3), (5120, 0.12))) * np.exp(-tt / 0.22)
+        out[i:] += ring * np.minimum(1, tt / 0.002)
+    return out * 0.35
+
+
+def brake():
+    """Bicycle brakes: a rubber squeal over the tyre skidding on the road."""
+    n = int(0.7 * RATE)
+    t = t_axis(n)
+    f = 1900 + 250 * np.sin(2 * math.pi * 9 * t)
+    squeal = np.sin(np.cumsum(2 * math.pi * f / RATE)) * np.sin(np.pi * np.clip(t / 0.62, 0, 1)) ** 0.7 * 0.18
+    skid = fft_filter(noise(n), lo=700, hi=4500) * np.sin(np.pi * np.clip(t / 0.66, 0, 1)) * 0.35
+    return squeal + skid
+
+
+def bike_roll(dur=2.0):
+    """Tyres on tarmac and the freewheel ticking while a bicycle rolls (fades in and out)."""
+    dur = max(0.3, min(dur, 20.0))
+    n = int(dur * RATE)
+    t = t_axis(n)
+    env = np.minimum(1, t / 0.3) * np.minimum(1, (dur - t) / 0.3)
+    hiss = fft_filter(noise(n, "pink"), lo=250, hi=2200) * 0.12
+    ticks = np.zeros(n)
+    k = 0
+    while k * 0.045 < dur:
+        i = int(k * 0.045 * RATE)
+        m = min(int(0.006 * RATE), n - i)
+        if m > 0:
+            ticks[i:i + m] += np.sin(2 * math.pi * 5200 * t_axis(m)) * np.exp(-t_axis(m) / 0.0015) * 0.05
+        k += 1
+    return (hiss + ticks) * env
+
+
+def meow():
+    """A startled cat: a short rising-then-falling miaow."""
+    n = int(0.55 * RATE)
+    t = t_axis(n)
+    f = 520 + 380 * np.sin(np.pi * np.clip(t / 0.5, 0, 1)) ** 1.5
+    ph = np.cumsum(2 * math.pi * f / RATE)
+    voice = sum(np.sin(k * ph) / k ** 1.4 for k in range(1, 7))
+    env = np.sin(np.pi * np.clip(t / 0.52, 0, 1)) ** 0.8
+    return fft_filter(voice, lo=350, hi=4500) * env * 0.4
+
+
+def truck(dur=4.0):
+    """A garbage truck pulling away: a low diesel rumble with an air-brake hiss at the start."""
+    dur = max(0.5, min(dur, 20.0))
+    n = int(dur * RATE)
+    t = t_axis(n)
+    rpm = 32 + 10 * np.clip(t / max(dur * 0.6, 0.1), 0, 1)
+    ph = np.cumsum(2 * math.pi * rpm / RATE)
+    engine = sum(np.sin(k * ph + k) / k for k in range(1, 9))
+    engine = fft_filter(engine + fft_filter(noise(n, "brown"), hi=200) * 2, hi=600) * 0.5
+    hiss = fft_filter(noise(n), lo=2500, hi=9000) * np.exp(-t / 0.25) * 0.25
+    env = np.minimum(1, t / 0.2) * np.minimum(1, (dur - t) / 0.4)
+    return (engine + hiss) * env
+
+
+def ding():
+    """A phone notification: two quick bright notes."""
+    n = int(0.8 * RATE)
+    t = t_axis(n)
+    out = np.zeros(n)
+    for t0, f in ((0.0, 1318.5), (0.12, 1975.5)):
+        i = int(t0 * RATE)
+        tt = t[: n - i]
+        out[i:] += (np.sin(2 * math.pi * f * tt) + 0.3 * np.sin(4 * math.pi * f * tt)) * np.exp(-tt / 0.18) * np.minimum(1, tt / 0.003)
+    return out * 0.3
+
+
+def thump():
+    """A parcel landing in a metal hopper: a dull boom with a tinny ring."""
+    n = int(0.5 * RATE)
+    t = t_axis(n)
+    return (np.sin(2 * math.pi * 95 * t) * np.exp(-t / 0.08) * 0.7
+            + sum(np.sin(2 * math.pi * f * t) * a for f, a in ((610, 0.12), (1430, 0.06))) * np.exp(-t / 0.15))
+
+
 SFX = {"creak": (creak, 0.9), "click": (click, 0.8), "door": (door, 0.6),
        "thunder": (thunder, 1.0), "lever": (lever, 0.8), "match": (match, 0.7),
        # prop handling events from kit/layout.py
        "pickup": (lambda: cloth(0.5), 0.4), "handover": (lambda: cloth(0.6), 0.45), "putdown": (set_down, 0.6),
        # strikes (kit/layout._strike): the swing, the impact on its frame, a struck ball's bounces
-       "whoosh": (whoosh, 0.5), "hit_crack": (hit_crack, 0.9), "hit_thud": (hit_thud, 0.9), "bounce": (bounce, 0.5)}   # kind -> (generator, gain)
+       "whoosh": (whoosh, 0.5), "hit_crack": (hit_crack, 0.9), "hit_thud": (hit_thud, 0.9), "bounce": (bounce, 0.5),
+       # throws (kit/layout._throw): the ball smacking into the catcher's hands
+       "catch": (set_down, 0.55),
+       # the town: bicycles, cats, trucks, phones (sfx actions, ride events, prop moves with "sfx")
+       "bell": (bell, 0.6), "brake": (brake, 0.7), "meow": (meow, 0.7), "ding": (ding, 0.8), "thump": (thump, 0.8)}   # kind -> (generator, gain)
+# sounds that last as long as the event that makes them ({"dur": seconds} in the plan's event)
+LONG_SFX = {"ride": (bike_roll, 0.55), "truck": (truck, 0.6)}
 # library effects that make a sound when they start (the rest are silent)
 FX_SOUNDS = {"ripple": (ripple, 0.7), "lightning_flash": (thunder, 0.9), "lightning_bolt": (thunder, 0.9), "explosion": (thunder, 1.0)}
 
@@ -434,6 +526,26 @@ def ambience(kind, n, seed=0):
         # The glass room at the top: rain rattling the panes, the wind all round.
         out += _rain(n, r, gain=0.02, lo=1200, hi=7000, drops=60)
         out += _wind(n, r, gain=0.025, howl=True)
+    elif kind == "town":
+        # A small town at sunset: a far traffic wash, birds settling, a dog, distant voices.
+        for c in range(2):
+            out[c] += fft_filter(noise(n, "brown"), hi=260) * 0.05
+            out[c] += fft_filter(noise(n, "pink"), lo=200, hi=1400) * 0.012
+        for k in range(int(n / RATE * 0.5)):
+            t0 = r.uniform(0, max(0.1, n / RATE - 0.4))
+            m = int(0.18 * RATE)
+            tt = t_axis(m)
+            f0 = r.uniform(3000, 4800)
+            chirp = np.sin(2 * math.pi * (f0 * tt - r.uniform(2000, 6000) * tt * tt)) * np.sin(np.pi * tt / 0.18) ** 2 * 0.02
+            place(out, chirp, t0, pan=r.uniform(-0.9, 0.9))
+        for k in range(int(n / RATE / 6) + 1):
+            m = int(2.2 * RATE)
+            tt = t_axis(m)
+            car = fft_filter(noise(m, "pink"), lo=80, hi=900) * np.sin(np.pi * tt / 2.2) ** 2 * 0.05
+            place(out, car, r.uniform(0, max(0.1, n / RATE - 2.2)), pan=r.uniform(-0.8, 0.8))
+        chatter = fft_filter(noise(n), lo=300, hi=2400)
+        mod = np.clip(fft_filter(r.random(n) ** 6, hi=5) * 30, 0, 1)
+        out += chatter * mod * 0.012
     elif kind == "corridor":
         buzz = np.sign(np.sin(2 * math.pi * 120 * t)) * 0.004 + np.sin(2 * math.pi * 120 * t) * 0.008
         out += buzz
@@ -636,6 +748,9 @@ def main():
         elif k in SFX:
             fn, g = SFX[k]
             sig = fn()
+        elif k in LONG_SFX:
+            fn, g = LONG_SFX[k]
+            sig = fn(e.get("dur", 2.0))
         else:
             continue
         place(fx, sig, e["t"], g, pan)

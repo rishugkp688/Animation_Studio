@@ -48,5 +48,51 @@
  ],
  "polys": 348,
  "builder": "fantasy.torch",
- "fingerprint": "db18a925afd8"
+ "fingerprint": "db18a925afd8",
+ "license": {
+  "source": "own",
+  "spdx": "own",
+  "author": "Blocky Studio procedural builder fantasy.torch",
+  "url": null
+ },
+ "style": "blocky",
+ "placement": {
+  "on": "held",
+  "clearance": 0.0,
+  "indoor": true,
+  "outdoor": false,
+  "zones": [
+   "any"
+  ],
+  "near": [],
+  "avoid": [],
+  "scale": [
+   0.9,
+   1.1
+  ]
+ },
+ "affordances": {
+  "hold": {
+   "grip": {
+    "one": [
+     0,
+     0,
+     0.0
+    ]
+   },
+   "hold": "tool",
+   "hands": "one"
+  },
+  "strike": {
+   "grip": {
+    "one": [
+     0,
+     0,
+     0.0
+    ]
+   },
+   "handle": null
+  },
+  "light": {}
+ }
 }

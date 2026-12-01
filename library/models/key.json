@@ -46,5 +46,52 @@
  ],
  "polys": 1850,
  "builder": "home.key",
- "fingerprint": "1cbbd1a03fc3"
+ "fingerprint": "1cbbd1a03fc3",
+ "license": {
+  "source": "own",
+  "spdx": "own",
+  "author": "Blocky Studio procedural builder home.key",
+  "url": null
+ },
+ "style": "blocky",
+ "placement": {
+  "on": "surface",
+  "clearance": 0.05,
+  "indoor": true,
+  "outdoor": false,
+  "zones": [
+   "table",
+   "counter",
+   "room"
+  ],
+  "near": [],
+  "avoid": [],
+  "scale": [
+   0.9,
+   1.1
+  ]
+ },
+ "affordances": {
+  "hold": {
+   "grip": {
+    "one": [
+     0,
+     0,
+     0.0
+    ]
+   },
+   "hold": "tool",
+   "hands": "one"
+  },
+  "strike": {
+   "grip": {
+    "one": [
+     0,
+     0,
+     0.0
+    ]
+   },
+   "handle": null
+  }
+ }
 }

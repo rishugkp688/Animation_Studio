@@ -29,7 +29,33 @@
     "subject": true
    }
   ],
-  "flags": []
+  "flags": [],
+  "density": {
+   "sky": 0.347,
+   "surface": 0.41,
+   "things": 0.132,
+   "actors": 0.111,
+   "bare": 0.757,
+   "n_things": 9,
+   "layers": {
+    "fg": [],
+    "mid": [
+     "kai",
+     "prop:ball",
+     "tee"
+    ],
+    "bg": [
+     "bench",
+     "bush_b",
+     "fence_right2",
+     "fence_right3",
+     "house_back",
+     "house_window"
+    ]
+   }
+  },
+  "cheats": [],
+  "excused": []
  },
  {
   "id": "sh02",
@@ -61,7 +87,30 @@
     "subject": true
    }
   ],
-  "flags": []
+  "flags": [],
+  "density": {
+   "sky": 0.167,
+   "surface": 0.354,
+   "things": 0.174,
+   "actors": 0.306,
+   "bare": 0.521,
+   "n_things": 6,
+   "layers": {
+    "fg": [],
+    "mid": [
+     "kai",
+     "prop:ball",
+     "prop:bat",
+     "tee"
+    ],
+    "bg": [
+     "back_door",
+     "house_back"
+    ]
+   }
+  },
+  "cheats": [],
+  "excused": []
  },
  {
   "id": "sh03",
@@ -87,13 +136,33 @@
     ],
     "face_in_frame": true,
     "facing": "profile",
-    "facing_deg": 80,
+    "facing_deg": 81,
     "face_blocked_by": null,
     "expr": "joy",
     "subject": true
    }
   ],
-  "flags": []
+  "flags": [],
+  "density": {
+   "sky": 0.069,
+   "surface": 0.465,
+   "things": 0.382,
+   "actors": 0.083,
+   "bare": 0.535,
+   "n_things": 3,
+   "layers": {
+    "fg": [],
+    "mid": [
+     "kai"
+    ],
+    "bg": [
+     "fence_left2",
+     "oak"
+    ]
+   }
+  },
+  "cheats": [],
+  "excused": []
  },
  {
   "id": "sh04",
@@ -111,7 +180,7 @@
   "actors": [
    {
     "id": "nova",
-    "fill": 0.423,
+    "fill": 0.424,
     "height": 0.66,
     "eyes": [
      0.5,
@@ -125,7 +194,28 @@
     "subject": true
    }
   ],
-  "flags": []
+  "flags": [],
+  "density": {
+   "sky": 0.319,
+   "surface": 0.229,
+   "things": 0.215,
+   "actors": 0.236,
+   "bare": 0.549,
+   "n_things": 4,
+   "layers": {
+    "fg": [],
+    "mid": [
+     "nova",
+     "prop:dummy"
+    ],
+    "bg": [
+     "fence_left1",
+     "flowers0"
+    ]
+   }
+  },
+  "cheats": [],
+  "excused": []
  },
  {
   "id": "sh05",
@@ -157,7 +247,27 @@
     "subject": true
    }
   ],
-  "flags": []
+  "flags": [],
+  "density": {
+   "sky": 0.229,
+   "surface": 0.097,
+   "things": 0.257,
+   "actors": 0.417,
+   "bare": 0.326,
+   "n_things": 3,
+   "layers": {
+    "fg": [],
+    "mid": [
+     "nova",
+     "prop:dummy"
+    ],
+    "bg": [
+     "fence_left1"
+    ]
+   }
+  },
+  "cheats": [],
+  "excused": []
  },
  {
   "id": "sh06",
@@ -191,6 +301,24 @@
   ],
   "flags": [
    "subject nova seen profile in a mcu"
-  ]
+  ],
+  "density": {
+   "sky": 0.236,
+   "surface": 0.007,
+   "things": 0.306,
+   "actors": 0.451,
+   "bare": 0.243,
+   "n_things": 2,
+   "layers": {
+    "fg": [],
+    "mid": [
+     "nova",
+     "prop:dummy"
+    ],
+    "bg": []
+   }
+  },
+  "cheats": [],
+  "excused": []
  }
 ]

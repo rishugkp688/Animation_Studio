@@ -1,0 +1,55 @@
+{
+ "plan": {
+  "duration": 2.0,
+  "frames": 48,
+  "shots": [
+   "sh1"
+  ],
+  "beats": [],
+  "shot_beats": {
+   "sh1": null
+  },
+  "scratch_timing": true,
+  "digest": "d964a820dd36ddb9"
+ },
+ "effort": {
+  "shots": 1,
+  "coords": 2,
+  "coords_per_shot": 2.0,
+  "abs_times": 1,
+  "abs_times_per_shot": 1.0,
+  "hand_placed": 0,
+  "fields": 11,
+  "fields_per_shot": 11.0
+ },
+ "qc": {
+  "errors": 1,
+  "warns": 0,
+  "error_rules": {
+   "prop.float": 1
+  },
+  "warn_rules": {},
+  "issues": [
+   {
+    "rule": "prop.float",
+    "severity": "error",
+    "shot": "sh1",
+    "t0": 0.02,
+    "t1": 0.02,
+    "msg": "prop parcel rests 0.48 m above what is under it in town_park: lower it onto the surface (a set point such as \"table.surface\") or the floor"
+   }
+  ]
+ },
+ "seconds": {
+  "compile": 0.01,
+  "qc": 0.16,
+  "total": 0.17
+ },
+ "expect": {
+  "rules": [
+   "prop.float"
+  ],
+  "missing": []
+ },
+ "ok": true
+}

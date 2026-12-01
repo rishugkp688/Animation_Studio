@@ -1,0 +1,380 @@
+{
+ "plan": {
+  "duration": 56.5,
+  "frames": 1356,
+  "shots": [
+   "sh01",
+   "sh02",
+   "sh03",
+   "sh04",
+   "sh05",
+   "sh06",
+   "sh07",
+   "sh08",
+   "sh09",
+   "sh10",
+   "sh11",
+   "sh12",
+   "sh13",
+   "sh14",
+   "sh15",
+   "sh16",
+   "sh17",
+   "sh18",
+   "sh19",
+   "sh20",
+   "sh21",
+   "sh23",
+   "sh24",
+   "sh25",
+   "sh26"
+  ],
+  "beats": [
+   "hook",
+   "easy",
+   "turn",
+   "chase",
+   "catch",
+   "gift",
+   "button"
+  ],
+  "shot_beats": {
+   "sh01": "hook",
+   "sh02": "hook",
+   "sh03": "easy",
+   "sh04": "easy",
+   "sh05": "turn",
+   "sh06": "turn",
+   "sh07": "turn",
+   "sh08": "turn",
+   "sh09": "chase",
+   "sh10": "chase",
+   "sh11": "chase",
+   "sh12": "chase",
+   "sh13": "catch",
+   "sh14": "catch",
+   "sh15": "catch",
+   "sh16": "catch",
+   "sh17": "catch",
+   "sh18": "gift",
+   "sh19": "gift",
+   "sh20": "gift",
+   "sh21": "gift",
+   "sh23": "gift",
+   "sh24": "button",
+   "sh25": "button",
+   "sh26": "button"
+  },
+  "scratch_timing": false,
+  "digest": "8154ba67b03a249f"
+ },
+ "effort": {
+  "shots": 25,
+  "coords": 29,
+  "coords_per_shot": 1.16,
+  "abs_times": 45,
+  "abs_times_per_shot": 1.8,
+  "hand_placed": 4,
+  "fields": 639,
+  "fields_per_shot": 25.56
+ },
+ "qc": {
+  "errors": 0,
+  "warns": 7,
+  "error_rules": {},
+  "warn_rules": {
+   "camera.solve": 5,
+   "collision.self": 1,
+   "cut.axis": 1
+  },
+  "issues": [
+   {
+    "rule": "collision.self",
+    "severity": "warn",
+    "shot": "sh09",
+    "t0": 14.792,
+    "t1": 15.042,
+    "msg": "sam.arm_l inside own torso"
+   },
+   {
+    "rule": "camera.solve",
+    "severity": "warn",
+    "shot": "sh15",
+    "t0": 27.4,
+    "t1": 27.4,
+    "msg": "camera adjusted by -36 deg, +0 deg up, distance x1.0 to clear the view"
+   },
+   {
+    "rule": "camera.solve",
+    "severity": "warn",
+    "shot": "sh17",
+    "t0": 32.9,
+    "t1": 32.9,
+    "msg": "camera adjusted by +0 deg, +10 deg up, distance x0.85 to clear the view"
+   },
+   {
+    "rule": "camera.solve",
+    "severity": "warn",
+    "shot": "sh20",
+    "t0": 40.7,
+    "t1": 40.7,
+    "msg": "sam face out of frame at t=40.72"
+   },
+   {
+    "rule": "camera.solve",
+    "severity": "warn",
+    "shot": "sh21",
+    "t0": 43.9,
+    "t1": 43.9,
+    "msg": "camera adjusted by +12 deg, +0 deg up, distance x1.0 to clear the view"
+   },
+   {
+    "rule": "cut.axis",
+    "severity": "warn",
+    "shot": "sh21",
+    "t0": 43.9,
+    "t1": 43.9,
+    "msg": "sam and rose swap screen sides across the cut from sh20"
+   },
+   {
+    "rule": "camera.solve",
+    "severity": "warn",
+    "shot": "sh23",
+    "t0": 46.3,
+    "t1": 46.3,
+    "msg": "camera adjusted by -24 deg, +0 deg up, distance x1.0 to clear the view"
+   }
+  ]
+ },
+ "seconds": {
+  "compile": 8.02,
+  "qc": 14.86
+ },
+ "blocking": {
+  "fg_eligible": 20,
+  "fg_eligible_with_fg": 9,
+  "dressed": {},
+  "shots_with_fg": 9,
+  "flagged": 0,
+  "flagged_shots": [],
+  "excused": 1,
+  "excused_shots": [
+   "sh26"
+  ],
+  "attention": {
+   "shots": 25,
+   "on_target": 25,
+   "off": []
+  },
+  "scenes_with_atmosphere": 5,
+  "scenes": 5,
+  "auto_fx": 8,
+  "per_shot": {
+   "sh01": {
+    "bare": 0.375,
+    "things": 5,
+    "fg": 1,
+    "mid": 2,
+    "bg": 2,
+    "flags": []
+   },
+   "sh02": {
+    "bare": 0.292,
+    "things": 4,
+    "fg": 0,
+    "mid": 2,
+    "bg": 2,
+    "flags": []
+   },
+   "sh03": {
+    "bare": 0.299,
+    "things": 11,
+    "fg": 0,
+    "mid": 3,
+    "bg": 8,
+    "flags": []
+   },
+   "sh04": {
+    "bare": 0.604,
+    "things": 8,
+    "fg": 0,
+    "mid": 2,
+    "bg": 6,
+    "flags": []
+   },
+   "sh05": {
+    "bare": 0.271,
+    "things": 2,
+    "fg": 0,
+    "mid": 2,
+    "bg": 0,
+    "flags": []
+   },
+   "sh06": {
+    "bare": 0.688,
+    "things": 9,
+    "fg": 0,
+    "mid": 2,
+    "bg": 7,
+    "flags": []
+   },
+   "sh07": {
+    "bare": 0.5,
+    "things": 3,
+    "fg": 0,
+    "mid": 2,
+    "bg": 1,
+    "flags": []
+   },
+   "sh08": {
+    "bare": 0.069,
+    "things": 2,
+    "fg": 0,
+    "mid": 1,
+    "bg": 1,
+    "flags": []
+   },
+   "sh09": {
+    "bare": 0.771,
+    "things": 14,
+    "fg": 1,
+    "mid": 1,
+    "bg": 12,
+    "flags": []
+   },
+   "sh10": {
+    "bare": 0.59,
+    "things": 4,
+    "fg": 0,
+    "mid": 1,
+    "bg": 3,
+    "flags": []
+   },
+   "sh11": {
+    "bare": 0.257,
+    "things": 2,
+    "fg": 0,
+    "mid": 1,
+    "bg": 1,
+    "flags": []
+   },
+   "sh12": {
+    "bare": 0.292,
+    "things": 4,
+    "fg": 1,
+    "mid": 2,
+    "bg": 1,
+    "flags": []
+   },
+   "sh13": {
+    "bare": 0.611,
+    "things": 6,
+    "fg": 1,
+    "mid": 2,
+    "bg": 3,
+    "flags": []
+   },
+   "sh14": {
+    "bare": 0.215,
+    "things": 5,
+    "fg": 0,
+    "mid": 4,
+    "bg": 1,
+    "flags": []
+   },
+   "sh15": {
+    "bare": 0.347,
+    "things": 2,
+    "fg": 1,
+    "mid": 1,
+    "bg": 0,
+    "flags": []
+   },
+   "sh16": {
+    "bare": 0.583,
+    "things": 14,
+    "fg": 0,
+    "mid": 3,
+    "bg": 11,
+    "flags": []
+   },
+   "sh17": {
+    "bare": 0.229,
+    "things": 3,
+    "fg": 1,
+    "mid": 2,
+    "bg": 0,
+    "flags": []
+   },
+   "sh18": {
+    "bare": 0.75,
+    "things": 8,
+    "fg": 0,
+    "mid": 5,
+    "bg": 3,
+    "flags": []
+   },
+   "sh19": {
+    "bare": 0.062,
+    "things": 2,
+    "fg": 0,
+    "mid": 2,
+    "bg": 0,
+    "flags": []
+   },
+   "sh20": {
+    "bare": 0.41,
+    "things": 5,
+    "fg": 1,
+    "mid": 4,
+    "bg": 0,
+    "flags": []
+   },
+   "sh21": {
+    "bare": 0.069,
+    "things": 3,
+    "fg": 1,
+    "mid": 2,
+    "bg": 0,
+    "flags": []
+   },
+   "sh23": {
+    "bare": 0.118,
+    "things": 4,
+    "fg": 1,
+    "mid": 3,
+    "bg": 0,
+    "flags": []
+   },
+   "sh24": {
+    "bare": 0.618,
+    "things": 1,
+    "fg": 0,
+    "mid": 1,
+    "bg": 0,
+    "flags": []
+   },
+   "sh25": {
+    "bare": 0.458,
+    "things": 2,
+    "fg": 0,
+    "mid": 1,
+    "bg": 1,
+    "flags": []
+   },
+   "sh26": {
+    "bare": 0.826,
+    "things": 8,
+    "fg": 0,
+    "mid": 6,
+    "bg": 2,
+    "flags": [],
+    "excused": [
+     "intent isolate (negative space): empty frame: 83% sky or bare surface, 8 things in view (dress the set, add a \"frame\" cheat, or find an angle with the world behind)"
+    ]
+   }
+  }
+ },
+ "slug": "the-last-delivery",
+ "measured": "2026-12-01"
+}

@@ -42,5 +42,32 @@
  ],
  "polys": 574,
  "builder": "accessory.knight_helmet",
- "fingerprint": "458da2f70093"
+ "fingerprint": "458da2f70093",
+ "license": {
+  "source": "own",
+  "spdx": "own",
+  "author": "Blocky Studio procedural builder accessory.knight_helmet",
+  "url": null
+ },
+ "style": "blocky",
+ "placement": {
+  "on": "worn",
+  "clearance": 0.0,
+  "indoor": true,
+  "outdoor": false,
+  "zones": [
+   "any"
+  ],
+  "near": [],
+  "avoid": [],
+  "scale": [
+   0.9,
+   1.1
+  ]
+ },
+ "affordances": {
+  "wear": {
+   "anchor": "head_top"
+  }
+ }
 }

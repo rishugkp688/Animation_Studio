@@ -1,0 +1,94 @@
+{
+ "_lab": "The boy carries the parcel across a cut into the next scene in the same place (clean twin of continuity_hold).",
+ "title": "Lab",
+ "fps": 24,
+ "cast": {
+  "hero": {
+   "preset": "boy_kai"
+  }
+ },
+ "props": {
+  "parcel": {
+   "model": "parcel"
+  }
+ },
+ "lines": [],
+ "scenes": [
+  {
+   "id": "sc1",
+   "set": "town_park",
+   "cast": {
+    "hero": {
+     "at": [
+      -1.0,
+      0.0
+     ],
+     "yaw": 90
+    }
+   },
+   "props": {
+    "parcel": {
+     "held_by": "hero"
+    }
+   },
+   "shots": [
+    {
+     "id": "sh1",
+     "dur": 2.0,
+     "show": "A boy and his parcel.",
+     "cam": {
+      "size": "ms",
+      "on": "hero",
+      "side": -30,
+      "height": "eye"
+     },
+     "act": [
+      {
+       "who": "hero",
+       "t": 0.3,
+       "do": "nod"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sc2",
+   "set": "town_park",
+   "cast": {
+    "hero": {
+     "at": [
+      -1.0,
+      0.0
+     ],
+     "yaw": 90
+    }
+   },
+   "props": {
+    "parcel": {
+     "held_by": "hero"
+    }
+   },
+   "shots": [
+    {
+     "id": "sh2",
+     "dur": 2.0,
+     "show": "A boy and his parcel.",
+     "cam": {
+      "size": "ms",
+      "on": "hero",
+      "side": -30,
+      "height": "eye"
+     },
+     "act": [
+      {
+       "who": "hero",
+       "t": 0.3,
+       "do": "nod"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

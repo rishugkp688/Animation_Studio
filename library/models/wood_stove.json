@@ -69,5 +69,36 @@
  ],
  "polys": 2352,
  "builder": "home.wood_stove",
- "fingerprint": "f43bf8daba0f"
+ "fingerprint": "f43bf8daba0f",
+ "license": {
+  "source": "own",
+  "spdx": "own",
+  "author": "Blocky Studio procedural builder home.wood_stove",
+  "url": null
+ },
+ "style": "blocky",
+ "placement": {
+  "on": "floor",
+  "clearance": 0.3,
+  "indoor": true,
+  "outdoor": false,
+  "zones": [
+   "room"
+  ],
+  "near": [],
+  "avoid": [
+   "door",
+   "doorstep"
+  ],
+  "scale": [
+   0.9,
+   1.1
+  ]
+ },
+ "affordances": {
+  "put_on": {
+   "z": 0.8
+  },
+  "light": {}
+ }
 }

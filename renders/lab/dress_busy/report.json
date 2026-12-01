@@ -1,0 +1,42 @@
+{
+ "plan": {
+  "duration": 4.0,
+  "frames": 96,
+  "shots": [
+   "sh1"
+  ],
+  "beats": [],
+  "shot_beats": {
+   "sh1": null
+  },
+  "scratch_timing": true,
+  "digest": "a64898e138e9c2f6"
+ },
+ "effort": {
+  "shots": 1,
+  "coords": 1,
+  "coords_per_shot": 1.0,
+  "abs_times": 1,
+  "abs_times_per_shot": 1.0,
+  "hand_placed": 0,
+  "fields": 10,
+  "fields_per_shot": 10.0
+ },
+ "qc": {
+  "errors": 0,
+  "warns": 0,
+  "error_rules": {},
+  "warn_rules": {},
+  "issues": []
+ },
+ "seconds": {
+  "compile": 5.32,
+  "qc": 0.41,
+  "total": 5.78
+ },
+ "expect": {
+  "rules": [],
+  "missing": []
+ },
+ "ok": true
+}

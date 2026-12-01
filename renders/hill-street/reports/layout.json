@@ -1,0 +1,136 @@
+{
+ "duration": 40.68,
+ "shots": 14,
+ "errors": [],
+ "warns": [
+  {
+   "rule": "camera.solve",
+   "severity": "warn",
+   "shot": "sh07",
+   "msg": "camera adjusted by +0 deg, +0 deg up, distance x0.85 to clear the view",
+   "t0": 19.34,
+   "t1": 19.34,
+   "count": 1
+  },
+  {
+   "rule": "prop.face",
+   "severity": "warn",
+   "shot": "sh07",
+   "msg": "prop bin hides kai's eyes from the camera: move the prop or the actor, or turn the camera (side)",
+   "t0": 21.042,
+   "t1": 21.25,
+   "count": 6,
+   "depth": 0
+  },
+  {
+   "rule": "camera.solve",
+   "severity": "warn",
+   "shot": "sh09",
+   "msg": "camera adjusted by -65 deg, +0 deg up, distance x1.0 to clear the view",
+   "t0": 23.54,
+   "t1": 23.54,
+   "count": 1
+  },
+  {
+   "rule": "camera.solve",
+   "severity": "warn",
+   "shot": "sh13",
+   "msg": "camera adjusted by +0 deg, +0 deg up, distance x0.85 to clear the view",
+   "t0": 34.14,
+   "t1": 34.14,
+   "count": 1
+  }
+ ],
+ "cameras": {
+  "sh01": {
+   "size": "ws",
+   "side": -30,
+   "report": [],
+   "hide": []
+  },
+  "sh02": {
+   "size": "insert",
+   "side": 0.0,
+   "report": [],
+   "hide": []
+  },
+  "sh03": {
+   "size": "mcu",
+   "side": -15,
+   "report": [],
+   "hide": []
+  },
+  "sh04": {
+   "size": "fs",
+   "side": -70,
+   "report": [],
+   "hide": []
+  },
+  "sh05": {
+   "size": "mcu",
+   "side": 40,
+   "report": [],
+   "hide": []
+  },
+  "sh06": {
+   "size": "ws",
+   "side": -40,
+   "report": [],
+   "hide": []
+  },
+  "sh07": {
+   "size": "fs",
+   "side": -25,
+   "report": [
+    "camera adjusted by +0 deg, +0 deg up, distance x0.85 to clear the view"
+   ],
+   "hide": []
+  },
+  "sh08": {
+   "size": "mcu",
+   "side": -15,
+   "report": [],
+   "hide": []
+  },
+  "sh09": {
+   "size": "insert",
+   "side": -25,
+   "report": [
+    "camera adjusted by -65 deg, +0 deg up, distance x1.0 to clear the view"
+   ],
+   "hide": []
+  },
+  "sh10": {
+   "size": "ws",
+   "side": 20,
+   "report": [],
+   "hide": []
+  },
+  "sh11": {
+   "size": "mcu",
+   "side": -15,
+   "report": [],
+   "hide": []
+  },
+  "sh12": {
+   "size": "two",
+   "side": 0.0,
+   "report": [],
+   "hide": []
+  },
+  "sh13": {
+   "size": "mcu",
+   "side": -15,
+   "report": [
+    "camera adjusted by +0 deg, +0 deg up, distance x0.85 to clear the view"
+   ],
+   "hide": []
+  },
+  "sh14": {
+   "size": "ms",
+   "side": -20,
+   "report": [],
+   "hide": []
+  }
+ }
+}

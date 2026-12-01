@@ -1,0 +1,1071 @@
+{
+ "title": "Second Plate",
+ "narrator": "nana",
+ "fps": 24,
+ "duration": 48.5,
+ "screenplay": "e0bb9563ce86",
+ "frames": 1164,
+ "scratch_timing": false,
+ "shots": [
+  {
+   "id": "sh01",
+   "scene": "sc1",
+   "set": "house_hall",
+   "time": "night",
+   "beat": "hook",
+   "t0": 0.0,
+   "t1": 4.14,
+   "f0": 1,
+   "f1": 99,
+   "size": "fs",
+   "ambience": "house_night",
+   "reverb": [
+    0.45,
+    0.09
+   ],
+   "subjects": [
+    "nana"
+   ]
+  },
+  {
+   "id": "sh02",
+   "scene": "sc1",
+   "set": "house_hall",
+   "time": "night",
+   "beat": "hook",
+   "t0": 4.14,
+   "t1": 6.54,
+   "f0": 100,
+   "f1": 157,
+   "size": "cu",
+   "ambience": "house_night",
+   "reverb": [
+    0.45,
+    0.09
+   ],
+   "subjects": [
+    "nana"
+   ]
+  },
+  {
+   "id": "sh03",
+   "scene": "sc2",
+   "set": "house_kitchen",
+   "time": "night",
+   "beat": "setup",
+   "t0": 6.54,
+   "t1": 12.14,
+   "f0": 158,
+   "f1": 291,
+   "size": "ws",
+   "ambience": "house_night",
+   "reverb": [
+    0.55,
+    0.12
+   ],
+   "subjects": [
+    "nana"
+   ]
+  },
+  {
+   "id": "sh04",
+   "scene": "sc2",
+   "set": "house_kitchen",
+   "time": "night",
+   "beat": "setup",
+   "t0": 12.14,
+   "t1": 14.74,
+   "f0": 292,
+   "f1": 354,
+   "size": "fs",
+   "ambience": "house_night",
+   "reverb": [
+    0.55,
+    0.12
+   ],
+   "subjects": [
+    "nana"
+   ]
+  },
+  {
+   "id": "sh05",
+   "scene": "sc2",
+   "set": "house_kitchen",
+   "time": "night",
+   "beat": "setup",
+   "t0": 14.74,
+   "t1": 16.74,
+   "f0": 355,
+   "f1": 402,
+   "size": "insert",
+   "ambience": "house_night",
+   "reverb": [
+    0.55,
+    0.12
+   ],
+   "subjects": []
+  },
+  {
+   "id": "sh06",
+   "scene": "sc2",
+   "set": "house_kitchen",
+   "time": "night",
+   "beat": "setup",
+   "t0": 16.74,
+   "t1": 20.08,
+   "f0": 403,
+   "f1": 482,
+   "size": "mcu",
+   "ambience": "house_night",
+   "reverb": [
+    0.55,
+    0.12
+   ],
+   "subjects": [
+    "nana"
+   ]
+  },
+  {
+   "id": "sh07",
+   "scene": "sc2",
+   "set": "house_kitchen",
+   "time": "night",
+   "beat": "turn",
+   "t0": 20.08,
+   "t1": 23.1,
+   "f0": 483,
+   "f1": 554,
+   "size": "ews",
+   "ambience": "house_night",
+   "reverb": [
+    0.55,
+    0.12
+   ],
+   "subjects": [
+    "nana"
+   ]
+  },
+  {
+   "id": "sh08",
+   "scene": "sc2",
+   "set": "house_kitchen",
+   "time": "night",
+   "beat": "turn",
+   "t0": 23.1,
+   "t1": 25.3,
+   "f0": 555,
+   "f1": 607,
+   "size": "cu",
+   "ambience": "house_night",
+   "reverb": [
+    0.55,
+    0.12
+   ],
+   "subjects": [
+    "nana"
+   ]
+  },
+  {
+   "id": "sh09",
+   "scene": "sc3",
+   "set": "house_living",
+   "time": "night",
+   "beat": "reveal",
+   "t0": 25.3,
+   "t1": 28.9,
+   "f0": 608,
+   "f1": 694,
+   "size": "ews",
+   "ambience": "house_night",
+   "reverb": [
+    0.5,
+    0.1
+   ],
+   "subjects": [
+    "nana"
+   ]
+  },
+  {
+   "id": "sh10",
+   "scene": "sc3",
+   "set": "house_living",
+   "time": "night",
+   "beat": "reveal",
+   "t0": 28.9,
+   "t1": 31.1,
+   "f0": 695,
+   "f1": 746,
+   "size": "cu",
+   "ambience": "house_night",
+   "reverb": [
+    0.5,
+    0.1
+   ],
+   "subjects": [
+    "nana"
+   ]
+  },
+  {
+   "id": "sh11",
+   "scene": "sc4",
+   "set": "house_kitchen",
+   "time": "night",
+   "beat": "choice",
+   "t0": 31.1,
+   "t1": 33.7,
+   "f0": 747,
+   "f1": 809,
+   "size": "fs",
+   "ambience": "house_night",
+   "reverb": [
+    0.55,
+    0.12
+   ],
+   "subjects": [
+    "nana"
+   ]
+  },
+  {
+   "id": "sh12",
+   "scene": "sc4",
+   "set": "house_kitchen",
+   "time": "night",
+   "beat": "choice",
+   "t0": 33.7,
+   "t1": 37.1,
+   "f0": 810,
+   "f1": 890,
+   "size": "fs",
+   "ambience": "house_night",
+   "reverb": [
+    0.55,
+    0.12
+   ],
+   "subjects": [
+    "nana"
+   ]
+  },
+  {
+   "id": "sh13",
+   "scene": "sc5",
+   "set": "house_kitchen",
+   "time": "night",
+   "beat": "button",
+   "t0": 37.1,
+   "t1": 42.7,
+   "f0": 891,
+   "f1": 1025,
+   "size": "mcu",
+   "ambience": "house_night",
+   "reverb": [
+    0.55,
+    0.12
+   ],
+   "subjects": [
+    "nana"
+   ]
+  },
+  {
+   "id": "sh14",
+   "scene": "sc5",
+   "set": "house_kitchen",
+   "time": "night",
+   "beat": "button",
+   "t0": 42.7,
+   "t1": 45.5,
+   "f0": 1026,
+   "f1": 1092,
+   "size": "cu",
+   "ambience": "house_night",
+   "reverb": [
+    0.55,
+    0.12
+   ],
+   "subjects": [
+    "nana"
+   ]
+  },
+  {
+   "id": "sh15",
+   "scene": "sc5",
+   "set": "house_kitchen",
+   "time": "night",
+   "beat": "button",
+   "t0": 45.5,
+   "t1": 48.5,
+   "f0": 1093,
+   "f1": 1164,
+   "size": "ws",
+   "ambience": "house_night",
+   "reverb": [
+    0.55,
+    0.12
+   ],
+   "subjects": [
+    "nana"
+   ]
+  }
+ ],
+ "lines": [
+  {
+   "id": "n01",
+   "who": "nana",
+   "kind": "vo",
+   "text": "Fifty years, I carried two plates down this hall.",
+   "t0": 0.2,
+   "t1": 4.09,
+   "shot": "sh01",
+   "file": "voice/takes/n01.wav",
+   "words": [
+    {
+     "w": "Fifty",
+     "s": 0.2,
+     "e": 0.64
+    },
+    {
+     "w": "years,",
+     "s": 0.64,
+     "e": 1.02
+    },
+    {
+     "w": "I",
+     "s": 1.7,
+     "e": 1.96
+    },
+    {
+     "w": "carried",
+     "s": 1.96,
+     "e": 2.26
+    },
+    {
+     "w": "two",
+     "s": 2.26,
+     "e": 2.58
+    },
+    {
+     "w": "plates",
+     "s": 2.58,
+     "e": 2.96
+    },
+    {
+     "w": "down",
+     "s": 2.96,
+     "e": 3.3
+    },
+    {
+     "w": "this",
+     "s": 3.3,
+     "e": 3.56
+    },
+    {
+     "w": "hall.",
+     "s": 3.56,
+     "e": 3.9
+    }
+   ],
+   "gain": 0.0
+  },
+  {
+   "id": "n02",
+   "who": "nana",
+   "kind": "vo",
+   "text": "And I always poured his tea first.",
+   "t0": 4.24,
+   "t1": 6.28,
+   "shot": "sh02",
+   "file": "voice/takes/n02.wav",
+   "words": [
+    {
+     "w": "And",
+     "s": 4.24,
+     "e": 4.38
+    },
+    {
+     "w": "I",
+     "s": 4.38,
+     "e": 4.54
+    },
+    {
+     "w": "always",
+     "s": 4.54,
+     "e": 4.86
+    },
+    {
+     "w": "poured",
+     "s": 4.86,
+     "e": 5.2
+    },
+    {
+     "w": "his",
+     "s": 5.2,
+     "e": 5.44
+    },
+    {
+     "w": "tea",
+     "s": 5.44,
+     "e": 5.68
+    },
+    {
+     "w": "first.",
+     "s": 5.68,
+     "e": 6.06
+    }
+   ],
+   "gain": 0.0
+  },
+  {
+   "id": "n03",
+   "who": "nana",
+   "kind": "vo",
+   "text": "Walter said I worried too much. I said he was slow.",
+   "t0": 6.84,
+   "t1": 12.09,
+   "shot": "sh03",
+   "file": "voice/takes/n03.wav",
+   "words": [
+    {
+     "w": "Walter",
+     "s": 6.84,
+     "e": 7.3
+    },
+    {
+     "w": "said",
+     "s": 7.3,
+     "e": 7.78
+    },
+    {
+     "w": "I",
+     "s": 7.78,
+     "e": 8.16
+    },
+    {
+     "w": "worried",
+     "s": 8.16,
+     "e": 8.56
+    },
+    {
+     "w": "too",
+     "s": 8.56,
+     "e": 9.02
+    },
+    {
+     "w": "much.",
+     "s": 9.02,
+     "e": 9.54
+    },
+    {
+     "w": "I",
+     "s": 10.3,
+     "e": 10.54
+    },
+    {
+     "w": "said",
+     "s": 10.54,
+     "e": 10.96
+    },
+    {
+     "w": "he",
+     "s": 10.96,
+     "e": 11.3
+    },
+    {
+     "w": "was",
+     "s": 11.3,
+     "e": 11.44
+    },
+    {
+     "w": "slow.",
+     "s": 11.44,
+     "e": 11.88
+    }
+   ],
+   "gain": 0.0
+  },
+  {
+   "id": "n04",
+   "who": "nana",
+   "kind": "vo",
+   "text": "\u201cSit down, Rosie. I\u2019m right here.\u201d",
+   "t0": 16.94,
+   "t1": 20.03,
+   "shot": "sh06",
+   "file": "voice/takes/n04.wav",
+   "words": [
+    {
+     "w": "Sit",
+     "s": 16.94,
+     "e": 17.22
+    },
+    {
+     "w": "down,",
+     "s": 17.22,
+     "e": 17.68
+    },
+    {
+     "w": "Rosie.",
+     "s": 17.9,
+     "e": 18.46
+    },
+    {
+     "w": "I\u2019m",
+     "s": 19.04,
+     "e": 19.18
+    },
+    {
+     "w": "right",
+     "s": 19.18,
+     "e": 19.44
+    },
+    {
+     "w": "here.",
+     "s": 19.44,
+     "e": 19.86
+    }
+   ],
+   "gain": 0.0
+  },
+  {
+   "id": "n05",
+   "who": "nana",
+   "kind": "vo",
+   "text": "Tonight he would have been eighty.",
+   "t0": 20.68,
+   "t1": 23.05,
+   "shot": "sh07",
+   "file": "voice/takes/n05.wav",
+   "words": [
+    {
+     "w": "Tonight",
+     "s": 20.68,
+     "e": 21.12
+    },
+    {
+     "w": "he",
+     "s": 21.66,
+     "e": 21.7
+    },
+    {
+     "w": "would",
+     "s": 21.7,
+     "e": 21.84
+    },
+    {
+     "w": "have",
+     "s": 21.84,
+     "e": 22.12
+    },
+    {
+     "w": "been",
+     "s": 22.12,
+     "e": 22.38
+    },
+    {
+     "w": "eighty.",
+     "s": 22.38,
+     "e": 22.72
+    }
+   ],
+   "gain": 0.0
+  },
+  {
+   "id": "n06",
+   "who": "nana",
+   "kind": "vo",
+   "text": "Some habits outlive the people they were for.",
+   "t0": 25.6,
+   "t1": 28.85,
+   "shot": "sh09",
+   "file": "voice/takes/n06.wav",
+   "words": [
+    {
+     "w": "Some",
+     "s": 25.6,
+     "e": 26.04
+    },
+    {
+     "w": "habits",
+     "s": 26.04,
+     "e": 26.58
+    },
+    {
+     "w": "outlive",
+     "s": 26.58,
+     "e": 27.26
+    },
+    {
+     "w": "the",
+     "s": 27.26,
+     "e": 27.46
+    },
+    {
+     "w": "people",
+     "s": 27.46,
+     "e": 27.8
+    },
+    {
+     "w": "they",
+     "s": 27.8,
+     "e": 28.1
+    },
+    {
+     "w": "were",
+     "s": 28.1,
+     "e": 28.24
+    },
+    {
+     "w": "for.",
+     "s": 28.24,
+     "e": 28.62
+    }
+   ],
+   "gain": 0.0
+  },
+  {
+   "id": "n07",
+   "who": "nana",
+   "kind": "vo",
+   "text": "So tonight, for the first time, I poured mine first.",
+   "t0": 37.4,
+   "t1": 42.65,
+   "shot": "sh13",
+   "file": "voice/takes/n07.wav",
+   "words": [
+    {
+     "w": "So",
+     "s": 37.4,
+     "e": 37.84
+    },
+    {
+     "w": "tonight,",
+     "s": 37.84,
+     "e": 38.4
+    },
+    {
+     "w": "for",
+     "s": 39.1,
+     "e": 39.3
+    },
+    {
+     "w": "the",
+     "s": 39.3,
+     "e": 39.46
+    },
+    {
+     "w": "first",
+     "s": 39.46,
+     "e": 39.76
+    },
+    {
+     "w": "time,",
+     "s": 39.76,
+     "e": 40.36
+    },
+    {
+     "w": "I",
+     "s": 40.82,
+     "e": 41.1
+    },
+    {
+     "w": "poured",
+     "s": 41.1,
+     "e": 41.48
+    },
+    {
+     "w": "mine",
+     "s": 41.48,
+     "e": 41.78
+    },
+    {
+     "w": "first.",
+     "s": 41.78,
+     "e": 42.3
+    }
+   ],
+   "gain": 0.0
+  }
+ ],
+ "events": [
+  {
+   "t": 0.3255,
+   "kind": "step",
+   "who": "nana",
+   "surface": "wood",
+   "set": "house_hall",
+   "shot": "sh01",
+   "scale": 0.92
+  },
+  {
+   "t": 0.6083,
+   "kind": "step",
+   "who": "nana",
+   "surface": "wood",
+   "set": "house_hall",
+   "shot": "sh01",
+   "scale": 0.92
+  },
+  {
+   "t": 0.8872,
+   "kind": "step",
+   "who": "nana",
+   "surface": "wood",
+   "set": "house_hall",
+   "shot": "sh01",
+   "scale": 0.92
+  },
+  {
+   "t": 1.1661,
+   "kind": "step",
+   "who": "nana",
+   "surface": "wood",
+   "set": "house_hall",
+   "shot": "sh01",
+   "scale": 0.92
+  },
+  {
+   "t": 1.445,
+   "kind": "step",
+   "who": "nana",
+   "surface": "wood",
+   "set": "house_hall",
+   "shot": "sh01",
+   "scale": 0.92
+  },
+  {
+   "t": 1.7239,
+   "kind": "step",
+   "who": "nana",
+   "surface": "wood",
+   "set": "house_hall",
+   "shot": "sh01",
+   "scale": 0.92
+  },
+  {
+   "t": 2.0028,
+   "kind": "step",
+   "who": "nana",
+   "surface": "wood",
+   "set": "house_hall",
+   "shot": "sh01",
+   "scale": 0.92
+  },
+  {
+   "t": 2.2817,
+   "kind": "step",
+   "who": "nana",
+   "surface": "wood",
+   "set": "house_hall",
+   "shot": "sh01",
+   "scale": 0.92
+  },
+  {
+   "t": 2.5606,
+   "kind": "step",
+   "who": "nana",
+   "surface": "wood",
+   "set": "house_hall",
+   "shot": "sh01",
+   "scale": 0.92
+  },
+  {
+   "t": 2.8394,
+   "kind": "step",
+   "who": "nana",
+   "surface": "wood",
+   "set": "house_hall",
+   "shot": "sh01",
+   "scale": 0.92
+  },
+  {
+   "t": 3.1183,
+   "kind": "step",
+   "who": "nana",
+   "surface": "wood",
+   "set": "house_hall",
+   "shot": "sh01",
+   "scale": 0.92
+  },
+  {
+   "t": 3.3972,
+   "kind": "step",
+   "who": "nana",
+   "surface": "wood",
+   "set": "house_hall",
+   "shot": "sh01",
+   "scale": 0.92
+  },
+  {
+   "t": 3.6761,
+   "kind": "step",
+   "who": "nana",
+   "surface": "wood",
+   "set": "house_hall",
+   "shot": "sh01",
+   "scale": 0.92
+  },
+  {
+   "t": 3.955,
+   "kind": "step",
+   "who": "nana",
+   "surface": "wood",
+   "set": "house_hall",
+   "shot": "sh01",
+   "scale": 0.92
+  },
+  {
+   "t": 4.2339,
+   "kind": "step",
+   "who": "nana",
+   "surface": "wood",
+   "set": "house_hall",
+   "shot": "sh02",
+   "scale": 0.92
+  },
+  {
+   "t": 4.5128,
+   "kind": "step",
+   "who": "nana",
+   "surface": "wood",
+   "set": "house_hall",
+   "shot": "sh02",
+   "scale": 0.92
+  },
+  {
+   "t": 4.7917,
+   "kind": "step",
+   "who": "nana",
+   "surface": "wood",
+   "set": "house_hall",
+   "shot": "sh02",
+   "scale": 0.92
+  },
+  {
+   "t": 5.0745,
+   "kind": "step",
+   "who": "nana",
+   "surface": "wood",
+   "set": "house_hall",
+   "shot": "sh02",
+   "scale": 0.92
+  },
+  {
+   "t": 5.4,
+   "kind": "step",
+   "who": "nana",
+   "surface": "wood",
+   "set": "house_hall",
+   "shot": "sh02",
+   "scale": 0.92
+  },
+  {
+   "t": 6.9591,
+   "kind": "step",
+   "who": "nana",
+   "surface": "vinyl",
+   "set": "house_kitchen",
+   "shot": "sh03",
+   "scale": 0.92
+  },
+  {
+   "t": 7.4174,
+   "kind": "step",
+   "who": "nana",
+   "surface": "vinyl",
+   "set": "house_kitchen",
+   "shot": "sh03",
+   "scale": 0.92
+  },
+  {
+   "t": 7.8757,
+   "kind": "step",
+   "who": "nana",
+   "surface": "vinyl",
+   "set": "house_kitchen",
+   "shot": "sh03",
+   "scale": 0.92
+  },
+  {
+   "t": 8.334,
+   "kind": "step",
+   "who": "nana",
+   "surface": "vinyl",
+   "set": "house_kitchen",
+   "shot": "sh03",
+   "scale": 0.92
+  },
+  {
+   "t": 8.7531,
+   "kind": "step",
+   "who": "nana",
+   "surface": "vinyl",
+   "set": "house_kitchen",
+   "shot": "sh03",
+   "scale": 0.92
+  },
+  {
+   "t": 13.14,
+   "kind": "putdown",
+   "who": "nana",
+   "surface": "vinyl",
+   "set": "house_kitchen",
+   "shot": "sh04",
+   "scale": 0.92
+  },
+  {
+   "t": 29.3043,
+   "kind": "step",
+   "who": "nana",
+   "surface": "wood",
+   "set": "house_living",
+   "shot": "sh10",
+   "scale": 0.92
+  },
+  {
+   "t": 29.7085,
+   "kind": "step",
+   "who": "nana",
+   "surface": "wood",
+   "set": "house_living",
+   "shot": "sh10",
+   "scale": 0.92
+  },
+  {
+   "t": 31.75,
+   "kind": "pickup",
+   "who": "nana",
+   "surface": "vinyl",
+   "set": "house_kitchen",
+   "shot": "sh11",
+   "scale": 0.92
+  },
+  {
+   "t": 34.4782,
+   "kind": "step",
+   "who": "nana",
+   "surface": "vinyl",
+   "set": "house_kitchen",
+   "shot": "sh12",
+   "scale": 0.92
+  },
+  {
+   "t": 34.8547,
+   "kind": "step",
+   "who": "nana",
+   "surface": "vinyl",
+   "set": "house_kitchen",
+   "shot": "sh12",
+   "scale": 0.92
+  },
+  {
+   "t": 35.2312,
+   "kind": "step",
+   "who": "nana",
+   "surface": "vinyl",
+   "set": "house_kitchen",
+   "shot": "sh12",
+   "scale": 0.92
+  },
+  {
+   "t": 35.6094,
+   "kind": "step",
+   "who": "nana",
+   "surface": "vinyl",
+   "set": "house_kitchen",
+   "shot": "sh12",
+   "scale": 0.92
+  },
+  {
+   "t": 36.4094,
+   "kind": "putdown",
+   "who": "nana",
+   "surface": "vinyl",
+   "set": "house_kitchen",
+   "shot": "sh12",
+   "scale": 0.92
+  },
+  {
+   "t": 37.65,
+   "kind": "pickup",
+   "who": "nana",
+   "surface": "vinyl",
+   "set": "house_kitchen",
+   "shot": "sh13",
+   "scale": 0.92
+  },
+  {
+   "t": 43.4,
+   "kind": "putdown",
+   "who": "nana",
+   "surface": "vinyl",
+   "set": "house_kitchen",
+   "shot": "sh14",
+   "scale": 0.92
+  },
+  {
+   "t": 44.25,
+   "kind": "pickup",
+   "who": "nana",
+   "surface": "vinyl",
+   "set": "house_kitchen",
+   "shot": "sh14",
+   "scale": 0.92
+  }
+ ],
+ "fx": [
+  {
+   "kind": "exclaim",
+   "t": 23.44,
+   "dur": 0.9,
+   "at": "nana.top",
+   "who": "nana",
+   "set": "house_kitchen",
+   "color": null,
+   "to": null,
+   "scale": 0.92,
+   "shot": "sh08",
+   "auto": true
+  },
+  {
+   "kind": "sweat_drop",
+   "t": 38.34,
+   "dur": 1.4,
+   "at": "nana.top",
+   "who": "nana",
+   "set": "house_kitchen",
+   "color": null,
+   "to": null,
+   "scale": 0.92,
+   "shot": "sh13",
+   "auto": true
+  }
+ ],
+ "music": [
+  {
+   "at": "sh01",
+   "mood": "warm",
+   "t": 0.0
+  },
+  {
+   "at": "sh07",
+   "mood": "hush",
+   "t": 20.08
+  },
+  {
+   "at": "sh11",
+   "mood": "pensive",
+   "t": 31.1
+  },
+  {
+   "at": "sh13",
+   "mood": "resolve",
+   "t": 37.1
+  }
+ ],
+ "notes": [
+  "scene sc1 at house_hall night: 0.00-6.54s",
+  "scene sc2 at house_kitchen night: 6.54-25.30s",
+  "scene sc3 at house_living night: 25.30-31.10s",
+  "scene sc4 at house_kitchen night: 31.10-37.10s",
+  "scene sc5 at house_kitchen night: 37.10-48.50s",
+  "vfx: 2 automatic effects (marks, trails, landings, speed lines)"
+ ]
+}

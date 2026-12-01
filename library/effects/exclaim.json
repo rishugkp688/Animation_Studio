@@ -1,0 +1,19 @@
+{
+ "type": "pop",
+ "desc": "A comic '!' pops up beside a head: surprise, alarm, an idea (put it at \"who.top\")",
+ "tags": [
+  "surprise",
+  "shock",
+  "alarm",
+  "comedy",
+  "mark"
+ ],
+ "shape": "!",
+ "color": "#FFD23A",
+ "outline": "#2A1A10",
+ "size": 0.38,
+ "up": 0.05,
+ "side": 0.24,
+ "glow": 1.5,
+ "wobble": 0.2
+}

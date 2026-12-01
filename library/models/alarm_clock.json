@@ -46,5 +46,42 @@
  ],
  "polys": 600,
  "builder": "home.alarm_clock",
- "fingerprint": "859e1f811264"
+ "fingerprint": "859e1f811264",
+ "license": {
+  "source": "own",
+  "spdx": "own",
+  "author": "Blocky Studio procedural builder home.alarm_clock",
+  "url": null
+ },
+ "style": "blocky",
+ "placement": {
+  "on": "surface",
+  "clearance": 0.05,
+  "indoor": true,
+  "outdoor": false,
+  "zones": [
+   "table",
+   "counter",
+   "room"
+  ],
+  "near": [],
+  "avoid": [],
+  "scale": [
+   0.9,
+   1.1
+  ]
+ },
+ "affordances": {
+  "hold": {
+   "grip": {
+    "one": [
+     0,
+     0,
+     0.08
+    ]
+   },
+   "hold": "upright",
+   "hands": "one"
+  }
+ }
 }

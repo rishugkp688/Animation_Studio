@@ -1,0 +1,64 @@
+{
+ "plan": {
+  "duration": 6.6,
+  "frames": 158,
+  "shots": [
+   "sh1",
+   "sh2"
+  ],
+  "beats": [],
+  "shot_beats": {
+   "sh1": null,
+   "sh2": null
+  },
+  "scratch_timing": true,
+  "digest": "deae073f760f9eba"
+ },
+ "effort": {
+  "shots": 2,
+  "coords": 4,
+  "coords_per_shot": 2.0,
+  "abs_times": 1,
+  "abs_times_per_shot": 0.5,
+  "hand_placed": 0,
+  "fields": 41,
+  "fields_per_shot": 20.5
+ },
+ "qc": {
+  "errors": 0,
+  "warns": 2,
+  "error_rules": {},
+  "warn_rules": {
+   "camera.solve": 1,
+   "collision.self": 1
+  },
+  "issues": [
+   {
+    "rule": "camera.solve",
+    "severity": "warn",
+    "shot": "sh1",
+    "t0": 0.0,
+    "t1": 0.0,
+    "msg": "kid face out of frame at t=2.56"
+   },
+   {
+    "rule": "collision.self",
+    "severity": "warn",
+    "shot": "sh1",
+    "t0": 1.083,
+    "t1": 1.208,
+    "msg": "dad.arm_r inside own torso"
+   }
+  ]
+ },
+ "seconds": {
+  "compile": 1.44,
+  "qc": 0.92,
+  "total": 2.42
+ },
+ "expect": {
+  "rules": [],
+  "missing": []
+ },
+ "ok": true
+}

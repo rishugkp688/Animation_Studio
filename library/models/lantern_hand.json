@@ -52,5 +52,54 @@
  ],
  "polys": 2824,
  "builder": "home.lantern_hand",
- "fingerprint": "ef0b04ea6d34"
+ "fingerprint": "ef0b04ea6d34",
+ "swing": true,
+ "license": {
+  "source": "own",
+  "spdx": "own",
+  "author": "Blocky Studio procedural builder home.lantern_hand",
+  "url": null
+ },
+ "style": "blocky",
+ "placement": {
+  "on": "surface",
+  "clearance": 0.05,
+  "indoor": true,
+  "outdoor": false,
+  "zones": [
+   "table",
+   "counter",
+   "room"
+  ],
+  "near": [],
+  "avoid": [],
+  "scale": [
+   0.9,
+   1.1
+  ]
+ },
+ "affordances": {
+  "hold": {
+   "grip": {
+    "one": [
+     0,
+     0,
+     0.33
+    ]
+   },
+   "hold": "upright",
+   "hands": "one"
+  },
+  "carry": {
+   "grip": {
+    "one": [
+     0,
+     0,
+     0.33
+    ]
+   },
+   "hands": "one"
+  },
+  "light": {}
+ }
 }

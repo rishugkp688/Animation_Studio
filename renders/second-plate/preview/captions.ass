@@ -1,0 +1,72 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: VO,Fira Sans,86,&H00FFFFFF,&H00FFFFFF,&H00101010,&H64000000,-1,0,0,0,100,100,1,0,1,7,3,2,90,90,600,1
+Style: DLG,Fira Sans,82,&H00FFFFFF,&H00FFFFFF,&H00101010,&H64000000,-1,-1,0,0,100,100,1,0,1,7,3,2,90,90,600,1
+Style: WORD,Fira Sans,92,&H00FFFFFF,&H00FFFFFF,&H00141414,&H96000000,-1,-1,0,0,100,100,0,0,1,6,4,2,90,90,720,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.18,0:00:00.62,WORD,,0,0,0,,{\fscx78\fscy78\t(0,80,\fscx100\fscy100)}fifty
+Dialogue: 0,0:00:00.62,0:00:01.08,WORD,,0,0,0,,{\fscx78\fscy78\t(0,80,\fscx100\fscy100)}years
+Dialogue: 0,0:00:01.68,0:00:01.94,WORD,,0,0,0,,{\fscx78\fscy78\t(0,80,\fscx100\fscy100)}i
+Dialogue: 0,0:00:01.94,0:00:02.24,WORD,,0,0,0,,{\fscx78\fscy78\t(0,80,\fscx100\fscy100)}carried
+Dialogue: 0,0:00:02.24,0:00:02.56,WORD,,0,0,0,,{\fscx78\fscy78\t(0,80,\fscx100\fscy100)}two
+Dialogue: 0,0:00:02.56,0:00:02.94,WORD,,0,0,0,,{\fscx78\fscy78\t(0,80,\fscx100\fscy100)}plates
+Dialogue: 0,0:00:02.94,0:00:03.28,WORD,,0,0,0,,{\fscx78\fscy78\t(0,80,\fscx100\fscy100)}down
+Dialogue: 0,0:00:03.28,0:00:03.54,WORD,,0,0,0,,{\fscx78\fscy78\t(0,80,\fscx100\fscy100)}this
+Dialogue: 0,0:00:03.54,0:00:03.96,WORD,,0,0,0,,{\fscx78\fscy78\t(0,80,\fscx100\fscy100)}hall
+Dialogue: 0,0:00:04.22,0:00:04.36,WORD,,0,0,0,,{\fscx78\fscy78\t(0,80,\fscx100\fscy100)}and
+Dialogue: 0,0:00:04.36,0:00:04.52,WORD,,0,0,0,,{\fscx78\fscy78\t(0,80,\fscx100\fscy100)}i
+Dialogue: 0,0:00:04.52,0:00:04.84,WORD,,0,0,0,,{\fscx78\fscy78\t(0,80,\fscx100\fscy100)}always
+Dialogue: 0,0:00:04.84,0:00:05.18,WORD,,0,0,0,,{\fscx78\fscy78\t(0,80,\fscx100\fscy100)}poured
+Dialogue: 0,0:00:05.18,0:00:05.42,WORD,,0,0,0,,{\fscx78\fscy78\t(0,80,\fscx100\fscy100)}his
+Dialogue: 0,0:00:05.42,0:00:05.66,WORD,,0,0,0,,{\fscx78\fscy78\t(0,80,\fscx100\fscy100)}tea
+Dialogue: 0,0:00:05.66,0:00:06.12,WORD,,0,0,0,,{\fscx78\fscy78\t(0,80,\fscx100\fscy100)}first
+Dialogue: 0,0:00:06.82,0:00:07.28,WORD,,0,0,0,,{\fscx78\fscy78\t(0,80,\fscx100\fscy100)}walter
+Dialogue: 0,0:00:07.28,0:00:07.76,WORD,,0,0,0,,{\fscx78\fscy78\t(0,80,\fscx100\fscy100)}said
+Dialogue: 0,0:00:07.76,0:00:08.14,WORD,,0,0,0,,{\fscx78\fscy78\t(0,80,\fscx100\fscy100)}i
+Dialogue: 0,0:00:08.14,0:00:08.54,WORD,,0,0,0,,{\fscx78\fscy78\t(0,80,\fscx100\fscy100)}worried
+Dialogue: 0,0:00:08.54,0:00:09.00,WORD,,0,0,0,,{\fscx78\fscy78\t(0,80,\fscx100\fscy100)}too
+Dialogue: 0,0:00:09.00,0:00:09.60,WORD,,0,0,0,,{\fscx78\fscy78\t(0,80,\fscx100\fscy100)}much
+Dialogue: 0,0:00:10.28,0:00:10.52,WORD,,0,0,0,,{\fscx78\fscy78\t(0,80,\fscx100\fscy100)}i
+Dialogue: 0,0:00:10.52,0:00:10.94,WORD,,0,0,0,,{\fscx78\fscy78\t(0,80,\fscx100\fscy100)}said
+Dialogue: 0,0:00:10.94,0:00:11.28,WORD,,0,0,0,,{\fscx78\fscy78\t(0,80,\fscx100\fscy100)}he
+Dialogue: 0,0:00:11.28,0:00:11.42,WORD,,0,0,0,,{\fscx78\fscy78\t(0,80,\fscx100\fscy100)}was
+Dialogue: 0,0:00:11.42,0:00:11.94,WORD,,0,0,0,,{\fscx78\fscy78\t(0,80,\fscx100\fscy100)}slow
+Dialogue: 0,0:00:16.92,0:00:17.20,WORD,,0,0,0,,{\fscx78\fscy78\t(0,80,\fscx100\fscy100)}sit
+Dialogue: 0,0:00:17.20,0:00:17.74,WORD,,0,0,0,,{\fscx78\fscy78\t(0,80,\fscx100\fscy100)}down
+Dialogue: 0,0:00:17.88,0:00:18.52,WORD,,0,0,0,,{\fscx78\fscy78\t(0,80,\fscx100\fscy100)}rosie
+Dialogue: 0,0:00:19.02,0:00:19.16,WORD,,0,0,0,,{\fscx78\fscy78\t(0,80,\fscx100\fscy100)}i’m
+Dialogue: 0,0:00:19.16,0:00:19.42,WORD,,0,0,0,,{\fscx78\fscy78\t(0,80,\fscx100\fscy100)}right
+Dialogue: 0,0:00:19.42,0:00:19.92,WORD,,0,0,0,,{\fscx78\fscy78\t(0,80,\fscx100\fscy100)}here
+Dialogue: 0,0:00:20.66,0:00:21.18,WORD,,0,0,0,,{\fscx78\fscy78\t(0,80,\fscx100\fscy100)}tonight
+Dialogue: 0,0:00:21.64,0:00:21.68,WORD,,0,0,0,,{\fscx78\fscy78\t(0,80,\fscx100\fscy100)}he
+Dialogue: 0,0:00:21.68,0:00:21.82,WORD,,0,0,0,,{\fscx78\fscy78\t(0,80,\fscx100\fscy100)}would
+Dialogue: 0,0:00:21.82,0:00:22.10,WORD,,0,0,0,,{\fscx78\fscy78\t(0,80,\fscx100\fscy100)}have
+Dialogue: 0,0:00:22.10,0:00:22.36,WORD,,0,0,0,,{\fscx78\fscy78\t(0,80,\fscx100\fscy100)}been
+Dialogue: 0,0:00:22.36,0:00:22.78,WORD,,0,0,0,,{\fscx78\fscy78\t(0,80,\fscx100\fscy100)}eighty
+Dialogue: 0,0:00:25.58,0:00:26.02,WORD,,0,0,0,,{\fscx78\fscy78\t(0,80,\fscx100\fscy100)}some
+Dialogue: 0,0:00:26.02,0:00:26.56,WORD,,0,0,0,,{\fscx78\fscy78\t(0,80,\fscx100\fscy100)}habits
+Dialogue: 0,0:00:26.56,0:00:27.24,WORD,,0,0,0,,{\fscx78\fscy78\t(0,80,\fscx100\fscy100)}outlive
+Dialogue: 0,0:00:27.24,0:00:27.44,WORD,,0,0,0,,{\fscx78\fscy78\t(0,80,\fscx100\fscy100)}the
+Dialogue: 0,0:00:27.44,0:00:27.78,WORD,,0,0,0,,{\fscx78\fscy78\t(0,80,\fscx100\fscy100)}people
+Dialogue: 0,0:00:27.78,0:00:28.08,WORD,,0,0,0,,{\fscx78\fscy78\t(0,80,\fscx100\fscy100)}they
+Dialogue: 0,0:00:28.08,0:00:28.22,WORD,,0,0,0,,{\fscx78\fscy78\t(0,80,\fscx100\fscy100)}were
+Dialogue: 0,0:00:28.22,0:00:28.68,WORD,,0,0,0,,{\fscx78\fscy78\t(0,80,\fscx100\fscy100)}for
+Dialogue: 0,0:00:37.38,0:00:37.82,WORD,,0,0,0,,{\fscx78\fscy78\t(0,80,\fscx100\fscy100)}so
+Dialogue: 0,0:00:37.82,0:00:38.46,WORD,,0,0,0,,{\fscx78\fscy78\t(0,80,\fscx100\fscy100)}tonight
+Dialogue: 0,0:00:39.08,0:00:39.28,WORD,,0,0,0,,{\fscx78\fscy78\t(0,80,\fscx100\fscy100)}for
+Dialogue: 0,0:00:39.28,0:00:39.44,WORD,,0,0,0,,{\fscx78\fscy78\t(0,80,\fscx100\fscy100)}the
+Dialogue: 0,0:00:39.44,0:00:39.74,WORD,,0,0,0,,{\fscx78\fscy78\t(0,80,\fscx100\fscy100)}first
+Dialogue: 0,0:00:39.74,0:00:40.42,WORD,,0,0,0,,{\fscx78\fscy78\t(0,80,\fscx100\fscy100)}time
+Dialogue: 0,0:00:40.80,0:00:41.08,WORD,,0,0,0,,{\fscx78\fscy78\t(0,80,\fscx100\fscy100)}i
+Dialogue: 0,0:00:41.08,0:00:41.46,WORD,,0,0,0,,{\fscx78\fscy78\t(0,80,\fscx100\fscy100)}poured
+Dialogue: 0,0:00:41.46,0:00:41.76,WORD,,0,0,0,,{\fscx78\fscy78\t(0,80,\fscx100\fscy100)}mine
+Dialogue: 0,0:00:41.76,0:00:42.36,WORD,,0,0,0,,{\fscx78\fscy78\t(0,80,\fscx100\fscy100)}first

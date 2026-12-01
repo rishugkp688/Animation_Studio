@@ -1,0 +1,100 @@
+{
+ "movie": "/home/rishabh/D/Codes/Roblox/renders/hill-street/preview/hill-street-preview-clean.mp4",
+ "width": 540,
+ "height": 960,
+ "fps": 24.0,
+ "duration": 40.666667,
+ "has_audio": true,
+ "shots": 12,
+ "cuts_per_minute": 16.2,
+ "median_shot_s": 3.23,
+ "longest_shot_s": 5.33,
+ "mean_motion": 4.726,
+ "static_shot_ratio": 0.0,
+ "frozen_spans": [],
+ "frozen_seconds": 0,
+ "first_second_motion": 1.291,
+ "flash_frames": [],
+ "black_frames_s": [],
+ "shot_list": [
+  {
+   "start": 0.0,
+   "length": 2.88,
+   "motion": 0.832
+  },
+  {
+   "start": 2.88,
+   "length": 4.29,
+   "motion": 3.104
+  },
+  {
+   "start": 7.17,
+   "length": 5.33,
+   "motion": 11.19
+  },
+  {
+   "start": 12.5,
+   "length": 4.0,
+   "motion": 0.251
+  },
+  {
+   "start": 16.5,
+   "length": 2.79,
+   "motion": 6.931
+  },
+  {
+   "start": 19.29,
+   "length": 4.21,
+   "motion": 10.147
+  },
+  {
+   "start": 23.5,
+   "length": 2.58,
+   "motion": 7.031
+  },
+  {
+   "start": 26.08,
+   "length": 2.42,
+   "motion": 3.582
+  },
+  {
+   "start": 28.5,
+   "length": 2.0,
+   "motion": 0.935
+  },
+  {
+   "start": 30.5,
+   "length": 3.58,
+   "motion": 0.909
+  },
+  {
+   "start": 34.08,
+   "length": 2.21,
+   "motion": 0.696
+  },
+  {
+   "start": 36.29,
+   "length": 4.38,
+   "motion": 0.259
+  }
+ ],
+ "silent_gaps": [],
+ "lufs": -13.9,
+ "peak_dbfs": -1.4,
+ "hard": [],
+ "artistic": [
+  {
+   "code": "cuts_per_minute",
+   "msg": "only 16.2 cuts/min, bar is 18"
+  },
+  {
+   "code": "median_shot",
+   "msg": "median shot 3.23s exceeds 3.2s"
+  },
+  {
+   "code": "duration",
+   "msg": "duration 40.7s is outside the 50-100s target"
+  }
+ ],
+ "excused": []
+}

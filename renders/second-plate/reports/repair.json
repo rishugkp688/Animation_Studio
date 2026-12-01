@@ -1,0 +1,85 @@
+{
+ "ok": true,
+ "base": "3a97fdbd95c4",
+ "stopped": null,
+ "result": "d33e0f73c96d",
+ "errors_before": 4,
+ "errors_after": 0,
+ "remaining": [],
+ "unresolved": [],
+ "changes": [
+  {
+   "path": [
+    "scenes",
+    1,
+    "shots",
+    0,
+    "act",
+    0,
+    "to"
+   ],
+   "kind": "point",
+   "who": "nana",
+   "old": [
+    -1.12,
+    0.02
+   ],
+   "absent": false,
+   "new": [
+    -1.191,
+    0.091
+   ],
+   "size": 0.1,
+   "why": "1 errors: sh04 nana.arm_r inside 'table_top'"
+  },
+  {
+   "path": [
+    "scenes",
+    3,
+    "cast",
+    "nana",
+    "at"
+   ],
+   "kind": "point",
+   "who": "nana",
+   "old": [
+    -1.12,
+    0.02
+   ],
+   "absent": false,
+   "new": [
+    -1.191,
+    0.091
+   ],
+   "size": 0.1,
+   "why": "1 errors: sh11 nana.arm_r inside 'table_top'"
+  },
+  {
+   "path": [
+    "scenes",
+    3,
+    "shots",
+    1,
+    "act",
+    1,
+    "to"
+   ],
+   "kind": "point",
+   "who": "nana",
+   "old": [
+    -1.0,
+    1.05
+   ],
+   "absent": false,
+   "new": [
+    -1.071,
+    0.979
+   ],
+   "size": 0.1,
+   "why": "2 errors: sh12 nana.arm_l inside 'worktop'; sh12 nana.arm_r inside 'worktop'"
+  }
+ ],
+ "evaluations": 17,
+ "seconds": 24.1,
+ "note": "collision, foot and prop errors, cameras not solved; run the layout gate to validate"
+}

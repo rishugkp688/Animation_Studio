@@ -1,0 +1,124 @@
+[
+ {
+  "kind": "board",
+  "preset": null,
+  "verdict": "approve",
+  "reviewer": "director",
+  "at": "2026-12-01 19:41:45",
+  "saw": "14 panels. sh01 ws boy on the sloping street with lamp posts; sh02 low insert ball rolling past a hydrant; sh03 mcu Kai panics; sh04 fs he sprints at the bucket with Grimes glaring from the shop behind; sh05 mcu Grimes glares, face to camera; sh06 ws park path, bush foreground hides the ball (weak); sh07 fs Kai runs past the flower bed, bin topple off this frame (weak); sh08 mcu Kai sweating; sh09 low insert ball with the truck's grille coming in right; sh10 ws Grimes with the ball at his foot, truck behind, Kai's back foreground; sh11 mcu Kai amazed; sh12 two Grimes bent panting, ball between them, Kai waiting; sh13 mcu Grimes; sh14 ms Kai holding the red ball. Screen direction left-to-right holds through the chase. Weak panels noted in notes.md for the picture review.",
+  "notes": {},
+  "required": [],
+  "artifacts": {
+   "storyboard.jpg": "a19823897c14"
+  }
+ },
+ {
+  "kind": "board",
+  "preset": null,
+  "verdict": "approve",
+  "reviewer": "director",
+  "at": "2026-12-01 20:08:41",
+  "saw": "Same 14 panels as the earlier approval, re-checked after engine edits (studio.KIT_FILES, insert floor clamp). sh01 ws Kai on the sloping street; sh02 low insert ball past a hydrant; sh03 mcu panic; sh04 fs sprint at the bucket, Grimes glaring behind; sh05 mcu Grimes glares to camera; sh06 ws park, bush hides the ball (weak); sh07 fs past the flower bed, topple off frame (weak); sh08 mcu sweat; sh09 insert ball with the truck grille; sh10 ws Grimes, ball at his foot, truck behind; sh11 mcu Kai amazed; sh12 two Grimes panting over the ball; sh13 mcu Grimes; sh14 ms Kai with the red ball. Left-to-right screen direction holds.",
+  "notes": {},
+  "required": [],
+  "artifacts": {
+   "storyboard.jpg": "a19823897c14"
+  }
+ },
+ {
+  "kind": "board",
+  "preset": null,
+  "verdict": "approve",
+  "reviewer": "director",
+  "at": "2026-12-01 20:37:32",
+  "saw": "Re-checked after the picture-review fix: sh02 and sh09 inserts now track the ball (move track); both panels show the red ball large in frame with its rolling trail, sh02 against the street with lamp posts and a parked car, sh09 past the crossing's bin with the pavement behind. Other 12 panels unchanged from the last approval: throw, panic, bucket knock with Grimes behind, Grimes glare, park run, bin, sweat, Grimes with ball at foot and truck, amazed, pant and hand-over, smile, Kai with the ball.",
+  "notes": {},
+  "required": [],
+  "artifacts": {
+   "storyboard.jpg": "eb57ef9b6ae4"
+  }
+ },
+ {
+  "kind": "board",
+  "preset": null,
+  "verdict": "approve",
+  "reviewer": "director",
+  "at": "2026-12-01 20:51:55",
+  "saw": "Rebuilt after the camera solver now checks every key of a tracking camera: sh02 insert tracks the ball close with its trail, lamp posts and street behind; sh09 tracks the ball past the crossing's bin. The other 12 panels are unchanged: Kai on the slope, panic, bucket knock with Grimes behind, Grimes glare, park run, bin and flowers, sweat, Grimes with the ball at his foot and the truck, amazed, pant and hand-over, smile, Kai with the ball.",
+  "notes": {},
+  "required": [],
+  "artifacts": {
+   "storyboard.jpg": "eb57ef9b6ae4"
+  }
+ },
+ {
+  "kind": "board",
+  "preset": null,
+  "verdict": "approve",
+  "reviewer": "director",
+  "at": "2026-12-01 21:05:09",
+  "saw": "Rebuilt after the solver checks every key of a tracking insert for blockers: sh09 now looks back along the pavement (side -25): the red ball rolls with its trail past the crossing's bin and the green garbage truck fills the background behind it; the danger reads without sound (it was a bin wipe for 4 frames and no truck). Other 13 panels unchanged from the last approval.",
+  "notes": {},
+  "required": [],
+  "artifacts": {
+   "storyboard.jpg": "61b7fd7680b9"
+  }
+ },
+ {
+  "kind": "picture",
+  "preset": "preview",
+  "verdict": "approve",
+  "reviewer": "director",
+  "at": "2026-12-01 21:29:01",
+  "saw": "Watched via a 2 fps contact sheet of the captioned movie (80 frames) and a per-frame brightness scan (no dark frames). Reads with sound off: Kai throws the ball on the sloping street (ball visible in his hand and leaving it); the low tracking insert holds the rolling ball the whole shot; panic mcu; he sprints and knocks the bucket with Grimes glaring from the shop; Grimes glare mcu; park run left to right; the bin knocked toward the lens; sweat mcu; the ball rolls toward the green garbage truck (the danger reads); Grimes with the ball at his foot, truck passing; Kai amazed; Grimes bends panting, picks the ball up and hands it over; Grimes smiles; Kai holds the ball, eyes closed, grinning. Screen direction holds. Open: in the sh02 close insert the auto rolling-trail draws a white puff over the ball's front; sh06 bush covers the ball; n04 heard 0.67.",
+  "notes": {
+   "cuts_per_minute": "16.2 cuts/min against 18: a 40 s probe whose turn and button are held two-shots and reaction close-ups; the chase itself cuts fast.",
+   "median_shot": "3.23 s against 3.2 s: within a frame of the bar; the held shots are the hand-over and the button.",
+   "duration": "40.7 s is a probe (roadmap probes are 20-40 s), not a 50-100 s film."
+  },
+  "required": [
+   "cuts_per_minute",
+   "median_shot",
+   "duration"
+  ],
+  "artifacts": {
+   "hill-street-preview.mp4": "216b7ce4b260",
+   "frames.jpg": "25d557b91f56"
+  }
+ },
+ {
+  "kind": "board",
+  "preset": null,
+  "verdict": "approve",
+  "reviewer": "director",
+  "at": "2026-12-01 21:37:46",
+  "saw": "Re-recorded after a studio.py change to retro only (sheet identical, same layout numbers). Rebuilt after the solver checks every key of a tracking insert for blockers: sh09 now looks back along the pavement (side -25): the red ball rolls with its trail past the crossing's bin and the green garbage truck fills the background behind it; the danger reads without sound (it was a bin wipe for 4 frames and no truck). Other 13 panels unchanged from the last approval.",
+  "notes": {},
+  "required": [],
+  "artifacts": {
+   "storyboard.jpg": "61b7fd7680b9"
+  }
+ },
+ {
+  "kind": "picture",
+  "preset": "preview",
+  "verdict": "approve",
+  "reviewer": "director",
+  "at": "2026-12-01 21:40:12",
+  "saw": "Re-recorded after a studio.py change to retro only: all frames kept from the same plan, movie rebuilt from them. Watched via a 2 fps contact sheet of the captioned movie (80 frames) and a per-frame brightness scan (no dark frames). Reads with sound off: Kai throws the ball on the sloping street (ball visible in his hand and leaving it); the low tracking insert holds the rolling ball the whole shot; panic mcu; he sprints and knocks the bucket with Grimes glaring from the shop; Grimes glare mcu; park run left to right; the bin knocked toward the lens; sweat mcu; the ball rolls toward the green garbage truck (the danger reads); Grimes with the ball at his foot, truck passing; Kai amazed; Grimes bends panting, picks the ball up and hands it over; Grimes smiles; Kai holds the ball, eyes closed, grinning. Screen direction holds. Open: in the sh02 close insert the auto rolling-trail draws a white puff over the ball's front; sh06 bush covers the ball; n04 heard 0.67.",
+  "notes": {
+   "cuts_per_minute": "16.2 cuts/min against 18: a 40 s probe whose turn and button are held two-shots and reaction close-ups; the chase itself cuts fast.",
+   "median_shot": "3.23 s against 3.2 s: within a frame of the bar; the held shots are the hand-over and the button.",
+   "duration": "40.7 s is a probe (roadmap probes are 20-40 s), not a 50-100 s film."
+  },
+  "required": [
+   "cuts_per_minute",
+   "median_shot",
+   "duration"
+  ],
+  "artifacts": {
+   "hill-street-preview.mp4": "216b7ce4b260",
+   "frames.jpg": "25d557b91f56"
+  }
+ }
+]

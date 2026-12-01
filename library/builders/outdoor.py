@@ -44,7 +44,8 @@ def mailbox(m):
 
 
 @model("park_bench", "outdoor", "Park bench with iron ends and wooden slats", tags=["bench", "park", "seat", "wait"], solid=True,
-       seats=[(-0.45, -0.02, 0.46, 0, "chair"), (0.45, -0.02, 0.46, 0, "chair")])
+       seats=[(-0.45, -0.02, 0.46, 0, "chair"), (0.45, -0.02, 0.46, 0, "chair")],
+       collide=[(0, 0.0, 0.225, 1.62, 0.46, 0.45), (0, 0.24, 0.74, 1.8, 0.08, 0.5)])
 def park_bench(m):
     for sx in (-1, 1):
         x = sx * 0.78
@@ -175,15 +176,22 @@ def rowboat(m):
         m.box((0.12, 0.35, 0.02), "wood:#C99A62", loc=(sx * 0.95, -0.72, 0.13), rot=(0, 0, sx * 35), bevel=0.006)
 
 
-@model("bicycle", "vehicle", "Red city bicycle with a front basket", tags=["bicycle", "bike", "ride", "street"], solid=True)
+@model("bicycle", "vehicle", "Red city bicycle with a front basket", tags=["bicycle", "bike", "ride", "street"], solid=True,
+       points={"saddle": (0, -0.17, 0.9), "crank": (0, -0.05, 0.32), "bar_r": (0.25, 0.4, 0.92), "bar_l": (-0.25, 0.4, 0.92),
+               "basket": (0, 0.62, 0.7), "wheel_f": (0, 0.52, 0.0), "wheel_r": (0, -0.52, 0.0)},
+       spin={"spin_f": {"at": (0, 0.52, 0.33), "axis": "x", "r": 0.33},
+             "spin_r": {"at": (0, -0.52, 0.33), "axis": "x", "r": 0.33, "lock": True}})
 def bicycle(m):
     R = 0.33
-    for y in (-0.52, 0.52):
-        m.torus(R, 0.022, "rubber:#1C1917", loc=(0, y, R), rot=(0, 90, 0), segs=40)
-        m.torus(R - 0.03, 0.008, "metal:#B9BEC4", loc=(0, y, R), rot=(0, 90, 0), segs=40)
-        for k in range(12):
-            a = math.pi * k / 6
-            m.tube([(0, y, R), (0, y + (R - 0.03) * math.cos(a), R + (R - 0.03) * math.sin(a))], 0.003, "metal:#B9BEC4", smooth=0)
+    for y, part in ((-0.52, "spin_r"), (0.52, "spin_f")):
+        with m.part(part):
+            m.torus(R, 0.022, "rubber:#1C1917", loc=(0, y, R), rot=(0, 90, 0), segs=40)
+            m.torus(R - 0.03, 0.008, "metal:#B9BEC4", loc=(0, y, R), rot=(0, 90, 0), segs=40)
+            # thick, few spokes and a coloured valve: a turning wheel must read at phone size
+            for k in range(6):
+                a = math.pi * k / 3
+                m.tube([(0, y, R), (0, y + (R - 0.03) * math.cos(a), R + (R - 0.03) * math.sin(a))], 0.007, "metal:#B9BEC4", smooth=0)
+            m.box((0.05, 0.05, 0.05), "carpaint:#E8C547", loc=(0, y, R + R - 0.035), bevel=0.01)
     F = "carpaint:#C23B30"
     m.tube([(0, 0.52, R), (0, 0.42, 0.85)], 0.018, F, smooth=0)
     m.tube([(0, 0.42, 0.8), (0, -0.12, 0.72)], 0.02, F, smooth=0)
@@ -197,17 +205,69 @@ def bicycle(m):
     m.cyl(0.06, 0.02, "metal:#B9BEC4", loc=(0, -0.05, 0.32), rot=(0, 90, 0), base=False)
 
 
-@model("car", "vehicle", "Rounded little hatchback car", tags=["car", "drive", "road", "street"], solid=True, variants={"color": "#3C7AC9"})
+@model("garbage_truck", "vehicle", "Green garbage truck with a cab, a compactor body and an open rear hopper",
+       tags=["truck", "garbage", "rubbish", "bin", "street", "drive"], solid=True,
+       points={"hopper": (0, 2.72, 1.0), "rear": (0, 3.6, 0.0), "cab": (0, -2.4, 2.0), "lip": (0, 3.05, 1.25)},
+       collide=[(0, -2.3, 1.45, 2.3, 1.6, 2.9), (0, 0.45, 1.75, 2.3, 3.7, 2.3), (0, 2.7, 0.85, 2.3, 0.8, 1.1)],
+       variants={"color": "#3E8A4F"},
+       spin={f"spin_{i}{'rl'[j]}": {"at": (sx * 1.0, y, 0.52), "axis": "x", "r": 0.52}
+             for i, y in enumerate((-2.2, 1.0, 2.2)) for j, sx in enumerate((-1, 1))})
+def garbage_truck(m, color="#3E8A4F"):
+    G = f"carpaint:{color}"
+    W = "carpaint:#F2EEE6"
+    D = "metal:#3A3D40"
+    # chassis and wheels
+    m.box((2.0, 6.0, 0.35), D, loc=(0, 0.1, 0.45), base=True, bevel=0.04)
+    for i, y in enumerate((-2.2, 1.0, 2.2)):
+        for j, sx in enumerate((-1, 1)):
+            with m.part(f"spin_{i}{'rl'[j]}"):
+                m.cyl(0.52, 0.36, "rubber:#1C1917", loc=(sx * 1.0, y, 0.52), rot=(0, 90, 0), base=False, bevel=0.06)
+                m.cyl(0.26, 0.37, "metal:#B9BEC4", loc=(sx * 1.01, y, 0.52), rot=(0, 90, 0), base=False, bevel=0.03)
+                for k in range(5):     # wheel nuts: they show the turn
+                    a = 2 * math.pi * k / 5
+                    m.cyl(0.035, 0.03, "metal:#5A5E62", loc=(sx * 1.19, y + 0.14 * math.cos(a), 0.52 + 0.14 * math.sin(a)), rot=(0, 90, 0), base=False)
+    # cab (front faces -Y): body, windscreen, side windows, grille, lights, bumper
+    m.box((2.3, 1.6, 2.1), W, loc=(0, -2.3, 0.6), base=True, bevel=0.18, segs=3)
+    m.box((2.32, 1.62, 0.5), G, loc=(0, -2.3, 0.6), base=True, bevel=0.12, segs=3)
+    m.box((2.0, 0.06, 0.9), "glass:#2A3A4A", loc=(0, -3.11, 1.65), base=True, bevel=0.03)
+    for sx in (-1, 1):
+        m.box((0.06, 1.0, 0.75), "glass:#2A3A4A", loc=(sx * 1.16, -2.4, 1.72), base=True, bevel=0.02)
+        m.sphere(0.13, "emit:#FFF2D0:4", loc=(sx * 0.8, -3.12, 0.95), scale=(1, 0.4, 1))
+        m.box((0.06, 0.28, 0.2), "metal:#2A2A2A", loc=(sx * 1.25, -2.9, 1.9), bevel=0.02)
+    m.box((1.2, 0.06, 0.4), "metal:#2A2A2A", loc=(0, -3.12, 0.9), base=True, bevel=0.03)
+    m.box((2.4, 0.2, 0.22), D, loc=(0, -3.15, 0.45), base=True, bevel=0.05)
+    m.box((0.5, 0.3, 0.12), "emit:#FFB030:3", loc=(0, -2.3, 2.7), base=True, bevel=0.04)
+    # compactor body with a white stripe
+    m.box((2.3, 3.7, 2.3), G, loc=(0, 0.45, 0.8), base=True, bevel=0.14, segs=3)
+    m.box((2.34, 3.5, 0.28), W, loc=(0, 0.45, 1.75), base=True, bevel=0.03)
+    for y in (-0.8, 0.0, 0.8, 1.6):
+        m.box((2.36, 0.08, 2.0), G, loc=(0, y, 0.95), base=True, bevel=0.02)
+    # rear hopper: side walls, a low back sill so what lands inside still shows, a lifting frame
+    m.box((2.3, 0.8, 0.25), D, loc=(0, 2.7, 0.75), base=True, bevel=0.03)
+    for sx in (-1, 1):
+        m.box((0.12, 0.8, 1.2), G, loc=(sx * 1.09, 2.7, 0.75), base=True, bevel=0.03)
+        m.box((0.1, 0.1, 2.3), "metal:#B9BEC4", loc=(sx * 1.0, 3.15, 0.8), base=True, bevel=0.02)
+        m.sphere(0.09, "emit:#FF3030:2", loc=(sx * 0.95, 3.22, 0.95), scale=(1, 0.4, 1))
+    m.box((2.3, 0.12, 0.5), G, loc=(0, 3.05, 0.75), base=True, bevel=0.03)
+    m.box((2.2, 0.1, 0.1), "metal:#B9BEC4", loc=(0, 3.15, 3.05), base=True, bevel=0.02)
+    m.box((2.0, 0.3, 0.06), D, loc=(0, 3.35, 0.45), base=True, bevel=0.02)
+
+
+@model("car", "vehicle", "Rounded little hatchback car", tags=["car", "drive", "road", "street"], solid=True, variants={"color": "#3C7AC9"},
+       spin={f"spin_{'fr'[i]}{'rl'[j]}": {"at": (sx * 0.78, y, 0.32), "axis": "x", "r": 0.32}
+             for i, y in enumerate((-1.15, 1.15)) for j, sx in enumerate((-1, 1))})
 def car(m, color="#3C7AC9"):
     C = f"carpaint:{color}"
     m.box((1.7, 3.6, 0.55), C, loc=(0, 0, 0.28), base=True, bevel=0.18, segs=4)
     m.box((1.5, 2.0, 0.6), C, loc=(0, 0.25, 0.75), base=True, bevel=0.2, segs=4)
     m.box((1.52, 1.7, 0.42), "glass:#2A3A4A", loc=(0, 0.25, 0.86), base=True, bevel=0.14, segs=3)
     m.box((1.44, 0.04, 0.4), "glass:#2A3A4A", loc=(0, -0.78, 0.86), rot=(-35, 0, 0), base=True, bevel=0.02)
-    for sx in (-1, 1):
-        for y in (-1.15, 1.15):
-            m.cyl(0.32, 0.24, "rubber:#1C1917", loc=(sx * 0.78, y, 0.32), rot=(0, 90, 0), base=False, bevel=0.05)
-            m.cyl(0.18, 0.25, "metal:#B9BEC4", loc=(sx * 0.79, y, 0.32), rot=(0, 90, 0), base=False, bevel=0.03)
+    for j, sx in enumerate((-1, 1)):
+        for i, y in enumerate((-1.15, 1.15)):
+            with m.part(f"spin_{'fr'[i]}{'rl'[j]}"):
+                m.cyl(0.32, 0.24, "rubber:#1C1917", loc=(sx * 0.78, y, 0.32), rot=(0, 90, 0), base=False, bevel=0.05)
+                m.cyl(0.18, 0.25, "metal:#B9BEC4", loc=(sx * 0.79, y, 0.32), rot=(0, 90, 0), base=False, bevel=0.03)
+                m.box((0.03, 0.26, 0.05), "metal:#5A5E62", loc=(sx * 0.92, y, 0.32), bevel=0.01)
         m.sphere(0.1, "emit:#FFF2D0:4", loc=(sx * 0.6, -1.78, 0.6), scale=(1, 0.4, 0.8))
         m.sphere(0.08, "emit:#FF3030:2", loc=(sx * 0.65, 1.79, 0.62), scale=(1, 0.4, 0.8))
     m.box((1.2, 0.08, 0.2), "metal:#2A2A2A", loc=(0, -1.8, 0.35), bevel=0.04)

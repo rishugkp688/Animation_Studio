@@ -49,16 +49,23 @@
     "max_errors": 0,
     "min_shot_scales": 3,
     "min_distinct_expressions_per_lead": 6,
+    "hook": {
+      "window_s": 1.0,
+      "min_travel_body": 0.5,
+      "min_prop_travel_m": 0.7,
+      "big_fx": ["confetti", "dust_puff", "explosion", "laser_red", "lightning_bolt", "lightning_flash", "magic_orb", "portal", "power_blast", "shockwave", "sparks"],
+      "note": "Layout warning hook.motion (kit/qc.py), measured on the plan before anything renders: in the first window_s seconds a person on screen must travel min_travel_body of their own height (a run, a fall, a launch), a prop on screen must travel min_prop_travel_m (thrown, falling, crashing), or one of big_fx must fire. A face change or a camera push on a still person does not count: the first frames are what stop the swipe. Half a body height in a second is the bar the town-story-engine reels use (2.5 studs on a 5-stud avatar). A warning, like first_second_motion in the pacing audit: the picture review must answer it."
+    },
     "note": "Scene audit errors are collisions, hidden faces, camera inside geometry, frozen actors and one-scale films. Warnings need a written disposition in the review note."
   },
   "story": {
     "min_shots_per_minute": 18,
     "max_longest_shot_s": 6.0,
     "min_scenes_per_minute": 2.5,
-    "max_words_per_minute": 165,
+    "max_words_per_minute": 220,
     "hook_seconds": 4.5,
     "first_line_by_s": 0.6,
     "rubric_gate": "studio/story-rubric.json",
-    "note": "Read by the story gate (kit/story.py): shots/min and words/min are errors; the longest shot, the hook shot and locations per minute are warnings."
+    "note": "Read by the story gate (kit/story.py): shots/min and words/min are errors; the longest shot, the hook shot and locations per minute are warnings. max_words_per_minute raised 165 -> 220 in Nov 2026 after transcribing all ten reference reels: they speak 147-280 words/min and the three strongest 262-280 (studio/reel-breakdowns.md); 165 kept our stories at a third of their length. The voice and listening gates decide whether a faster take is understood."
   }
 }

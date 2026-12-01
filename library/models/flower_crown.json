@@ -42,5 +42,32 @@
  ],
  "polys": 11328,
  "builder": "accessory.flower_crown",
- "fingerprint": "45bf25d3a020"
+ "fingerprint": "45bf25d3a020",
+ "license": {
+  "source": "own",
+  "spdx": "own",
+  "author": "Blocky Studio procedural builder accessory.flower_crown",
+  "url": null
+ },
+ "style": "blocky",
+ "placement": {
+  "on": "worn",
+  "clearance": 0.0,
+  "indoor": true,
+  "outdoor": false,
+  "zones": [
+   "any"
+  ],
+  "near": [],
+  "avoid": [],
+  "scale": [
+   0.9,
+   1.1
+  ]
+ },
+ "affordances": {
+  "wear": {
+   "anchor": "head_top"
+  }
+ }
 }

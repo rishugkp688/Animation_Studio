@@ -13,9 +13,69 @@
  "surface": null,
  "attach": null,
  "grip": null,
- "points": {},
+ "points": {
+  "saddle": [
+   0,
+   -0.17,
+   0.9
+  ],
+  "crank": [
+   0,
+   -0.05,
+   0.32
+  ],
+  "bar_r": [
+   0.25,
+   0.4,
+   0.92
+  ],
+  "bar_l": [
+   -0.25,
+   0.4,
+   0.92
+  ],
+  "basket": [
+   0,
+   0.62,
+   0.7
+  ],
+  "wheel_f": [
+   0,
+   0.52,
+   0.0
+  ],
+  "wheel_r": [
+   0,
+   -0.52,
+   0.0
+  ]
+ },
  "seats": [],
+ "collide": null,
  "variants": {},
+ "inside": null,
+ "handle": null,
+ "spin": {
+  "spin_f": {
+   "at": [
+    0,
+    0.52,
+    0.33
+   ],
+   "axis": "x",
+   "r": 0.33
+  },
+  "spin_r": {
+   "at": [
+    0,
+    -0.52,
+    0.33
+   ],
+   "axis": "x",
+   "r": 0.33,
+   "lock": true
+  }
+ },
  "bbox": [
   [
    -0.254,
@@ -33,7 +93,39 @@
   1.744,
   0.9535
  ],
- "polys": 8450,
+ "polys": 8390,
  "builder": "outdoor.bicycle",
- "fingerprint": "baf4d6154cbb"
+ "fingerprint": "dc76e6b0fca2",
+ "license": {
+  "source": "own",
+  "spdx": "own",
+  "author": "Blocky Studio procedural builder outdoor.bicycle",
+  "url": null
+ },
+ "style": "blocky",
+ "placement": {
+  "on": "floor",
+  "clearance": 0.3,
+  "indoor": false,
+  "outdoor": true,
+  "zones": [
+   "sidewalk",
+   "yard"
+  ],
+  "near": [],
+  "avoid": [
+   "door",
+   "doorstep"
+  ],
+  "scale": [
+   0.9,
+   1.1
+  ]
+ },
+ "affordances": {
+  "ride": {
+   "seat": "saddle",
+   "kind": "bicycle"
+  }
+ }
 }

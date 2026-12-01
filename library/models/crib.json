@@ -46,5 +46,36 @@
  ],
  "polys": 6112,
  "builder": "furniture.crib",
- "fingerprint": "5912cff380fa"
+ "fingerprint": "5912cff380fa",
+ "license": {
+  "source": "own",
+  "spdx": "own",
+  "author": "Blocky Studio procedural builder furniture.crib",
+  "url": null
+ },
+ "style": "blocky",
+ "placement": {
+  "on": "floor",
+  "clearance": 0.3,
+  "indoor": true,
+  "outdoor": false,
+  "zones": [
+   "bedroom",
+   "room"
+  ],
+  "near": [],
+  "avoid": [
+   "door",
+   "doorstep"
+  ],
+  "scale": [
+   0.9,
+   1.1
+  ]
+ },
+ "affordances": {
+  "put_on": {
+   "z": 0.45
+  }
+ }
 }

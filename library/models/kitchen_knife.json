@@ -45,5 +45,52 @@
  ],
  "polys": 65,
  "builder": "kitchen.kitchen_knife",
- "fingerprint": "a1befc19c6eb"
+ "fingerprint": "a1befc19c6eb",
+ "license": {
+  "source": "own",
+  "spdx": "own",
+  "author": "Blocky Studio procedural builder kitchen.kitchen_knife",
+  "url": null
+ },
+ "style": "blocky",
+ "placement": {
+  "on": "surface",
+  "clearance": 0.05,
+  "indoor": true,
+  "outdoor": false,
+  "zones": [
+   "kitchen",
+   "counter",
+   "table"
+  ],
+  "near": [],
+  "avoid": [],
+  "scale": [
+   0.9,
+   1.1
+  ]
+ },
+ "affordances": {
+  "hold": {
+   "grip": {
+    "one": [
+     0,
+     0,
+     0.0
+    ]
+   },
+   "hold": "tool",
+   "hands": "one"
+  },
+  "strike": {
+   "grip": {
+    "one": [
+     0,
+     0,
+     0.0
+    ]
+   },
+   "handle": null
+  }
+ }
 }

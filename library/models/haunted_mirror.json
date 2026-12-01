@@ -42,5 +42,28 @@
  ],
  "polys": 788,
  "builder": "fantasy.haunted_mirror",
- "fingerprint": "6b8b7e489560"
+ "fingerprint": "6b8b7e489560",
+ "license": {
+  "source": "own",
+  "spdx": "own",
+  "author": "Blocky Studio procedural builder fantasy.haunted_mirror",
+  "url": null
+ },
+ "style": "blocky",
+ "placement": {
+  "on": "wall",
+  "clearance": 0.3,
+  "indoor": true,
+  "outdoor": false,
+  "zones": [
+   "any"
+  ],
+  "near": [],
+  "avoid": [],
+  "scale": [
+   0.9,
+   1.1
+  ]
+ },
+ "affordances": {}
 }

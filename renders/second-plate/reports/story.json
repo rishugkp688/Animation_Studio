@@ -1,0 +1,41 @@
+{
+ "errors": [],
+ "warns": [
+  "duration 48.5s is outside the 50-100 s target; the picture review must justify it",
+  "picture: line n02 names 'poured' but does not show it on purpose: Told as memory here; the pour is shown at the end, turned round.",
+  "picture: line n02 names 'tea' but does not show it on purpose: Told as memory here; the tea is poured and drunk at the end."
+ ],
+ "facts": {
+  "locations": 3,
+  "scenes": 5,
+  "shots": 15,
+  "beats": 6,
+  "shot_sizes": [
+   "cu",
+   "ews",
+   "fs",
+   "insert",
+   "mcu",
+   "ws"
+  ],
+  "lead_expressions": [
+   "calm",
+   "determined",
+   "happy",
+   "hopeful",
+   "peaceful",
+   "realise",
+   "relieved",
+   "sad",
+   "smirk",
+   "teary",
+   "tender",
+   "touched"
+  ],
+  "duration": 48.5,
+  "shots_per_minute": 18.6,
+  "longest_shot": 5.6,
+  "words_per_minute": 71.8,
+  "picture_waivers": 2
+ }
+}

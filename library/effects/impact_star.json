@@ -1,0 +1,19 @@
+{
+ "type": "pop",
+ "desc": "A jagged impact burst on a hit, a crash or a landing (put it at the contact point)",
+ "tags": [
+  "impact",
+  "hit",
+  "crash",
+  "bonk",
+  "comedy"
+ ],
+ "shape": "burst",
+ "color": "#FFF1B0",
+ "outline": "#E2741A",
+ "size": 0.42,
+ "up": 0.0,
+ "side": 0.0,
+ "glow": 3.0,
+ "wobble": 0.35
+}

@@ -61,5 +61,53 @@
  ],
  "polys": 592,
  "builder": "home.backpack",
- "fingerprint": "3110c2fa4275"
+ "fingerprint": "3110c2fa4275",
+ "license": {
+  "source": "own",
+  "spdx": "own",
+  "author": "Blocky Studio procedural builder home.backpack",
+  "url": null
+ },
+ "style": "blocky",
+ "placement": {
+  "on": "worn",
+  "clearance": 0.0,
+  "indoor": true,
+  "outdoor": false,
+  "zones": [
+   "room"
+  ],
+  "near": [],
+  "avoid": [],
+  "scale": [
+   0.9,
+   1.1
+  ]
+ },
+ "affordances": {
+  "hold": {
+   "grip": {
+    "one": [
+     0,
+     0.05,
+     0.42
+    ]
+   },
+   "hold": "upright",
+   "hands": "one"
+  },
+  "carry": {
+   "grip": {
+    "one": [
+     0,
+     0.05,
+     0.42
+    ]
+   },
+   "hands": "one"
+  },
+  "wear": {
+   "anchor": "back"
+  }
+ }
 }

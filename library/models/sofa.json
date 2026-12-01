@@ -59,5 +59,61 @@
  ],
  "polys": 1462,
  "builder": "furniture.sofa",
- "fingerprint": "28d762853916"
+ "fingerprint": "28d762853916",
+ "license": {
+  "source": "own",
+  "spdx": "own",
+  "author": "Blocky Studio procedural builder furniture.sofa",
+  "url": null
+ },
+ "style": "blocky",
+ "placement": {
+  "on": "floor",
+  "clearance": 0.45,
+  "indoor": true,
+  "outdoor": false,
+  "zones": [
+   "room"
+  ],
+  "near": [],
+  "avoid": [
+   "door",
+   "doorstep"
+  ],
+  "scale": [
+   0.9,
+   1.1
+  ]
+ },
+ "affordances": {
+  "sit": [
+   {
+    "at": [
+     -0.55,
+     -0.06,
+     0.47
+    ],
+    "yaw": 0,
+    "kind": "chair"
+   },
+   {
+    "at": [
+     0.0,
+     -0.06,
+     0.47
+    ],
+    "yaw": 0,
+    "kind": "chair"
+   },
+   {
+    "at": [
+     0.55,
+     -0.06,
+     0.47
+    ],
+    "yaw": 0,
+    "kind": "chair"
+   }
+  ]
+ }
 }

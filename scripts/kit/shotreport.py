@@ -19,6 +19,7 @@ from . import mathx as mx
 from .camera import project
 from .geom import segment_hits_obb
 from .rig import part_boxes
+from .acting import expr_name
 
 CLOSE = ("ecu", "cu", "mcu", "ots")
 WIDE = ("ws", "ews")
@@ -27,13 +28,8 @@ EMPTY_FILL = 0.03     # a non-wide shot whose actors fill less than this in tota
 
 
 def _cam_at(cam, t, t0, t1):
-    fr = cam["frames"]
-    if len(fr) == 2:
-        u = 0.0 if t1 <= t0 else min(max((t - t0) / (t1 - t0), 0.0), 1.0)
-        uu = u * u * (3 - 2 * u)
-        return mx.v_lerp(fr[0][1], fr[1][1], uu), mx.v_lerp(fr[0][2], fr[1][2], uu), fr[0][3]
-    f = min(fr, key=lambda f: abs(f[0] - t))
-    return f[1], f[2], f[3]
+    from .camera import at
+    return at(cam, t)
 
 
 def _screen_box(loc, aim, lens, boxes):
@@ -117,7 +113,7 @@ def describe(plan, sp):
                             blocked = f"{oid}'s {hit}"
                             break
             in_frame = eyes is not None and 0.0 <= eyes[0] <= 1.0 and 0.0 <= eyes[1] <= 1.0
-            expr = next((e for tt, e in reversed(p.faces) if tt <= t), None)
+            expr = next((expr_name(e) for tt, e in reversed(p.faces) if tt <= t), None)
             a = dict(id=cid, fill=round(fill, 3), height=round(0 if box is None else box[3] - box[1], 2),
                      eyes=None if eyes is None else (round(eyes[0], 2), round(eyes[1], 2)),
                      face_in_frame=in_frame, facing=facing, facing_deg=round(ang), face_blocked_by=blocked, expr=expr,
@@ -132,6 +128,11 @@ def describe(plan, sp):
                     flags.append(f"subject {cid}'s face is behind {blocked}")
         if cam["size"] not in WIDE and total < EMPTY_FILL:
             flags.append(f"mostly set: actors fill {total:.0%} of the frame")
+        from .direction import frame_density, judge_density
+        dens = frame_density(plan, shot, t)
+        dflags, excused = judge_density(shot, dens)
+        flags += dflags
+        cheats = [f"{d['model']} at {d['place']}" for d in getattr(plan, "dressing", ()) if d["shot"] == shot["id"]]
         said = []
         for lid in shot.get("lines", []):
             lid = lid["id"] if isinstance(lid, dict) else lid
@@ -140,7 +141,8 @@ def describe(plan, sp):
                 said.append(dict(id=lid, who=L.get("who"), text=L.get("text")))
         out.append(dict(id=shot["id"], beat=shot.get("beat"), t0=round(t0, 2), t1=round(t1, 2), key_t=round(t, 2),
                         size=cam["size"], subjects=cam["subjects"], side=round(cam.get("side", 0)), move=cam.get("move"),
-                        lines=said, actors=sorted(actors, key=lambda a: -a["fill"]), flags=flags))
+                        lines=said, actors=sorted(actors, key=lambda a: -a["fill"]), flags=flags, density=dens, cheats=cheats,
+                        excused=[f"{f} (excused: {w})" for f, w in excused]))
     return out
 
 
@@ -175,7 +177,14 @@ def to_text(shots, title=""):
             rows.append(f"    {a['id']:<10} {pos:<20} fills {a['fill']:.0%} (height {a['height']:.0%}), face {a['facing']}{extra}{ex}")
         if off:
             rows.append(f"    off screen: {', '.join(off)}")
+        d = s.get("density")
+        if d:
+            lay = d["layers"]
+            rows.append(f"    frame  {d['bare']:.0%} sky/bare surface, {d['n_things']} things; fg {len(lay['fg'])} "
+                        f"mid {len(lay['mid'])} bg {len(lay['bg'])}" + (f"; cheats: {', '.join(s['cheats'])}" if s.get("cheats") else ""))
         for f in s["flags"]:
             rows.append(f"    !  {f}")
+        for f in s.get("excused", ()):
+            rows.append(f"    .  {f}")
         rows.append("")
     return "\n".join(rows)

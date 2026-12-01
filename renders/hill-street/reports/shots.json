@@ -1,0 +1,1208 @@
+[
+ {
+  "id": "sh01",
+  "beat": "hook",
+  "t0": 0.0,
+  "t1": 2.93,
+  "key_t": 1.76,
+  "size": "ws",
+  "subjects": [
+   "kai"
+  ],
+  "side": -30,
+  "move": "drift",
+  "lines": [
+   {
+    "id": "n01",
+    "who": "kai",
+    "text": "On Hill Street, everything rolls downhill."
+   }
+  ],
+  "actors": [
+   {
+    "id": "kai",
+    "fill": 0.19,
+    "height": 0.39,
+    "eyes": [
+     0.5,
+     0.5
+    ],
+    "face_in_frame": true,
+    "facing": "front",
+    "facing_deg": 27,
+    "face_blocked_by": null,
+    "expr": "happy",
+    "subject": true
+   },
+   {
+    "id": "life_town_street_0",
+    "fill": 0.007,
+    "height": 0.07,
+    "eyes": [
+     0.1,
+     0.51
+    ],
+    "face_in_frame": true,
+    "facing": "front",
+    "facing_deg": 9,
+    "face_blocked_by": null,
+    "expr": null,
+    "subject": false
+   },
+   {
+    "id": "grimes",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": null,
+    "face_in_frame": false,
+    "facing": "profile",
+    "facing_deg": 72,
+    "face_blocked_by": null,
+    "expr": "grumpy",
+    "subject": false
+   },
+   {
+    "id": "life_town_street_1",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": null,
+    "face_in_frame": false,
+    "facing": "back of head",
+    "facing_deg": 164,
+    "face_blocked_by": null,
+    "expr": null,
+    "subject": false
+   }
+  ],
+  "flags": [],
+  "density": {
+   "sky": 0.069,
+   "surface": 0.382,
+   "things": 0.444,
+   "actors": 0.104,
+   "bare": 0.451,
+   "n_things": 10,
+   "layers": {
+    "fg": [
+     "sh01.frameauto0.lamp_post"
+    ],
+    "mid": [
+     "kai"
+    ],
+    "bg": [
+     "dz10_walk_n_street_sign",
+     "lamp_n1",
+     "shop0.shutter1-1",
+     "shop0.shutter2-1",
+     "shop0.shutter21",
+     "shop1.door",
+     "shop1.step",
+     "shop1.winframe1"
+    ]
+   }
+  },
+  "cheats": [
+   "lamp_post at fg_left"
+  ],
+  "excused": []
+ },
+ {
+  "id": "sh02",
+  "beat": "hook",
+  "t0": 2.93,
+  "t1": 7.22,
+  "key_t": 5.07,
+  "size": "insert",
+  "subjects": [],
+  "side": 0,
+  "move": "track",
+  "lines": [
+   {
+    "id": "n02",
+    "who": "kai",
+    "text": "Bikes. Trash cans. Today, my brand-new ball."
+   }
+  ],
+  "actors": [
+   {
+    "id": "kai",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": null,
+    "face_in_frame": false,
+    "facing": "front",
+    "facing_deg": 1,
+    "face_blocked_by": null,
+    "expr": "shock",
+    "subject": false
+   },
+   {
+    "id": "grimes",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": [
+     -3.86,
+     2.44
+    ],
+    "face_in_frame": false,
+    "facing": "front",
+    "facing_deg": 20,
+    "face_blocked_by": null,
+    "expr": "grumpy",
+    "subject": false
+   },
+   {
+    "id": "life_town_street_0",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": null,
+    "face_in_frame": false,
+    "facing": "front",
+    "facing_deg": 2,
+    "face_blocked_by": null,
+    "expr": null,
+    "subject": false
+   },
+   {
+    "id": "life_town_street_1",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": [
+     2.62,
+     0.62
+    ],
+    "face_in_frame": false,
+    "facing": "back of head",
+    "facing_deg": 152,
+    "face_blocked_by": "sign.col0",
+    "expr": null,
+    "subject": false
+   }
+  ],
+  "flags": [
+   "mostly set: actors fill 0% of the frame"
+  ],
+  "density": {
+   "sky": 0.181,
+   "surface": 0.451,
+   "things": 0.368,
+   "actors": 0.0,
+   "bare": 0.632,
+   "n_things": 5,
+   "layers": {
+    "fg": [],
+    "mid": [
+     "prop:ball"
+    ],
+    "bg": [
+     "hydrant",
+     "parked_car2",
+     "shop5.winframe1",
+     "shop5.winframe2"
+    ]
+   }
+  },
+  "cheats": [],
+  "excused": []
+ },
+ {
+  "id": "sh03",
+  "beat": "chase",
+  "t0": 7.22,
+  "t1": 9.75,
+  "key_t": 8.74,
+  "size": "mcu",
+  "subjects": [
+   "kai"
+  ],
+  "side": -15,
+  "move": "track",
+  "lines": [
+   {
+    "id": "d01",
+    "who": "kai",
+    "text": "No, no, no, no!"
+   }
+  ],
+  "actors": [
+   {
+    "id": "kai",
+    "fill": 0.801,
+    "height": 0.8,
+    "eyes": [
+     0.5,
+     0.66
+    ],
+    "face_in_frame": true,
+    "facing": "front",
+    "facing_deg": 19,
+    "face_blocked_by": null,
+    "expr": "scared",
+    "subject": true
+   },
+   {
+    "id": "life_town_street_0",
+    "fill": 0.034,
+    "height": 0.16,
+    "eyes": [
+     0.29,
+     0.54
+    ],
+    "face_in_frame": true,
+    "facing": "front",
+    "facing_deg": 12,
+    "face_blocked_by": "kai's head",
+    "expr": null,
+    "subject": false
+   },
+   {
+    "id": "grimes",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": null,
+    "face_in_frame": false,
+    "facing": "three-quarter",
+    "facing_deg": 68,
+    "face_blocked_by": null,
+    "expr": "grumpy",
+    "subject": false
+   },
+   {
+    "id": "life_town_street_1",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": null,
+    "face_in_frame": false,
+    "facing": "back of head",
+    "facing_deg": 161,
+    "face_blocked_by": null,
+    "expr": null,
+    "subject": false
+   }
+  ],
+  "flags": [],
+  "density": {
+   "sky": 0.111,
+   "surface": 0.174,
+   "things": 0.049,
+   "actors": 0.667,
+   "bare": 0.285,
+   "n_things": 6,
+   "layers": {
+    "fg": [],
+    "mid": [
+     "kai"
+    ],
+    "bg": [
+     "lamp_n1",
+     "parked_car",
+     "shop0.awning5",
+     "shop0.winframe0",
+     "shop0.winframe2"
+    ]
+   }
+  },
+  "cheats": [],
+  "excused": []
+ },
+ {
+  "id": "sh04",
+  "beat": "chase",
+  "t0": 9.75,
+  "t1": 12.55,
+  "key_t": 11.43,
+  "size": "fs",
+  "subjects": [
+   "kai"
+  ],
+  "side": -70,
+  "move": "track",
+  "lines": [],
+  "actors": [
+   {
+    "id": "kai",
+    "fill": 0.41,
+    "height": 0.67,
+    "eyes": [
+     0.5,
+     0.7
+    ],
+    "face_in_frame": true,
+    "facing": "three-quarter",
+    "facing_deg": 68,
+    "face_blocked_by": null,
+    "expr": "scared",
+    "subject": true
+   },
+   {
+    "id": "grimes",
+    "fill": 0.134,
+    "height": 0.36,
+    "eyes": [
+     0.86,
+     0.65
+    ],
+    "face_in_frame": true,
+    "facing": "front",
+    "facing_deg": 12,
+    "face_blocked_by": null,
+    "expr": "angry",
+    "subject": false
+   },
+   {
+    "id": "life_town_street_0",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": [
+     -2.02,
+     0.55
+    ],
+    "face_in_frame": false,
+    "facing": "front",
+    "facing_deg": 27,
+    "face_blocked_by": null,
+    "expr": null,
+    "subject": false
+   },
+   {
+    "id": "life_town_street_1",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": null,
+    "face_in_frame": false,
+    "facing": "back of head",
+    "facing_deg": 180,
+    "face_blocked_by": null,
+    "expr": null,
+    "subject": false
+   }
+  ],
+  "flags": [],
+  "density": {
+   "sky": 0.0,
+   "surface": 0.208,
+   "things": 0.653,
+   "actors": 0.139,
+   "bare": 0.208,
+   "n_things": 17,
+   "layers": {
+    "fg": [
+     "sh04.frameauto3.trash_can"
+    ],
+    "mid": [
+     "kai"
+    ],
+    "bg": [
+     "grimes",
+     "shop3.awning0",
+     "shop3.awning2",
+     "shop3.awning3",
+     "shop3.awning5",
+     "shop3.shutter0-1",
+     "shop3.shutter11",
+     "shop3.shutter2-1",
+     "shop3.shutter21",
+     "shop3.sign",
+     "shop3.sill2",
+     "shop3.step",
+     "shop3.winframe0",
+     "shop3.winframe1",
+     "shop3.winframe2"
+    ]
+   }
+  },
+  "cheats": [
+   "trash_can at fg_right"
+  ],
+  "excused": []
+ },
+ {
+  "id": "sh05",
+  "beat": "chase",
+  "t0": 12.55,
+  "t1": 16.54,
+  "key_t": 14.94,
+  "size": "mcu",
+  "subjects": [
+   "grimes"
+  ],
+  "side": 40,
+  "move": "track",
+  "lines": [
+   {
+    "id": "n03",
+    "who": "kai",
+    "text": "Past Mr. Grimes, who hates noise. And kids."
+   }
+  ],
+  "actors": [
+   {
+    "id": "grimes",
+    "fill": 0.803,
+    "height": 0.8,
+    "eyes": [
+     0.5,
+     0.66
+    ],
+    "face_in_frame": true,
+    "facing": "front",
+    "facing_deg": 24,
+    "face_blocked_by": null,
+    "expr": "angry",
+    "subject": true
+   },
+   {
+    "id": "kai",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": null,
+    "face_in_frame": false,
+    "facing": "back of head",
+    "facing_deg": 170,
+    "face_blocked_by": null,
+    "expr": "scared",
+    "subject": false
+   },
+   {
+    "id": "life_town_street_0",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": [
+     -2.03,
+     0.52
+    ],
+    "face_in_frame": false,
+    "facing": "front",
+    "facing_deg": 2,
+    "face_blocked_by": null,
+    "expr": null,
+    "subject": false
+   },
+   {
+    "id": "life_town_street_1",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": null,
+    "face_in_frame": false,
+    "facing": "back of head",
+    "facing_deg": 127,
+    "face_blocked_by": null,
+    "expr": null,
+    "subject": false
+   }
+  ],
+  "flags": [],
+  "density": {
+   "sky": 0.0,
+   "surface": 0.125,
+   "things": 0.208,
+   "actors": 0.667,
+   "bare": 0.125,
+   "n_things": 9,
+   "layers": {
+    "fg": [],
+    "mid": [
+     "grimes",
+     "shop3.awning2",
+     "shop3.awning3",
+     "shop3.awning4",
+     "shop3.awning5",
+     "shop3.winbar_h0",
+     "shop3.winframe0"
+    ],
+    "bg": [
+     "shop3.awning0",
+     "shop3.awning1"
+    ]
+   }
+  },
+  "cheats": [],
+  "excused": []
+ },
+ {
+  "id": "sh06",
+  "beat": "chase",
+  "t0": 16.54,
+  "t1": 19.34,
+  "key_t": 18.22,
+  "size": "ws",
+  "subjects": [
+   "kai"
+  ],
+  "side": -40,
+  "move": "track",
+  "lines": [
+   {
+    "id": "n04",
+    "who": "kai",
+    "text": "Through the park, faster than me."
+   }
+  ],
+  "actors": [
+   {
+    "id": "kai",
+    "fill": 0.205,
+    "height": 0.37,
+    "eyes": [
+     0.5,
+     0.49
+    ],
+    "face_in_frame": true,
+    "facing": "three-quarter",
+    "facing_deg": 40,
+    "face_blocked_by": null,
+    "expr": "determined",
+    "subject": true
+   },
+   {
+    "id": "life_town_park_0",
+    "fill": 0.04,
+    "height": 0.2,
+    "eyes": [
+     0.89,
+     0.53
+    ],
+    "face_in_frame": true,
+    "facing": "three-quarter",
+    "facing_deg": 59,
+    "face_blocked_by": null,
+    "expr": null,
+    "subject": false
+   },
+   {
+    "id": "dozer",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": null,
+    "face_in_frame": false,
+    "facing": "profile",
+    "facing_deg": 85,
+    "face_blocked_by": null,
+    "expr": "sleepy",
+    "subject": false
+   }
+  ],
+  "flags": [],
+  "density": {
+   "sky": 0.243,
+   "surface": 0.049,
+   "things": 0.632,
+   "actors": 0.076,
+   "bare": 0.292,
+   "n_things": 8,
+   "layers": {
+    "fg": [
+     "sh06.frameauto5.bush_round"
+    ],
+    "mid": [
+     "kai"
+    ],
+    "bg": [
+     "bench0",
+     "dz04_lawn_n_bush_round",
+     "dz06_lawn_n_pine_tree",
+     "lamp0",
+     "life_town_park_0",
+     "tree0"
+    ]
+   }
+  },
+  "cheats": [
+   "bush_round at fg_left"
+  ],
+  "excused": []
+ },
+ {
+  "id": "sh07",
+  "beat": "chase",
+  "t0": 19.34,
+  "t1": 21.74,
+  "key_t": 20.78,
+  "size": "fs",
+  "subjects": [
+   "kai"
+  ],
+  "side": -25,
+  "move": "track",
+  "lines": [],
+  "actors": [
+   {
+    "id": "kai",
+    "fill": 0.633,
+    "height": 0.72,
+    "eyes": [
+     0.49,
+     0.77
+    ],
+    "face_in_frame": true,
+    "facing": "front",
+    "facing_deg": 20,
+    "face_blocked_by": null,
+    "expr": "determined",
+    "subject": true
+   },
+   {
+    "id": "life_town_park_0",
+    "fill": 0.027,
+    "height": 0.14,
+    "eyes": [
+     0.51,
+     0.57
+    ],
+    "face_in_frame": true,
+    "facing": "front",
+    "facing_deg": 27,
+    "face_blocked_by": "kai's torso",
+    "expr": null,
+    "subject": false
+   },
+   {
+    "id": "dozer",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": [
+     -4.28,
+     2.04
+    ],
+    "face_in_frame": false,
+    "facing": "three-quarter",
+    "facing_deg": 37,
+    "face_blocked_by": null,
+    "expr": "sleepy",
+    "subject": false
+   }
+  ],
+  "flags": [],
+  "density": {
+   "sky": 0.25,
+   "surface": 0.243,
+   "things": 0.181,
+   "actors": 0.326,
+   "bare": 0.493,
+   "n_things": 5,
+   "layers": {
+    "fg": [],
+    "mid": [
+     "kai",
+     "sh07.frameauto6.flower_bed"
+    ],
+    "bg": [
+     "fence",
+     "flowers0",
+     "tree0"
+    ]
+   }
+  },
+  "cheats": [
+   "flower_bed at fg_right"
+  ],
+  "excused": []
+ },
+ {
+  "id": "sh08",
+  "beat": "chase",
+  "t0": 21.74,
+  "t1": 23.54,
+  "key_t": 22.82,
+  "size": "mcu",
+  "subjects": [
+   "kai"
+  ],
+  "side": -15,
+  "move": "track",
+  "lines": [],
+  "actors": [
+   {
+    "id": "kai",
+    "fill": 0.794,
+    "height": 0.79,
+    "eyes": [
+     0.49,
+     0.66
+    ],
+    "face_in_frame": true,
+    "facing": "front",
+    "facing_deg": 12,
+    "face_blocked_by": null,
+    "expr": "determined+extra:sweat",
+    "subject": true
+   },
+   {
+    "id": "life_town_park_0",
+    "fill": 0.033,
+    "height": 0.15,
+    "eyes": [
+     0.56,
+     0.4
+    ],
+    "face_in_frame": true,
+    "facing": "front",
+    "facing_deg": 17,
+    "face_blocked_by": "lamp1.post",
+    "expr": null,
+    "subject": false
+   },
+   {
+    "id": "dozer",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": [
+     -0.63,
+     0.44
+    ],
+    "face_in_frame": false,
+    "facing": "front",
+    "facing_deg": 13,
+    "face_blocked_by": null,
+    "expr": "shock",
+    "subject": false
+   }
+  ],
+  "flags": [],
+  "density": {
+   "sky": 0.347,
+   "surface": 0.049,
+   "things": 0.014,
+   "actors": 0.59,
+   "bare": 0.396,
+   "n_things": 3,
+   "layers": {
+    "fg": [],
+    "mid": [
+     "kai"
+    ],
+    "bg": [
+     "lamp0",
+     "lamp1"
+    ]
+   }
+  },
+  "cheats": [],
+  "excused": []
+ },
+ {
+  "id": "sh09",
+  "beat": "danger",
+  "t0": 23.54,
+  "t1": 26.14,
+  "key_t": 25.1,
+  "size": "insert",
+  "subjects": [],
+  "side": -25,
+  "move": "track",
+  "lines": [
+   {
+    "id": "n05",
+    "who": "kai",
+    "text": "Straight for the busy road."
+   }
+  ],
+  "actors": [
+   {
+    "id": "kai",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": [
+     -0.79,
+     0.87
+    ],
+    "face_in_frame": false,
+    "facing": "front",
+    "facing_deg": 2,
+    "face_blocked_by": null,
+    "expr": "scared",
+    "subject": false
+   },
+   {
+    "id": "grimes",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": null,
+    "face_in_frame": false,
+    "facing": "front",
+    "facing_deg": 22,
+    "face_blocked_by": null,
+    "expr": "exhausted",
+    "subject": false
+   }
+  ],
+  "flags": [
+   "mostly set: actors fill 0% of the frame"
+  ],
+  "density": {
+   "sky": 0.062,
+   "surface": 0.458,
+   "things": 0.479,
+   "actors": 0.0,
+   "bare": 0.521,
+   "n_things": 3,
+   "layers": {
+    "fg": [],
+    "mid": [
+     "prop:ball"
+    ],
+    "bg": [
+     "bin",
+     "prop:truck"
+    ]
+   }
+  },
+  "cheats": [],
+  "excused": []
+ },
+ {
+  "id": "sh10",
+  "beat": "turn",
+  "t0": 26.14,
+  "t1": 28.54,
+  "key_t": 28.06,
+  "size": "ws",
+  "subjects": [
+   "grimes"
+  ],
+  "side": 20,
+  "move": "pull",
+  "lines": [
+   {
+    "id": "d02",
+    "who": "grimes",
+    "text": "Got you!"
+   }
+  ],
+  "actors": [
+   {
+    "id": "kai",
+    "fill": 0.288,
+    "height": 0.47,
+    "eyes": [
+     0.69,
+     0.43
+    ],
+    "face_in_frame": true,
+    "facing": "back of head",
+    "facing_deg": 169,
+    "face_blocked_by": null,
+    "expr": "surprise",
+    "subject": false
+   },
+   {
+    "id": "grimes",
+    "fill": 0.158,
+    "height": 0.35,
+    "eyes": [
+     0.5,
+     0.47
+    ],
+    "face_in_frame": true,
+    "facing": "front",
+    "facing_deg": 18,
+    "face_blocked_by": null,
+    "expr": "proud",
+    "subject": true
+   }
+  ],
+  "flags": [
+   "empty frame: 76% sky or bare surface, 5 things in view (dress the set, add a \"frame\" cheat, or find an angle with the world behind)"
+  ],
+  "density": {
+   "sky": 0.438,
+   "surface": 0.319,
+   "things": 0.042,
+   "actors": 0.201,
+   "bare": 0.757,
+   "n_things": 5,
+   "layers": {
+    "fg": [],
+    "mid": [
+     "grimes",
+     "kai",
+     "prop:ball"
+    ],
+    "bg": [
+     "prop:truck",
+     "road"
+    ]
+   }
+  },
+  "cheats": [],
+  "excused": []
+ },
+ {
+  "id": "sh11",
+  "beat": "turn",
+  "t0": 28.54,
+  "t1": 30.54,
+  "key_t": 29.74,
+  "size": "mcu",
+  "subjects": [
+   "kai"
+  ],
+  "side": -15,
+  "move": "push",
+  "lines": [],
+  "actors": [
+   {
+    "id": "kai",
+    "fill": 0.794,
+    "height": 0.79,
+    "eyes": [
+     0.5,
+     0.66
+    ],
+    "face_in_frame": true,
+    "facing": "front",
+    "facing_deg": 15,
+    "face_blocked_by": null,
+    "expr": "surprise",
+    "subject": true
+   },
+   {
+    "id": "grimes",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": [
+     2.27,
+     0.85
+    ],
+    "face_in_frame": false,
+    "facing": "back of head",
+    "facing_deg": 124,
+    "face_blocked_by": null,
+    "expr": "proud",
+    "subject": false
+   }
+  ],
+  "flags": [],
+  "density": {
+   "sky": 0.34,
+   "surface": 0.035,
+   "things": 0.0,
+   "actors": 0.625,
+   "bare": 0.375,
+   "n_things": 1,
+   "layers": {
+    "fg": [],
+    "mid": [
+     "kai"
+    ],
+    "bg": []
+   }
+  },
+  "cheats": [],
+  "excused": []
+ },
+ {
+  "id": "sh12",
+  "beat": "turn",
+  "t0": 30.54,
+  "t1": 34.14,
+  "key_t": 32.7,
+  "size": "two",
+  "subjects": [
+   "grimes",
+   "kai"
+  ],
+  "side": 0,
+  "move": "drift",
+  "lines": [
+   {
+    "id": "n06",
+    "who": "kai",
+    "text": "Mr. Grimes had run all the way down the hill."
+   }
+  ],
+  "actors": [
+   {
+    "id": "grimes",
+    "fill": 0.201,
+    "height": 0.4,
+    "eyes": [
+     0.28,
+     0.63
+    ],
+    "face_in_frame": true,
+    "facing": "three-quarter",
+    "facing_deg": 42,
+    "face_blocked_by": null,
+    "expr": "proud",
+    "subject": true
+   },
+   {
+    "id": "kai",
+    "fill": 0.117,
+    "height": 0.36,
+    "eyes": [
+     0.72,
+     0.65
+    ],
+    "face_in_frame": true,
+    "facing": "profile",
+    "facing_deg": 83,
+    "face_blocked_by": null,
+    "expr": "relieved",
+    "subject": true
+   }
+  ],
+  "flags": [
+   "empty frame: 76% sky or bare surface, 4 things in view (dress the set, add a \"frame\" cheat, or find an angle with the world behind)"
+  ],
+  "density": {
+   "sky": 0.278,
+   "surface": 0.479,
+   "things": 0.028,
+   "actors": 0.215,
+   "bare": 0.757,
+   "n_things": 4,
+   "layers": {
+    "fg": [
+     "road"
+    ],
+    "mid": [
+     "grimes",
+     "kai",
+     "signal"
+    ],
+    "bg": []
+   }
+  },
+  "cheats": [],
+  "excused": []
+ },
+ {
+  "id": "sh13",
+  "beat": "button",
+  "t0": 34.14,
+  "t1": 36.34,
+  "key_t": 35.46,
+  "size": "mcu",
+  "subjects": [
+   "grimes"
+  ],
+  "side": -15,
+  "move": "push",
+  "lines": [],
+  "actors": [
+   {
+    "id": "grimes",
+    "fill": 0.888,
+    "height": 0.89,
+    "eyes": [
+     0.5,
+     0.65
+    ],
+    "face_in_frame": true,
+    "facing": "front",
+    "facing_deg": 15,
+    "face_blocked_by": null,
+    "expr": "laugh",
+    "subject": true
+   },
+   {
+    "id": "kai",
+    "fill": 0.002,
+    "height": 1.0,
+    "eyes": [
+     2.19,
+     0.75
+    ],
+    "face_in_frame": false,
+    "facing": "profile",
+    "facing_deg": 86,
+    "face_blocked_by": null,
+    "expr": "relieved",
+    "subject": false
+   }
+  ],
+  "flags": [],
+  "density": {
+   "sky": 0.194,
+   "surface": 0.056,
+   "things": 0.0,
+   "actors": 0.75,
+   "bare": 0.25,
+   "n_things": 1,
+   "layers": {
+    "fg": [],
+    "mid": [
+     "grimes"
+    ],
+    "bg": []
+   }
+  },
+  "cheats": [],
+  "excused": []
+ },
+ {
+  "id": "sh14",
+  "beat": "button",
+  "t0": 36.34,
+  "t1": 40.68,
+  "key_t": 38.94,
+  "size": "ms",
+  "subjects": [
+   "kai"
+  ],
+  "side": -20,
+  "move": "drift",
+  "lines": [
+   {
+    "id": "n07",
+    "who": "kai",
+    "text": "Everything rolls downhill. Even grumpy old men."
+   }
+  ],
+  "actors": [
+   {
+    "id": "kai",
+    "fill": 0.827,
+    "height": 0.83,
+    "eyes": [
+     0.5,
+     0.71
+    ],
+    "face_in_frame": true,
+    "facing": "three-quarter",
+    "facing_deg": 50,
+    "face_blocked_by": null,
+    "expr": "joy",
+    "subject": true
+   },
+   {
+    "id": "grimes",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": [
+     1.72,
+     0.9
+    ],
+    "face_in_frame": false,
+    "facing": "back of head",
+    "facing_deg": 121,
+    "face_blocked_by": null,
+    "expr": "laugh",
+    "subject": false
+   }
+  ],
+  "flags": [],
+  "density": {
+   "sky": 0.243,
+   "surface": 0.181,
+   "things": 0.028,
+   "actors": 0.549,
+   "bare": 0.424,
+   "n_things": 3,
+   "layers": {
+    "fg": [],
+    "mid": [
+     "kai",
+     "prop:ball"
+    ],
+    "bg": [
+     "signal"
+    ]
+   }
+  },
+  "cheats": [],
+  "excused": []
+ }
+]

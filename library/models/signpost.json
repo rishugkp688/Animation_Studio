@@ -41,5 +41,40 @@
  ],
  "polys": 267,
  "builder": "outdoor.signpost",
- "fingerprint": "53ec219ac9ca"
+ "fingerprint": "53ec219ac9ca",
+ "license": {
+  "source": "own",
+  "spdx": "own",
+  "author": "Blocky Studio procedural builder outdoor.signpost",
+  "url": null
+ },
+ "style": "blocky",
+ "placement": {
+  "on": "floor",
+  "clearance": 0.3,
+  "indoor": false,
+  "outdoor": true,
+  "zones": [
+   "path",
+   "street_corner"
+  ],
+  "near": [],
+  "avoid": [
+   "door",
+   "doorstep"
+  ],
+  "scale": [
+   0.9,
+   1.1
+  ]
+ },
+ "affordances": {
+  "lean": {
+   "at": [
+    0.0,
+    -0.41725,
+    0.0
+   ]
+  }
+ }
 }

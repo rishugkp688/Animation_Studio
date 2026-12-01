@@ -1,0 +1,876 @@
+[
+ {
+  "id": "sh01",
+  "beat": "hook",
+  "t0": 0.0,
+  "t1": 4.14,
+  "key_t": 2.48,
+  "size": "fs",
+  "subjects": [
+   "nana"
+  ],
+  "side": -16,
+  "move": "track",
+  "lines": [
+   {
+    "id": "n01",
+    "who": "nana",
+    "text": "Fifty years, I carried two plates down this hall."
+   }
+  ],
+  "actors": [
+   {
+    "id": "nana",
+    "fill": 0.459,
+    "height": 0.59,
+    "eyes": [
+     0.5,
+     0.68
+    ],
+    "face_in_frame": true,
+    "facing": "front",
+    "facing_deg": 15,
+    "face_blocked_by": null,
+    "expr": "calm",
+    "subject": true
+   }
+  ],
+  "flags": [],
+  "density": {
+   "sky": 0.0,
+   "surface": 0.486,
+   "things": 0.236,
+   "actors": 0.278,
+   "bare": 0.486,
+   "n_things": 5,
+   "layers": {
+    "fg": [],
+    "mid": [
+     "nana",
+     "parents_door",
+     "wall_back"
+    ],
+    "bg": [
+     "creak_board",
+     "wall_end_l"
+    ]
+   }
+  },
+  "cheats": [],
+  "excused": []
+ },
+ {
+  "id": "sh02",
+  "beat": "hook",
+  "t0": 4.14,
+  "t1": 6.54,
+  "key_t": 5.58,
+  "size": "cu",
+  "subjects": [
+   "nana"
+  ],
+  "side": -15,
+  "move": "track",
+  "lines": [
+   {
+    "id": "n02",
+    "who": "nana",
+    "text": "And I always poured his tea first."
+   }
+  ],
+  "actors": [
+   {
+    "id": "nana",
+    "fill": 0.864,
+    "height": 0.86,
+    "eyes": [
+     0.5,
+     0.6
+    ],
+    "face_in_frame": true,
+    "facing": "front",
+    "facing_deg": 12,
+    "face_blocked_by": null,
+    "expr": "tender",
+    "subject": true
+   }
+  ],
+  "flags": [],
+  "density": {
+   "sky": 0.0,
+   "surface": 0.174,
+   "things": 0.083,
+   "actors": 0.743,
+   "bare": 0.174,
+   "n_things": 3,
+   "layers": {
+    "fg": [],
+    "mid": [
+     "nana",
+     "prop:plate_his"
+    ],
+    "bg": [
+     "wall_back"
+    ]
+   }
+  },
+  "cheats": [],
+  "excused": []
+ },
+ {
+  "id": "sh03",
+  "beat": "setup",
+  "t0": 6.54,
+  "t1": 12.14,
+  "key_t": 9.34,
+  "size": "ws",
+  "subjects": [
+   "nana"
+  ],
+  "side": -30,
+  "move": "track",
+  "lines": [
+   {
+    "id": "n03",
+    "who": "nana",
+    "text": "Walter said I worried too much. I said he was slow."
+   }
+  ],
+  "actors": [
+   {
+    "id": "nana",
+    "fill": 0.173,
+    "height": 0.37,
+    "eyes": [
+     0.5,
+     0.5
+    ],
+    "face_in_frame": true,
+    "facing": "front",
+    "facing_deg": 27,
+    "face_blocked_by": null,
+    "expr": "smirk",
+    "subject": true
+   }
+  ],
+  "flags": [],
+  "density": {
+   "sky": 0.083,
+   "surface": 0.451,
+   "things": 0.403,
+   "actors": 0.062,
+   "bare": 0.535,
+   "n_things": 14,
+   "layers": {
+    "fg": [
+     "table_top"
+    ],
+    "mid": [
+     "cake_frosting",
+     "chair_s",
+     "cup_shelf",
+     "fruit_bowl",
+     "jar_shelf",
+     "nana",
+     "plate",
+     "prop:plate_his",
+     "prop:plate_mine",
+     "splash0",
+     "upper_cabs",
+     "wall_back",
+     "wall_left"
+    ],
+    "bg": []
+   }
+  },
+  "cheats": [],
+  "excused": []
+ },
+ {
+  "id": "sh04",
+  "beat": "setup",
+  "t0": 12.14,
+  "t1": 14.74,
+  "key_t": 13.7,
+  "size": "fs",
+  "subjects": [
+   "nana"
+  ],
+  "side": -40,
+  "move": "drift",
+  "lines": [],
+  "actors": [
+   {
+    "id": "nana",
+    "fill": 0.494,
+    "height": 0.66,
+    "eyes": [
+     0.5,
+     0.71
+    ],
+    "face_in_frame": true,
+    "facing": "three-quarter",
+    "facing_deg": 36,
+    "face_blocked_by": null,
+    "expr": "happy",
+    "subject": true
+   }
+  ],
+  "flags": [],
+  "density": {
+   "sky": 0.0,
+   "surface": 0.403,
+   "things": 0.333,
+   "actors": 0.264,
+   "bare": 0.403,
+   "n_things": 11,
+   "layers": {
+    "fg": [
+     "cake_slice",
+     "prop:plate_mine",
+     "table_top"
+    ],
+    "mid": [
+     "jar_shelf",
+     "nana",
+     "table_leg0",
+     "table_leg2"
+    ],
+    "bg": [
+     "splash0",
+     "upper_cabs",
+     "wall_back",
+     "wall_left"
+    ]
+   }
+  },
+  "cheats": [],
+  "excused": []
+ },
+ {
+  "id": "sh05",
+  "beat": "setup",
+  "t0": 14.74,
+  "t1": 16.74,
+  "key_t": 15.74,
+  "size": "insert",
+  "subjects": [],
+  "side": 0,
+  "move": "static",
+  "lines": [],
+  "actors": [
+   {
+    "id": "nana",
+    "fill": 0.015,
+    "height": 0.62,
+    "eyes": [
+     1.21,
+     0.61
+    ],
+    "face_in_frame": false,
+    "facing": "three-quarter",
+    "facing_deg": 45,
+    "face_blocked_by": null,
+    "expr": "happy",
+    "subject": false
+   }
+  ],
+  "flags": [
+   "mostly set: actors fill 1% of the frame"
+  ],
+  "density": {
+   "sky": 0.0,
+   "surface": 0.646,
+   "things": 0.354,
+   "actors": 0.0,
+   "bare": 0.646,
+   "n_things": 10,
+   "layers": {
+    "fg": [
+     "chair_n"
+    ],
+    "mid": [
+     "cake_berry",
+     "cake_slice",
+     "chair_s",
+     "plate",
+     "prop:plate_his",
+     "table_leg0",
+     "table_leg3",
+     "table_top"
+    ],
+    "bg": [
+     "wall_left"
+    ]
+   }
+  },
+  "cheats": [],
+  "excused": []
+ },
+ {
+  "id": "sh06",
+  "beat": "setup",
+  "t0": 16.74,
+  "t1": 20.08,
+  "key_t": 18.74,
+  "size": "mcu",
+  "subjects": [
+   "nana"
+  ],
+  "side": -15,
+  "move": "push",
+  "lines": [
+   {
+    "id": "n04",
+    "who": "nana",
+    "text": "\u201cSit down, Rosie. I\u2019m right here.\u201d"
+   }
+  ],
+  "actors": [
+   {
+    "id": "nana",
+    "fill": 0.793,
+    "height": 0.79,
+    "eyes": [
+     0.5,
+     0.66
+    ],
+    "face_in_frame": true,
+    "facing": "front",
+    "facing_deg": 14,
+    "face_blocked_by": null,
+    "expr": "hopeful",
+    "subject": true
+   }
+  ],
+  "flags": [],
+  "density": {
+   "sky": 0.0,
+   "surface": 0.014,
+   "things": 0.569,
+   "actors": 0.417,
+   "bare": 0.014,
+   "n_things": 10,
+   "layers": {
+    "fg": [
+     "cake_berry",
+     "cake_frosting",
+     "cake_slice",
+     "plate",
+     "table_top"
+    ],
+    "mid": [
+     "nana",
+     "prop:plate_his"
+    ],
+    "bg": [
+     "cup_shelf",
+     "jar_shelf",
+     "wall_left"
+    ]
+   }
+  },
+  "cheats": [],
+  "excused": []
+ },
+ {
+  "id": "sh07",
+  "beat": "turn",
+  "t0": 20.08,
+  "t1": 23.1,
+  "key_t": 21.89,
+  "size": "ews",
+  "subjects": [
+   "nana"
+  ],
+  "side": 0,
+  "move": "static",
+  "lines": [
+   {
+    "id": "n05",
+    "who": "nana",
+    "text": "Tonight he would have been eighty."
+   }
+  ],
+  "actors": [
+   {
+    "id": "nana",
+    "fill": 0.05,
+    "height": 0.18,
+    "eyes": [
+     0.5,
+     0.46
+    ],
+    "face_in_frame": true,
+    "facing": "front",
+    "facing_deg": 33,
+    "face_blocked_by": null,
+    "expr": "hopeful",
+    "subject": true
+   }
+  ],
+  "flags": [],
+  "density": {
+   "sky": 0.312,
+   "surface": 0.688,
+   "things": 0.0,
+   "actors": 0.0,
+   "bare": 1.0,
+   "n_things": 0,
+   "layers": {
+    "fg": [],
+    "mid": [],
+    "bg": []
+   }
+  },
+  "cheats": [],
+  "excused": [
+   "empty frame: 100% sky or bare surface, 0 things in view (dress the set, add a \"frame\" cheat, or find an angle with the world behind) (excused: hold: The empty chair is the answer; nothing should move but her breathing.)",
+   "flat frame: nothing in the foreground or the background (a \"frame\" cheat at fg_left/fg_right or bg_*) (excused: hold: The empty chair is the answer; nothing should move but her breathing.)"
+  ]
+ },
+ {
+  "id": "sh08",
+  "beat": "turn",
+  "t0": 23.1,
+  "t1": 25.3,
+  "key_t": 24.42,
+  "size": "cu",
+  "subjects": [
+   "nana"
+  ],
+  "side": -15,
+  "move": "track",
+  "lines": [],
+  "actors": [
+   {
+    "id": "nana",
+    "fill": 0.958,
+    "height": 0.96,
+    "eyes": [
+     0.5,
+     0.6
+    ],
+    "face_in_frame": true,
+    "facing": "three-quarter",
+    "facing_deg": 42,
+    "face_blocked_by": null,
+    "expr": "sad",
+    "subject": true
+   }
+  ],
+  "flags": [],
+  "density": {
+   "sky": 0.0,
+   "surface": 0.0,
+   "things": 0.361,
+   "actors": 0.639,
+   "bare": 0.0,
+   "n_things": 6,
+   "layers": {
+    "fg": [],
+    "mid": [
+     "nana",
+     "prop:plate_his",
+     "table_top"
+    ],
+    "bg": [
+     "cup_shelf",
+     "jar_shelf",
+     "wall_left"
+    ]
+   }
+  },
+  "cheats": [],
+  "excused": []
+ },
+ {
+  "id": "sh09",
+  "beat": "reveal",
+  "t0": 25.3,
+  "t1": 28.9,
+  "key_t": 27.46,
+  "size": "ews",
+  "subjects": [
+   "nana"
+  ],
+  "side": 180,
+  "move": "static",
+  "lines": [
+   {
+    "id": "n06",
+    "who": "nana",
+    "text": "Some habits outlive the people they were for."
+   }
+  ],
+  "actors": [
+   {
+    "id": "nana",
+    "fill": 0.065,
+    "height": 0.21,
+    "eyes": [
+     0.5,
+     0.47
+    ],
+    "face_in_frame": true,
+    "facing": "back of head",
+    "facing_deg": 123,
+    "face_blocked_by": null,
+    "expr": "sad",
+    "subject": true
+   }
+  ],
+  "flags": [],
+  "density": {
+   "sky": 0.319,
+   "surface": 0.681,
+   "things": 0.0,
+   "actors": 0.0,
+   "bare": 1.0,
+   "n_things": 0,
+   "layers": {
+    "fg": [],
+    "mid": [],
+    "bg": []
+   }
+  },
+  "cheats": [],
+  "excused": [
+   "empty frame: 100% sky or bare surface, 0 things in view (dress the set, add a \"frame\" cheat, or find an angle with the world behind) (excused: hold: Her back is the picture: a still, bowed figure at the night window.)",
+   "flat frame: nothing in the foreground or the background (a \"frame\" cheat at fg_left/fg_right or bg_*) (excused: hold: Her back is the picture: a still, bowed figure at the night window.)"
+  ]
+ },
+ {
+  "id": "sh10",
+  "beat": "reveal",
+  "t0": 28.9,
+  "t1": 31.1,
+  "key_t": 30.22,
+  "size": "cu",
+  "subjects": [
+   "nana"
+  ],
+  "side": 65,
+  "move": "track",
+  "lines": [],
+  "actors": [
+   {
+    "id": "nana",
+    "fill": 0.826,
+    "height": 0.93,
+    "eyes": [
+     0.49,
+     0.59
+    ],
+    "face_in_frame": true,
+    "facing": "front",
+    "facing_deg": 32,
+    "face_blocked_by": null,
+    "expr": "teary",
+    "subject": true
+   }
+  ],
+  "flags": [],
+  "density": {
+   "sky": 0.0,
+   "surface": 0.208,
+   "things": 0.243,
+   "actors": 0.549,
+   "bare": 0.208,
+   "n_things": 3,
+   "layers": {
+    "fg": [
+     "sofa_back"
+    ],
+    "mid": [
+     "nana",
+     "wall_shelf"
+    ],
+    "bg": []
+   }
+  },
+  "cheats": [],
+  "excused": []
+ },
+ {
+  "id": "sh11",
+  "beat": "choice",
+  "t0": 31.1,
+  "t1": 33.7,
+  "key_t": 32.66,
+  "size": "fs",
+  "subjects": [
+   "nana"
+  ],
+  "side": -45,
+  "move": "drift",
+  "lines": [],
+  "actors": [
+   {
+    "id": "nana",
+    "fill": 0.52,
+    "height": 0.67,
+    "eyes": [
+     0.5,
+     0.71
+    ],
+    "face_in_frame": true,
+    "facing": "three-quarter",
+    "facing_deg": 42,
+    "face_blocked_by": null,
+    "expr": "sad",
+    "subject": true
+   }
+  ],
+  "flags": [],
+  "density": {
+   "sky": 0.0,
+   "surface": 0.361,
+   "things": 0.354,
+   "actors": 0.285,
+   "bare": 0.361,
+   "n_things": 12,
+   "layers": {
+    "fg": [
+     "chair_s",
+     "prop:plate_mine",
+     "table_top"
+    ],
+    "mid": [
+     "jar_shelf",
+     "nana",
+     "table_leg0",
+     "table_leg2"
+    ],
+    "bg": [
+     "splash0",
+     "trim_l",
+     "upper_cabs",
+     "wall_back",
+     "wall_left"
+    ]
+   }
+  },
+  "cheats": [],
+  "excused": []
+ },
+ {
+  "id": "sh12",
+  "beat": "choice",
+  "t0": 33.7,
+  "t1": 37.1,
+  "key_t": 35.74,
+  "size": "fs",
+  "subjects": [
+   "nana"
+  ],
+  "side": 80,
+  "move": "track",
+  "lines": [],
+  "actors": [
+   {
+    "id": "nana",
+    "fill": 0.581,
+    "height": 0.83,
+    "eyes": [
+     0.51,
+     0.79
+    ],
+    "face_in_frame": true,
+    "facing": "profile",
+    "facing_deg": 72,
+    "face_blocked_by": null,
+    "expr": "touched",
+    "subject": true
+   }
+  ],
+  "flags": [],
+  "density": {
+   "sky": 0.0,
+   "surface": 0.0,
+   "things": 1.0,
+   "actors": 0.0,
+   "bare": 0.0,
+   "n_things": 1,
+   "layers": {
+    "fg": [
+     "wall_left"
+    ],
+    "mid": [],
+    "bg": []
+   }
+  },
+  "cheats": [],
+  "excused": []
+ },
+ {
+  "id": "sh13",
+  "beat": "button",
+  "t0": 37.1,
+  "t1": 42.7,
+  "key_t": 40.46,
+  "size": "mcu",
+  "subjects": [
+   "nana"
+  ],
+  "side": -15,
+  "move": "push",
+  "lines": [
+   {
+    "id": "n07",
+    "who": "nana",
+    "text": "So tonight, for the first time, I poured mine first."
+   }
+  ],
+  "actors": [
+   {
+    "id": "nana",
+    "fill": 0.792,
+    "height": 0.79,
+    "eyes": [
+     0.5,
+     0.66
+    ],
+    "face_in_frame": true,
+    "facing": "front",
+    "facing_deg": 12,
+    "face_blocked_by": null,
+    "expr": "relieved",
+    "subject": true
+   }
+  ],
+  "flags": [],
+  "density": {
+   "sky": 0.0,
+   "surface": 0.319,
+   "things": 0.292,
+   "actors": 0.389,
+   "bare": 0.319,
+   "n_things": 8,
+   "layers": {
+    "fg": [
+     "cake_frosting",
+     "cake_slice",
+     "plate",
+     "table_top"
+    ],
+    "mid": [
+     "cake_berry",
+     "nana",
+     "prop:cup",
+     "prop:plate_mine"
+    ],
+    "bg": []
+   }
+  },
+  "cheats": [],
+  "excused": []
+ },
+ {
+  "id": "sh14",
+  "beat": "button",
+  "t0": 42.7,
+  "t1": 45.5,
+  "key_t": 44.38,
+  "size": "cu",
+  "subjects": [
+   "nana"
+  ],
+  "side": -15,
+  "move": "push",
+  "lines": [],
+  "actors": [
+   {
+    "id": "nana",
+    "fill": 0.783,
+    "height": 0.78,
+    "eyes": [
+     0.5,
+     0.6
+    ],
+    "face_in_frame": true,
+    "facing": "front",
+    "facing_deg": 14,
+    "face_blocked_by": null,
+    "expr": "relieved",
+    "subject": true
+   }
+  ],
+  "flags": [],
+  "density": {
+   "sky": 0.0,
+   "surface": 0.34,
+   "things": 0.042,
+   "actors": 0.618,
+   "bare": 0.34,
+   "n_things": 3,
+   "layers": {
+    "fg": [],
+    "mid": [
+     "cake_frosting",
+     "nana",
+     "prop:cup"
+    ],
+    "bg": []
+   }
+  },
+  "cheats": [],
+  "excused": []
+ },
+ {
+  "id": "sh15",
+  "beat": "button",
+  "t0": 45.5,
+  "t1": 48.5,
+  "key_t": 47.3,
+  "size": "ws",
+  "subjects": [
+   "nana"
+  ],
+  "side": 0,
+  "move": "static",
+  "lines": [],
+  "actors": [
+   {
+    "id": "nana",
+    "fill": 0.162,
+    "height": 0.32,
+    "eyes": [
+     0.5,
+     0.5
+    ],
+    "face_in_frame": true,
+    "facing": "front",
+    "facing_deg": 1,
+    "face_blocked_by": null,
+    "expr": "peaceful",
+    "subject": true
+   }
+  ],
+  "flags": [],
+  "density": {
+   "sky": 0.0,
+   "surface": 0.722,
+   "things": 0.201,
+   "actors": 0.076,
+   "bare": 0.722,
+   "n_things": 6,
+   "layers": {
+    "fg": [],
+    "mid": [
+     "cake_frosting",
+     "chair_e",
+     "nana",
+     "prop:plate_mine",
+     "prop:pot",
+     "table_top"
+    ],
+    "bg": []
+   }
+  },
+  "cheats": [],
+  "excused": [
+   "flat frame: nothing in the foreground or the background (a \"frame\" cheat at fg_left/fg_right or bg_*) (excused: hold: The last picture rests: one woman, one cup, the cake, a quiet kitchen.)"
+  ]
+ }
+]

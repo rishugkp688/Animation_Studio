@@ -41,5 +41,41 @@
  ],
  "polys": 1964,
  "builder": "outdoor.tree_oak",
- "fingerprint": "3e072cff8a08"
+ "fingerprint": "3e072cff8a08",
+ "license": {
+  "source": "own",
+  "spdx": "own",
+  "author": "Blocky Studio procedural builder outdoor.tree_oak",
+  "url": null
+ },
+ "style": "blocky",
+ "placement": {
+  "on": "floor",
+  "clearance": 0.3,
+  "indoor": false,
+  "outdoor": true,
+  "zones": [
+   "lawn",
+   "yard",
+   "forest"
+  ],
+  "near": [],
+  "avoid": [
+   "door",
+   "doorstep"
+  ],
+  "scale": [
+   0.8,
+   1.3
+  ]
+ },
+ "affordances": {
+  "lean": {
+   "at": [
+    0.0,
+    -1.492,
+    0.0
+   ]
+  }
+ }
 }

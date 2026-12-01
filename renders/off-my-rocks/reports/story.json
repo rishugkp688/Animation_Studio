@@ -1,7 +1,10 @@
 {
  "errors": [],
  "warns": [
-  "duration 103.5s is outside the 50-100 s target; the picture review must justify it"
+  "duration 103.5s is outside the 50-100 s target; the picture review must justify it",
+  "picture: line n12 names 'stairs' but does not show it on purpose: The keeper walks to the tower door; the stairs are saved for Ada's climb in the tower.",
+  "picture: line b03 names 'stairs' but does not show it on purpose: Said in the keeper's room about the tower stairs Ada climbs next.",
+  "picture: line n28 names 'chasing' but does not show it on purpose: Negation: the line says he was not chasing her off."
  ],
  "facts": {
   "locations": 6,
@@ -38,6 +41,7 @@
   "duration": 103.46,
   "shots_per_minute": 22.6,
   "longest_shot": 5.35,
-  "words_per_minute": 142.7
+  "words_per_minute": 142.7,
+  "picture_waivers": 3
  }
 }

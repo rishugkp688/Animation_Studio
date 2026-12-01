@@ -34,5 +34,39 @@
  ],
  "polys": 1242,
  "builder": "furniture.dresser",
- "fingerprint": "7b984e4d3ee0"
+ "fingerprint": "7b984e4d3ee0",
+ "license": {
+  "source": "own",
+  "spdx": "own",
+  "author": "Blocky Studio procedural builder furniture.dresser",
+  "url": null
+ },
+ "style": "blocky",
+ "placement": {
+  "on": "floor",
+  "clearance": 0.3,
+  "indoor": true,
+  "outdoor": false,
+  "zones": [
+   "bedroom",
+   "room"
+  ],
+  "near": [],
+  "avoid": [
+   "door",
+   "doorstep"
+  ],
+  "scale": [
+   0.9,
+   1.1
+  ]
+ },
+ "affordances": {
+  "put_on": {
+   "z": 0.92
+  },
+  "open": {
+   "points": []
+  }
+ }
 }

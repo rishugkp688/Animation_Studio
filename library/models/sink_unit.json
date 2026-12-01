@@ -64,5 +64,35 @@
  ],
  "polys": 926,
  "builder": "kitchen.sink_unit",
- "fingerprint": "c44e90f912e5"
+ "fingerprint": "c44e90f912e5",
+ "license": {
+  "source": "own",
+  "spdx": "own",
+  "author": "Blocky Studio procedural builder kitchen.sink_unit",
+  "url": null
+ },
+ "style": "blocky",
+ "placement": {
+  "on": "floor",
+  "clearance": 0.3,
+  "indoor": true,
+  "outdoor": false,
+  "zones": [
+   "kitchen"
+  ],
+  "near": [],
+  "avoid": [
+   "door",
+   "doorstep"
+  ],
+  "scale": [
+   0.9,
+   1.1
+  ]
+ },
+ "affordances": {
+  "put_on": {
+   "z": 0.92
+  }
+ }
 }

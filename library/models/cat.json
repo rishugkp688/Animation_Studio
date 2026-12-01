@@ -1,11 +1,12 @@
 {
  "id": "cat",
  "category": "creature",
- "desc": "Grey tabby cat sitting with its tail curled",
+ "desc": "Grey tabby cat on all fours: it walks, trots, gallops, sits, lies, grooms and looks about",
  "tags": [
   "cat",
   "pet",
-  "kitten"
+  "kitten",
+  "animal"
  ],
  "hold": "upright",
  "solid": false,
@@ -14,46 +15,163 @@
  "grip": {
   "two": [
    [
-    -0.1,
-    0,
-    0.15
+    -0.11,
+    0.0,
+    0.25
    ],
    [
-    0.1,
-    0,
-    0.15
+    0.11,
+    0.0,
+    0.25
    ]
   ]
  },
  "points": {
   "head": [
    0,
-   -0.08,
-   0.36
+   -0.28,
+   0.4
+  ],
+  "back": [
+   0,
+   0.02,
+   0.34
   ]
  },
  "seats": [],
+ "collide": null,
  "variants": {
-  "fur": "#8E8A86"
+  "fur": "#8E8A86",
+  "belly": "#D9D4CC"
+ },
+ "inside": null,
+ "handle": null,
+ "spin": null,
+ "rig": {
+  "kind": "quadruped",
+  "size": 1.0,
+  "parts": {
+   "leg_fl": {
+    "at": [
+     0.06,
+     -0.12,
+     0.2
+    ]
+   },
+   "leg_fr": {
+    "at": [
+     -0.06,
+     -0.12,
+     0.2
+    ]
+   },
+   "leg_bl": {
+    "at": [
+     0.06,
+     0.15,
+     0.21
+    ]
+   },
+   "leg_br": {
+    "at": [
+     -0.06,
+     0.15,
+     0.21
+    ]
+   },
+   "head": {
+    "at": [
+     0.0,
+     -0.17,
+     0.31
+    ]
+   },
+   "tail": {
+    "at": [
+     0.0,
+     0.205,
+     0.3
+    ]
+   }
+  }
  },
  "bbox": [
   [
-   -0.1304,
-   -0.172,
+   -0.1404,
+   -0.377,
    0.0
   ],
   [
-   0.1756,
-   0.14,
-   0.4474
+   0.1404,
+   0.3624,
+   0.555
   ]
  ],
  "size": [
-  0.3061,
-  0.312,
-  0.4474
+  0.2808,
+  0.7394,
+  0.555
  ],
- "polys": 1991,
+ "polys": 3935,
  "builder": "creature.cat",
- "fingerprint": "956e0abdfbd2"
+ "fingerprint": "5640d288508d",
+ "license": {
+  "source": "own",
+  "spdx": "own",
+  "author": "Blocky Studio procedural builder creature.cat",
+  "url": null
+ },
+ "style": "blocky",
+ "placement": {
+  "on": "floor",
+  "clearance": 0.05,
+  "indoor": true,
+  "outdoor": false,
+  "zones": [
+   "any"
+  ],
+  "near": [],
+  "avoid": [],
+  "scale": [
+   0.9,
+   1.1
+  ]
+ },
+ "affordances": {
+  "hold": {
+   "grip": {
+    "two": [
+     [
+      -0.11,
+      0.0,
+      0.25
+     ],
+     [
+      0.11,
+      0.0,
+      0.25
+     ]
+    ]
+   },
+   "hold": "upright",
+   "hands": "two"
+  },
+  "carry": {
+   "grip": {
+    "two": [
+     [
+      -0.11,
+      0.0,
+      0.25
+     ],
+     [
+      0.11,
+      0.0,
+      0.25
+     ]
+    ]
+   },
+   "hands": "two"
+  }
+ }
 }

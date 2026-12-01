@@ -46,5 +46,52 @@
  ],
  "polys": 434,
  "builder": "kitchen.frying_pan",
- "fingerprint": "e74de372b5b9"
+ "fingerprint": "e74de372b5b9",
+ "license": {
+  "source": "own",
+  "spdx": "own",
+  "author": "Blocky Studio procedural builder kitchen.frying_pan",
+  "url": null
+ },
+ "style": "blocky",
+ "placement": {
+  "on": "surface",
+  "clearance": 0.05,
+  "indoor": true,
+  "outdoor": false,
+  "zones": [
+   "kitchen",
+   "counter",
+   "table"
+  ],
+  "near": [],
+  "avoid": [],
+  "scale": [
+   0.9,
+   1.1
+  ]
+ },
+ "affordances": {
+  "hold": {
+   "grip": {
+    "one": [
+     0,
+     0,
+     0.0
+    ]
+   },
+   "hold": "tool",
+   "hands": "one"
+  },
+  "strike": {
+   "grip": {
+    "one": [
+     0,
+     0,
+     0.0
+    ]
+   },
+   "handle": null
+  }
+ }
 }

@@ -1,0 +1,820 @@
+{
+ "title": "Hill Street",
+ "logline": "On a street where everything rolls downhill, a boy chases his runaway ball through town and the grumpiest man on the hill is the one who runs to save it.",
+ "theme": "The people we write off are often the ones running for us.",
+ "audience": "Instagram Reels / TikTok, phone in hand.",
+ "style": "roblox-r6",
+ "look": "cinematic",
+ "fps": 24,
+ "narrator": "kai",
+ "vfx": "auto",
+ "_probe": "Roadmap Phase 7 probe 'Market chase' (town version: no market set or balloon in the library): choreography, reactions, background life, dressing density, screen direction. Made without engine changes.",
+ "cast": {
+  "kai": {
+   "preset": "boy_kai",
+   "name": "Kai"
+  },
+  "grimes": {
+   "preset": "grandpa_kind",
+   "name": "Mr. Grimes"
+  },
+  "dozer": {
+   "preset": "dad_tired",
+   "name": "Dozing man"
+  }
+ },
+ "voices": {
+  "kai": {
+   "engine": "qwen3",
+   "speaker": "aiden",
+   "seed": 812,
+   "pitch": 2.5,
+   "instruct": "An eleven-year-old boy telling a funny story about the worst afternoon of his life, quick and breathless, every word clear."
+  },
+  "kai_shout": {
+   "engine": "qwen3",
+   "speaker": "aiden",
+   "seed": 815,
+   "pitch": 2.5,
+   "instruct": "An eleven-year-old boy shouting in panic as his ball rolls away, loud and fast."
+  },
+  "grimes": {
+   "engine": "qwen3",
+   "speaker": "ryan",
+   "seed": 917,
+   "instruct": "A gruff seventy-year-old man, out of breath, says two words, short and pleased. No laughing, no extra sounds."
+  }
+ },
+ "props": {
+  "ball": {
+   "model": "ball"
+  },
+  "bucket": {
+   "model": "bucket"
+  },
+  "bin": {
+   "model": "trash_can"
+  },
+  "truck": {
+   "model": "garbage_truck"
+  }
+ },
+ "dress": {
+  "town_street": {
+   "density": "busy",
+   "seed": 3,
+   "life": {
+    "walkers": 2
+   }
+  },
+  "town_park": {
+   "density": "normal",
+   "seed": 2,
+   "life": {
+    "walkers": 1
+   }
+  }
+ },
+ "lines": [
+  {
+   "id": "n01",
+   "who": "kai",
+   "kind": "vo",
+   "text": "On Hill Street, everything rolls downhill."
+  },
+  {
+   "id": "n02",
+   "who": "kai",
+   "kind": "vo",
+   "text": "Bikes. Trash cans. Today, my brand-new ball."
+  },
+  {
+   "id": "d01",
+   "who": "kai",
+   "voice": "kai_shout",
+   "kind": "dialogue",
+   "text": "No, no, no, no!"
+  },
+  {
+   "id": "n03",
+   "who": "kai",
+   "kind": "vo",
+   "text": "Past Mr. Grimes, who hates noise. And kids."
+  },
+  {
+   "id": "n04",
+   "who": "kai",
+   "kind": "vo",
+   "text": "Through the park, faster than me."
+  },
+  {
+   "id": "n05",
+   "who": "kai",
+   "kind": "vo",
+   "text": "Straight for the busy road."
+  },
+  {
+   "id": "d02",
+   "who": "grimes",
+   "kind": "dialogue",
+   "text": "Got you!"
+  },
+  {
+   "id": "n06",
+   "who": "kai",
+   "kind": "vo",
+   "text": "Mr. Grimes had run all the way down the hill.",
+   "not_shown": {
+    "run": "Told after the fact: his panting on screen is the evidence of the run."
+   }
+  },
+  {
+   "id": "n07",
+   "who": "kai",
+   "kind": "vo",
+   "text": "Everything rolls downhill. Even grumpy old men."
+  }
+ ],
+ "beats": [
+  {
+   "id": "hook",
+   "purpose": "The rule in one line, then the ball gets away.",
+   "emotion": 1
+  },
+  {
+   "id": "chase",
+   "purpose": "Comic chase: things get knocked over, people jump.",
+   "emotion": 2
+  },
+  {
+   "id": "danger",
+   "purpose": "The ball heads for the road and a truck.",
+   "emotion": -3
+  },
+  {
+   "id": "turn",
+   "purpose": "The grump is there first and catches it.",
+   "emotion": 3
+  },
+  {
+   "id": "button",
+   "purpose": "The rule, turned: he ran downhill too.",
+   "emotion": 4
+  }
+ ],
+ "setups": [
+  {
+   "id": "downhill",
+   "setup": "sh01",
+   "payoff": "sh14",
+   "note": "Everything rolls downhill; at the end so did Mr. Grimes."
+  },
+  {
+   "id": "grump",
+   "setup": "sh05",
+   "payoff": "sh10",
+   "note": "He glares at the noise; then he is the one who saves the ball."
+  }
+ ],
+ "music": [
+  {
+   "at": "sh01",
+   "mood": "drive"
+  },
+  {
+   "at": "sh09",
+   "mood": "rise"
+  },
+  {
+   "at": "sh10",
+   "mood": "swell"
+  },
+  {
+   "at": "sh12",
+   "mood": "resolve"
+  }
+ ],
+ "scenes": [
+  {
+   "id": "sc1",
+   "set": "town_street",
+   "time": "sunset",
+   "beat": "hook",
+   "ambience": "town",
+   "weather": [
+    "dust",
+    "leaves"
+   ],
+   "cast": {
+    "kai": {
+     "at": [
+      -10.8,
+      3.0
+     ],
+     "yaw": 90
+    },
+    "grimes": {
+     "at": [
+      2.6,
+      5.5
+     ],
+     "yaw": 0
+    }
+   },
+   "props": {
+    "ball": {
+     "held_by": "kai",
+     "hands": "r"
+    },
+    "bucket": {
+     "at": [
+      -1.0,
+      2.75
+     ]
+    }
+   },
+   "start_expr": {
+    "kai": "happy",
+    "grimes": "grumpy"
+   },
+   "shots": [
+    {
+     "id": "sh01",
+     "beat": "hook",
+     "dur": 2.4,
+     "lines": [
+      {
+       "id": "n01",
+       "at": 0.1
+      }
+     ],
+     "show": "A boy on a sloping street throws his new ball; it bounces and rolls away down the pavement.",
+     "intent": {
+      "purpose": "follow",
+      "attention": [
+       "kai",
+       "ball"
+      ]
+     },
+     "act": [
+      {
+       "who": "kai",
+       "t": 0.1,
+       "do": "throw",
+       "prop": "ball",
+       "to": [
+        -7.0,
+        3.5
+       ],
+       "speed": 6.0,
+       "cue": "toss"
+      },
+      {
+       "who": "ball",
+       "t": "@toss.land",
+       "do": "move",
+       "to": [
+        9.0,
+        3.5
+       ],
+       "dur": 6.5,
+       "ease": "none",
+       "spin": 1400,
+       "cue": "roll"
+      }
+     ],
+     "cam": {
+      "size": "ws",
+      "side": -30
+     }
+    },
+    {
+     "id": "sh02",
+     "beat": "hook",
+     "dur": 2.0,
+     "lines": [
+      {
+       "id": "n02",
+       "at": 0.1
+      }
+     ],
+     "show": "The ball rolls along the pavement on its own, picking up speed.",
+     "intent": {
+      "purpose": "insert",
+      "attention": "ball"
+     },
+     "cam": {
+      "at": "ball",
+      "height": "low",
+      "move": "track"
+     },
+     "act": [
+      {
+       "who": "kai",
+       "t": 0.0,
+       "expr": "shock",
+       "look": "ball"
+      }
+     ]
+    },
+    {
+     "id": "sh03",
+     "beat": "chase",
+     "dur": 1.6,
+     "lines": [
+      {
+       "id": "d01",
+       "at": 0.1
+      }
+     ],
+     "show": "The boy panics and starts running after it.",
+     "intent": {
+      "purpose": "react",
+      "attention": "kai",
+      "feel": "chaotic"
+     },
+     "act": [
+      {
+       "who": "kai",
+       "t": 0.2,
+       "do": "run",
+       "to": [
+        9.0,
+        3.0
+       ],
+       "direct": true,
+       "style": "sprint",
+       "cue": "dash",
+       "expr": "scared"
+      }
+     ]
+    },
+    {
+     "id": "sh04",
+     "beat": "chase",
+     "dur": 2.8,
+     "show": "He sprints down the pavement and knocks over a bucket.",
+     "intent": {
+      "purpose": "follow",
+      "attention": "kai",
+      "with": [
+       "bucket",
+       "ball"
+      ]
+     },
+     "cam": {
+      "move": "track",
+      "side": -70
+     },
+     "act": [
+      {
+       "who": "bucket",
+       "t": 0.0,
+       "do": "knock",
+       "by": "kai",
+       "cue": "crash"
+      }
+     ]
+    },
+    {
+     "id": "sh05",
+     "beat": "chase",
+     "dur": 2.6,
+     "lines": [
+      {
+       "id": "n03",
+       "at": 0.2
+      }
+     ],
+     "show": "Grumpy Mr. Grimes at his shop door glares at the crash.",
+     "intent": {
+      "purpose": "react",
+      "attention": "grimes"
+     },
+     "act": [
+      {
+       "who": "grimes",
+       "t": "@crash",
+       "do": "react",
+       "to": "@crash",
+       "expr": "angry",
+       "look": "kai"
+      }
+     ],
+     "cam": {
+      "side": 40
+     }
+    }
+   ]
+  },
+  {
+   "id": "sc2",
+   "set": "town_park",
+   "time": "sunset",
+   "beat": "chase",
+   "ambience": "town",
+   "weather": [
+    "leaves",
+    "dust"
+   ],
+   "cast": {
+    "kai": {
+     "at": [
+      -14.0,
+      -0.3
+     ],
+     "yaw": 90
+    },
+    "dozer": {
+     "seat": "bench2.seat0"
+    }
+   },
+   "props": {
+    "ball": {
+     "at": [
+      -11.5,
+      0.5
+     ]
+    },
+    "bin": {
+     "at": [
+      2.5,
+      -1.0
+     ]
+    }
+   },
+   "start_expr": {
+    "kai": "determined",
+    "dozer": "sleepy"
+   },
+   "shots": [
+    {
+     "id": "sh06",
+     "beat": "chase",
+     "dur": 2.8,
+     "lines": [
+      {
+       "id": "n04",
+       "at": 0.2
+      }
+     ],
+     "show": "Through the park: the ball races along the path, the boy behind it.",
+     "intent": {
+      "purpose": "follow",
+      "attention": [
+       "kai",
+       "ball"
+      ],
+      "feel": "chaotic"
+     },
+     "act": [
+      {
+       "who": "ball",
+       "t": 0.0,
+       "do": "move",
+       "to": [
+        16.0,
+        0.5
+       ],
+       "dur": 7.0,
+       "ease": "none",
+       "spin": 1600
+      },
+      {
+       "who": "kai",
+       "t": 0.0,
+       "do": "run",
+       "to": [
+        16.0,
+        -0.3
+       ],
+       "direct": true,
+       "style": "sprint"
+      }
+     ],
+     "cam": {
+      "size": "ws",
+      "side": -40
+     }
+    },
+    {
+     "id": "sh07",
+     "beat": "chase",
+     "dur": 2.4,
+     "show": "He clips a rubbish bin, it topples, and a dozing man on a bench jolts awake.",
+     "intent": {
+      "purpose": "follow",
+      "attention": "kai",
+      "with": [
+       "bin",
+       "dozer"
+      ]
+     },
+     "act": [
+      {
+       "who": "bin",
+       "t": 0.0,
+       "do": "knock",
+       "by": "kai",
+       "cue": "bin"
+      },
+      {
+       "who": "dozer",
+       "t": 0.0,
+       "do": "react",
+       "to": "@bin",
+       "expr": "shock"
+      }
+     ],
+     "cam": {
+      "size": "fs",
+      "side": -25
+     }
+    },
+    {
+     "id": "sh08",
+     "beat": "chase",
+     "dur": 1.8,
+     "show": "Close on the boy as he runs: gritted teeth, sweating.",
+     "intent": {
+      "purpose": "react",
+      "attention": "kai",
+      "feel": "tense"
+     },
+     "act": [
+      {
+       "who": "kai",
+       "t": 0.1,
+       "expr": {
+        "base": "determined",
+        "extra": "sweat"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sc3",
+   "set": "town_crossing",
+   "time": "sunset",
+   "beat": "danger",
+   "ambience": "town",
+   "weather": "dust",
+   "cast": {
+    "kai": {
+     "at": [
+      -14.0,
+      -5.8
+     ],
+     "yaw": 90
+    },
+    "grimes": {
+     "at": [
+      -2.3,
+      -5.1
+     ],
+     "yaw": -90
+    }
+   },
+   "props": {
+    "ball": {
+     "at": [
+      -11.5,
+      -5.1
+     ]
+    },
+    "truck": {
+     "at": [
+      -22.0,
+      -1.8
+     ],
+     "yaw": 90
+    }
+   },
+   "start_expr": {
+    "kai": "scared",
+    "grimes": "exhausted"
+   },
+   "shots": [
+    {
+     "id": "sh09",
+     "beat": "danger",
+     "dur": 2.6,
+     "lines": [
+      {
+       "id": "n05",
+       "at": 0.2
+      }
+     ],
+     "show": "The ball rolls toward the road as a garbage truck roars up the street.",
+     "intent": {
+      "purpose": "follow",
+      "attention": [
+       "ball",
+       "truck"
+      ],
+      "feel": "tense"
+     },
+     "act": [
+      {
+       "who": "ball",
+       "t": 0.0,
+       "do": "move",
+       "to": [
+        -3.1,
+        -5.1
+       ],
+       "dur": 3.2,
+       "ease": "out",
+       "spin": 900,
+       "cue": "roll3"
+      },
+      {
+       "who": "truck",
+       "t": 0.0,
+       "do": "move",
+       "to": [
+        45.0,
+        -1.8
+       ],
+       "dur": 9.0,
+       "ease": "none",
+       "sfx": "truck"
+      },
+      {
+       "who": "kai",
+       "t": 0.0,
+       "do": "run",
+       "to": [
+        -3.5,
+        -5.8
+       ],
+       "direct": true,
+       "style": "sprint",
+       "cue": "kairun"
+      }
+     ],
+     "cam": {
+      "at": "ball",
+      "height": "low",
+      "dist": 1.6,
+      "side": 40,
+      "move": "track"
+     }
+    },
+    {
+     "id": "sh10",
+     "beat": "turn",
+     "dur": 2.4,
+     "lines": [
+      {
+       "id": "d02",
+       "at": 1.0
+      }
+     ],
+     "show": "Mr. Grimes, out of breath, stops the rolling ball with his foot.",
+     "intent": {
+      "purpose": "reveal",
+      "attention": [
+       "grimes",
+       "ball"
+      ]
+     },
+     "act": [
+      {
+       "who": "grimes",
+       "t": "@roll3.land",
+       "expr": "proud",
+       "look": "ball"
+      }
+     ]
+    },
+    {
+     "id": "sh11",
+     "beat": "turn",
+     "dur": 2.0,
+     "show": "The boy skids to a stop, panting, amazed.",
+     "intent": {
+      "purpose": "react",
+      "attention": "kai"
+     },
+     "act": [
+      {
+       "who": "kai",
+       "t": "@kairun.arrive",
+       "do": "skid_stop",
+       "expr": "surprise"
+      }
+     ],
+     "cam": {
+      "side": -15
+     }
+    },
+    {
+     "id": "sh12",
+     "beat": "turn",
+     "dur": 3.6,
+     "lines": [
+      {
+       "id": "n06",
+       "at": 0.2
+      }
+     ],
+     "show": "Mr. Grimes, panting hard, hands the ball back to the boy.",
+     "intent": {
+      "purpose": "connect",
+      "attention": [
+       "grimes",
+       "kai"
+      ]
+     },
+     "act": [
+      {
+       "who": "grimes",
+       "t": 0.0,
+       "do": "pant",
+       "dur": 1.0
+      },
+      {
+       "who": "grimes",
+       "t": "+0.45",
+       "do": "pick_up",
+       "prop": "ball",
+       "hands": "l",
+       "spot": "carry"
+      },
+      {
+       "who": "grimes",
+       "t": "+0.1",
+       "do": "give",
+       "prop": "ball",
+       "to": "kai",
+       "expr": "happy",
+       "to_hands": "l"
+      },
+      {
+       "who": "kai",
+       "t": 0.3,
+       "expr": "relieved",
+       "look": "grimes"
+      }
+     ]
+    },
+    {
+     "id": "sh13",
+     "beat": "button",
+     "dur": 2.2,
+     "show": "The grumpy old man smiles.",
+     "intent": {
+      "purpose": "react",
+      "attention": "grimes",
+      "feel": "joyful"
+     },
+     "act": [
+      {
+       "who": "grimes",
+       "t": 0.2,
+       "expr": "laugh"
+      }
+     ],
+     "cam": {
+      "side": -15
+     }
+    },
+    {
+     "id": "sh14",
+     "beat": "button",
+     "dur": 3.0,
+     "lines": [
+      {
+       "id": "n07",
+       "at": 0.3
+      }
+     ],
+     "show": "The boy grins up at him, ball in his arms.",
+     "intent": {
+      "purpose": "connect",
+      "attention": [
+       "kai",
+       "grimes"
+      ],
+      "feel": "joyful"
+     },
+     "act": [
+      {
+       "who": "kai",
+       "t": 0.2,
+       "expr": "joy"
+      }
+     ],
+     "cam": {
+      "size": "ms",
+      "on": "kai",
+      "side": -20
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -44,7 +44,25 @@
     "subject": false
    }
   ],
-  "flags": []
+  "flags": [
+   "empty frame: 100% sky or bare surface, 0 things in view (dress the set, add a \"frame\" cheat, or find an angle with the world behind)",
+   "flat frame: nothing in the foreground or the background (a \"frame\" cheat at fg_left/fg_right or bg_*)"
+  ],
+  "density": {
+   "sky": 0.0,
+   "surface": 1.0,
+   "things": 0.0,
+   "actors": 0.0,
+   "bare": 1.0,
+   "n_things": 0,
+   "layers": {
+    "fg": [],
+    "mid": [],
+    "bg": []
+   }
+  },
+  "cheats": [],
+  "excused": []
  },
  {
   "id": "sh02",
@@ -56,21 +74,21 @@
   "subjects": [
    "ada"
   ],
-  "side": 13,
+  "side": 25,
   "move": "track",
   "lines": [],
   "actors": [
    {
     "id": "ada",
-    "fill": 0.772,
-    "height": 0.84,
+    "fill": 0.762,
+    "height": 0.8,
     "eyes": [
      0.5,
-     0.72
+     0.73
     ],
     "face_in_frame": true,
     "facing": "three-quarter",
-    "facing_deg": 49,
+    "facing_deg": 38,
     "face_blocked_by": null,
     "expr": "hopeful",
     "subject": true
@@ -79,10 +97,7 @@
     "id": "mom",
     "fill": 0.0,
     "height": 0,
-    "eyes": [
-     122.55,
-     9.44
-    ],
+    "eyes": null,
     "face_in_frame": false,
     "facing": "back of head",
     "facing_deg": 126,
@@ -91,7 +106,33 @@
     "subject": false
    }
   ],
-  "flags": []
+  "flags": [],
+  "density": {
+   "sky": 0.0,
+   "surface": 0.097,
+   "things": 0.375,
+   "actors": 0.528,
+   "bare": 0.097,
+   "n_things": 8,
+   "layers": {
+    "fg": [
+     "table"
+    ],
+    "mid": [
+     "ada",
+     "rug"
+    ],
+    "bg": [
+     "door_frame_top",
+     "door_jamb-1",
+     "hall_floor",
+     "hall_wall",
+     "wall_left"
+    ]
+   }
+  },
+  "cheats": [],
+  "excused": []
  },
  {
   "id": "sh03",
@@ -101,21 +142,21 @@
   "key_t": 7.6,
   "size": "insert",
   "subjects": [],
-  "side": 0,
+  "side": 12,
   "move": "push",
   "lines": [],
   "actors": [
    {
     "id": "mom",
-    "fill": 0.769,
+    "fill": 1.0,
     "height": 1.0,
     "eyes": [
-     0.18,
-     0.67
+     0.15,
+     0.74
     ],
     "face_in_frame": true,
     "facing": "front",
-    "facing_deg": 26,
+    "facing_deg": 14,
     "face_blocked_by": null,
     "expr": "determined",
     "subject": false
@@ -125,18 +166,40 @@
     "fill": 0.0,
     "height": 0,
     "eyes": [
-     -5.37,
-     0.67
+     -3.84,
+     0.84
     ],
     "face_in_frame": false,
     "facing": "front",
-    "facing_deg": 5,
+    "facing_deg": 13,
     "face_blocked_by": null,
     "expr": "hopeful",
     "subject": false
    }
   ],
-  "flags": []
+  "flags": [],
+  "density": {
+   "sky": 0.0,
+   "surface": 0.062,
+   "things": 0.285,
+   "actors": 0.653,
+   "bare": 0.062,
+   "n_things": 4,
+   "layers": {
+    "fg": [
+     "mom"
+    ],
+    "mid": [
+     "prop:pot",
+     "stove"
+    ],
+    "bg": [
+     "sink"
+    ]
+   }
+  },
+  "cheats": [],
+  "excused": []
  },
  {
   "id": "sh04",
@@ -154,7 +217,7 @@
   "actors": [
    {
     "id": "mom",
-    "fill": 0.786,
+    "fill": 0.776,
     "height": 0.79,
     "eyes": [
      0.5,
@@ -162,28 +225,55 @@
     ],
     "face_in_frame": true,
     "facing": "front",
-    "facing_deg": 14,
+    "facing_deg": 20,
     "face_blocked_by": null,
     "expr": "tender",
     "subject": true
    },
    {
     "id": "ada",
-    "fill": 0.584,
+    "fill": 0.58,
     "height": 0.58,
     "eyes": [
-     -0.03,
-     0.43
+     0.02,
+     0.42
     ],
-    "face_in_frame": false,
+    "face_in_frame": true,
     "facing": "back of head",
-    "facing_deg": 147,
+    "facing_deg": 149,
     "face_blocked_by": null,
     "expr": "peaceful",
     "subject": false
    }
   ],
-  "flags": []
+  "flags": [],
+  "density": {
+   "sky": 0.021,
+   "surface": 0.097,
+   "things": 0.236,
+   "actors": 0.646,
+   "bare": 0.118,
+   "n_things": 9,
+   "layers": {
+    "fg": [
+     "ada"
+    ],
+    "mid": [
+     "counter_r",
+     "hood",
+     "mom",
+     "prop:pot",
+     "stove",
+     "wall_back"
+    ],
+    "bg": [
+     "sink",
+     "window"
+    ]
+   }
+  },
+  "cheats": [],
+  "excused": []
  },
  {
   "id": "sh05",
@@ -202,8 +292,8 @@
   "actors": [
    {
     "id": "ada",
-    "fill": 0.315,
-    "height": 0.51,
+    "fill": 0.313,
+    "height": 0.5,
     "eyes": [
      0.59,
      0.59
@@ -217,7 +307,7 @@
    },
    {
     "id": "mom",
-    "fill": 0.313,
+    "fill": 0.31,
     "height": 0.6,
     "eyes": [
      0.4,
@@ -231,7 +321,34 @@
     "subject": true
    }
   ],
-  "flags": []
+  "flags": [
+   "flat frame: nothing in the foreground or the background (a \"frame\" cheat at fg_left/fg_right or bg_*)"
+  ],
+  "density": {
+   "sky": 0.0,
+   "surface": 0.479,
+   "things": 0.153,
+   "actors": 0.368,
+   "bare": 0.479,
+   "n_things": 9,
+   "layers": {
+    "fg": [],
+    "mid": [
+     "ada",
+     "clock",
+     "dresser",
+     "frame",
+     "mom",
+     "picture",
+     "prop:pot",
+     "rug",
+     "stove"
+    ],
+    "bg": []
+   }
+  },
+  "cheats": [],
+  "excused": []
  },
  {
   "id": "sh06",
@@ -278,7 +395,31 @@
     "subject": false
    }
   ],
-  "flags": []
+  "flags": [],
+  "density": {
+   "sky": 0.0,
+   "surface": 0.361,
+   "things": 0.083,
+   "actors": 0.556,
+   "bare": 0.361,
+   "n_things": 6,
+   "layers": {
+    "fg": [
+     "mom"
+    ],
+    "mid": [
+     "ada",
+     "prop:pot",
+     "rug"
+    ],
+    "bg": [
+     "clock",
+     "dresser"
+    ]
+   }
+  },
+  "cheats": [],
+  "excused": []
  },
  {
   "id": "sh07",
@@ -296,7 +437,7 @@
   "actors": [
    {
     "id": "ada",
-    "fill": 0.185,
+    "fill": 0.184,
     "height": 0.37,
     "eyes": [
      0.5,
@@ -304,7 +445,7 @@
     ],
     "face_in_frame": true,
     "facing": "front",
-    "facing_deg": 22,
+    "facing_deg": 21,
     "face_blocked_by": null,
     "expr": "determined",
     "subject": true
@@ -318,14 +459,45 @@
      0.54
     ],
     "face_in_frame": false,
-    "facing": "profile",
-    "facing_deg": 72,
+    "facing": "three-quarter",
+    "facing_deg": 69,
     "face_blocked_by": null,
     "expr": "tender",
     "subject": false
    }
   ],
-  "flags": []
+  "flags": [],
+  "density": {
+   "sky": 0.0,
+   "surface": 0.41,
+   "things": 0.542,
+   "actors": 0.049,
+   "bare": 0.41,
+   "n_things": 14,
+   "layers": {
+    "fg": [],
+    "mid": [
+     "ada",
+     "bowl_b",
+     "chair_w",
+     "mat",
+     "mom",
+     "pendant",
+     "prop:pot",
+     "rug",
+     "table"
+    ],
+    "bg": [
+     "counter_l",
+     "kettle",
+     "sink",
+     "wall_back",
+     "window"
+    ]
+   }
+  },
+  "cheats": [],
+  "excused": []
  },
  {
   "id": "sh08",
@@ -373,6 +545,38 @@
     "subject": true
    }
   ],
-  "flags": []
+  "flags": [
+   "flat frame: nothing in the foreground or the background (a \"frame\" cheat at fg_left/fg_right or bg_*)"
+  ],
+  "density": {
+   "sky": 0.014,
+   "surface": 0.194,
+   "things": 0.632,
+   "actors": 0.16,
+   "bare": 0.208,
+   "n_things": 14,
+   "layers": {
+    "fg": [],
+    "mid": [
+     "ada",
+     "counter_r",
+     "hood",
+     "mat",
+     "mom",
+     "pendant",
+     "prop:pot",
+     "rug",
+     "shelf_jars.jar6.lid",
+     "sink",
+     "stool",
+     "stove",
+     "table",
+     "wall_back"
+    ],
+    "bg": []
+   }
+  },
+  "cheats": [],
+  "excused": []
  }
 ]

@@ -41,5 +41,43 @@
  ],
  "polys": 540,
  "builder": "outdoor.lamp_post",
- "fingerprint": "1758f9da0811"
+ "fingerprint": "1758f9da0811",
+ "license": {
+  "source": "own",
+  "spdx": "own",
+  "author": "Blocky Studio procedural builder outdoor.lamp_post",
+  "url": null
+ },
+ "style": "blocky",
+ "placement": {
+  "on": "floor",
+  "clearance": 0.3,
+  "indoor": false,
+  "outdoor": true,
+  "zones": [
+   "sidewalk",
+   "path"
+  ],
+  "near": [
+   "bench"
+  ],
+  "avoid": [
+   "door",
+   "doorstep"
+  ],
+  "scale": [
+   0.9,
+   1.1
+  ]
+ },
+ "affordances": {
+  "lean": {
+   "at": [
+    0.0,
+    -0.2,
+    0.0
+   ]
+  },
+  "light": {}
+ }
 }

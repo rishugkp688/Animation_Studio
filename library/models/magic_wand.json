@@ -47,5 +47,50 @@
  ],
  "polys": 1768,
  "builder": "fantasy.magic_wand",
- "fingerprint": "b17c9e158cb1"
+ "fingerprint": "b17c9e158cb1",
+ "license": {
+  "source": "own",
+  "spdx": "own",
+  "author": "Blocky Studio procedural builder fantasy.magic_wand",
+  "url": null
+ },
+ "style": "blocky",
+ "placement": {
+  "on": "surface",
+  "clearance": 0.05,
+  "indoor": true,
+  "outdoor": false,
+  "zones": [
+   "any"
+  ],
+  "near": [],
+  "avoid": [],
+  "scale": [
+   0.9,
+   1.1
+  ]
+ },
+ "affordances": {
+  "hold": {
+   "grip": {
+    "one": [
+     0,
+     0,
+     0.0
+    ]
+   },
+   "hold": "tool",
+   "hands": "one"
+  },
+  "strike": {
+   "grip": {
+    "one": [
+     0,
+     0,
+     0.0
+    ]
+   },
+   "handle": null
+  }
+ }
 }

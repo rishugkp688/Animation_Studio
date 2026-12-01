@@ -54,5 +54,66 @@
  ],
  "polys": 3846,
  "builder": "home.flower_vase",
- "fingerprint": "3e670dd4318e"
+ "fingerprint": "3e670dd4318e",
+ "license": {
+  "source": "own",
+  "spdx": "own",
+  "author": "Blocky Studio procedural builder home.flower_vase",
+  "url": null
+ },
+ "style": "blocky",
+ "placement": {
+  "on": "surface",
+  "clearance": 0.05,
+  "indoor": true,
+  "outdoor": false,
+  "zones": [
+   "table",
+   "counter",
+   "room"
+  ],
+  "near": [],
+  "avoid": [],
+  "scale": [
+   0.9,
+   1.1
+  ]
+ },
+ "affordances": {
+  "hold": {
+   "grip": {
+    "two": [
+     [
+      -0.07,
+      0,
+      0.12
+     ],
+     [
+      0.07,
+      0,
+      0.12
+     ]
+    ]
+   },
+   "hold": "upright",
+   "hands": "two"
+  },
+  "carry": {
+   "grip": {
+    "two": [
+     [
+      -0.07,
+      0,
+      0.12
+     ],
+     [
+      0.07,
+      0,
+      0.12
+     ]
+    ]
+   },
+   "hands": "two"
+  }
+ }
 }

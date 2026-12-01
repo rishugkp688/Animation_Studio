@@ -175,3 +175,126 @@ shape.
 it pushes the environment furthest: a whole exterior village by the sea, a storm with rain and
 fog, a warm cluttered cottage, a dark stone stairwell and a lamp room with a turning beam. The
 environment work it needs (materials, props, weather, exteriors) is shared by the other two.
+
+---
+
+# Premise slate v2: after studying all ten reels (Nov 2026)
+
+The three scripts above, and every film made so far, lean on the same engine: "the person who
+seems wrong secretly loves the hero". These six premises each use a **different engine** from
+[01-story Step 1](departments/01-story.md#step-1-pick-an-engine-and-not-the-same-one-twice-in-a-row),
+open with a two-sentence hook, put jokes before the turn, and name their reason to be sent.
+Every rule object is a library model or effect (`studio.py catalog library`). They are
+premises, not scripts: pick one, then write it through the full method and the critic pass.
+
+## A. Nine O'Clock: *you are the monster* (comedy)
+
+- **Hook:** "In my town, everyone locks their doors at nine, because that's when the
+  Sleepwalker comes. I've never seen him. I'm always asleep by nine."
+- **Catalogue of three:** he sorted the bakery's bread by colour; he walked the mayor's dog at
+  3 a.m. and brought it back wearing a scarf; every bicycle in town was found on the church roof.
+- **Wound and plant:** the hero is the kid nobody picks; Mom locks *his* bedroom door from the
+  outside every night: "Goodnight, bug. Stay put."
+- **The weird part (ladder):** Monday, mud on his socks. Tuesday, flour in his hair. Wednesday,
+  a scarf he doesn't own under his pillow.
+- **Turn:** the town sets a trap in the square. He sneaks out to watch the Sleepwalker get caught.
+- **Reveal:** the trap's camera on the town-hall screen: a boy in pyjamas, eyes shut, carrying
+  a bicycle. Him. Mom has known for a year; the lock was never to keep him safe from the
+  Sleepwalker.
+- **Choice:** the crowd turns; he steps forward before Mom can lie for him.
+- **Ending (echo):** "Now I lock my own door at nine. The bread's still sorted by colour,
+  though. That one's on purpose."
+- **Send reason:** three visual gags people quote, and a reveal they rewatch to catch the clues.
+- **Library:** bed, key, bicycle, bread_loaf, dog, scarf, lamp_post, park_bench.
+
+## B. Mr. Nobody: *comedy turns tragic*
+
+- **Hook:** "My little brother has an imaginary friend. And honestly? Mom likes him more than me."
+- **Catalogue of jealousy, funny:** Mom sets a plate for the imaginary friend and forgets mine;
+  the dog sits by his empty chair and won't sit by me; Leo says his friend is better at chess,
+  and the pieces *do* move when I'm not touching them.
+- **Ladder:** Monday to Friday, each day Leo's friend gets something the narrator wanted.
+- **The weird part:** nobody has answered the narrator all week, and he hasn't eaten.
+- **Turn:** Leo says his friend has to go away soon, "because Mom's stopped crying".
+- **Reveal (one flat line):** Mom, to the doctor: "He still sets a plate for his brother."
+  The narrator is the imaginary friend. The plate was always his.
+- **Choice:** he lets Leo win at chess, and leaves.
+- **Ending (loop):** "My little brother has an imaginary friend…" runs back into the first line.
+- **Send reason:** viewers rewatch to see that nobody ever looks at him; the twist starts comments.
+- **Library:** dining_table, plate, dog, ghost_girl's translucent look on a boy, photo_frame.
+- **Risk:** the ghost-narrator twist is familiar; it must stay load-bearing through the chess
+  and the plate (the cliché audit will ask).
+
+## C. Grandpa's Statue: *the hero is a fake*
+
+- **Hook:** "There's a statue of my grandpa in the town square. He saved everyone from the
+  flood of '62, and he hasn't paid for ice cream since."
+- **Catalogue:** the mayor salutes him, a street has his name, a baby was named after him
+  ("Grandpa says the baby looks like a potato").
+- **Clue:** Grandpa never goes near the river. Every morning, old Mr. Pike, the man everyone
+  laughs at, salutes the statue. Grandpa looks away.
+- **Mentor line, misread:** "Statues are for the living, kiddo."
+- **Turn:** for the 60th anniversary, Grandpa is too sick to give the speech; he gives it to the hero.
+- **Reveal (document):** inside the speech, an old photo: young Mr. Pike, soaked, carrying
+  children out of the water. Young Grandpa holding a camera.
+- **Choice:** in front of the whole town, the hero reads the real speech, and loses the
+  family's free ice cream, the street name and his classmates' envy.
+- **Ending (mentor line re-read):** "Statues are for the living. Mr. Pike was still living."
+- **Send reason:** an argument in the comments (was Grandpa a coward or did he make it right?).
+- **Library:** statue built on the fly from a character pose, photo_frame, open_letter, park_bench.
+
+## D. The Egg: *dream comes true, then the danger* (Part 1 of 2)
+
+- **Hook:** "In my town, on your twelfth birthday, an egg hatches into the pet that matches
+  who you are. Mine didn't hatch for a year."
+- **Catalogue:** the bravest girl got a dragon the size of a dog; my teacher's cat grades
+  papers; the class clown's egg hatched a fish that bites anyone who laughs.
+- **Wound:** "The dud." Kids leave eggcups on his desk.
+- **Dream:** the night of the storm it hatches: a dragon taller than the school. One week as
+  the most popular kid alive.
+- **Cliffhanger:** the mayor's archive: one egg was never meant to hatch. "The last one
+  burned the town in 1890." Lanterns coming up the hill.
+- **Part 2 must be written before Part 1 is filmed** (01-story Step 5).
+- **Send reason:** the series hook; "Part 2?" comments; the dragon is a spectacle shot.
+- **Library:** dragon, fire, embers, lantern_hand, torch, crowd.
+
+## E. The Five O'Clock Mirror: *the prophecy makes itself true*
+
+- **Hook:** "The mirror in Mr. Bell's barber shop shows you one hour into the future. On
+  Monday, it showed me crying."
+- **Catalogue:** Mr. Kemp saw himself trip, and tripped trying not to; the twins use it to win
+  at rock-paper-scissors; Mrs. Ortiz checks it before every haircut ("it's never good news").
+- **Plant:** Grandpa, in hospital, phones every day at five. The hero always picks up.
+- **The ladder:** all week, the mirror shows him crying at five. He avoids every sad thing:
+  the hospital, sad songs, the dog that's going grey.
+- **Turn:** at five on Friday he turns his phone off, to be safe.
+- **Reveal:** at six, Mom's face in the doorway. Grandpa called at five. The mirror was right,
+  and he made it right.
+- **Ending (first line repeated):** "The mirror shows you one hour into the future. I still
+  look every day. And I always pick up."
+- **Send reason:** the comments argue whether he could have escaped it.
+- **Library:** haunted_mirror, phone, stool, dog, bed.
+
+## F. Sock Thief: *the curse is knowing* (comedy-horror, speaks to the viewer)
+
+- **Hook:** "Everyone in my town has a thing under their bed. It's harmless, as long as you
+  never learn its name."
+- **Catalogue:** the twins' one steals a single sock every night ("so that's where they go");
+  Mr. Hall's one hums him to sleep; the baby's one keeps the monsters away.
+- **The weird part:** grown-ups sleep with the lights on and never say each other's names out
+  loud at night. Grandma writes names on paper instead.
+- **Mentor line:** "Names are for daytime, button."
+- **Turn:** a sleepover dare. They find the old town book of names.
+- **Reveal:** the thing under your bed learns *your* name the moment you learn its; then it
+  answers when someone calls you. Grandma writes names because hers answers to Grandma's.
+- **Ending (to the viewer):** "I'm not going to tell you its name. Just your name. Goodnight…"
+  and the caption leaves a blank.
+- **Send reason:** "send this to someone who sleeps with their foot out of the bed".
+- **Library:** bed, book, lantern_hand, teddy_bear, fog_bank, ghost_sheet.
+
+## Which to develop first
+
+**A. Nine O'Clock.** It is the furthest from every film so far (comedy, no counters, no
+hospital, no hidden-love parent at the centre), its gags are visual so it survives the mute
+test, and everything in it is already in the library. Second choice: **C. Grandpa's Statue**,
+for the comment argument.

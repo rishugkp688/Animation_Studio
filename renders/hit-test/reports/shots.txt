@@ -6,19 +6,25 @@ It cannot judge lighting, composition or emotion: look at the storyboard if you 
 
 sh01  ws   on kai  [None]  0.0-2.0s  side 35  push
     kai        centre 0.50,0.47     fills 22% (height 38%), face three-quarter, determined
+    frame  76% sky/bare surface, 9 things; fg 0 mid 3 bg 6
 
 sh02  fs   on kai  [None]  2.0-3.8s  side 70  static
     kai        centre 0.50,0.65     fills 50% (height 70%), face profile, determined
+    frame  52% sky/bare surface, 6 things; fg 0 mid 4 bg 2
 
 sh03  ws   on kai  [None]  3.8-6.2s  side 150  drift
     kai        centre 0.50,0.48     fills 17% (height 36%), face profile, joy
+    frame  54% sky/bare surface, 3 things; fg 0 mid 1 bg 2
 
 sh04  fs   on nova  [None]  6.2-8.0s  side -60  push
     nova       centre 0.50,0.70     fills 42% (height 66%), face three-quarter, determined
+    frame  55% sky/bare surface, 4 things; fg 0 mid 2 bg 2
 
 sh05  ms   on nova  [None]  8.0-9.6s  side -80  static
     nova       centre 0.50,0.72     fills 51% (height 85%), face three-quarter, determined
+    frame  33% sky/bare surface, 3 things; fg 0 mid 2 bg 1
 
 sh06  mcu  on nova  [None]  9.6-11.4s  side 65  push
     nova       centre 0.50,0.66     fills 58% (height 83%), face profile, smirk
+    frame  24% sky/bare surface, 2 things; fg 0 mid 2 bg 0
     !  subject nova seen profile in a mcu

@@ -1,0 +1,47 @@
+{
+ "_lab": "A stumble keeps its planted foot on its spot while the other leg kicks back (clean twin of stumble_plant).",
+ "title": "Lab",
+ "fps": 24,
+ "cast": {
+  "hero": {
+   "preset": "boy_kai"
+  }
+ },
+ "lines": [],
+ "scenes": [
+  {
+   "id": "sc1",
+   "set": "town_park",
+   "cast": {
+    "hero": {
+     "at": [
+      0.0,
+      0.0
+     ],
+     "yaw": 90
+    }
+   },
+   "shots": [
+    {
+     "id": "sh1",
+     "dur": 2.2,
+     "show": "A boy trips and catches himself.",
+     "cam": {
+      "size": "ws",
+      "on": "hero",
+      "side": -25,
+      "height": "eye"
+     },
+     "act": [
+      {
+       "who": "hero",
+       "t": 0.3,
+       "do": "stumble",
+       "dur": 1.2
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

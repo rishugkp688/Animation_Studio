@@ -5,6 +5,9 @@ extruded outlines, spheres, tori. Each piece carries a material spec in the same
 "kind:#hex[:extra]" language the sets use (kit/blender_build.material), so a library model
 shades exactly like the room it stands in. `Model.finish()` merges every piece into one mesh
 with one material slot per spec, smooth-shaded with sharp edges kept above 35 degrees.
+Pieces added inside `with m.part("wheel_f"):` become a child object pivoted at the part's
+`spin` point (the model's `spin` metadata), so the renderer can turn a wheel as the prop rolls;
+an animal's legs, head and tail are parts at the pivots of its `rig` (kit/creature.py).
 
 Conventions: metres, origin at the centre of the footprint on the floor (z = 0 at the bottom),
 front faces -Y, the character's right hand is -X when the character faces -Y. R6 adults are
@@ -12,6 +15,7 @@ front faces -Y, the character's right hand is -X when the character faces -Y. R6
 """
 
 import math
+from contextlib import contextmanager
 
 import bmesh
 import bpy
@@ -28,15 +32,32 @@ def _xf(loc=(0, 0, 0), rot=(0, 0, 0), scale=(1, 1, 1)):
 
 
 class Model:
-    def __init__(self, name):
+    def __init__(self, name, spin=None, rig=None):
         self.name = name
-        self.pieces = []            # (bmesh, matrix, material spec, smooth)
+        self.pieces = []            # (bmesh, matrix, material spec, smooth, sharp, part)
+        self.spin = spin or {}      # part name -> {"at": pivot xyz, "axis": "x", "r": rolling radius}
+        # moving parts of an animal (legs, head, tail): rig["parts"][name]["at"] is the pivot
+        self.pivots = dict({k: v["at"] for k, v in self.spin.items()},
+                           **{k: v["at"] for k, v in ((rig or {}).get("parts") or {}).items()})
+        self._part = None
+
+    @contextmanager
+    def part(self, name):
+        """Pieces added inside go to a separate moving part (a wheel, a leg), pivoted at its
+        spin or rig entry's "at"."""
+        if name not in self.pivots:
+            raise KeyError(f"{self.name}: part '{name}' needs a spin or rig entry in the model's metadata")
+        prev, self._part = self._part, name
+        try:
+            yield
+        finally:
+            self._part = prev
 
     # ------------------------------------------------------------------ primitives
     def add(self, bm, mat, loc=(0, 0, 0), rot=(0, 0, 0), scale=1.0, smooth=True, sharp=35.0):
         """Add a piece. sharp: edges whose faces meet at more than this many degrees render
         hard (None: everything smooth, for organic forms)."""
-        self.pieces.append((bm, _xf(loc, rot, scale), mat, smooth, sharp))
+        self.pieces.append((bm, _xf(loc, rot, scale), mat, smooth, sharp, self._part))
         return bm
 
     def box(self, size, mat, loc=(0, 0, 0), rot=(0, 0, 0), bevel=0.01, segs=2, base=False):
@@ -185,15 +206,27 @@ class Model:
 
     # ------------------------------------------------------------------ finishing
     def finish(self, coll=None, materials=None):
-        """Merge the pieces into one object named after the model. `materials(spec)` builds a
-        material (kit/blender_build.material)."""
+        """Merge the pieces into one object named after the model (moving parts become child
+        objects at their pivots). `materials(spec)` builds a material (kit/blender_build.material)."""
+        ob = self._merge(self.name, [p for p in self.pieces if p[5] is None], coll, materials, (0, 0, 0))
+        for name in sorted({p[5] for p in self.pieces if p[5] is not None}):
+            piv = tuple(self.pivots[name])
+            ch = self._merge(f"{self.name}.{name}", [p for p in self.pieces if p[5] == name], coll, materials, piv)
+            ch.parent = ob
+            ch.location = piv
+            ch["spin_part"] = name
+        return ob
+
+    @staticmethod
+    def _merge(name, pieces, coll, materials, pivot):
         specs = []
         out = bmesh.new()
-        for bm, m, spec, smooth, sharp in self.pieces:
+        shift = Matrix.Translation(-Vector(pivot))
+        for bm, m, spec, smooth, sharp, _ in pieces:
             if spec not in specs:
                 specs.append(spec)
             idx = specs.index(spec)
-            bm.transform(m)
+            bm.transform(shift @ m)
             for f in bm.faces:
                 f.material_index = idx
                 f.smooth = smooth
@@ -208,10 +241,10 @@ class Model:
             out.from_mesh(tmp)
             bpy.data.meshes.remove(tmp)
             bm.free()
-        me = bpy.data.meshes.new(self.name)
+        me = bpy.data.meshes.new(name)
         out.to_mesh(me)
         out.free()
-        ob = bpy.data.objects.new(self.name, me)
+        ob = bpy.data.objects.new(name, me)
         (coll or bpy.context.scene.collection).objects.link(ob)
         for spec in specs:
             me.materials.append(materials(spec) if materials else _plain(spec))

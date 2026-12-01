@@ -1,0 +1,55 @@
+{
+ "plan": {
+  "duration": 2.0,
+  "frames": 48,
+  "shots": [
+   "sh1"
+  ],
+  "beats": [],
+  "shot_beats": {
+   "sh1": null
+  },
+  "scratch_timing": true,
+  "digest": "94c1dfa67af04b39"
+ },
+ "effort": {
+  "shots": 1,
+  "coords": 2,
+  "coords_per_shot": 2.0,
+  "abs_times": 1,
+  "abs_times_per_shot": 1.0,
+  "hand_placed": 0,
+  "fields": 11,
+  "fields_per_shot": 11.0
+ },
+ "qc": {
+  "errors": 1,
+  "warns": 0,
+  "error_rules": {
+   "prop.sink": 1
+  },
+  "warn_rules": {},
+  "issues": [
+   {
+    "rule": "prop.sink",
+    "severity": "error",
+    "shot": "sh1",
+    "t0": 0.02,
+    "t1": 0.02,
+    "msg": "prop parcel rests 0.20 m into the floor of town_park: raise it to the floor (z 0) or put it on a surface"
+   }
+  ]
+ },
+ "seconds": {
+  "compile": 0.01,
+  "qc": 0.07,
+  "total": 0.08
+ },
+ "expect": {
+  "rules": [
+   "prop.sink"
+  ],
+  "missing": []
+ },
+ "ok": true
+}

@@ -47,5 +47,68 @@
  ],
  "polys": 218,
  "builder": "outdoor.wheelbarrow",
- "fingerprint": "f105dc18b019"
+ "fingerprint": "f105dc18b019",
+ "license": {
+  "source": "own",
+  "spdx": "own",
+  "author": "Blocky Studio procedural builder outdoor.wheelbarrow",
+  "url": null
+ },
+ "style": "blocky",
+ "placement": {
+  "on": "floor",
+  "clearance": 0.3,
+  "indoor": false,
+  "outdoor": true,
+  "zones": [
+   "yard",
+   "garden"
+  ],
+  "near": [],
+  "avoid": [
+   "door",
+   "doorstep"
+  ],
+  "scale": [
+   0.9,
+   1.1
+  ]
+ },
+ "affordances": {
+  "hold": {
+   "grip": {
+    "two": [
+     [
+      -0.25,
+      0.72,
+      0.55
+     ],
+     [
+      0.25,
+      0.72,
+      0.55
+     ]
+    ]
+   },
+   "hold": "upright",
+   "hands": "two"
+  },
+  "carry": {
+   "grip": {
+    "two": [
+     [
+      -0.25,
+      0.72,
+      0.55
+     ],
+     [
+      0.25,
+      0.72,
+      0.55
+     ]
+    ]
+   },
+   "hands": "two"
+  }
+ }
 }

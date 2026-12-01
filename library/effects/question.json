@@ -1,0 +1,20 @@
+{
+ "type": "pop",
+ "desc": "A comic '?' beside a head: confusion, doubt",
+ "tags": [
+  "confused",
+  "doubt",
+  "question",
+  "comedy",
+  "mark"
+ ],
+ "shape": "?",
+ "color": "#7AD0FF",
+ "outline": "#10202A",
+ "size": 0.34,
+ "up": 0.06,
+ "side": 0.24,
+ "glow": 1.2,
+ "tilt": 0.18,
+ "wobble": 0.25
+}

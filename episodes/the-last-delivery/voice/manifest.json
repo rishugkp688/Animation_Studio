@@ -1,0 +1,79 @@
+{
+ "n01": {
+  "key": "ef7786a4a87b",
+  "voice": "sam",
+  "engine": "qwen3",
+  "speaker": "aiden",
+  "text": "Last delivery before sunset."
+ },
+ "n02": {
+  "key": "cc578c129f76",
+  "voice": "sam",
+  "engine": "qwen3",
+  "speaker": "aiden",
+  "text": "Easy."
+ },
+ "d01": {
+  "key": "e2f0f33e17b3",
+  "voice": "sam",
+  "engine": "qwen3",
+  "speaker": "aiden",
+  "text": "Watch out!"
+ },
+ "d02": {
+  "key": "820596a45ab0",
+  "voice": "sam",
+  "engine": "qwen3",
+  "speaker": "aiden",
+  "text": "No, no, no!"
+ },
+ "d03": {
+  "key": "39341e2a84a2",
+  "voice": "sam_shout",
+  "engine": "qwen3",
+  "speaker": "aiden",
+  "text": "Hey! Wait!"
+ },
+ "d04": {
+  "key": "44c676c9173b",
+  "voice": "sam_tired",
+  "engine": "qwen3",
+  "speaker": "aiden",
+  "text": "Got you."
+ },
+ "d05": {
+  "key": "cb47540467e0",
+  "voice": "sam_tired",
+  "engine": "qwen3",
+  "speaker": "aiden",
+  "text": "Delivery for Mrs. Rose."
+ },
+ "r01": {
+  "key": "45b7a35ee3d1",
+  "voice": "rose",
+  "engine": "qwen3",
+  "speaker": "serena",
+  "text": "It's from my grandson."
+ },
+ "r02": {
+  "key": "5ae2249edfc3",
+  "voice": "rose",
+  "engine": "qwen3",
+  "speaker": "serena",
+  "text": "He made it himself."
+ },
+ "d06": {
+  "key": "412bd77cc44d",
+  "voice": "sam",
+  "engine": "qwen3",
+  "speaker": "aiden",
+  "text": "You!"
+ },
+ "d07": {
+  "key": "84fc3d0c3469",
+  "voice": "sam_tired",
+  "engine": "qwen3",
+  "speaker": "aiden",
+  "text": "Last delivery."
+ }
+}

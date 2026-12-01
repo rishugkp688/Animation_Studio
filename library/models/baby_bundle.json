@@ -54,5 +54,64 @@
  ],
  "polys": 1734,
  "builder": "home.baby_bundle",
- "fingerprint": "5435fb91e3fb"
+ "fingerprint": "5435fb91e3fb",
+ "license": {
+  "source": "own",
+  "spdx": "own",
+  "author": "Blocky Studio procedural builder home.baby_bundle",
+  "url": null
+ },
+ "style": "blocky",
+ "placement": {
+  "on": "surface",
+  "clearance": 0.05,
+  "indoor": true,
+  "outdoor": false,
+  "zones": [
+   "room"
+  ],
+  "near": [],
+  "avoid": [],
+  "scale": [
+   0.9,
+   1.1
+  ]
+ },
+ "affordances": {
+  "hold": {
+   "grip": {
+    "two": [
+     [
+      -0.13,
+      0.0,
+      0.09
+     ],
+     [
+      0.13,
+      0.0,
+      0.09
+     ]
+    ]
+   },
+   "hold": "upright",
+   "hands": "two"
+  },
+  "carry": {
+   "grip": {
+    "two": [
+     [
+      -0.13,
+      0.0,
+      0.09
+     ],
+     [
+      0.13,
+      0.0,
+      0.09
+     ]
+    ]
+   },
+   "hands": "two"
+  }
+ }
 }

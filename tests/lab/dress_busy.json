@@ -1,0 +1,55 @@
+{
+ "_lab": "Zone dressing with background life (roadmap Phase 5): the main street asks for \"busy\" dressing and two walkers and a sitter. Dressing follows the library's placement rules, the road and marks stay clear, the extras are QC'd like any actor, and the boy's walk keeps its path.",
+ "title": "Lab: busy street",
+ "fps": 24,
+ "cast": {
+  "hero": {
+   "preset": "boy_kai"
+  }
+ },
+ "lines": [],
+ "dress": {
+  "town_street": {
+   "density": "busy",
+   "seed": 2,
+   "life": {
+    "walkers": 2,
+    "sitters": 1
+   }
+  }
+ },
+ "scenes": [
+  {
+   "id": "sc1",
+   "set": "town_street",
+   "cast": {
+    "hero": {
+     "mark": "walk_n_w"
+    }
+   },
+   "shots": [
+    {
+     "id": "sh1",
+     "dur": 4.0,
+     "show": "A boy walks along a busy shopping street at sunset.",
+     "intent": {
+      "purpose": "follow",
+      "attention": "hero"
+     },
+     "act": [
+      {
+       "who": "hero",
+       "t": 0.2,
+       "do": "walk",
+       "to": [
+        -4.0,
+        5.0
+       ],
+       "direct": true
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

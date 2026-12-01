@@ -1,0 +1,233 @@
+{
+ "duration": 56.5,
+ "shots": 25,
+ "errors": [],
+ "warns": [
+  {
+   "rule": "collision.self",
+   "severity": "warn",
+   "shot": "sh09",
+   "msg": "sam.arm_l inside own torso",
+   "depth": 0.227,
+   "t0": 14.792,
+   "t1": 15.042,
+   "count": 7
+  },
+  {
+   "rule": "camera.solve",
+   "severity": "warn",
+   "shot": "sh15",
+   "msg": "camera adjusted by -36 deg, +0 deg up, distance x1.0 to clear the view",
+   "t0": 27.4,
+   "t1": 27.4,
+   "count": 1
+  },
+  {
+   "rule": "camera.solve",
+   "severity": "warn",
+   "shot": "sh17",
+   "msg": "camera adjusted by +0 deg, +10 deg up, distance x0.85 to clear the view",
+   "t0": 32.9,
+   "t1": 32.9,
+   "count": 1
+  },
+  {
+   "rule": "camera.solve",
+   "severity": "warn",
+   "shot": "sh20",
+   "msg": "sam face out of frame at t=40.72",
+   "t0": 40.7,
+   "t1": 40.7,
+   "count": 1
+  },
+  {
+   "rule": "camera.solve",
+   "severity": "warn",
+   "shot": "sh21",
+   "msg": "camera adjusted by +12 deg, +0 deg up, distance x1.0 to clear the view",
+   "t0": 43.9,
+   "t1": 43.9,
+   "count": 1
+  },
+  {
+   "rule": "cut.axis",
+   "severity": "warn",
+   "shot": "sh21",
+   "msg": "sam and rose swap screen sides across the cut from sh20",
+   "t0": 43.9,
+   "t1": 43.9,
+   "count": 1
+  },
+  {
+   "rule": "camera.solve",
+   "severity": "warn",
+   "shot": "sh23",
+   "msg": "camera adjusted by -12 deg, +0 deg up, distance x1.0 to clear the view",
+   "t0": 46.3,
+   "t1": 46.3,
+   "count": 1
+  }
+ ],
+ "cameras": {
+  "sh01": {
+   "size": "ws",
+   "side": -35,
+   "report": [],
+   "hide": []
+  },
+  "sh02": {
+   "size": "mcu",
+   "side": 25,
+   "report": [],
+   "hide": []
+  },
+  "sh03": {
+   "size": "fs",
+   "side": -70,
+   "report": [],
+   "hide": []
+  },
+  "sh04": {
+   "size": "ws",
+   "side": 165,
+   "report": [],
+   "hide": []
+  },
+  "sh05": {
+   "size": "insert",
+   "side": 0.0,
+   "report": [],
+   "hide": []
+  },
+  "sh06": {
+   "size": "ws",
+   "side": -85,
+   "report": [],
+   "hide": []
+  },
+  "sh07": {
+   "size": "insert",
+   "side": 0.0,
+   "report": [],
+   "hide": []
+  },
+  "sh08": {
+   "size": "cu",
+   "side": 20,
+   "report": [],
+   "hide": []
+  },
+  "sh09": {
+   "size": "ws",
+   "side": -60,
+   "report": [],
+   "hide": []
+  },
+  "sh10": {
+   "size": "ws",
+   "side": -50,
+   "report": [],
+   "hide": []
+  },
+  "sh11": {
+   "size": "mcu",
+   "side": 10,
+   "report": [],
+   "hide": []
+  },
+  "sh12": {
+   "size": "ms",
+   "side": 25,
+   "report": [],
+   "hide": []
+  },
+  "sh13": {
+   "size": "ws",
+   "side": -120,
+   "report": [],
+   "hide": []
+  },
+  "sh14": {
+   "size": "insert",
+   "side": 0.0,
+   "report": [],
+   "hide": []
+  },
+  "sh15": {
+   "size": "fs",
+   "side": -76,
+   "report": [
+    "camera adjusted by -36 deg, +0 deg up, distance x1.0 to clear the view"
+   ],
+   "hide": []
+  },
+  "sh16": {
+   "size": "fs",
+   "side": -100,
+   "report": [],
+   "hide": []
+  },
+  "sh17": {
+   "size": "cu",
+   "side": 25,
+   "report": [
+    "camera adjusted by +0 deg, +10 deg up, distance x0.85 to clear the view"
+   ],
+   "hide": []
+  },
+  "sh18": {
+   "size": "ws",
+   "side": 0,
+   "report": [],
+   "hide": []
+  },
+  "sh19": {
+   "size": "mcu",
+   "side": 10,
+   "report": [],
+   "hide": []
+  },
+  "sh20": {
+   "size": "two",
+   "side": 65,
+   "report": [
+    "sam face out of frame at t=40.72"
+   ],
+   "hide": []
+  },
+  "sh21": {
+   "size": "ms",
+   "side": 32,
+   "report": [
+    "camera adjusted by +12 deg, +0 deg up, distance x1.0 to clear the view"
+   ],
+   "hide": []
+  },
+  "sh23": {
+   "size": "cu",
+   "side": -27,
+   "report": [
+    "camera adjusted by -12 deg, +0 deg up, distance x1.0 to clear the view"
+   ],
+   "hide": []
+  },
+  "sh24": {
+   "size": "insert",
+   "side": 0.0,
+   "report": [],
+   "hide": []
+  },
+  "sh25": {
+   "size": "ms",
+   "side": 0,
+   "report": [],
+   "hide": []
+  },
+  "sh26": {
+   "size": "ws",
+   "side": 10,
+   "report": [],
+   "hide": []
+  }
+ }
+}

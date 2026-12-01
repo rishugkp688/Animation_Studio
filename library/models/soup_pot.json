@@ -77,5 +77,75 @@
  ],
  "polys": 1330,
  "builder": "kitchen.soup_pot",
- "fingerprint": "92346267bc82"
+ "fingerprint": "92346267bc82",
+ "license": {
+  "source": "own",
+  "spdx": "own",
+  "author": "Blocky Studio procedural builder kitchen.soup_pot",
+  "url": null
+ },
+ "style": "blocky",
+ "placement": {
+  "on": "surface",
+  "clearance": 0.05,
+  "indoor": true,
+  "outdoor": false,
+  "zones": [
+   "kitchen",
+   "counter",
+   "table"
+  ],
+  "near": [],
+  "avoid": [],
+  "scale": [
+   0.9,
+   1.1
+  ]
+ },
+ "affordances": {
+  "hold": {
+   "grip": {
+    "two": [
+     [
+      -0.225,
+      0,
+      0.165
+     ],
+     [
+      0.225,
+      0,
+      0.165
+     ]
+    ]
+   },
+   "hold": "upright",
+   "hands": "two"
+  },
+  "carry": {
+   "grip": {
+    "two": [
+     [
+      -0.225,
+      0,
+      0.165
+     ],
+     [
+      0.225,
+      0,
+      0.165
+     ]
+    ]
+   },
+   "hands": "two"
+  },
+  "contain": {
+   "inside": {
+    "r": 0.162,
+    "bottom": 0.016,
+    "rim": 0.2,
+    "fill": 0.166,
+    "wall": 0.008
+   }
+  }
+ }
 }

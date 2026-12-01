@@ -1,0 +1,120 @@
+{
+ "plan": {
+  "duration": 28.3,
+  "frames": 679,
+  "shots": [
+   "sh1",
+   "sh2",
+   "sh3",
+   "sh4",
+   "sh5"
+  ],
+  "beats": [],
+  "shot_beats": {
+   "sh1": null,
+   "sh2": null,
+   "sh3": null,
+   "sh4": null,
+   "sh5": null
+  },
+  "scratch_timing": true,
+  "digest": "9b038471e8bd4a46"
+ },
+ "effort": {
+  "shots": 5,
+  "coords": 1,
+  "coords_per_shot": 0.2,
+  "abs_times": 10,
+  "abs_times_per_shot": 2.0,
+  "hand_placed": 0,
+  "fields": 75,
+  "fields_per_shot": 15.0
+ },
+ "qc": {
+  "errors": 0,
+  "warns": 8,
+  "error_rules": {},
+  "warn_rules": {
+   "camera.solve": 1,
+   "collision.self": 2,
+   "cut.jump": 4,
+   "motion.pop": 1
+  },
+  "issues": [
+   {
+    "rule": "cut.jump",
+    "severity": "warn",
+    "shot": "sh2",
+    "t0": 5.8,
+    "t1": 5.8,
+    "msg": "same size and angle as sh1 on ['hero']"
+   },
+   {
+    "rule": "cut.jump",
+    "severity": "warn",
+    "shot": "sh3",
+    "t0": 11.1,
+    "t1": 11.1,
+    "msg": "same size and angle as sh2 on ['hero']"
+   },
+   {
+    "rule": "camera.solve",
+    "severity": "warn",
+    "shot": "sh4",
+    "t0": 15.5,
+    "t1": 15.5,
+    "msg": "hero face out of frame at t=16.73"
+   },
+   {
+    "rule": "cut.jump",
+    "severity": "warn",
+    "shot": "sh4",
+    "t0": 15.5,
+    "t1": 15.5,
+    "msg": "same size and angle as sh3 on ['hero']"
+   },
+   {
+    "rule": "collision.self",
+    "severity": "warn",
+    "shot": "sh4",
+    "t0": 20.542,
+    "t1": 22.0,
+    "msg": "hero.arm_r inside own torso"
+   },
+   {
+    "rule": "collision.self",
+    "severity": "warn",
+    "shot": "sh4",
+    "t0": 20.542,
+    "t1": 22.0,
+    "msg": "hero.arm_l inside own torso"
+   },
+   {
+    "rule": "cut.jump",
+    "severity": "warn",
+    "shot": "sh5",
+    "t0": 22.9,
+    "t1": 22.9,
+    "msg": "same size and angle as sh4 on ['hero']"
+   },
+   {
+    "rule": "motion.pop",
+    "severity": "warn",
+    "shot": "sh5",
+    "t0": 26.458,
+    "t1": 26.458,
+    "msg": "hero.leg_r snaps 27.9 deg in one frame on purpose ('skid_stop' blends in over 0.06 s): say in the picture review that the snap is meant"
+   }
+  ]
+ },
+ "seconds": {
+  "compile": 0.74,
+  "qc": 0.86,
+  "total": 1.74
+ },
+ "expect": {
+  "rules": [],
+  "missing": []
+ },
+ "ok": true
+}

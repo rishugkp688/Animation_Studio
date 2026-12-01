@@ -1,0 +1,57 @@
+{
+ "plan": {
+  "duration": 4.0,
+  "frames": 96,
+  "shots": [
+   "sh1",
+   "sh2"
+  ],
+  "beats": [],
+  "shot_beats": {
+   "sh1": null,
+   "sh2": null
+  },
+  "scratch_timing": true,
+  "digest": "fab46e97b3d3086e"
+ },
+ "effort": {
+  "shots": 2,
+  "coords": 4,
+  "coords_per_shot": 2.0,
+  "abs_times": 2,
+  "abs_times_per_shot": 1.0,
+  "hand_placed": 0,
+  "fields": 20,
+  "fields_per_shot": 10.0
+ },
+ "qc": {
+  "errors": 1,
+  "warns": 0,
+  "error_rules": {
+   "continuity.place": 1
+  },
+  "warn_rules": {},
+  "issues": [
+   {
+    "rule": "continuity.place",
+    "severity": "error",
+    "shot": "sh2",
+    "t0": 2.0,
+    "t1": 2.0,
+    "msg": "parcel was left at (0.60, 0.30) in town_park at the end of sc1, but sc2 opens with it 1.00 m away: put it back where it was, or say why in the scene's props (\"moved\": \"...\")"
+   }
+  ]
+ },
+ "seconds": {
+  "compile": 0.01,
+  "qc": 0.29,
+  "total": 0.32
+ },
+ "expect": {
+  "rules": [
+   "continuity.place"
+  ],
+  "missing": []
+ },
+ "ok": true
+}

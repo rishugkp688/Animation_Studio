@@ -45,5 +45,32 @@
  ],
  "polys": 1254,
  "builder": "accessory.domino_mask",
- "fingerprint": "16cf604ad768"
+ "fingerprint": "16cf604ad768",
+ "license": {
+  "source": "own",
+  "spdx": "own",
+  "author": "Blocky Studio procedural builder accessory.domino_mask",
+  "url": null
+ },
+ "style": "blocky",
+ "placement": {
+  "on": "worn",
+  "clearance": 0.0,
+  "indoor": true,
+  "outdoor": false,
+  "zones": [
+   "any"
+  ],
+  "near": [],
+  "avoid": [],
+  "scale": [
+   0.9,
+   1.1
+  ]
+ },
+ "affordances": {
+  "wear": {
+   "anchor": "face"
+  }
+ }
 }

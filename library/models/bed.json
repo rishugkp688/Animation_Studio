@@ -52,5 +52,47 @@
  ],
  "polys": 1456,
  "builder": "furniture.bed",
- "fingerprint": "7f335d2a1804"
+ "fingerprint": "7f335d2a1804",
+ "license": {
+  "source": "own",
+  "spdx": "own",
+  "author": "Blocky Studio procedural builder furniture.bed",
+  "url": null
+ },
+ "style": "blocky",
+ "placement": {
+  "on": "floor",
+  "clearance": 0.45,
+  "indoor": true,
+  "outdoor": false,
+  "zones": [
+   "bedroom",
+   "room"
+  ],
+  "near": [],
+  "avoid": [
+   "door",
+   "doorstep"
+  ],
+  "scale": [
+   0.9,
+   1.1
+  ]
+ },
+ "affordances": {
+  "lie": [
+   {
+    "at": [
+     0,
+     -0.3,
+     0.55
+    ],
+    "yaw": 0,
+    "kind": "bed"
+   }
+  ],
+  "put_on": {
+   "z": 0.55
+  }
+ }
 }

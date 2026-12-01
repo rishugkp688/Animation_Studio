@@ -1,0 +1,800 @@
+{
+ "title": "Second Plate",
+ "logline": "A widow who has set the table for two every night for fifty years lays her late husband's plate on his birthday, and finally lets herself go first.",
+ "theme": "Love outlives the habits it made; keeping one can mean letting it go.",
+ "audience": "Instagram Reels / TikTok, phone in hand.",
+ "style": "roblox-r6",
+ "look": "cinematic",
+ "fps": 24,
+ "narrator": "nana",
+ "_probe": "Roadmap Phase 7 probe 'Quiet room': stillness, negative space, full-body grief, prop handling at a table. Made without engine changes.",
+ "cast": {
+  "nana": {
+   "preset": "grandma_gentle",
+   "name": "Rosie",
+   "walk_style": "tired"
+  }
+ },
+ "voices": {
+  "nana": {
+   "engine": "qwen3",
+   "speaker": "serena",
+   "seed": 707,
+   "instruct": "A seventy-eight-year-old widow remembering her husband, soft and close to the microphone, wry and tender, never sentimental."
+  }
+ },
+ "props": {
+  "plate_mine": {
+   "model": "plate"
+  },
+  "plate_his": {
+   "model": "plate"
+  },
+  "cup": {
+   "model": "teacup"
+  },
+  "pot": {
+   "model": "teapot"
+  }
+ },
+ "lines": [
+  {
+   "id": "n01",
+   "who": "nana",
+   "kind": "vo",
+   "text": "Fifty years, I carried two plates down this hall."
+  },
+  {
+   "id": "n02",
+   "who": "nana",
+   "kind": "vo",
+   "text": "And I always poured his tea first.",
+   "not_shown": {
+    "poured": "Told as memory here; the pour is shown at the end, turned round.",
+    "tea": "Told as memory here; the tea is poured and drunk at the end."
+   }
+  },
+  {
+   "id": "n03",
+   "who": "nana",
+   "kind": "vo",
+   "text": "Walter said I worried too much. I said he was slow."
+  },
+  {
+   "id": "n04",
+   "who": "nana",
+   "kind": "vo",
+   "text": "“Sit down, Rosie. I’m right here.”"
+  },
+  {
+   "id": "n05",
+   "who": "nana",
+   "kind": "vo",
+   "text": "Tonight he would have been eighty."
+  },
+  {
+   "id": "n06",
+   "who": "nana",
+   "kind": "vo",
+   "text": "Some habits outlive the people they were for."
+  },
+  {
+   "id": "n07",
+   "who": "nana",
+   "kind": "vo",
+   "text": "So tonight, for the first time, I poured mine first."
+  }
+ ],
+ "beats": [
+  {
+   "id": "hook",
+   "purpose": "A widow carries a second plate down a dark hall: who is it for?",
+   "emotion": 1
+  },
+  {
+   "id": "setup",
+   "purpose": "The habit and the joke between them: she fusses, he was slow.",
+   "emotion": 2
+  },
+  {
+   "id": "turn",
+   "purpose": "The empty chair answers; it is his birthday and he is gone.",
+   "emotion": -3
+  },
+  {
+   "id": "reveal",
+   "purpose": "Alone at the window: the habit was for him, not for her.",
+   "emotion": -2
+  },
+  {
+   "id": "choice",
+   "purpose": "She takes his plate away herself.",
+   "emotion": 1
+  },
+  {
+   "id": "button",
+   "purpose": "She pours her own tea first: the plant, turned.",
+   "emotion": 3
+  }
+ ],
+ "setups": [
+  {
+   "id": "tea_first",
+   "setup": "sh02",
+   "payoff": "sh13",
+   "note": "She always poured his tea first; at the end she pours her own first."
+  },
+  {
+   "id": "two_plates",
+   "setup": "sh05",
+   "payoff": "sh12",
+   "note": "Two plates either side of the cake; she carries his away."
+  }
+ ],
+ "music": [
+  {
+   "at": "sh01",
+   "mood": "warm"
+  },
+  {
+   "at": "sh07",
+   "mood": "hush"
+  },
+  {
+   "at": "sh11",
+   "mood": "pensive"
+  },
+  {
+   "at": "sh13",
+   "mood": "resolve"
+  }
+ ],
+ "scenes": [
+  {
+   "id": "sc1",
+   "set": "house_hall",
+   "time": "night",
+   "beat": "hook",
+   "ambience": "house_night",
+   "weather": "dust",
+   "cast": {
+    "nana": {
+     "at": [
+      -3.0,
+      0.0
+     ],
+     "yaw": 90
+    }
+   },
+   "props": {
+    "plate_his": {
+     "held_by": "nana",
+     "spot": "chest"
+    }
+   },
+   "start_expr": {
+    "nana": "calm"
+   },
+   "shots": [
+    {
+     "id": "sh01",
+     "beat": "hook",
+     "dur": 2.6,
+     "lines": [
+      {
+       "id": "n01",
+       "at": 0.2
+      }
+     ],
+     "show": "An old woman walks down a dark hall carrying a dinner plate.",
+     "intent": {
+      "purpose": "follow",
+      "attention": "nana",
+      "feel": "calm"
+     },
+     "act": [
+      {
+       "who": "nana",
+       "do": "walk",
+       "to": [
+        3.2,
+        0.0
+       ],
+       "dur": 5.4,
+       "direct": true,
+       "t": 0.0
+      }
+     ]
+    },
+    {
+     "id": "sh02",
+     "beat": "hook",
+     "dur": 2.4,
+     "lines": [
+      {
+       "id": "n02",
+       "at": 0.1
+      }
+     ],
+     "show": "Close on her face: a fond, private smile.",
+     "intent": {
+      "purpose": "react",
+      "attention": "nana",
+      "feel": "intimate"
+     },
+     "act": [
+      {
+       "who": "nana",
+       "t": 0.2,
+       "expr": "tender"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sc2",
+   "set": "house_kitchen",
+   "time": "night",
+   "beat": "setup",
+   "ambience": "house_night",
+   "weather": "dust",
+   "lights": {
+    "ceiling": 1
+   },
+   "cast": {
+    "nana": "door_in"
+   },
+   "props": {
+    "plate_his": {
+     "held_by": "nana",
+     "spot": "chest"
+    },
+    "plate_mine": {
+     "at": [
+      0.0,
+      -0.62,
+      0.91
+     ]
+    }
+   },
+   "start_expr": {
+    "nana": "tender"
+   },
+   "shots": [
+    {
+     "id": "sh03",
+     "beat": "setup",
+     "dur": 2.8,
+     "lines": [
+      {
+       "id": "n03",
+       "at": 0.3
+      }
+     ],
+     "show": "She comes into a kitchen where a birthday cake and one plate wait on the table.",
+     "intent": {
+      "purpose": "establish",
+      "attention": "nana",
+      "with": [
+       "plate_mine"
+      ]
+     },
+     "act": [
+      {
+       "who": "nana",
+       "do": "walk",
+       "to": [
+        -1.191,
+        0.091
+       ],
+       "face": 90,
+       "expr": "smirk",
+       "t": 0.0,
+       "direct": true
+      }
+     ]
+    },
+    {
+     "id": "sh04",
+     "beat": "setup",
+     "dur": 2.6,
+     "show": "She sets the second plate down across the table from the first.",
+     "intent": {
+      "purpose": "follow",
+      "attention": "nana",
+      "with": [
+       "plate_his"
+      ]
+     },
+     "act": [
+      {
+       "who": "nana",
+       "t": 0.3,
+       "do": "put_down",
+       "prop": "plate_his",
+       "on": [
+        -0.58,
+        0.02,
+        0.91
+       ],
+       "expr": "happy",
+       "yaw": 90,
+       "reach_lift": 0.35
+      }
+     ]
+    },
+    {
+     "id": "sh05",
+     "beat": "setup",
+     "dur": 2.0,
+     "show": "Two plates, either side of a birthday cake.",
+     "intent": {
+      "purpose": "insert",
+      "attention": [
+       "plate_his",
+       "plate_mine"
+      ]
+     },
+     "cam": {
+      "at": "cake",
+      "dist": 2.2,
+      "height": "high",
+      "yaw": 160
+     },
+     "act": [
+      {
+       "who": "nana",
+       "t": 0.2,
+       "look": "plate_his"
+      }
+     ],
+     "hold": "A still life on purpose: two plates and a cake, and nobody in the second chair. The stillness is the beat."
+    },
+    {
+     "id": "sh06",
+     "beat": "setup",
+     "dur": 2.4,
+     "lines": [
+      {
+       "id": "n04",
+       "at": 0.2
+      }
+     ],
+     "show": "She glances at the doorway, waiting for him to come in.",
+     "intent": {
+      "purpose": "react",
+      "attention": "nana"
+     },
+     "act": [
+      {
+       "who": "nana",
+       "t": 0.1,
+       "look": "door_in",
+       "expr": "hopeful"
+      }
+     ]
+    },
+    {
+     "id": "sh07",
+     "beat": "turn",
+     "dur": 3.0,
+     "lines": [
+      {
+       "id": "n05",
+       "at": 0.6
+      }
+     ],
+     "hold": "The empty chair is the answer; nothing should move but her breathing.",
+     "show": "She stands alone by the table; his chair stays empty.",
+     "intent": {
+      "purpose": "isolate",
+      "attention": "nana",
+      "space": "negative",
+      "feel": "lonely"
+     },
+     "act": [
+      {
+       "who": "nana",
+       "t": 0.2,
+       "look": [
+        0.0,
+        0.68,
+        0.95
+       ],
+       "mood": "grief"
+      }
+     ]
+    },
+    {
+     "id": "sh08",
+     "beat": "turn",
+     "dur": 2.2,
+     "show": "Her face falls as she remembers.",
+     "intent": {
+      "purpose": "react",
+      "attention": "nana",
+      "feel": "intimate"
+     },
+     "act": [
+      {
+       "who": "nana",
+       "t": 0.3,
+       "expr": "realise"
+      },
+      {
+       "who": "nana",
+       "t": 1.3,
+       "expr": "sad"
+      }
+     ],
+     "cam": {
+      "height": "slight_low"
+     }
+    }
+   ]
+  },
+  {
+   "id": "sc3",
+   "set": "house_living",
+   "time": "night",
+   "beat": "reveal",
+   "ambience": "house_night",
+   "weather": "dust",
+   "cast": {
+    "nana": {
+     "at": [
+      -2.05,
+      1.78
+     ],
+     "yaw": 170
+    }
+   },
+   "start_expr": {
+    "nana": "sad"
+   },
+   "start_mood": {
+    "nana": "grief"
+   },
+   "shots": [
+    {
+     "id": "sh09",
+     "beat": "reveal",
+     "dur": 3.0,
+     "lines": [
+      {
+       "id": "n06",
+       "at": 0.3
+      }
+     ],
+     "hold": "Her back is the picture: a still, bowed figure at the night window.",
+     "show": "From behind: she stands at the dark window, shoulders bowed.",
+     "intent": {
+      "purpose": "isolate",
+      "attention": "nana",
+      "space": "negative",
+      "feel": "lonely"
+     },
+     "cam": {
+      "side": 180
+     },
+     "act": [
+      {
+       "who": "nana",
+       "t": 0.0,
+       "look": "window",
+       "mood": "grief"
+      }
+     ]
+    },
+    {
+     "id": "sh10",
+     "beat": "reveal",
+     "dur": 2.2,
+     "show": "She turns from the window, a tear on her cheek, and nods to herself.",
+     "intent": {
+      "purpose": "react",
+      "attention": "nana",
+      "feel": "intimate"
+     },
+     "act": [
+      {
+       "who": "nana",
+       "t": 0.0,
+       "do": "walk",
+       "to": [
+        -2.35,
+        1.62
+       ],
+       "face": 10,
+       "direct": true
+      },
+      {
+       "who": "nana",
+       "t": 0.4,
+       "expr": "teary"
+      },
+      {
+       "who": "nana",
+       "t": 1.4,
+       "expr": "determined",
+       "mood": "neutral"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sc4",
+   "set": "house_kitchen",
+   "time": "night",
+   "beat": "choice",
+   "ambience": "house_night",
+   "weather": "dust",
+   "lights": {
+    "ceiling": 1
+   },
+   "cast": {
+    "nana": {
+     "at": [
+      -1.191,
+      0.091
+     ],
+     "yaw": 90
+    }
+   },
+   "start_expr": {
+    "nana": "determined"
+   },
+   "shots": [
+    {
+     "id": "sh11",
+     "beat": "choice",
+     "dur": 2.6,
+     "show": "Back in the kitchen she lifts his plate off the table.",
+     "intent": {
+      "purpose": "follow",
+      "attention": "nana",
+      "with": [
+       "plate_his"
+      ]
+     },
+     "act": [
+      {
+       "who": "nana",
+       "t": 0.2,
+       "do": "pick_up",
+       "prop": "plate_his",
+       "spot": "chest",
+       "expr": "sad",
+       "lift": 0.7
+      }
+     ],
+     "cam": {
+      "side": -45
+     }
+    },
+    {
+     "id": "sh12",
+     "beat": "choice",
+     "dur": 3.4,
+     "show": "She holds it to her chest a moment, then sets it on the counter.",
+     "intent": {
+      "purpose": "follow",
+      "attention": "nana",
+      "with": [
+       "plate_his"
+      ]
+     },
+     "act": [
+      {
+       "who": "nana",
+       "t": 0.1,
+       "expr": "touched"
+      },
+      {
+       "who": "nana",
+       "t": 0.4,
+       "do": "walk",
+       "to": [
+        -1.071,
+        0.979
+       ],
+       "face": 180,
+       "direct": true
+      },
+      {
+       "who": "nana",
+       "t": "+0.1",
+       "do": "put_down",
+       "prop": "plate_his",
+       "on": [
+        -0.99,
+        1.52,
+        0.93
+       ],
+       "yaw": 0,
+       "reach_lift": 0.35
+      }
+     ],
+     "cam": {
+      "size": "fs",
+      "side": 80
+     }
+    }
+   ],
+   "props": {
+    "plate_his": {
+     "at": [
+      -0.58,
+      0.02,
+      0.91
+     ],
+     "yaw": 90
+    },
+    "plate_mine": {
+     "at": [
+      0.0,
+      -0.62,
+      0.91
+     ]
+    }
+   }
+  },
+  {
+   "id": "sc5",
+   "set": "house_kitchen",
+   "time": "night",
+   "beat": "button",
+   "ambience": "house_night",
+   "weather": "dust",
+   "later": "She has sat down at her own place with a cup of tea.",
+   "lights": {
+    "ceiling": 1
+   },
+   "cast": {
+    "nana": "chair_s"
+   },
+   "props": {
+    "plate_his": {
+     "at": [
+      -0.99,
+      1.52,
+      0.93
+     ]
+    },
+    "plate_mine": {
+     "at": [
+      0.0,
+      -0.62,
+      0.91
+     ]
+    },
+    "cup": {
+     "at": [
+      0.26,
+      -0.73,
+      0.91
+     ]
+    },
+    "pot": {
+     "at": [
+      -0.36,
+      -0.64,
+      0.91
+     ]
+    }
+   },
+   "start_expr": {
+    "nana": "calm"
+   },
+   "shots": [
+    {
+     "id": "sh13",
+     "beat": "button",
+     "dur": 3.2,
+     "lines": [
+      {
+       "id": "n07",
+       "at": 0.3
+      }
+     ],
+     "show": "Seated at her own place, she pours tea into her own cup first.",
+     "intent": {
+      "purpose": "react",
+      "attention": "nana",
+      "with": [
+       "pot",
+       "cup"
+      ]
+     },
+     "act": [
+      {
+       "who": "nana",
+       "t": 0.1,
+       "do": "pick_up",
+       "prop": "pot",
+       "hands": "r",
+       "spot": "out"
+      },
+      {
+       "who": "nana",
+       "t": "+0.1",
+       "do": "pour",
+       "prop": "pot",
+       "into": "cup",
+       "dur": 1.4,
+       "expr": "relieved"
+      }
+     ]
+    },
+    {
+     "id": "sh14",
+     "beat": "button",
+     "dur": 2.8,
+     "show": "She puts the pot down, lifts her cup and drinks.",
+     "intent": {
+      "purpose": "react",
+      "attention": "nana",
+      "with": [
+       "cup"
+      ]
+     },
+     "act": [
+      {
+       "who": "nana",
+       "t": 0.0,
+       "do": "put_down",
+       "prop": "pot",
+       "on": [
+        -0.36,
+        -0.64,
+        0.91
+       ]
+      },
+      {
+       "who": "nana",
+       "t": "+0.1",
+       "do": "pick_up",
+       "prop": "cup",
+       "hands": "r",
+       "spot": "carry"
+      },
+      {
+       "who": "nana",
+       "t": "+0.1",
+       "do": "drink",
+       "prop": "cup",
+       "dur": 1.2,
+       "expr": "touched"
+      }
+     ],
+     "cam": {
+      "size": "cu"
+     }
+    },
+    {
+     "id": "sh15",
+     "beat": "button",
+     "dur": 3.0,
+     "hold": "The last picture rests: one woman, one cup, the cake, a quiet kitchen.",
+     "show": "Wide: she sits alone at the table, at peace.",
+     "intent": {
+      "purpose": "isolate",
+      "attention": "nana",
+      "space": "negative",
+      "feel": "calm"
+     },
+     "act": [
+      {
+       "who": "nana",
+       "t": 0.2,
+       "expr": "peaceful"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "vfx": "auto"
+}

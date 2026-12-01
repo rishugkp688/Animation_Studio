@@ -19,9 +19,10 @@ from kit.geom import overlap_depth, element_obb, segment_hits_obb  # noqa: E402
 from kit.layout import compile_plan, load_timing  # noqa: E402
 from kit.camera import project  # noqa: E402
 from kit import qc, story, sets, fonts, captions  # noqa: E402
+from kit import mathx as mx  # noqa: E402
 
 EP = ROOT / "episodes/one-hug-left"
-FILMS = ["one-hug-left", "three-words", "biggest-liar", "the-last-slice", "off-my-rocks"]   # every finished film is a regression fixture
+FILMS = ["one-hug-left", "three-words", "biggest-liar", "the-last-slice", "off-my-rocks", "the-last-delivery"]   # every finished film is a regression fixture
 
 
 class Locomotion(unittest.TestCase):
@@ -52,9 +53,12 @@ class Locomotion(unittest.TestCase):
             self.assertGreater(min(b["leg_r"].lowest(), b["leg_l"].lowest()), -0.03)
 
     def test_expressions_resolve(self):
+        from kit.acting import EYES, BROWS, MOUTHS, EXTRAS, PUPILS
         for name in EXPRESSIONS:
-            e, m, x = face_code(name)
-            self.assertTrue(0 <= e < 16 and 0 <= m < 16 and 0 <= x < 4)
+            e, b, m, x1, x2, pu, size = face_code(name)
+            self.assertTrue(0 <= e < len(EYES) and 0 <= b < len(BROWS) and 0 <= m < len(MOUTHS), name)
+            self.assertTrue(0 <= x1 < len(EXTRAS) and 0 <= x2 < len(EXTRAS) and 0 <= pu < len(PUPILS), name)
+            self.assertTrue(0.4 <= size <= 1.6, name)
 
 
 class Geometry(unittest.TestCase):
@@ -153,6 +157,10 @@ class OffMyRocks(EpisodeChecks, unittest.TestCase):
     slug = "off-my-rocks"
 
 
+class TheLastDelivery(EpisodeChecks, unittest.TestCase):
+    slug = "the-last-delivery"
+
+
 class Generality(unittest.TestCase):
     """Nothing in the engine may depend on one episode's cast or sets."""
 
@@ -238,6 +246,62 @@ class StoryGate(unittest.TestCase):
         sh["hold"] = "the silence after the news lands"
         self.assertFalse([e for e in story.lint(sp, self.timing, self.plan)["errors"] if "hold" in e])
 
+    def _line(self, sp, lid):
+        return next(l for l in sp["lines"] if l["id"] == lid)
+
+    def test_picture_check_fails_a_named_thing_that_is_not_staged(self):
+        # n01 plays at the school gate; a cake is not there
+        sp = json.loads(json.dumps(self.sp))
+        self._line(sp, "n01")["text"] = "In my town, everyone gets a cake and a number of hugs."
+        errs, _ = story.picture_check(sp, self.plan)
+        self.assertTrue([e for e in errs if "n01" in e and "'cake'" in e], errs)
+        # ... and passes once a set dressed with one is used (house_kitchen has a cake)
+        vocab = {"cake": ["thing:*cake*"], "kitchen": ["set:*kitchen*"]}
+        self.assertFalse([e for e in story.picture_check(self.sp, self.plan, vocab)[0] if "cake" in e])
+
+    def test_picture_check_finds_people_places_actions_and_time(self):
+        errs, _ = story.picture_check(self.sp, self.plan)
+        self.assertEqual(errs, [])           # one-hug-left stages what it names (its one memory line is waived)
+        sp = json.loads(json.dumps(self.sp))
+        # the hug-counter world: the first scene is at the school gate, in the morning, with Mom
+        line = self._line(sp, "n01")
+        for text, word, bad in [("At the hospital, everyone hugs.", "hospital", True),
+                                ("Every night, everyone hugs.", "night", True),
+                                ("My mom hugs everyone.", "mom", False),
+                                ("Everyone hugs at school.", "school", False)]:
+            line["text"] = text
+            hit = [e for e in story.picture_check(sp, self.plan)[0] if f"'{word}'" in e]
+            self.assertEqual(bool(hit), bad, (text, hit))
+
+    def test_picture_waiver_needs_the_word_and_a_reason(self):
+        sp = json.loads(json.dumps(self.sp))
+        line = self._line(sp, "n01")
+        line["text"] = "In my town, every night, everyone is born with hugs."
+        line["not_shown"] = {"night": "the rule is told over a morning, it applies always"}
+        errs, waived = story.picture_check(sp, self.plan)
+        self.assertFalse([e for e in errs if "n01" in e], errs)
+        self.assertTrue([w for w in waived if "n01" in w and "night" in w])
+        line["not_shown"] = {"night": "why"}
+        self.assertTrue([e for e in story.picture_check(sp, self.plan)[0] if "must say why" in e])
+        line["not_shown"] = {"dragon": "it is not in the line at all"}
+        self.assertTrue([e for e in story.picture_check(sp, self.plan)[0] if "does not say" in e])
+
+    def test_picture_vocabulary_names_real_engine_things(self):
+        # every set:, model:, expr:, fx: and do: token in studio/picture-words.json must be able to match
+        from kit import library as lib
+        from kit.acting import GESTURES
+        from kit.handling import PROP_ACTIONS
+        known = dict(set=set(sets.LIBRARY), model=set(lib.models()), expr=set(EXPRESSIONS), fx=set(lib.effects()),
+                     do=set(GESTURES) | set(PROP_ACTIONS) | story.MOVES | {"fx", "badge", "run"})
+        vocab = story.load_picture_words()
+        import fnmatch
+        for word, need in vocab.items():
+            for n in need:
+                for part in n.split("+"):
+                    kind, _, pat = part.partition(":")
+                    if kind in known:
+                        self.assertTrue(fnmatch.filter(known[kind], pat), f"'{word}': {part} matches nothing")
+
     def test_unknown_names_list_the_valid_ones(self):
         sp = json.loads(json.dumps(self.sp))
         sp["scenes"][0]["shots"][0]["act"].append({"who": "kai", "t": 0.0, "do": "cartwheel", "expr": "smug"})
@@ -246,6 +310,548 @@ class StoryGate(unittest.TestCase):
         expr = next(e for e in errs if "smug" in e)
         self.assertIn("walk", act)
         self.assertIn("teary", expr)
+
+
+class HookMotion(unittest.TestCase):
+    """hook.motion: something big moves on screen in the first second (quality bar scene.hook)."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.sp = json.loads((EP / "screenplay.json").read_text())
+        cls.timing = load_timing(EP)
+        cls.plan = compile_plan(cls.sp, cls.timing)
+        cls.hb = qc.hook_bar()
+
+    def test_off_screen_run_does_not_count(self):
+        # Lily runs 2.5 m in one-hug-left's first second, but the hook shot is on Kai and Mom
+        m = qc.hook_motion(self.plan, self.hb)
+        self.assertNotIn("lily", m["people"])
+        self.assertFalse(m["ok"])
+        rep = qc.Report()
+        qc.hook_check(self.plan, rep, self.hb)
+        self.assertEqual([i["rule"] for i in rep.issues], ["hook.motion"])
+        self.assertEqual(rep.issues[0]["severity"], "warn")
+
+    def test_on_screen_run_passes(self):
+        e = ROOT / "episodes/biggest-liar"
+        plan = compile_plan(json.loads((e / "screenplay.json").read_text()), load_timing(e))
+        m = qc.hook_motion(plan, self.hb)
+        self.assertTrue(m["ok"], m)
+        self.assertGreaterEqual(max(m["people"].values()), self.hb["min_travel_body"])
+
+    def test_big_effect_passes_and_the_bar_decides(self):
+        sp = json.loads(json.dumps(self.sp))
+        first = sp["scenes"][0]["shots"][0]
+        first["act"].append({"who": "kai", "t": 0.2, "do": "fx", "kind": "confetti"})
+        m = qc.hook_motion(compile_plan(sp, self.timing), self.hb)
+        self.assertEqual(m["fx"], ["confetti"])
+        self.assertTrue(m["ok"])
+        self.assertFalse(qc.hook_motion(compile_plan(sp, self.timing), dict(self.hb, big_fx=[]))["ok"])
+
+
+class RidingAndMovingProps(unittest.TestCase):
+    """Bicycles (mount / ride / dismount) and props that move by themselves (move, onto, in),
+    on the-last-delivery's plan."""
+
+    @classmethod
+    def setUpClass(cls):
+        e = ROOT / "episodes/the-last-delivery"
+        cls.sp = json.loads((e / "screenplay.json").read_text())
+        cls.plan = compile_plan(cls.sp, load_timing(e), solve_cameras=False)
+        cls.shots = {s["id"]: s for s in cls.plan.shots}
+        cls.sam = cls.plan.stage.performers["sam"]
+        cls.props = cls.plan.stage.props
+
+    def test_ride_ease_keeps_speed_across_chained_rides(self):
+        from kit.acting import ride_ease
+        for e in ("both", "in", "out", "none"):
+            self.assertAlmostEqual(ride_ease(0.0, e), 0.0)
+            self.assertAlmostEqual(ride_ease(1.0, e), 1.0)
+        h = 1e-4
+        cruise = (ride_ease(0.5, "none") - ride_ease(0.5 - h, "none")) / h
+        out_start = (ride_ease(h, "out") - ride_ease(0.0, "out")) / h
+        in_end = (ride_ease(1.0, "in") - ride_ease(1.0 - h, "in")) / h
+        stop = (ride_ease(1.0, "out") - ride_ease(1.0 - h, "out")) / h
+        # per unit time; with the same metres per second the joins match when distances are chosen so
+        self.assertAlmostEqual(out_start, in_end, places=3)
+        self.assertGreater(out_start, cruise)
+        self.assertLess(stop, 0.01)
+
+    def test_rider_sits_on_the_saddle_with_feet_on_the_pedals_and_hands_on_the_bars(self):
+        from kit import handling as H
+        sh = self.shots["sh03"]
+        bike = self.props["bike"]
+        for t in (sh["t0"] + 0.2, (sh["t0"] + sh["t1"]) / 2, sh["t1"] - 0.1):
+            pose = self.sam.pose(t)
+            r, o = bike.xf(t)
+            saddle = mx.v_add(o, H._m3vec(r, tuple(c * bike.scale for c in H.SADDLE)))
+            hips = pose["points"]["hips"]
+            self.assertLess(math.hypot(hips[0] - saddle[0], hips[1] - saddle[1]), 0.06, t)
+            bp = self.sam._bike_points(self.sam.base(t)["seat"], self.sam.base(t)["floor"], t)
+            for side in ("r", "l"):
+                self.assertLess(mx.v_len(mx.v_sub(pose["points"]["foot_" + side], bp["pedal_" + side])), 0.2, (t, side))   # rigid R6 legs point at the pedal
+                self.assertLess(mx.v_len(mx.v_sub(pose["points"]["hand_" + side], bp["bar_" + side])), 0.3, (t, side))
+        # the pedals turn as it rides: rigid R6 legs swing fore and aft round the crank
+        rel = []
+        for k in range(12):
+            pts = self.sam.pose(sh["t0"] + 0.2 + k * 0.1)["points"]
+            rel.append(mx.v_sub(pts["foot_r"], pts["hips"]))
+        spread = max(mx.v_len(mx.v_sub(a, b)) for a in rel for b in rel)
+        self.assertGreater(spread, 0.15)
+
+    def test_the_bike_goes_where_the_rider_rides_then_stays_parked(self):
+        s1, s9 = self.shots["sh01"], self.shots["sh09"]
+        x0 = self.props["bike"].xf(s1["t0"] + 0.1)[1]
+        x1 = self.props["bike"].xf(s1["t1"] - 0.1)[1]
+        self.assertGreater(x1[0] - x0[0], 4.0)
+        parked = [self.props["bike"].xf(s9["t0"] + d)[1] for d in (1.0, 1.8, 2.5)]
+        self.assertTrue(all(mx.v_len(mx.v_sub(p, parked[0])) < 1e-6 for p in parked))
+        self.assertEqual(self.sam.base(s9["t1"] - 0.1)["posture"], "stand")
+
+    def test_parcel_rides_in_the_basket_then_flies_onto_the_truck_and_leaves_with_it(self):
+        bike, parcel, truck = self.props["bike"], self.props["parcel"], self.props["truck"]
+        t = self.shots["sh02"]["t0"] + 0.5
+        basket = bike.point("basket", t)
+        self.assertLess(mx.v_len(mx.v_sub(parcel.xf(t)[1], basket)), 0.05)
+        flights = [st for (_, _, st) in parcel.segs if st["kind"] == "path"]
+        self.assertEqual(len(flights), 1)
+        flight = flights[0]
+        sh6 = self.shots["sh06"]
+        self.assertTrue(sh6["t0"] < flight["t0"] < sh6["t1"])        # launched during the brake
+        mid = parcel.xf((flight["t0"] + flight["t1"]) / 2)[1]
+        self.assertGreater(mid[2], max(flight["p0"][2], flight["p1"][2]) + 1.0)     # an arc, not a slide
+        land = flight["t1"]
+        self.assertLess(mx.v_len(mx.v_sub(parcel.xf(land)[1], truck.point("lip", land))), 0.05)
+        later = self.shots["sh08"]["t1"]
+        self.assertEqual(parcel.state_at(later)["kind"], "on")
+        self.assertLess(mx.v_len(mx.v_sub(parcel.xf(later)[1], truck.point("lip", later))), 0.05)
+        self.assertGreater(truck.xf(later)[1][0] - truck.xf(land)[1][0], 1.0)
+
+    def test_a_scene_can_start_with_a_prop_inside_another(self):
+        # sc3: the parcel starts on the truck's lip and comes with it to the stop line
+        sh = self.shots["sh13"]
+        for t in (sh["t0"], sh["t1"] - 0.05):
+            self.assertLess(mx.v_len(mx.v_sub(self.props["parcel"].xf(t)[1], self.props["truck"].point("lip", t))), 0.05)
+        # sc4: the card is inside the parcel the boy carries until she lifts it out
+        sh = self.shots["sh18"]
+        card, parcel = self.props["card"], self.props["parcel"]
+        self.assertEqual(card.state_at(sh["t0"] + 0.5)["kind"], "on")
+        self.assertEqual(card.holder(self.shots["sh21"]["t0"] + 0.5), "rose")
+
+    def test_moving_prop_errors_name_the_fix(self):
+        from kit.layout import CompileError
+        sp = json.loads(json.dumps(self.sp))
+        sp["scenes"][1]["shots"][0]["act"].append({"who": "sam", "t": 0.0, "do": "ride", "to": [0, 0]})
+        with self.assertRaises(CompileError) as cm:
+            compile_plan(sp, None, solve_cameras=False)
+        self.assertIn("mount", str(cm.exception))
+        sp = json.loads(json.dumps(self.sp))
+        sp["scenes"][1]["shots"][0]["act"].append({"who": "truck", "t": 0.0, "do": "move", "to": [0, 0]})
+        with self.assertRaises(CompileError) as cm:
+            compile_plan(sp, None, solve_cameras=False)
+        self.assertIn("not on stage", str(cm.exception))
+
+    def test_town_sets_load_with_their_marks(self):
+        for sid, marks in (("town_street", {"cat_bush", "brake_spot"}), ("town_park", {"path_mid"}),
+                           ("town_crossing", {"stop_truck"}), ("granny_house", {"door", "doorstep", "gate"})):
+            st = sets.load(sid)
+            self.assertTrue(marks <= set(st.marks), sid)
+            self.assertIn("sunset", st.times)
+        cross = sets.load("town_crossing")
+        self.assertEqual(cross.times["sunset"]["lights"], {"signal_red": 1, "signal_amber": 0, "signal_green": 0})
+
+
+class CameraMoves(unittest.TestCase):
+    """Orbit, crane, dolly zoom, whip, POV, shakes and focus pulls (kit/camera.py), on One Hug Left."""
+
+    @classmethod
+    def setUpClass(cls):
+        e = ROOT / "episodes/one-hug-left"
+        sp = json.loads((e / "screenplay.json").read_text())
+        cls.moves = {
+            "sh02": {"size": "mcu", "on": "lily_dad", "move": "orbit", "arc": 50},
+            "sh03": {"size": "cu", "on": "kai", "move": "dolly_zoom", "shake": [{"at": 0.4, "amp": 1.0, "dur": 0.5}]},
+            "sh06": {"size": "ms", "on": "kai", "move": "crane_down"},
+            "sh05": {"size": "cu", "on": "mom", "move": "whip", "to": "kai"},
+            "sh08": {"size": "pov", "on": "grandpa", "at": "kai"},
+            "sh01": {"size": "fs", "on": "lily_dad", "move": "push", "rack": {"to": "lily_dad", "at": 0.2}},
+        }
+        for sc in sp["scenes"]:
+            for sh in sc["shots"]:
+                if sh["id"] in cls.moves:
+                    sh["cam"] = cls.moves[sh["id"]]
+        cls.plan = compile_plan(sp, load_timing(e))
+        cls.shots = {s["id"]: s for s in cls.plan.shots}
+
+    def test_every_move_is_solved_with_its_kind(self):
+        for sid, cam in self.moves.items():
+            sol = self.shots[sid]["camera"]
+            self.assertEqual(sol["size"], cam["size"], sid)
+            if "move" in cam:
+                self.assertEqual(sol["move"], cam["move"], sid)
+
+    def test_orbit_circles_at_a_constant_distance(self):
+        from kit.camera import at
+        sh = self.shots["sh02"]
+        sol = sh["camera"]
+        ds, angs = [], []
+        for k in range(9):
+            t = sh["t0"] + (sh["t1"] - sh["t0"]) * k / 8
+            loc, aim, _ = at(sol, t)
+            ds.append(math.hypot(loc[0] - aim[0], loc[1] - aim[1]))
+            angs.append(math.atan2(loc[1] - aim[1], loc[0] - aim[0]))
+        self.assertLess(max(ds) - min(ds), 0.02)
+        self.assertGreater(abs(mx.wrap(angs[-1] - angs[0])), math.radians(40))
+
+    def test_dolly_zoom_keeps_the_subject_size_while_the_lens_changes(self):
+        from kit.camera import at
+        sh = self.shots["sh03"]
+        a = at(sh["camera"], sh["t0"])
+        b = at(sh["camera"], sh["t1"])
+        self.assertGreater(b[2] / a[2], 1.4)
+        size = lambda c: c[2] / mx.v_len(mx.v_sub(c[0], c[1]))     # noqa: E731  (image size ~ lens / distance)
+        self.assertAlmostEqual(size(a), size(b), delta=0.02 * size(a))
+
+    def test_crane_down_starts_high_and_lands_on_the_framing(self):
+        from kit.camera import at
+        sh = self.shots["sh06"]
+        a = at(sh["camera"], sh["t0"])
+        b = at(sh["camera"], sh["t1"])
+        self.assertGreater(a[0][2] - b[0][2], 2.0)
+
+    def test_whip_pan_ends_on_its_target_with_the_focus(self):
+        from kit.camera import at, focus_distance
+        sh = self.shots["sh05"]
+        loc, aim, _ = at(sh["camera"], sh["t1"] - 0.01)
+        kai = self.plan.stage.performers["kai"].pose(sh["t1"] - 0.01)["points"]["eyes"]
+        to_k = mx.v_norm(mx.v_sub(kai, loc))
+        self.assertGreater(mx.v_dot(to_k, mx.v_norm(mx.v_sub(aim, loc))), 0.99)
+        self.assertAlmostEqual(focus_distance(self.plan, sh, sh["t1"] - 0.01, loc), mx.v_len(mx.v_sub(kai, loc)), delta=0.05)
+
+    def test_pov_looks_from_the_eyes_at_the_target(self):
+        from kit.camera import at
+        sh = self.shots["sh08"]
+        t = (sh["t0"] + sh["t1"]) / 2
+        loc, aim, _ = at(sh["camera"], t)
+        eyes = self.plan.stage.performers["grandpa"].pose(t)["points"]["eyes"]
+        self.assertLess(mx.v_len(mx.v_sub(loc, eyes)), 0.35)
+        self.assertEqual(sh["camera"]["subjects"], [])
+
+    def test_a_shake_hits_and_dies_away(self):
+        from kit.camera import shake_at, view
+        sh = self.shots["sh03"]
+        sol = sh["camera"]
+        hit = sh["t0"] + 0.4
+        self.assertEqual(shake_at(sol, hit - 0.05), 0.0)
+        self.assertAlmostEqual(shake_at(sol, hit), 1.0)
+        self.assertEqual(shake_at(sol, hit + 0.6), 0.0)
+        quiet = [view(sol, hit - 0.3 + k / 48, 5)[1] for k in range(6)]
+        shaken = [view(sol, hit + k / 48, 5)[1] for k in range(6)]
+        jitter = lambda rs: max(abs(a[0] - b[0]) + abs(a[2] - b[2]) for a, b in zip(rs, rs[1:]))   # noqa: E731
+        self.assertGreater(jitter(shaken), 3 * jitter(quiet))
+        self.assertEqual(view(sol, hit + 0.1, 5), view(sol, hit + 0.1, 5))     # deterministic
+
+    def test_the_renderer_and_qc_read_the_same_camera(self):
+        from kit.camera import at
+        from kit.shotreport import _cam_at
+        sh = self.shots["sh02"]
+        t = sh["t0"] + 0.37
+        self.assertEqual(_cam_at(sh["camera"], t, sh["t0"], sh["t1"]), at(sh["camera"], t))
+
+
+class SecondaryMotion(unittest.TestCase):
+    """Wheels that turn, a brake that shows, background life (the-last-delivery)."""
+
+    @classmethod
+    def setUpClass(cls):
+        e = ROOT / "episodes/the-last-delivery"
+        cls.sp = json.loads((e / "screenplay.json").read_text())
+        cls.plan = compile_plan(cls.sp, load_timing(e), solve_cameras=False)
+        cls.shots = {s["id"]: s for s in cls.plan.shots}
+
+    def test_wheels_turn_with_the_distance_rolled(self):
+        bike = self.plan.stage.props["bike"]
+        sh = self.shots["sh03"]
+        t0, t1 = sh["t0"] + 0.1, sh["t1"] - 0.1
+        dist = math.dist(bike.xf(t0)[1][:2], bike.xf(t1)[1][:2])
+        turned = bike.spin_angle("spin_f", t1) - bike.spin_angle("spin_f", t0)
+        r = 0.33 * bike.scale
+        self.assertAlmostEqual(abs(turned), dist / r, delta=0.03 * dist / r)
+        # rolling forward turns the top of the wheel forward: a negative angle about +X
+        self.assertLess(turned, 0.0)
+
+    def test_the_braked_back_wheel_locks_in_the_skid(self):
+        bike = self.plan.stage.props["bike"]
+        sh = self.shots["sh06"]
+        skid = [t / 48 for t in range(int(sh["t0"] * 48), int(sh["t1"] * 48)) if bike._skidding(t / 48)]
+        self.assertGreater(len(skid), 4)
+        a, b = skid[0], skid[-1]
+        self.assertGreater(math.dist(bike.xf(a)[1][:2], bike.xf(b)[1][:2]), 0.2)        # still sliding
+        self.assertAlmostEqual(bike.spin_angle("spin_r", a), bike.spin_angle("spin_r", b), places=6)
+        self.assertNotAlmostEqual(bike.spin_angle("spin_f", a), bike.spin_angle("spin_f", b), places=2)
+
+    def test_braking_dips_the_bike_and_throws_the_rider_forward(self):
+        sam = self.plan.stage.performers["sam"]
+        bike = self.plan.stage.props["bike"]
+        cruise = self.shots["sh03"]["t0"] + 0.5
+        sh = self.shots["sh06"]
+        brake = max((sh["t0"] + k / 24 for k in range(int((sh["t1"] - sh["t0"]) * 24))),
+                    key=lambda t: -(sam.base(t)["seat"] or {}).get("acc", 0.0))
+        self.assertLess(sam.base(brake)["seat"]["acc"], -1.0)
+        pitch = lambda t: math.asin(max(-1.0, min(1.0, bike.xf(t)[0][2][1])))      # noqa: E731  nose up/down
+        self.assertAlmostEqual(pitch(cruise), 0.0, places=4)
+        self.assertLess(pitch(brake), -0.02)
+        self.assertGreater(sam.pose(brake)["pelvis_rot"][0], sam.pose(cruise)["pelvis_rot"][0] + 0.05)
+        self.assertTrue(any(f["kind"] == "dust_puff" and f["at"] == "bike.wheel_r" for f in self.plan.fx))
+
+    def test_a_stroll_walks_back_and_forth_until_its_time_is_up(self):
+        sp = json.loads(json.dumps(self.sp))
+        sh = sp["scenes"][0]["shots"][0]
+        sh["act"] = [a for a in sh["act"] if a.get("who") != "passer"]
+        sh["act"].append({"who": "passer", "t": 0.0, "do": "stroll", "between": [[-9.0, 4.6], [-4.0, 4.6]], "dur": 16.0, "pause": 0.6})
+        plan = compile_plan(sp, None, solve_cameras=False)
+        p = plan.stage.performers["passer"]
+        xs = [p.base(t / 4)["root"][0] - plan.sets["town_street"].offset[0] for t in range(0, 64)]
+        self.assertLess(min(xs), -8.5)
+        self.assertGreater(max(xs), -4.5)
+        turns = sum(1 for a, b, c in zip(xs, xs[1:], xs[2:]) if (b - a) * (c - b) < -1e-6)
+        self.assertGreaterEqual(turns, 1)
+        self.assertLessEqual(max(s_.t1 for s_ in p.segments if s_.kind == "walk"), 16.0)     # never past its time
+
+    def test_plants_sway_outdoors_only(self):
+        from kit.library import model, sway_for
+        self.assertIsNotNone(sway_for(model("tree_oak"), exterior=True))
+        self.assertIsNone(sway_for(model("tree_oak"), exterior=False))
+        self.assertIsNone(sway_for(model("rock_large"), exterior=True))
+        self.assertIsNone(sway_for(model("tree_oak"), exterior=True, override=False))
+        self.assertEqual(sway_for(model("trash_can"), exterior=False, override=3)[0], 3.0)
+
+    def test_vehicles_declare_their_wheels(self):
+        from kit.library import model
+        for mid, n in (("bicycle", 2), ("garbage_truck", 6), ("car", 4)):
+            spin = model(mid).get("spin") or {}
+            self.assertEqual(len(spin), n, mid)
+            self.assertTrue(all(v["axis"] == "x" and v["r"] > 0.1 for v in spin.values()), mid)
+
+
+class MotionFacesAndEffects(unittest.TestCase):
+    """Walk styles, whole-body clips, the cat on its own legs, layered faces, automatic effects."""
+
+    @classmethod
+    def setUpClass(cls):
+        e = ROOT / "episodes/the-last-delivery"
+        cls.plan = compile_plan(json.loads((e / "screenplay.json").read_text()), load_timing(e), solve_cameras=False)
+        cls.shots = {s["id"]: s for s in cls.plan.shots}
+
+    def _walk(self, style, run=False):
+        st = Stage()
+        p = st.add(Performer("a", 0.85))
+        p.place(0, (0, 0), 0, where="x")
+        return p, p.walk(0.0, [(6, 0)], run=run, style=style)
+
+    def test_walk_styles_change_the_walk_and_keep_feet_on_the_floor(self):
+        from kit.acting import WALK_STYLES
+        _, normal = self._walk(None)
+        _, tired = self._walk("tired")
+        self.assertGreater(tired, normal * 1.2)
+        for sty in WALK_STYLES:
+            for run in (False, True):
+                p, end = self._walk(sty, run)
+                low = min(min(part_boxes(p.body, p.pose(f / 24)["mats"])[l].lowest() for l in ("leg_r", "leg_l"))
+                          for f in range(int(end * 24)))
+                self.assertGreater(low, -0.03, (sty, run))
+        with self.assertRaises(ValueError):
+            self._walk("moonwalk")
+
+    def test_whole_body_clips_leave_the_ground_and_never_go_through_it(self):
+        for clip, want in (("jump", "up"), ("lie_down", "down"), ("sit_ground", "down")):
+            st = Stage()
+            p = st.add(Performer("a"))
+            p.place(0, (0, 0), 0, where="x")
+            p.gesture(0.0, 2.4, clip)
+            hips = []
+            for f in range(60):
+                po = p.pose(f / 24)
+                self.assertGreater(min(b.lowest() for b in part_boxes(p.body, po["mats"]).values()), -0.01, clip)
+                hips.append(po["points"]["hips"][2])
+            if want == "up":
+                self.assertGreater(max(hips), hips[0] + 0.25, clip)
+            else:
+                self.assertLess(min(hips), hips[0] - 0.3, clip)
+
+    def test_a_clip_never_takes_a_hand_that_holds_a_prop(self):
+        sam = self.plan.stage.performers["sam"]
+        sh = self.shots["sh24"]
+        self.assertTrue(any(g[2] == "double_take" for g in sam.gestures))
+        parcel = self.plan.stage.props["parcel"]
+        for k in range(10):
+            t = sh["t0"] + 0.1 + k * 0.15
+            hands = [sam.pose(t)["points"][h] for h in ("hand_r", "hand_l")]
+            self.assertLess(min(math.dist(hh, g) for hh in hands for g in parcel.grip_world(t)), 0.1)
+
+    def test_the_cat_gallops_on_its_legs_then_sits(self):
+        cat = self.plan.stage.props["cat"]
+        sh = self.shots["sh05"]
+        t = sh["t0"] + 0.6
+        cycles, v, _ = cat.creature._integrate(t)
+        self.assertGreater(v, 2.5)
+        a = [cat.part_euler("leg_fl", t + k / 48)[0] for k in range(12)]
+        self.assertGreater(max(a) - min(a), 0.6)                 # the legs swing
+        sit = self.shots["sh19"]["t0"] + 0.5
+        r, _ = cat.xf(sit)
+        self.assertLess(math.asin(max(-1, min(1, r[2][1]))), -0.4)   # sat back, nose up
+        self.assertAlmostEqual(cat.part_euler("leg_fl", sit)[0], cat.part_euler("leg_fl", sit + 0.5)[0], places=3)
+
+    def test_faces_mix_layers_and_blink_through_a_change(self):
+        from kit.acting import face_spec, EYES
+        f = face_spec({"base": "sad", "brows": "angry", "extra": "tears+blush"})
+        self.assertEqual((f["eyes"], f["brows"], f["extra"]), ("sad", "angry", "tears+blush"))
+        for bad in ({"base": "sad", "brows": "nope"}, {"extra": "a+b+c"}, "grinning"):
+            with self.assertRaises(ValueError):
+                face_spec(bad)
+        st = Stage()
+        p = st.add(Performer("a"))
+        p.place(0, (0, 0), 0, where="x")
+        p.face(1.0, "shock")
+        self.assertIn(EYES[p.pose(0.99)["face"]["eyes"]], ("closed",))
+        self.assertLess(p.pose(1.6)["face"]["size"], 0.8)
+
+    def test_auto_effects_follow_what_happens(self):
+        auto = [f for f in self.plan.fx if f.get("auto")]
+        kinds = {(f["kind"], f["shot"]) for f in auto}
+        self.assertIn(("exclaim", "sh06"), kinds)            # shock at the brake
+        self.assertIn(("whoosh_trail", "sh06"), kinds)       # the flung parcel
+        self.assertIn(("speed_lines", "sh05"), kinds)        # the cat at a gallop
+        self.assertNotIn(("exclaim", "sh08"), kinds)         # "mark": false
+        from kit import library as lib
+        self.assertTrue(all(f["kind"] in lib.effects() for f in auto))
+
+
+class PropClearance(unittest.TestCase):
+    """QC: a held prop must not sit over its holder's eyes; props must not pass through each other."""
+
+    @classmethod
+    def setUpClass(cls):
+        e = ROOT / "episodes/the-last-delivery"
+        cls.sp = json.loads((e / "screenplay.json").read_text())
+        cls.timing = load_timing(e)
+
+    def _face_errors(self, plan, sid):
+        sh = next(s for s in plan.shots if s["id"] == sid)
+        rep = qc.run(plan, step=4, window=(sh["t0"], sh["t1"]), shot_checks=False)
+        return [i for i in rep.merged() if i["rule"] == "prop.face"]
+
+    def test_a_letter_held_over_the_eyes_is_an_error_and_the_read_spot_is_clear(self):
+        from kit import handling as H
+        self.assertEqual(self._face_errors(compile_plan(self.sp, self.timing, solve_cameras=False), "sh21"), [])
+        saved = H.SPOTS_TWO["read"]
+        H.SPOTS_TWO["read"] = (0.0, 2.0, 0.75)       # the old spot: the card at eye level, 4 cm off the face
+        try:
+            errs = self._face_errors(compile_plan(self.sp, self.timing, solve_cameras=False), "sh21")
+        finally:
+            H.SPOTS_TWO["read"] = saved
+        self.assertTrue(errs)
+        self.assertIn("card", errs[0]["msg"])
+
+    def test_props_passing_through_each_other_are_caught(self):
+        plan = compile_plan(self.sp, self.timing, solve_cameras=False)
+        sh = next(s for s in plan.shots if s["id"] == "sh26")
+        t = sh["t0"] + 0.5
+        # make two unrelated props overlap on purpose: the parcel set down where the cat sits
+        cat, parcel = plan.stage.props["cat"], plan.stage.props["parcel"]
+        if cat.xf(t) is None:
+            self.skipTest("cat not on stage in sh26")
+        parcel.add(t - 0.2, {"kind": "world", "pos": tuple(cat.xf(t)[1]), "yaw": 0.0, "set": cat.where(t)})
+        rep = qc.run(plan, step=2, window=(t - 0.1, t + 0.3), shot_checks=False)
+        self.assertTrue(any(i["rule"] == "prop.collision" and "inside prop" in i["msg"] for i in rep.merged()))
+
+    def test_a_prop_lifted_out_of_its_parcel_is_allowed(self):
+        plan = compile_plan(self.sp, self.timing, solve_cameras=False)
+        sh = next(s for s in plan.shots if s["id"] == "sh20")
+        rep = qc.run(plan, step=2, window=(sh["t0"], sh["t1"]), shot_checks=False)
+        self.assertFalse([i for i in rep.merged() if "inside prop card" in i["msg"] or "card inside prop" in i["msg"]])
+
+
+class Direction(unittest.TestCase):
+    """Set dressing, frame cheats, frame density and the blocking plan (kit/direction.py)."""
+
+    @classmethod
+    def setUpClass(cls):
+        e = ROOT / "episodes/the-last-delivery"
+        cls.sp = json.loads((e / "screenplay.json").read_text())
+        cls.timing = load_timing(e)
+        sp = json.loads(json.dumps(cls.sp))
+        sp["dress"] = {"town_park": [{"model": "trash_can", "at": [3.0, 3.6]}, {"model": "lamp_post", "at": [-4.0, 3.6]}]}
+        for sc in sp["scenes"]:
+            for sh in sc["shots"]:
+                if sh["id"] == "sh12":
+                    sh["frame"] = [{"model": "trash_can", "place": "fg_left"}, {"model": "tree_oak", "place": "bg_right"}]
+        cls.dressed = compile_plan(sp, cls.timing)
+        plain = json.loads(json.dumps(cls.sp))
+        for sc in plain["scenes"]:
+            for sh in sc["shots"]:
+                if sh["id"] == "sh12":
+                    sh.pop("frame", None)       # the film's own cheats for this shot, to compare with none
+        cls.plain = compile_plan(plain, cls.timing)
+
+    def test_ray_obb(self):
+        from kit.geom import ray_obb
+        from kit.rig import OBB
+        b = OBB("b", (5, 0, 0), [(1, 0, 0), (0, 1, 0), (0, 0, 1)], (1, 1, 1))
+        self.assertAlmostEqual(ray_obb((0, 0, 0), (1, 0, 0), b), 4.0)
+        self.assertIsNone(ray_obb((0, 0, 0), (0, 1, 0), b))
+        self.assertIsNone(ray_obb((0, 0, 0), (1, 0, 0), b, t_max=3.0))
+        self.assertEqual(ray_obb((5, 0, 0), (1, 0, 0), b), 0.0)
+
+    def test_film_dressing_becomes_part_of_the_set(self):
+        park = self.dressed.sets["town_park"]
+        names = {e["name"] for e in park.elements}
+        self.assertIn("dress0.trash_can", names)
+        self.assertTrue(any(n.startswith("dress0.trash_can.col") for n in names))    # solid: QC and paths see it
+        self.assertNotIn("dress0.trash_can", {e["name"] for e in self.plain.sets["town_park"].elements})
+        from kit.layout import CompileError
+        sp = json.loads(json.dumps(self.sp))
+        sp["dress"] = {"no_such_set": [{"model": "trash_can", "at": [0, 0]}]}
+        with self.assertRaises(CompileError):
+            compile_plan(sp, self.timing, solve_cameras=False)
+
+    def test_cheats_frame_the_shot_without_hiding_the_subject(self):
+        from kit.camera import at, project
+        from kit.direction import model_box
+        from kit.geom import segment_hits_obb
+        ds = [d for d in self.dressed.dressing if d["shot"] == "sh12"]
+        self.assertEqual({d["place"] for d in ds}, {"fg_left", "bg_right"})
+        sh = next(s for s in self.dressed.shots if s["id"] == "sh12")
+        subj = sh["camera"]["subjects"][0]
+        for k in range(5):
+            t = sh["t0"] + (sh["t1"] - sh["t0"]) * (0.05 + 0.9 * k / 4)
+            loc, aim, lens = at(sh["camera"], t)
+            eyes = self.dressed.stage.performers[subj].pose(t)["points"]["eyes"]
+            for d in ds:
+                self.assertFalse(segment_hits_obb(loc, mx.v_lerp(eyes, loc, 0.05), model_box(d["model"], d["pos"], d["yaw"], d["scale"]), shrink=0.02))
+        fg = next(d for d in ds if d["place"] == "fg_left")
+        loc, aim, lens = at(sh["camera"], sh["t0"] + (sh["t1"] - sh["t0"]) * 0.6)
+        x = project(loc, aim, lens, (fg["pos"][0], fg["pos"][1], fg["pos"][2] + 0.5))[0]
+        self.assertLess(x, 0.3)                       # on the left edge of the frame
+
+    def test_density_sees_the_cheats(self):
+        from kit.direction import frame_density
+        a = frame_density(self.plain, next(s for s in self.plain.shots if s["id"] == "sh12"))
+        b = frame_density(self.dressed, next(s for s in self.dressed.shots if s["id"] == "sh12"))
+        self.assertFalse(a["layers"]["fg"])
+        self.assertTrue(b["layers"]["fg"])
+        self.assertGreater(b["n_things"], a["n_things"])
+        for k in ("sky", "surface", "things", "actors"):
+            self.assertTrue(0.0 <= b[k] <= 1.0)
+
+    def test_blocking_plan_draws_every_shot_and_person(self):
+        from kit.direction import blocking_svg
+        svg = blocking_svg(self.dressed, "sc2")
+        self.assertTrue(svg.startswith("<svg"))
+        for sid in ("sh10", "sh11", "sh12"):
+            self.assertTrue(sid in svg, sid)
+        self.assertTrue(">sam<" in svg)
+        self.assertTrue("(shot 3)" in svg, "the shot's cheats are drawn")
 
 
 class Fonts(unittest.TestCase):
@@ -274,7 +880,8 @@ class Fonts(unittest.TestCase):
 STYLE_MODULES = {"rig", "acting", "faces", "hair", "blender_build", "set_tour", "library_build", "fx_build"}
 SEAM = {
     "rig": {"Body", "part_boxes", "points", "joint_matrices", "OBB"},
-    "acting": {"Performer", "Stage", "EXPRESSIONS", "GESTURES"},
+    "acting": {"Performer", "Stage", "EXPRESSIONS", "GESTURES", "FACE_LAYERS", "face_spec", "expr_name", "WALK_STYLES",
+               "layer_mask", "MASKS"},     # masks name body parts (legs, arms, head), not joints: style-neutral
     "faces": set(),
     "blender_build": set(),
 }
@@ -337,6 +944,14 @@ class Catalog(unittest.TestCase):
         errs = catalog.validate(sp, catalog.schema())
         self.assertTrue(any(e.startswith("$.scenes[0].set") and "school_gate" in e for e in errs), errs)
         self.assertTrue(any(e.startswith("$.scenes[0].shots[0].cam.size") and "mcu" in e for e in errs), errs)
+
+    def test_a_film_told_only_in_dialogue_needs_no_narrator(self):
+        from kit import catalog
+        sp = json.loads((EP / "screenplay.json").read_text())
+        sp["narrator"] = None
+        self.assertEqual(catalog.validate(sp, catalog.schema()), [])
+        sp["narrator"] = 3
+        self.assertTrue(catalog.validate(sp, catalog.schema()))
 
     def test_catalog_comes_from_the_engine(self):
         from kit import catalog, camera
@@ -673,7 +1288,9 @@ class Voice(unittest.TestCase):
         # layout emits pickup / handover / putdown; the mix must not drop them silently
         from kit import catalog
         src = (ROOT / "scripts" / "kit" / "layout.py").read_text()
-        emitted = set(re.findall(r'events\.append\(\(t[^,]*, "(\w+)"', src)) - {"cloth", "badge", "sit"}
+        # markers that carry no sound of their own: a throw's release (its "whoosh" is emitted beside
+        # it) and a reaction (the body moves; what it reacts to made the noise)
+        emitted = set(re.findall(r'events\.append\(\(t[^,]*, "(\w+)"', src)) - {"cloth", "badge", "sit", "release", "react"}
         self.assertTrue({"pickup", "putdown", "handover"} <= emitted, emitted)
         self.assertFalse(emitted - set(catalog._dict_keys("sound.py", "SFX")))
 
@@ -713,7 +1330,8 @@ class Library(unittest.TestCase):
         from kit.acting import GESTURES
         clips = lib.motions()
         self.assertGreaterEqual(len(clips), 25)
-        allowed = {"u", "arm_r", "arm_l", "neck", "neck_set", "gaze", "lean", "crouch", "aim_r", "aim_l", "aim_r_offset", "aim_l_offset"}
+        allowed = {"u", "arm_r", "arm_l", "neck", "neck_set", "gaze", "lean", "crouch", "aim_r", "aim_l", "aim_r_offset", "aim_l_offset",
+                   "leg_r", "leg_l", "lift", "body", "plant"}   # whole-body channels and their planted feet (2026-12)
         for cid, c in clips.items():
             self.assertIn(cid, GESTURES)
             us = [k["u"] for k in c["keys"]]
@@ -721,6 +1339,10 @@ class Library(unittest.TestCase):
             self.assertTrue(0 <= us[0] and us[-1] <= 1, cid)
             for k in c["keys"]:
                 self.assertFalse(set(k) - allowed, f"{cid}: unknown channel {set(k) - allowed}")
+                self.assertIn(k.get("plant", "rl"), ("rl", "r", "l", ""), cid)
+            # a clip that moves the whole body says which feet stay on their spots (roadmap Phase 1)
+            if lib.whole_body(c):
+                self.assertTrue(any("plant" in k for k in c["keys"]), f"{cid}: whole-body clip without a \"plant\" channel")
         loop = clips["clap"]
         # a looping clip held longer than its length keeps cycling inside its loop, then plays its outro
         mid = [lib.clip_time(loop, t, 5.0) for t in (1.0, 2.0, 3.0)]
@@ -735,6 +1357,37 @@ class Library(unittest.TestCase):
         p.gesture(0.5, 2.1, "cheer")
         up = p.pose(1.2)["arm_r"]
         self.assertLess(up[0], rest[0] - 2.0)      # arm swung up overhead
+
+    def test_clip_plant_keeps_the_foot_on_its_spot(self):
+        # the planted foot of a whole-body clip stays put (the body moves over it), the free one
+        # moves, and QC is told which is which
+        st = Stage()
+        p = st.add(Performer("a", 1.0))
+        p.place(0, (0, 0), 0.0, where="x")
+        p.gesture(0.3, 1.5, "stumble")
+        r0, l0 = p.pose(0.2)["points"]["foot_r"], p.pose(0.2)["points"]["foot_l"]
+        moved_l = 0.0
+        for f in range(8, 40):
+            pose = p.pose(f / 24)
+            self.assertEqual(pose["feet_planted"], {"r": True, "l": False})
+            r = pose["points"]["foot_r"]
+            self.assertLess(math.hypot(r[0] - r0[0], r[1] - r0[1]), 0.002)
+            l_ = pose["points"]["foot_l"]
+            moved_l = max(moved_l, math.hypot(l_[0] - l0[0], l_[1] - l0[1]))
+        self.assertGreater(moved_l, 0.1)
+        # the action can plant the other way ("plant": "l"), mirrored clips swap sides
+        from kit.acting import GESTURES
+        self.assertEqual(GESTURES["stumble"].plant(0.2, 1.2, {"plant": "l"}), {"l"})
+        self.assertEqual(GESTURES["stumble"].plant(0.2, 1.2, {"mirror": True}), {"l"})
+
+    def test_crouching_clip_steps_its_free_foot(self):
+        # kneeling frees one foot: it lifts off the floor while it travels instead of skating
+        st = Stage()
+        p = st.add(Performer("a", 1.0))
+        p.place(0, (0, 0), 0.0, where="x")
+        p.gesture(0.3, 2.1, "kneel")
+        lifted = max(min(c[2] for c in part_boxes(p.body, p.pose(f / 24)["mats"])["leg_l"].corners()) for f in range(8, 30))
+        self.assertGreater(lifted, 0.08)
 
     def test_mirrored_clip_is_the_reflection(self):
         # "mirror": true plays a clip with the other hand, aim and lean included
@@ -1164,6 +1817,640 @@ class Contacts(unittest.TestCase):
         self.assertEqual(len(lib.model("training_dummy")["collide"]), 4)
         self.assertTrue(lib.model("batting_tee")["solid"])
 
+
+class Validation(unittest.TestCase):
+    """Roadmap Phase 1: animals' paws, props at rest, continuity across cuts (the lab fixtures
+    in tests/lab/ carry the injected faults; tests/test_studio.py runs them)."""
+
+    @staticmethod
+    def _lab(name):
+        return compile_plan(json.loads((ROOT / "tests/lab" / f"{name}.json").read_text()), None)
+
+    def test_gait_keeps_a_down_paw_still_on_the_ground(self):
+        from kit.creature import _gait_offset
+        duty, reach = 0.5, 0.2
+        # on the ground the paw goes back as far as the body goes forward, at an even rate
+        xs = [_gait_offset(u / 100 * duty, duty, reach) for u in range(101)]
+        steps = [b - a for a, b in zip(xs, xs[1:])]
+        self.assertAlmostEqual(max(steps), min(steps), places=9)
+        self.assertAlmostEqual(xs[-1] - xs[0], reach, places=9)
+        # and the cycle closes: back at the front where the next stance starts
+        self.assertAlmostEqual(_gait_offset(0.999999, duty, reach), _gait_offset(0.0, duty, reach), places=4)
+
+    def test_cat_paws_hold_at_every_speed(self):
+        from kit.creature import paws
+        for speed in (0.4, 1.5, 4.5):
+            sp = json.loads((ROOT / "tests/lab/cat.json").read_text())
+            sh = sp["scenes"][0]["shots"][0]
+            sh["act"] = [{"who": "cat", "t": 0.3, "do": "move", "to": [3.0, 0.0], "speed": speed}]
+            plan = compile_plan(sp, None)
+            tr = plan.stage.props["cat"]
+            prev = None
+            for f in range(int(plan.duration * 24)):
+                t = f / 24
+                P, down = paws(tr, t), tr.creature.stance(t)
+                if prev:
+                    for n in P:
+                        if down[n] and prev[1][n]:
+                            self.assertLess(math.hypot(P[n][0] - prev[0][n][0], P[n][1] - prev[0][n][1]), qc.PAW_SLIDE, (speed, t, n))
+                prev = (P, down)
+
+    def test_a_paw_that_skates_is_caught(self):
+        # mutation: legs that sweep further than the body travels make every down paw skate
+        from unittest import mock
+        from kit import creature
+        real = creature._gait_offset
+        with mock.patch.object(creature, "_gait_offset", lambda ph, duty, reach: real(ph, duty, 1.6 * reach)):
+            plan = self._lab("cat")
+            rep = qc.run(plan, window=(0.0, 3.0), shot_checks=False)
+        self.assertTrue(any(i["rule"] == "creature.feet" and "slides" in i["msg"] for i in rep.merged()))
+
+    def test_a_hand_over_is_not_a_prop_at_rest(self):
+        # give: between two people's hands for a moment, not resting in the air
+        e = ROOT / "episodes/soup-test"
+        plan = compile_plan(json.loads((e / "screenplay.json").read_text()), load_timing(e), solve_cameras=False)
+        passes = [st for _, _, st in plan.stage.props["pot"].segs if st.get("pass")]
+        self.assertTrue(passes)
+        self.assertFalse([ts for ts, st in qc._rests(plan.stage.props["pot"], plan) if st.get("pass")])
+
+    def test_paving_is_flush_with_the_floor(self):
+        # a sidewalk 10 cm up hid every foot and paw on it (found by creature.feet)
+        for sid in ("school_gate", "town_street", "town_crossing", "granny_house"):
+            s = sets.load(sid)
+            for e in s.elements:
+                if e.get("solid") or not any(w in e["name"] for w in ("sidewalk", "walk", "corner")) or ".kerb" in e["name"]:
+                    continue
+                b = element_obb(e)
+                if b is not None and b.aabb()[1][2] > 0.01 and b.aabb()[0][2] < 0.01:
+                    self.assertLessEqual(b.aabb()[1][2], qc.GROUND_COVER, f"{sid}: {e['name']}")
+
+    def test_a_hold_ends_on_the_cut(self):
+        # a prop held at the end of one scene and placed fresh in the next: the old hold does not
+        # blend out across the cut (an arm sweeping through the body in the new scene's first frames)
+        plan = self._lab("continuity_hold")
+        t0 = plan.shots[1]["t0"]
+        hero = plan.stage.performers["hero"]
+        holds = [g for g in hero.gestures if g[2] == "handle" and g[0] < t0]
+        self.assertTrue(holds and all(g[1] < t0 and g[3].get("blend_out") == 0.0 for g in holds))
+
+
+class ShotIntent(unittest.TestCase):
+    """Roadmap Phase 2: a shot says what it is for; the camera, attention checks and density notes follow."""
+
+    @staticmethod
+    def _lab(name):
+        return json.loads((ROOT / "tests/lab" / f"{name}.json").read_text())
+
+    def test_intent_fills_only_what_the_camera_leaves_out(self):
+        from kit import intent
+        sp = self._lab("attention_ok")
+        sh = sp["scenes"][0]["shots"][0]
+        sh.pop("cam")
+        sh["intent"] = {"purpose": "react", "attention": "hero", "feel": "intimate"}
+        plan = compile_plan(json.loads(json.dumps(sp)), None)
+        cam = plan.shots[0]["cam"]
+        self.assertEqual(cam["size"], "cu")                 # react is an mcu; intimate steps one closer
+        self.assertEqual(cam["on"], "hero")
+        self.assertIn(cam["move"], ("push", "drift"))
+        self.assertEqual(intent.measure(plan, plan.shots[0])["on_target"], True)
+        sh["cam"] = {"size": "ws", "height": "high"}
+        plan = compile_plan(json.loads(json.dumps(sp)), None)
+        cam = plan.shots[0]["cam"]
+        self.assertEqual((cam["size"], cam["height"], cam["on"]), ("ws", "high", "hero"))   # what is written wins
+
+    def test_a_thing_gets_an_insert_seen_from_the_audience_side(self):
+        sp = self._lab("attention_ok")
+        sc = sp["scenes"][0]
+        sc["shots"].append({"id": "sh2", "dur": 1.5, "show": "The parked car behind him.",
+                            "intent": {"purpose": "insert", "attention": "car"}, "act": [{"who": "hero", "t": 0.1, "look": "car"}]})
+        plan = compile_plan(sp, None)
+        a, b = plan.shots
+        self.assertEqual(b["cam"]["size"], "insert")
+        self.assertEqual(b["cam"]["at"], "car")
+        from kit.camera import at
+        car = plan.stage.props["car"].xf(b["t0"])[1]
+        prev = at(a["camera"], a["t1"])[0]
+        now = at(b["camera"], b["t0"])[0]
+        # the insert camera stands on the same side of the car as the shot before it
+        self.assertGreater((prev[0] - car[0]) * (now[0] - car[0]) + (prev[1] - car[1]) * (now[1] - car[1]), 0.0)
+
+    def test_unknown_intent_words_fail_by_name(self):
+        from kit.layout import CompileError
+        sp = self._lab("attention_ok")
+        sp["scenes"][0]["shots"][0]["intent"] = {"purpose": "wander", "attention": "hero"}
+        with self.assertRaisesRegex(CompileError, "purpose 'wander'"):
+            compile_plan(sp, None)
+
+    def test_decoy_competes_and_the_parked_twin_does_not(self):
+        from kit import intent
+        bad = compile_plan(self._lab("attention_decoy"), None)
+        ok = compile_plan(self._lab("attention_ok"), None)
+        m = intent.measure(bad, bad.shots[0])
+        self.assertEqual([c["id"] for c in m["competes"]], ["car"])
+        self.assertTrue(intent.measure(ok, ok.shots[0])["on_target"])
+        # naming the car as company excuses it
+        sp = self._lab("attention_decoy")
+        sp["scenes"][0]["shots"][0]["intent"]["with"] = ["car"]
+        plan = compile_plan(sp, None)
+        self.assertTrue(intent.measure(plan, plan.shots[0])["on_target"])
+
+    def test_negative_space_or_a_hold_excuses_density_notes(self):
+        from kit import direction
+        shot = {"spec": {"id": "x"}, "camera": {"size": "ws"}}
+        dens = dict(bare=0.9, n_things=1, layers={"fg": [], "mid": ["a"], "bg": []})
+        flags, exc = direction.judge_density(shot, dens)
+        self.assertEqual(len(flags), 2)
+        self.assertEqual(exc, [])
+        for spec in ({"intent": {"purpose": "react", "attention": "a", "space": "negative"}},
+                     {"intent": {"purpose": "isolate", "attention": "a"}}, {"hold": "the silence is the point"}):
+            flags, exc = direction.judge_density(dict(shot, spec=spec), dens)
+            self.assertEqual(flags, [])
+            self.assertEqual(len(exc), 2)
+
+    def test_story_gate_counts_sizes_from_intent(self):
+        from kit.intent import size_for, of
+        self.assertEqual(size_for(of({"intent": {"purpose": "isolate", "attention": "a", "feel": "lonely"}})), "ews")
+        self.assertEqual(size_for(of({"intent": "insert", "cam": {"at": "cup"}})), "insert")
+
+    def test_the_last_delivery_lands_attention_and_compiles_from_intent_alone(self):
+        from kit import intent
+        e = ROOT / "episodes/the-last-delivery"
+        sp = json.loads((e / "screenplay.json").read_text())
+        plan = compile_plan(json.loads(json.dumps(sp)), load_timing(e))
+        summ = intent.film_summary(plan)
+        self.assertEqual(summ["shots"], len(plan.shots))
+        self.assertGreaterEqual(summ["share"], 0.95, [m["shot"] for m in summ["per_shot"] if not m["on_target"]])
+        # the same film with every "cam" and "frame" removed: intent alone gives cameras that solve clean
+        for sc in sp["scenes"]:
+            for sh in sc["shots"]:
+                sh.pop("cam", None)
+                sh.pop("frame", None)
+        plan = compile_plan(sp, load_timing(e))
+        good = [sh["id"] for sh in plan.shots
+                if not [r for r in sh["camera"]["report"] if not r.startswith("camera adjusted")] and intent.measure(plan, sh)["on_target"]]
+        self.assertGreaterEqual(len(good) / len(plan.shots), 0.9, sorted(set(s["id"] for s in plan.shots) - set(good)))
+
+
+class Attitude(unittest.TestCase):
+    """Roadmap Phase 3: body attitude, layer masks, intensity/tempo, secondary motion."""
+
+    @staticmethod
+    def _lab(name):
+        return json.loads((ROOT / "tests/lab" / f"{name}.json").read_text())
+
+    def test_walk_styles_are_attitude_presets_with_their_old_numbers(self):
+        from kit import attitude
+        from kit.acting import walk_style, WALK_STYLES
+        self.assertEqual(walk_style("tired")["stride"], 0.78)
+        self.assertEqual(walk_style("sprint")["arm_fwd"], -0.3)
+        for m in attitude.MOODS:
+            self.assertIn(m, WALK_STYLES)          # every mood walks its own way
+        with self.assertRaisesRegex(ValueError, "unknown walk style"):
+            walk_style("moonwalk")
+
+    def test_a_mood_sinks_in_over_its_settle_time(self):
+        from kit import attitude
+        tl = [(1.0, "grief")]
+        self.assertEqual(attitude.blend(tl, 0.5)["head"], 0.0)
+        mid = attitude.blend(tl, 1.0 + attitude.posture("grief")["settle"] / 2)["head"]
+        self.assertTrue(0.0 < mid < attitude.posture("grief")["head"])
+        self.assertAlmostEqual(attitude.blend(tl, 5.0)["head"], attitude.posture("grief")["head"])
+        self.assertEqual(attitude.posture({"base": "joy", "head": 0.3})["head"], 0.3)
+
+    def test_core_moods_read_with_the_face_hidden(self):
+        import studio
+        feats, pairs = studio.mood_legibility()
+        self.assertEqual(set(feats), set(__import__("kit.attitude", fromlist=["CORE"]).CORE))
+        self.assertGreaterEqual(pairs[0][0], studio.MOOD_DISTINCT, pairs[:3])
+
+    def test_a_walk_in_a_mood_walks_like_it(self):
+        sp = self._lab("walk")
+        sp["scenes"][0]["shots"][0]["act"][0]["mood"] = "grief"
+        sad = compile_plan(json.loads(json.dumps(sp)), None).stage.performers["hero"]
+        sp["scenes"][0]["shots"][0]["act"][0]["mood"] = "joy"
+        glad = compile_plan(sp, None).stage.performers["hero"]
+        w = lambda p: next(s for s in p.segments if s.kind == "walk")     # noqa: E731
+        self.assertGreater(w(sad).t1 - w(sad).t0, w(glad).t1 - w(glad).t0)   # grief walks slower
+        self.assertGreater(sad.pose(1.5)["neck"][0], glad.pose(1.5)["neck"][0])   # and hangs its head
+
+    def test_masks_keep_a_clip_off_the_parts_it_is_not_given(self):
+        from kit.acting import layer_mask
+        self.assertEqual(layer_mask("upper"), frozenset(("spine", "arm_r", "arm_l", "head", "face")))
+        with self.assertRaises(ValueError):
+            layer_mask("tail")
+        sp = self._lab("walk")
+        acts = sp["scenes"][0]["shots"][0]["act"]
+        acts.append({"who": "hero", "t": 0.2, "do": "cheer", "dur": 1.6, "mask": "arm_r"})
+        p = compile_plan(json.loads(json.dumps(sp)), None).stage.performers["hero"]
+        acts[-1].pop("mask")
+        q = compile_plan(sp, None).stage.performers["hero"]
+        t = 0.9
+        self.assertAlmostEqual(p.pose(t)["arm_l"][0], p.pose(t, gestures=False)["arm_l"][0], places=6)  # left arm keeps swinging
+        self.assertNotAlmostEqual(q.pose(t)["arm_l"][0], q.pose(t, gestures=False)["arm_l"][0], places=2)
+        self.assertLess(p.pose(t)["arm_r"][0], -1.5)                                                     # right arm up
+
+    def test_a_whole_body_clip_on_the_move_plays_on_the_upper_body(self):
+        sp = self._lab("walk")
+        sp["scenes"][0]["shots"][0]["act"].append({"who": "hero", "t": 0.6, "do": "jump", "dur": 1.0})
+        plan = compile_plan(sp, None)
+        rep = qc.run(plan)
+        self.assertFalse([i for i in rep.merged() if i["rule"] == "feet.slide"])
+
+    def test_intensity_and_tempo(self):
+        sp = self._lab("walk")
+        sh = sp["scenes"][0]["shots"][0]
+        sh["act"] = [{"who": "hero", "t": 0.2, "do": "cheer", "dur": 1.6}]
+        full = compile_plan(json.loads(json.dumps(sp)), None).stage.performers["hero"]
+        sh["act"][0]["intensity"] = 0.5
+        half = compile_plan(json.loads(json.dumps(sp)), None).stage.performers["hero"]
+        from kit.rig import limb_dir
+        ang = lambda a, b: math.acos(max(-1.0, min(1.0, sum(x * y for x, y in zip(limb_dir(a), limb_dir(b))))))   # noqa: E731
+        rest = full.pose(1.0, gestures=False)["arm_r"]
+        self.assertAlmostEqual(ang(rest, half.pose(1.0)["arm_r"]), 0.5 * ang(rest, full.pose(1.0)["arm_r"]), delta=0.12)
+        sh["act"][0].pop("intensity")
+        sh["act"][0]["tempo"] = 2.0
+        fast = compile_plan(sp, None).stage.performers["hero"]
+        # at twice the tempo the clip is where the normal one is twice as late
+        self.assertAlmostEqual(fast.pose(0.2 + 0.3)["arm_r"][0], full.pose(0.2 + 0.6)["arm_r"][0], delta=0.15)
+
+    def test_arms_overlap_a_stop_and_settle(self):
+        sp = self._lab("walk")
+        sp["scenes"][0]["shots"][0]["dur"] = 6.0
+        sp["scenes"][0]["shots"][0]["act"][0]["to"] = [-1.0, 0.0]
+        plan = compile_plan(sp, None)
+        p = plan.stage.performers["hero"]
+        stop = next(s for s in p.segments if s.kind == "walk").t1
+        after = [p._secondary(stop + k / 24) for k in range(36)]
+        swing = [s[0] for s in after if s]
+        self.assertLess(min(swing), -0.08)          # forward (negative) as the body stops
+        self.assertTrue(after[-1] is None or abs(after[-1][0]) < 0.02)   # and settled within 1.5 s
+        p.secondary = False
+        self.assertIsNone(p._secondary(stop + 0.1) if p.secondary else None)
+
+    def test_a_hanging_lantern_swings_and_a_basket_parcel_rocks_on_the_brakes(self):
+        from kit import handling as H
+        plan = compile_plan(self._lab("carry_swing"), None)
+        p = plan.stage.performers["hero"]
+        a = [H._holder_swing(p, k / 24) for k in range(120)]
+        self.assertGreater(max(abs(x) for x in a), 0.08)
+        self.assertEqual([i for i in qc.run(plan).errors if not i["rule"].startswith("film.")], [])
+        e = ROOT / "episodes/the-last-delivery"
+        plan = compile_plan(json.loads((e / "screenplay.json").read_text()), load_timing(e), solve_cameras=False)
+        sh = next(s for s in plan.shots if s["id"] == "sh06")
+        rock = max(abs(H._follow_through(plan.stage.props["bike"], sh["t0"] + k / 24)[0]) for k in range(int((sh["t1"] - sh["t0"]) * 24)))
+        self.assertGreater(rock, 0.01)
+
+    def test_the_last_delivery_lead_carries_four_moods(self):
+        sp = json.loads((ROOT / "episodes/the-last-delivery/screenplay.json").read_text())
+        moods = {a["mood"] for sc in sp["scenes"] for sh in sc["shots"] for a in sh.get("act", []) if a.get("who") == "sam" and "mood" in a}
+        self.assertGreaterEqual(len(moods), 4, moods)
+
+    def test_acting_grid_sample_composes(self):
+        import studio
+        cells = [(l, g, m) for l in studio.GRID_LOCOMOTION for g in studio.GRID_GESTURES for m in studio.GRID_MOODS][::7]
+        bad = []
+        for l, g, m in cells:
+            mm, _ = studio.measure(studio.grid_fixture(l, g, m), None, blocking=False, skip=studio.FILM_RULES)
+            if mm["qc"]["errors"]:
+                bad.append(f"{l}/{g}/{m}: {mm['qc']['error_rules']}")
+        self.assertLessEqual(len(bad), len(cells) * 0.05, bad)
+
+
+class SemanticLibrary(unittest.TestCase):
+    """Roadmap Phase 4: licence, style, placement and affordances on every model."""
+
+    def test_every_model_validates_and_procedural_ones_are_our_own(self):
+        from kit import library as L
+        bad = [p for m in L.models().values() for p in L.validate_model(m)]
+        self.assertEqual(bad, [])
+        for mid, m in L.models().items():
+            if m.get("builder") != "imported":
+                self.assertEqual((m["license"]["source"], m["license"]["spdx"]), ("own", "own"), mid)
+
+    def test_a_model_without_a_licence_or_with_an_unknown_one_is_refused(self):
+        from kit import library as L
+        m = dict(L.model("trash_can"))
+        m.pop("license")
+        self.assertIn("no license", L.validate_model(m)[0])
+        m["license"] = {"source": "a pack", "spdx": "CC0-1.0", "author": "x", "url": None}
+        self.assertTrue(any("url" in p for p in L.validate_model(m)))
+        m["license"] = {"source": "a pack", "spdx": "WTFPL-9", "author": "x", "url": "https://example.org"}
+        self.assertTrue(any("spdx" in p for p in L.validate_model(m)))
+
+    def test_queries_return_the_right_sets(self):
+        from kit import library as L
+        self.assertEqual(L.query(affords="sit", zone="sidewalk", style="blocky"), ["park_bench"])
+        seats = L.query(affords="sit")
+        for mid in ("armchair", "sofa", "wooden_chair", "stool", "park_bench"):
+            self.assertIn(mid, seats)
+        self.assertNotIn("bed", seats)
+        self.assertIn("bed", L.query(affords="lie"))
+        self.assertEqual(L.query(affords="ride"), ["bicycle", "rowboat"])
+        self.assertTrue(set(L.query(on="worn")) >= {"chef_hat", "cape", "scarf"})
+        self.assertTrue(all(L.model(m)["placement"]["outdoor"] for m in L.query(zone="sidewalk")))
+        put = L.query(affords="put_on")
+        self.assertTrue(all(L.model(m)["surface"] is not None for m in put) and "dining_table" in put)
+
+    def test_affordances_carry_the_old_anchors(self):
+        from kit import library as L
+        bench = L.model("park_bench")
+        self.assertEqual([s["at"] for s in L.affordance(bench, "sit")], [list(s[:3]) for s in bench["seats"]])
+        self.assertEqual(L.affordance(L.model("mug"), "hold")["grip"], L.model("mug")["grip"])
+        self.assertEqual(L.affordance(L.model("dining_table"), "put_on")["z"], L.model("dining_table")["surface"])
+
+    def test_semantic_fields_do_not_move_the_film(self):
+        """The metadata is for dressers and queries: The Last Delivery's plan is identical with or without it."""
+        from kit import library as L
+        e = ROOT / "episodes/the-last-delivery"
+        sp = json.loads((e / "screenplay.json").read_text())
+        with_meta = compile_plan(json.loads(json.dumps(sp)), load_timing(e)).digest(step=8)
+        saved = L._CACHE.get("models")
+        try:
+            L._CACHE["models"] = {k: {f: v for f, v in m.items() if f not in L.SEMANTIC_KEYS} for k, m in L.models().items()}
+            without = compile_plan(json.loads(json.dumps(sp)), load_timing(e)).digest(step=8)
+        finally:
+            L._CACHE["models"] = saved
+        self.assertEqual(with_meta, without)
+
+
+class Dressing(unittest.TestCase):
+    """Roadmap Phase 5: zones + rules dress a set, keep the film's paths and sightlines clear, seeded."""
+
+    @staticmethod
+    def _lab(name):
+        return json.loads((ROOT / "tests/lab" / f"{name}.json").read_text())
+
+    def test_sets_declare_zones_of_known_kinds(self):
+        from kit import library as L
+        for sid in ("town_street", "town_park", "town_crossing", "granny_house", "house_kitchen"):
+            s = sets.load(sid)
+            self.assertTrue(s.zones, sid)
+            self.assertTrue(all(z["kind"] in L.ZONES for z in s.zones.values()))
+        with self.assertRaises(ValueError):
+            sets.load("town_park").zone("x", "moon", (0, 0, 1, 1))
+
+    def test_dressing_follows_the_library_rules(self):
+        from kit import library as L, dressing
+        plan = compile_plan(self._lab("dress_busy"), None)
+        s = plan.sets["town_street"]
+        items = plan.dressed["town_street"]["items"]
+        self.assertGreater(len(items), 10)
+        kinds = {z["kind"] for z in s.zones.values()}
+        ox, oy, _ = s.offset
+        for it in items:
+            m = L.model(it["model"])
+            self.assertTrue(m["placement"]["outdoor"] and m["placement"]["on"] == "floor", it)
+            self.assertTrue(set(m["placement"]["zones"]) & kinds, it)
+            e = next(e for e in s.elements if e["name"] == it["name"])
+            x, y = e["origin"][:2]
+            self.assertFalse(any(k[0] <= x <= k[2] and k[1] <= y <= k[3] for k in s.keep_clear), it)   # off the road
+            for mk in s.marks.values():
+                self.assertGreater(math.dist((x, y), mk[:2]), dressing.MARK_CLEAR - 0.01, it)
+        # nothing dressed where anyone walks, nothing between a camera and its target
+        for name, box in dressing._items(plan, s):
+            for p in plan.stage.performers.values():
+                for f in range(0, int(plan.duration * 24), 3):
+                    b = p.base(f / 24)
+                    if b and b.get("where") == "town_street":
+                        self.assertFalse(abs(b["root"][0] - box.centre[0]) < box.half[0] and abs(b["root"][1] - box.centre[1]) < box.half[1])
+        self.assertEqual(sum(len(dressing.sightline_hits(plan, sh)) for sh in plan.shots), 0)
+
+    def test_same_seed_same_set_other_seed_other_set(self):
+        a = compile_plan(self._lab("dress_busy"), None).digest(step=6)
+        b = compile_plan(self._lab("dress_busy"), None).digest(step=6)
+        sp = self._lab("dress_busy")
+        sp["dress"]["town_street"]["seed"] = 9
+        c = compile_plan(sp, None).digest(step=6)
+        self.assertEqual(a, b)
+        self.assertNotEqual(a, c)
+
+    def test_a_quiet_room_asked_for_sparse_stays_sparse(self):
+        plan = compile_plan(self._lab("dress_sparse"), None)
+        items = plan.dressed["house_kitchen"]["items"]
+        self.assertLessEqual(len(items), 2)
+        self.assertFalse([d for d in plan.dressing if d.get("auto")])
+        sp = self._lab("dress_sparse")
+        sp["dress"]["house_kitchen"]["density"] = "busy"
+        self.assertGreaterEqual(len(compile_plan(sp, None).dressed["house_kitchen"]["items"]), len(items))
+        self.assertEqual([i for i in qc.run(plan).errors if not i["rule"].startswith("film.")], [])
+
+    def test_background_life_keeps_out_of_the_leads_way(self):
+        plan = compile_plan(self._lab("dress_busy"), None)
+        extras = [c for c in plan.stage.performers if c.startswith("life_")]
+        self.assertTrue(extras)
+        self.assertTrue(any(s.kind == "walk" for c in extras for s in plan.stage.performers[c].segments))
+        errs = [i for i in qc.run(plan).errors if not i["rule"].startswith("film.")]
+        self.assertEqual(errs, [])
+        sp = self._lab("dress_busy")
+        sp["dress"]["town_street"].pop("life")
+        self.assertEqual([c for c in compile_plan(sp, None).stage.performers if c.startswith("life_")], [])   # off by default
+
+    def test_face_and_axis_rules_skip_background_extras(self):
+        """An extra strolling behind a bin, or crossing behind the lead between cuts, is not a
+        story problem: prop.face and cut.axis only speak about people the audience follows."""
+        plan = compile_plan(json.loads((ROOT / "episodes/hill-street/screenplay.json").read_text()), load_timing(ROOT / "episodes/hill-street"))
+        extras = qc._extras(plan)
+        self.assertTrue(extras and all(c.startswith("life_") for c in extras))
+        for i in qc.run(plan).issues:
+            if i["rule"] in ("prop.face", "cut.axis"):
+                self.assertFalse(any(c in i["msg"] for c in extras), i)
+
+    def test_the_last_delivery_dressed_by_zones(self):
+        """TLD with its hand-placed dressing replaced by zone dressing (seed 1): no unexcused empty or
+        flat frame, a foreground in at least 60% of the shots whose intent allows one, no layout error,
+        nothing hiding an attention target."""
+        import studio
+        from kit import direction, intent, dressing
+        e = ROOT / "episodes/the-last-delivery"
+        sp = json.loads((e / "screenplay.json").read_text())
+        sp["dress"] = {k: {"density": "normal", "seed": 1} for k in ("town_street", "town_park", "town_crossing", "granny_house")}
+        m, plan = studio.measure(sp, load_timing(e))
+        self.assertEqual(m["qc"]["errors"], 0, m["qc"]["error_rules"])
+        self.assertEqual(m["blocking"]["flagged"], 0, m["blocking"]["flagged_shots"])
+        elig = [sh for sh in plan.shots if sh["camera"]["size"] not in direction.NO_DENSITY and not intent.excuses(sh["spec"])]
+        fg = [sh for sh in elig if m["blocking"]["per_shot"][sh["id"]]["fg"]]
+        self.assertGreaterEqual(len(fg) / len(elig), 0.6)
+        self.assertEqual(sum(len(dressing.sightline_hits(plan, sh)) for sh in plan.shots), 0)
+        self.assertEqual(m["effort"]["hand_placed"], 0)
+
+
+class Choreography(unittest.TestCase):
+    """Roadmap Phase 6: named cues on one timeline per scene, knocks, throws and catches, reactions."""
+
+    TLD = ROOT / "episodes/the-last-delivery"
+
+    def _tld(self, delay=0.0):
+        sp = json.loads((self.TLD / "screenplay.json").read_text())
+        for sc in sp["scenes"]:
+            for sh in sc["shots"]:
+                for a in sh.get("act", []):
+                    if a.get("cue") == "skid" and delay:
+                        a["t"] = a.get("t", 0.0) + delay
+        return compile_plan(sp, load_timing(self.TLD))
+
+    @staticmethod
+    def _sequence(plan):
+        cu = {c["name"]: c["t"] for c in plan.cues.cues}
+        sh = {x["id"]: x for x in plan.shots}["sh06"]
+        return dict(brake=cu["skid.brake"], launch=cu["parcel"],
+                    dust=[f["t"] for f in plan.fx if f["kind"] == "dust_puff" and f.get("at") == "bike.wheel_r"],
+                    thump=[e[0] for e in plan.prop_events if e[2].get("prop") == "parcel" and e[1] == "thump"],
+                    shake=[sh["t0"] + s["at"] for s in sh["cam"]["shake"]])
+
+    def test_delaying_the_brake_moves_the_whole_sequence(self):
+        """TLD: brake -> launch -> dust -> thump -> shake hang off one cue, so 0.3 s later on the
+        brake moves every one of them by exactly 0.3 s."""
+        a, b = self._sequence(self._tld()), self._sequence(self._tld(0.3))
+        self.assertAlmostEqual(b["brake"] - a["brake"], 0.3, places=6)
+        for k in ("launch", "dust", "thump", "shake"):
+            av, bv = (a[k], b[k]) if isinstance(a[k], list) else ([a[k]], [b[k]])
+            self.assertEqual(len(av), len(bv), k)
+            self.assertTrue(av, k)
+            for x, y in zip(av, bv):
+                self.assertAlmostEqual(y - x, 0.3, places=6, msg=k)
+
+    def test_the_tld_sequence_has_no_absolute_times(self):
+        sp = json.loads((self.TLD / "screenplay.json").read_text())
+        shots = {sh["id"]: sh for sc in sp["scenes"] for sh in sc["shots"]}
+        for sid in ("sh06", "sh07", "sh08"):
+            for a in shots[sid].get("act", []):
+                if a.get("cue") == "skid":
+                    continue
+                self.assertTrue(isinstance(a.get("t"), str) and a["t"].startswith("@"), (sid, a))
+        for s in shots["sh06"]["cam"]["shake"]:
+            self.assertTrue(str(s["at"]).startswith("@"))
+
+    def _chase(self):
+        return compile_plan(json.loads((ROOT / "tests/lab/chase.json").read_text()), None)
+
+    def test_a_throw_is_caught_on_its_cue(self):
+        plan = self._chase()
+        cu = {c["name"]: c["t"] for c in plan.cues.cues}
+        (c,) = plan.catches
+        self.assertEqual((c["who"], c["catcher"]), ("kid", "dad"))
+        self.assertAlmostEqual(cu["toss.release"], c["t_release"], places=6)
+        self.assertAlmostEqual(cu["toss.catch"], c["t"], places=6)
+        ball = plan.stage.props["ball"]
+        self.assertEqual(ball.state_at(c["t"] + 0.2)["who"], "dad")
+        # the ball rides in the thrower's fist through the wind-up and never jumps a frame
+        prev = None
+        for f in range(int(0.2 * 24), int(c["t"] * 24) + 6):
+            o = ball.xf(f / 24)[1]
+            if prev is not None:
+                self.assertLess(math.dist(o, prev), 0.45, f)
+            prev = o
+        # the dad's smile is timed from the catch
+        dad = plan.stage.performers["dad"]
+        self.assertTrue(any(abs(t - c["t"]) < 1e-6 and e == "happy" for (t, e) in dad.faces), dad.faces)
+
+    def test_a_knocked_prop_is_still_until_the_body_reaches_it_then_clears_the_body(self):
+        plan = self._chase()
+        (k,) = plan.knocks
+        bucket = plan.stage.props["bucket"]
+        o_before = bucket.xf(k["t"] - 0.1)[1]
+        self.assertLess(math.dist(o_before, bucket.xf(0.0)[1]), 1e-6)
+        self.assertGreater(math.dist(bucket.xf(k["t"] + 0.3)[1], o_before), 0.2)
+        cu = {c["name"]: c["t"] for c in plan.cues.cues}
+        self.assertAlmostEqual(cu["crash"], k["t"], places=6)          # a knock's cue is the hit, not when it was asked
+        self.assertAlmostEqual(cu["crash.land"], k["t_land"], places=6)
+        errs = [i for i in qc.run(plan).errors if i["rule"] == "prop.collision" and "bucket" in i["msg"]]
+        self.assertEqual(errs, [])
+
+    def test_reactions_are_sized_by_distance_and_force(self):
+        from kit import choreo
+        self.assertEqual(choreo.choose_reaction(0.5, 6.0)[0], "stumble")
+        self.assertEqual(choreo.choose_reaction(0.5, 6.0, posture="sit")[0], "flinch")
+        self.assertEqual(choreo.choose_reaction(6.0, 1.0)[0], "look")
+        near, far = choreo.choose_reaction(1.0, 3.0), choreo.choose_reaction(4.0, 3.0)
+        self.assertGreaterEqual(near[1], far[1])
+        plan = self._chase()
+        (r,) = plan.reactions
+        self.assertEqual(r["who"], "oldman")
+        self.assertGreater(r["t"], r["cue_t"])                         # a beat after the crash, never before
+        self.assertLess(r["t"] - r["cue_t"], 0.3)
+        self.assertGreater(choreo.shake_amp(6.0), choreo.shake_amp(2.0))
+
+    def test_an_unknown_or_late_cue_is_a_clear_error(self):
+        sp = json.loads((ROOT / "tests/lab/chase.json").read_text())
+        sp["scenes"][0]["shots"][0]["act"][1]["t"] = "@nope"
+        with self.assertRaises(ValueError) as cm:
+            compile_plan(sp, None)
+        self.assertIn("nope", str(cm.exception))
+
+
+
+class ProbeFindings(unittest.TestCase):
+    """Roadmap Phase 7: engine limits the probe films found (hill-street), each fixed in the kit."""
+
+    HS = ROOT / "episodes/hill-street"
+
+    @classmethod
+    def setUpClass(cls):
+        cls.plan = compile_plan(json.loads((cls.HS / "screenplay.json").read_text()), load_timing(cls.HS))
+
+    def _qc(self, t0, t1):
+        return qc.run(self.plan, step=1, window=(t0, t1), shot_checks=False).merged()
+
+    def test_dressing_keeps_clear_of_a_body_standing_still(self):
+        """A dressed bench once stood where Mr. Grimes's arm hangs: the dresser now tests body parts,
+        not only where the feet are."""
+        from kit import dressing
+        from kit.geom import overlap_depth
+        from kit.rig import part_boxes
+        s = self.plan.sets["town_street"]
+        g = self.plan.stage.performers["grimes"]
+        for f in range(0, int(12.5 * 24), 6):
+            po = g.pose(f / 24)
+            parts = list(part_boxes(g.body, po["mats"]).values())
+            for name, box in dressing._items(self.plan, s):
+                self.assertFalse(any(overlap_depth(pb, box) > 0.0 for pb in parts), (name, f))
+        self.assertTrue(any("stands there" in d.get("why", "") for d in self.plan.dressed["town_street"].get("removed", [])))
+
+    def test_a_rolling_ball_turns_about_its_middle_and_its_box_stays_upright(self):
+        sp = {"title": "t", "fps": 24, "narrator": None, "voices": {}, "lines": [], "beats": [], "setups": [], "music": [],
+              "cast": {"kai": {"preset": "boy_kai"}}, "props": {"ball": {"model": "ball"}},
+              "scenes": [{"id": "s", "set": "backyard_day", "cast": {"kai": {"at": [-2.0, -2.0], "yaw": 90}},
+                          "props": {"ball": {"at": [0.0, 0.0]}},
+                          "shots": [{"id": "a", "dur": 2.0, "cam": {"size": "ws", "on": "kai"},
+                                     "act": [{"who": "ball", "t": 0.0, "do": "move", "to": [3.0, 0.0], "dur": 1.5,
+                                              "ease": "none", "spin": 1400}]}]}]}
+        plan = compile_plan(sp, None, solve_cameras=False)
+        ball = plan.stage.props["ball"]
+        z0 = ball.obb(0.0, 0.0).centre[2]
+        for f in range(0, 48):
+            b = ball.obb(f / 24, 0.0)
+            self.assertAlmostEqual(b.centre[2], z0, places=6)
+            self.assertGreater(min(c[2] for c in b.corners()), -0.01, f)
+        self.assertEqual([i for i in qc.run(plan, step=1, shot_checks=False).errors if i["rule"] == "prop.sink"], [])
+
+    def test_a_sprint_across_a_cut_in_one_set_is_not_a_pop(self):
+        """sh06 -> sh07 are one run in the park: the arm's next step is read across the cut."""
+        pops = [m for m in self._qc(18.8, 20.0) if m["rule"] == "motion.pop" and m["severity"] == "error"]
+        self.assertEqual(pops, [])
+
+    def test_a_sprinting_knock_moves_the_prop_before_the_arm_arrives(self):
+        k = next(k for k in self.plan.knocks if k["prop"] == "bin")
+        errs = [m for m in self._qc(k["t"] - 0.2, k["t"] + 2.0) if m["rule"] == "prop.collision" and "bin" in m["msg"]]
+        self.assertEqual(errs, [])
+
+
+    def test_a_tracking_camera_never_passes_through_a_wall(self):
+        """second-plate sh10: a tracking cu crossed a wall corner for one frame (a black frame)
+        between the solver's 7 samples. The solver checks every key; QC catches the lens inside."""
+        sp = ROOT / "episodes/second-plate"
+        plan = compile_plan(json.loads((sp / "screenplay.json").read_text()), load_timing(sp))
+        sh = next(s for s in plan.shots if s["id"] == "sh10")
+        inside = [m for m in qc.run(plan, step=1, window=(sh["t0"], sh["t1"]), shot_checks=False).merged()
+                  if m["rule"] == "camera.inside"]
+        self.assertEqual(inside, [])
+        wall = next(e for e in plan.sets[sh["set"]].elements if e["name"] == "wall_back.0")
+        from kit.geom import element_obb
+        c = element_obb(wall, plan.sets[sh["set"]].offset).centre
+        sh["camera"]["frames"] = [(sh["t0"], c, (c[0], c[1] - 1.0, c[2]), 35), (sh["t1"], c, (c[0], c[1] - 1.0, c[2]), 35)]
+        sh["camera"]["move"] = "static"
+        inside = [m for m in qc.run(plan, step=2, window=(sh["t0"], sh["t1"]), shot_checks=False).merged()
+                  if m["rule"] == "camera.inside"]
+        self.assertTrue(inside)
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

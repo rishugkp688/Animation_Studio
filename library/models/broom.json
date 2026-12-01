@@ -47,5 +47,50 @@
  ],
  "polys": 2022,
  "builder": "home.broom",
- "fingerprint": "79b9550caa73"
+ "fingerprint": "79b9550caa73",
+ "license": {
+  "source": "own",
+  "spdx": "own",
+  "author": "Blocky Studio procedural builder home.broom",
+  "url": null
+ },
+ "style": "blocky",
+ "placement": {
+  "on": "held",
+  "clearance": 0.0,
+  "indoor": true,
+  "outdoor": false,
+  "zones": [
+   "room"
+  ],
+  "near": [],
+  "avoid": [],
+  "scale": [
+   0.9,
+   1.1
+  ]
+ },
+ "affordances": {
+  "hold": {
+   "grip": {
+    "one": [
+     0,
+     0,
+     0.0
+    ]
+   },
+   "hold": "tool",
+   "hands": "one"
+  },
+  "strike": {
+   "grip": {
+    "one": [
+     0,
+     0,
+     0.0
+    ]
+   },
+   "handle": null
+  }
+ }
 }

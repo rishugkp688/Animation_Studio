@@ -11,6 +11,7 @@ frames (resumable: existing frames are skipped).
 import argparse
 import json
 import math
+import random
 import sys
 import time
 from pathlib import Path
@@ -25,6 +26,11 @@ sys.path.insert(0, str(ROOT))
 
 from kit import layout as L  # noqa: E402
 from kit import faces  # noqa: E402
+from kit.acting import BROWS  # noqa: E402
+
+# per-head face channels, baked per frame: atlas cells (constant) then pupil size and gaze (linear)
+FACE_CHANNELS = ("eyes", "brows", "mouth", "extra", "extra2", "pupil", "pupil_size", "gaze_x", "gaze_y")
+FACE_REST = (0, 1, 0, 0, 0, 0, 1.0, 0.0, 0.0)
 from kit import fonts  # noqa: E402
 from kit.rig import ORDER, HEAD_RADIUS, HEAD_HEIGHT  # noqa: E402
 from kit.acting import smooth_track  # noqa: E402
@@ -200,6 +206,20 @@ def fcurves(action):
             for bag in getattr(strip, "channelbags", []):
                 out.extend(bag.fcurves)
     return out
+
+
+def add_sway(o, deg, period, phase):
+    """Wind: a slow noise on the lean (X and Y rotation) about the model's base. A modifier on a
+    one-key curve, so it costs no baking and the rest pose stays the authored one."""
+    for i in (0, 1):
+        o.keyframe_insert("rotation_euler", index=i, frame=1)
+    for fc in fcurves(o.animation_data.action):
+        if fc.data_path == "rotation_euler" and fc.array_index in (0, 1):
+            m = fc.modifiers.new("NOISE")
+            m.strength = math.radians(deg) * 2
+            m.scale = period
+            m.phase = phase + 31 * fc.array_index
+            m.depth = 1
 
 
 def bake_channels(obj, data_path, frames, values, interp="LINEAR"):
@@ -971,15 +991,25 @@ _MODEL_CACHE = {}
 
 
 def library_object(mid, variant, name, coll, textures=None):
-    """A library model as a new object; the mesh is built once per (model, variant) and shared."""
+    """A library model as a new object; the mesh is built once per (model, variant) and shared.
+    Moving parts (wheels) come as child objects named NAME.part with a "spin_part" property."""
     from library import builders
     key = (mid, json.dumps(variant or {}, sort_keys=True))
     if key not in _MODEL_CACHE:
         proto = builders.build(mid, lambda spec: material(spec, textures), coll=None, name=f"LIB {mid}", **(variant or {}))
-        bpy.context.scene.collection.objects.unlink(proto) if proto.name in bpy.context.scene.collection.objects else None
-        _MODEL_CACHE[key] = proto.data
-    o = bpy.data.objects.new(name, _MODEL_CACHE[key])
+        parts = [(ch["spin_part"], ch.data, tuple(ch.location)) for ch in proto.children]
+        for o in [proto] + list(proto.children):
+            bpy.context.scene.collection.objects.unlink(o) if o.name in bpy.context.scene.collection.objects else None
+        _MODEL_CACHE[key] = (proto.data, parts)
+    data, parts = _MODEL_CACHE[key]
+    o = bpy.data.objects.new(name, data)
     (coll or bpy.context.scene.collection).objects.link(o)
+    for part, pdata, piv in parts:
+        ch = bpy.data.objects.new(f"{name}.{part}", pdata)
+        (coll or bpy.context.scene.collection).objects.link(ch)
+        ch.parent = o
+        ch.location = piv
+        ch["spin_part"] = part
     return o
 
 
@@ -998,6 +1028,10 @@ def build_set(set_, coll, textures):
             k = e.get("scale", 1.0)
             o.scale = (k, k, k)
             objs[o.name] = o
+            from kit.library import model as lib_model, sway_for
+            sw = sway_for(lib_model(e["model"]), getattr(set_, "kind", None) == "exterior", e.get("sway"))
+            if sw:
+                add_sway(o, sw[0], sw[1], zlib.crc32(o.name.encode()) % 997)
             continue
         x, y, z = e["at"]
         loc = (x + ox, y + oy, z + oz)
@@ -1077,7 +1111,7 @@ def build_set(set_, coll, textures):
     return objs
 
 
-# ===================================================================== weather
+# ===================================================================== weather and atmosphere
 WEATHER = {
     # kind: (drops per m^2 of ground, fall speed m/s, drift m/s, size, colour, emission)
     "rain": dict(density=12, speed=7.5, wind=1.2, size=(0.004, 0.004, 0.22), color="#B8C6D8", glow=0.22, sway=0.0),
@@ -1085,123 +1119,277 @@ WEATHER = {
     "snow": dict(density=10, speed=0.8, wind=0.25, size=(0.022, 0.022, 0.022), color="#F4F7FF", glow=0.5, sway=0.25),
     "dust": dict(density=4, speed=0.03, wind=0.05, size=(0.006, 0.006, 0.006), color="#FFE7B8", glow=2.5, sway=0.08),
     "embers": dict(density=2, speed=-0.6, wind=0.3, size=(0.012, 0.012, 0.012), color="#FF9A3A", glow=8.0, sway=0.2),
+    # atmosphere layers (2026-12): things drifting through the air make the air itself visible
+    "leaves": dict(density=0.35, speed=0.7, wind=0.9, size=(0.07, 0.045, 0.004), color="#C8702E", glow=0.0, sway=0.6,
+                   tumble=2.5, palette=("#C8702E", "#D9A23A", "#9C4A2A", "#7FA040")),
+    "petals": dict(density=0.5, speed=0.45, wind=0.7, size=(0.035, 0.03, 0.003), color="#F4A9C0", glow=0.0, sway=0.5,
+                   tumble=3.0, palette=("#F4A9C0", "#FBD3DE", "#F7F0F2")),
+    "ash": dict(density=1.2, speed=0.35, wind=0.3, size=(0.02, 0.02, 0.003), color="#8A8A8E", glow=0.0, sway=0.35,
+                tumble=2.0, palette=("#6E6E72", "#9A9A9E", "#4A4A4E")),
+    "fireflies": dict(density=0.25, speed=0.0, wind=0.08, size=(0.014, 0.014, 0.014), color="#D8FF7A", glow=14.0, sway=0.35,
+                      blink=1.4, bob=0.25),
+    "shafts": dict(count=5, color="#FFE2A8", glow=0.12),
 }
 
 
+def _layers(w):
+    """A scene's "weather": a kind, {"kind": .., "amount": ..}, or a list of either (layers)."""
+    if not w:
+        return []
+    if not isinstance(w, list):
+        w = [w]
+    return [{"kind": x} if isinstance(x, str) else dict(x) for x in w]
+
+
 def build_weather(scene, plan, sp, n_frames):
-    """Falling rain, snow, dust motes or embers for every scene that asks for them
-    ("weather": "rain" or {"kind": "snow", "amount": 0.6}). One geometry-nodes point cloud per
-    scene over the set's camera area. Each drop's position is a pure function of scene time, so
-    any frame renders the same whether the movie is rendered whole or in chunks."""
+    """Rain, snow, dust motes, embers, falling leaves or petals, ash, fireflies and sun shafts
+    for every scene that asks for them ("weather": "rain", {"kind": "snow", "amount": 0.6}, or a
+    list of layers: ["dust", "leaves", "shafts"]). Each particle layer is one geometry-nodes point
+    cloud over the set's camera area; each particle's position is a pure function of scene time,
+    so any frame renders the same whether the movie is rendered whole or in chunks."""
     coll = None
     for sc in sp["scenes"]:
-        w = sc.get("weather")
-        if not w:
+        layers = _layers(sc.get("weather"))
+        if not layers:
             continue
-        w = {"kind": w} if isinstance(w, str) else dict(w)
-        cfg = WEATHER[w["kind"]]
         shots = [s for s in plan.shots if s["scene"] == sc["id"]]
         if not shots:
             continue
         st = plan.sets[shots[0]["set"]]
-        x0, y0, x1, y1 = st.camera_bounds or st.bounds
-        m = w.get("margin", 3.0)
-        x0, y0, x1, y1 = x0 - m, y0 - m, x1 + m, y1 + m
-        ox, oy, oz = st.offset
-        top = w.get("height", 7.0 if st.kind == "exterior" else 4.0)
-        count = int(min(60000, cfg["density"] * w.get("amount", 1.0) * (x1 - x0) * (y1 - y0) * (top / 7.0 if st.kind == "exterior" else 1.0)))
         if coll is None:
             coll = bpy.data.collections.new("WEATHER")
             scene.collection.children.link(coll)
-        me = bpy.data.meshes.new(f"weather_{sc['id']}")
-        o = new_obj(f"WEATHER {sc['id']}", me, coll=coll)
-        o.location = (ox, oy, oz)
-        mod = o.modifiers.new("weather", "NODES")
-        ng = bpy.data.node_groups.new(f"weather_{sc['id']}", "GeometryNodeTree")
-        ng.interface.new_socket("Geometry", in_out="OUTPUT", socket_type="NodeSocketGeometry")
-        mod.node_group = ng
-        n, ln = ng.nodes, ng.links.new
-
-        def op(name, a, b=None):
-            nd = n.new("ShaderNodeMath")
-            nd.operation = name
-            for i, v in enumerate((a, b)):
-                if v is None:
-                    continue
-                if isinstance(v, (int, float)):
-                    nd.inputs[i].default_value = v
-                else:
-                    ln(v, nd.inputs[i])
-            return nd.outputs[0]
-
-        pts = n.new("GeometryNodePoints")
-        pts.inputs["Count"].default_value = count
-        rnd = n.new("FunctionNodeRandomValue")
-        rnd.data_type = "FLOAT_VECTOR"
-        rnd.inputs["Min"].default_value = (0.0, 0.0, 0.0)
-        rnd.inputs["Max"].default_value = (1.0, 1.0, 1.0)
-        rnd.inputs["Seed"].default_value = zlib.crc32(sc["id"].encode()) & 0xFFFF
-        sep = n.new("ShaderNodeSeparateXYZ")
-        ln(rnd.outputs["Value"], sep.inputs[0])
-        t = n.new("GeometryNodeInputSceneTime").outputs["Seconds"]
-        W, D, H = x1 - x0, y1 - y0, top
-        # z: start at a random height and fall, wrapping from the floor back to the top
-        z = op("SUBTRACT", top, op("FLOORED_MODULO", op("ADD", op("MULTIPLY", sep.outputs["Z"], H), op("MULTIPLY", t, cfg["speed"])), H))
-        # x: drift with the wind (wrapping), plus a gentle sway for snow and dust
-        sway = op("MULTIPLY", op("SINE", op("ADD", op("MULTIPLY", t, 1.3), op("MULTIPLY", sep.outputs["Z"], 40.0))), cfg["sway"])
-        x = op("ADD", x0, op("FLOORED_MODULO", op("ADD", op("ADD", op("MULTIPLY", sep.outputs["X"], W), op("MULTIPLY", t, cfg["wind"])), sway), W))
-        y = op("ADD", y0, op("MULTIPLY", sep.outputs["Y"], D))
-        comb = n.new("ShaderNodeCombineXYZ")
-        ln(x, comb.inputs["X"])
-        ln(y, comb.inputs["Y"])
-        ln(z, comb.inputs["Z"])
-        ln(comb.outputs[0], pts.inputs["Position"])
-        geo_out = pts.outputs["Points"]
-        if st.kind != "exterior":
-            # indoors the weather is outside: carve the room out so it only shows through windows
-            bx0, by0, bx1, by1 = st.camera_bounds or st.bounds
-            pos = n.new("ShaderNodeSeparateXYZ")
-            ln(n.new("GeometryNodeInputPosition").outputs[0], pos.inputs[0])
-            inside = None
-            for axis, lo, hi in (("X", bx0 - 0.45, bx1 + 0.45), ("Y", by0 - 0.45, by1 + 0.45)):
-                a = op("GREATER_THAN", pos.outputs[axis], lo)
-                b = op("LESS_THAN", pos.outputs[axis], hi)
-                ab = op("MULTIPLY", a, b)
-                inside = ab if inside is None else op("MULTIPLY", inside, ab)
-            cmp = n.new("FunctionNodeCompare")
-            cmp.data_type = "FLOAT"
-            cmp.operation = "GREATER_THAN"
-            cmp.inputs["B"].default_value = 0.5
-            ln(inside, cmp.inputs["A"])
-            dele = n.new("GeometryNodeDeleteGeometry")
-            dele.domain = "POINT"
-            ln(geo_out, dele.inputs["Geometry"])
-            ln(cmp.outputs["Result"], dele.inputs["Selection"])
-            geo_out = dele.outputs["Geometry"]
-        if w["kind"] in ("snow", "dust", "embers"):
-            drop = n.new("GeometryNodeMeshIcoSphere")
-            drop.inputs["Radius"].default_value = cfg["size"][0]
-            drop.inputs["Subdivisions"].default_value = 1
-        else:
-            drop = n.new("GeometryNodeMeshCube")
-            drop.inputs["Size"].default_value = cfg["size"]
-        mat = emissive(f"weather_{w['kind']}", rgb(w.get("color", cfg["color"])), cfg["glow"] * w.get("glow", 1.0))
-        setm = n.new("GeometryNodeSetMaterial")
-        setm.inputs["Material"].default_value = mat
-        ln(drop.outputs["Mesh"], setm.inputs["Geometry"])
-        inst = n.new("GeometryNodeInstanceOnPoints")
-        ln(geo_out, inst.inputs["Points"])
-        ln(setm.outputs["Geometry"], inst.inputs["Instance"])
-        if w["kind"] in ("rain", "storm"):
-            # lean the streaks with the wind
-            rot = n.new("ShaderNodeCombineXYZ")
-            rot.inputs["Y"].default_value = math.atan2(cfg["wind"], cfg["speed"])
-            ln(rot.outputs[0], inst.inputs["Rotation"])
-        out = n.new("NodeGroupOutput")
-        ln(inst.outputs["Instances"], out.inputs[0])
         f0 = plan.frame(min(s["t0"] for s in shots))
         f1 = plan.frame(max(s["t1"] for s in shots))
-        key_vis(o, [(1, False), (f0, True), (f1, False)] if f0 > 1 else [(1, True), (f1, False)], n_frames)
+        vis = [(1, False), (f0, True), (f1, False)] if f0 > 1 else [(1, True), (f1, False)]
+        for li, w in enumerate(layers):
+            if w["kind"] == "shafts":
+                objs = _sun_shafts(plan, sc, st, shots, w, coll, li)
+            else:
+                objs = [_particle_layer(plan, sc, st, w, coll, li)]
+            for o in objs:
+                key_vis(o, vis, n_frames)
+
+
+def _particle_layer(plan, sc, st, w, coll, li):
+    cfg = WEATHER[w["kind"]]
+    x0, y0, x1, y1 = st.camera_bounds or st.bounds
+    m = w.get("margin", 3.0)
+    x0, y0, x1, y1 = x0 - m, y0 - m, x1 + m, y1 + m
+    ox, oy, oz = st.offset
+    top = w.get("height", 7.0 if st.kind == "exterior" else 4.0)
+    if w["kind"] == "fireflies":
+        top = w.get("height", 2.2)
+    count = int(min(60000, cfg["density"] * w.get("amount", 1.0) * (x1 - x0) * (y1 - y0) * (top / 7.0 if st.kind == "exterior" else 1.0)))
+    tag = f"{sc['id']}_{li}_{w['kind']}"
+    me = bpy.data.meshes.new(f"weather_{tag}")
+    o = new_obj(f"WEATHER {tag}", me, coll=coll)
+    o.location = (ox, oy, oz)
+    mod = o.modifiers.new("weather", "NODES")
+    ng = bpy.data.node_groups.new(f"weather_{tag}", "GeometryNodeTree")
+    ng.interface.new_socket("Geometry", in_out="OUTPUT", socket_type="NodeSocketGeometry")
+    mod.node_group = ng
+    n, ln = ng.nodes, ng.links.new
+
+    def op(name, a, b=None):
+        nd = n.new("ShaderNodeMath")
+        nd.operation = name
+        for i, v in enumerate((a, b)):
+            if v is None:
+                continue
+            if isinstance(v, (int, float)):
+                nd.inputs[i].default_value = v
+            else:
+                ln(v, nd.inputs[i])
+        return nd.outputs[0]
+
+    pts = n.new("GeometryNodePoints")
+    pts.inputs["Count"].default_value = count
+    rnd = n.new("FunctionNodeRandomValue")
+    rnd.data_type = "FLOAT_VECTOR"
+    rnd.inputs["Min"].default_value = (0.0, 0.0, 0.0)
+    rnd.inputs["Max"].default_value = (1.0, 1.0, 1.0)
+    rnd.inputs["Seed"].default_value = (zlib.crc32(sc["id"].encode()) + 101 * li) & 0xFFFF
+    sep = n.new("ShaderNodeSeparateXYZ")
+    ln(rnd.outputs["Value"], sep.inputs[0])
+    t = n.new("GeometryNodeInputSceneTime").outputs["Seconds"]
+    W, D, H = x1 - x0, y1 - y0, top
+    # each particle has its own pace (0.7..1.3) so a layer never moves as one sheet
+    pace = op("ADD", 0.7, op("MULTIPLY", op("FRACT", op("MULTIPLY", sep.outputs["X"], 37.0)), 0.6))
+    # z: start at a random height and fall (or rise), wrapping from the floor back to the top
+    z = op("SUBTRACT", top, op("FLOORED_MODULO", op("ADD", op("MULTIPLY", sep.outputs["Z"], H), op("MULTIPLY", op("MULTIPLY", t, cfg["speed"]), pace)), H))
+    if cfg.get("bob"):
+        z = op("ADD", op("MULTIPLY", z, 0.8), op("ADD", 0.25, op("MULTIPLY", op("SINE", op("ADD", op("MULTIPLY", t, 0.9), op("MULTIPLY", sep.outputs["Y"], 50.0))), cfg["bob"])))
+    # x: drift with the wind (wrapping), plus a sway; y: a slower sway of its own
+    sway = op("MULTIPLY", op("SINE", op("ADD", op("MULTIPLY", t, 1.3), op("MULTIPLY", sep.outputs["Z"], 40.0))), cfg["sway"])
+    x = op("ADD", x0, op("FLOORED_MODULO", op("ADD", op("ADD", op("MULTIPLY", sep.outputs["X"], W), op("MULTIPLY", t, cfg["wind"])), sway), W))
+    sway_y = op("MULTIPLY", op("SINE", op("ADD", op("MULTIPLY", t, 0.8), op("MULTIPLY", sep.outputs["X"], 33.0))), cfg["sway"] * 0.6)
+    y = op("ADD", y0, op("ADD", op("MULTIPLY", sep.outputs["Y"], D), sway_y))
+    comb = n.new("ShaderNodeCombineXYZ")
+    ln(x, comb.inputs["X"])
+    ln(y, comb.inputs["Y"])
+    ln(z, comb.inputs["Z"])
+    ln(comb.outputs[0], pts.inputs["Position"])
+    geo_out = pts.outputs["Points"]
+    if st.kind != "exterior" and w["kind"] not in ("dust", "fireflies"):
+        # indoors the weather is outside: carve the room out so it only shows through windows
+        bx0, by0, bx1, by1 = st.camera_bounds or st.bounds
+        pos = n.new("ShaderNodeSeparateXYZ")
+        ln(n.new("GeometryNodeInputPosition").outputs[0], pos.inputs[0])
+        inside = None
+        for axis, lo, hi in (("X", bx0 - 0.45, bx1 + 0.45), ("Y", by0 - 0.45, by1 + 0.45)):
+            a = op("GREATER_THAN", pos.outputs[axis], lo)
+            b = op("LESS_THAN", pos.outputs[axis], hi)
+            ab = op("MULTIPLY", a, b)
+            inside = ab if inside is None else op("MULTIPLY", inside, ab)
+        cmp = n.new("FunctionNodeCompare")
+        cmp.data_type = "FLOAT"
+        cmp.operation = "GREATER_THAN"
+        cmp.inputs["B"].default_value = 0.5
+        ln(inside, cmp.inputs["A"])
+        dele = n.new("GeometryNodeDeleteGeometry")
+        dele.domain = "POINT"
+        ln(geo_out, dele.inputs["Geometry"])
+        ln(cmp.outputs["Result"], dele.inputs["Selection"])
+        geo_out = dele.outputs["Geometry"]
+    flat = "tumble" in cfg
+    if flat:
+        drop = n.new("GeometryNodeMeshCube")
+        drop.inputs["Size"].default_value = cfg["size"]
+        mat = _flutter_material(f"weather_{tag}", cfg.get("palette") or (w.get("color", cfg["color"]),))
+    elif w["kind"] in ("snow", "dust", "embers", "fireflies"):
+        drop = n.new("GeometryNodeMeshIcoSphere")
+        drop.inputs["Radius"].default_value = cfg["size"][0]
+        drop.inputs["Subdivisions"].default_value = 1
+        mat = emissive(f"weather_{tag}", rgb(w.get("color", cfg["color"])), cfg["glow"] * w.get("glow", 1.0))
+    else:
+        drop = n.new("GeometryNodeMeshCube")
+        drop.inputs["Size"].default_value = cfg["size"]
+        mat = emissive(f"weather_{tag}", rgb(w.get("color", cfg["color"])), cfg["glow"] * w.get("glow", 1.0))
+    setm = n.new("GeometryNodeSetMaterial")
+    setm.inputs["Material"].default_value = mat
+    ln(drop.outputs["Mesh"], setm.inputs["Geometry"])
+    inst = n.new("GeometryNodeInstanceOnPoints")
+    ln(geo_out, inst.inputs["Points"])
+    ln(setm.outputs["Geometry"], inst.inputs["Instance"])
+    if w["kind"] in ("rain", "storm"):
+        # lean the streaks with the wind
+        rot = n.new("ShaderNodeCombineXYZ")
+        rot.inputs["Y"].default_value = math.atan2(cfg["wind"], cfg["speed"])
+        ln(rot.outputs[0], inst.inputs["Rotation"])
+    elif flat:
+        # leaves, petals and ash tumble as they fall, each on its own axes
+        rot = n.new("ShaderNodeCombineXYZ")
+        for i, axis in enumerate("XYZ"):
+            spin = op("MULTIPLY", t, cfg["tumble"] * (0.6 + 0.3 * i))
+            ln(op("ADD", op("MULTIPLY", sep.outputs["XYZ"[(i + 1) % 3]], 6.283), op("MULTIPLY", spin, pace)), rot.inputs[axis])
+        ln(rot.outputs[0], inst.inputs["Rotation"])
+    if cfg.get("blink"):
+        # fireflies glow and fade, each on its own beat
+        sc_ = op("MAXIMUM", 0.0, op("SINE", op("ADD", op("MULTIPLY", t, cfg["blink"] * 3.1), op("MULTIPLY", sep.outputs["Z"], 77.0))))
+        ln(op("ADD", 0.05, sc_), inst.inputs["Scale"])
+    out = n.new("NodeGroupOutput")
+    ln(inst.outputs["Instances"], out.inputs[0])
+    return o
+
+
+def _flutter_material(name, palette):
+    """Two-sided leaves (petals, ash): a colour per instance from the palette, light passing
+    through when the sun is behind them."""
+    m = bpy.data.materials.new(name)
+    m.use_nodes = True
+    nt = m.node_tree
+    N, L = nt.nodes, nt.links
+    b = N["Principled BSDF"]
+    oi = N.new("ShaderNodeObjectInfo")
+    ramp = N.new("ShaderNodeValToRGB")
+    ramp.color_ramp.interpolation = "CONSTANT"
+    els = ramp.color_ramp.elements
+    while len(els) < len(palette):
+        els.new(0.5)
+    for i, c in enumerate(palette):
+        els[i].position = i / len(palette)
+        els[i].color = (*rgb(c), 1)
+    L.new(oi.outputs["Random"], ramp.inputs["Fac"])
+    L.new(ramp.outputs["Color"], b.inputs["Base Color"])
+    b.inputs["Roughness"].default_value = 0.7
+    if "Subsurface Weight" in b.inputs:
+        b.inputs["Subsurface Weight"].default_value = 0.0
+    if "Transmission Weight" in b.inputs:
+        b.inputs["Transmission Weight"].default_value = 0.25
+    if hasattr(m, "use_backface_culling"):
+        m.use_backface_culling = False
+    m.diffuse_color = (*rgb(palette[0]), 1)
+    return m
+
+
+def _sun_shafts(plan, sc, st, shots, w, coll, li):
+    """Light shafts: long soft slabs laid along the sun's direction over the action, glowing
+    faintly and fading at their ends and edges, so the low sun is something you can see."""
+    cfg = WEATHER["shafts"]
+    tod = st.times.get(shots[0]["time"]) or st.times[st.default_time]
+    sun = tod.get("sun") or dict(elev=40, azim=30, color=cfg["color"])
+    el, az = math.radians(max(8.0, sun["elev"])), math.radians(sun["azim"])
+    d = (-math.sin(az) * math.cos(el), math.cos(az) * math.cos(el), -math.sin(el))   # light travels along d
+    x0, y0, x1, y1 = st.camera_bounds or st.bounds
+    cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
+    ox, oy, oz = st.offset
+    col = rgb(w.get("color", sun.get("color", cfg["color"])))
+    mat = bpy.data.materials.new(f"shaft_{sc['id']}_{li}")
+    mat.use_nodes = True
+    nt = mat.node_tree
+    N, L = nt.nodes, nt.links
+    N.clear()
+    out = N.new("ShaderNodeOutputMaterial")
+    tc = N.new("ShaderNodeTexCoord")
+    sp_ = N.new("ShaderNodeSeparateXYZ")
+    L.new(tc.outputs["Generated"], sp_.inputs[0])
+
+    def mth(o_, a, b):
+        nd = N.new("ShaderNodeMath")
+        nd.operation = o_
+        for i, v in enumerate((a, b)):
+            if isinstance(v, (int, float)):
+                nd.inputs[i].default_value = v
+            else:
+                L.new(v, nd.inputs[i])
+        return nd.outputs[0]
+    # fade across the slab (generated X) and along it (generated Z): brightest in the middle
+    across = mth("MULTIPLY", mth("SINE", mth("MULTIPLY", sp_.outputs["X"], math.pi), 0.0), 1.0)
+    along = mth("SINE", mth("MULTIPLY", sp_.outputs["Z"], math.pi), 0.0)
+    fac = mth("MULTIPLY", mth("POWER", mth("MAXIMUM", across, 0.0), 2.0), mth("MAXIMUM", along, 0.0))
+    fac = mth("MULTIPLY", fac, cfg["glow"] * w.get("amount", 1.0))
+    em = N.new("ShaderNodeEmission")
+    em.inputs["Color"].default_value = (*col, 1)
+    L.new(fac, em.inputs["Strength"])
+    tr = N.new("ShaderNodeBsdfTransparent")
+    add = N.new("ShaderNodeAddShader")
+    L.new(tr.outputs[0], add.inputs[0])
+    L.new(em.outputs[0], add.inputs[1])
+    L.new(add.outputs[0], out.inputs[0])
+    mat.surface_render_method = "BLENDED"
+    if hasattr(mat, "use_backface_culling"):
+        mat.use_backface_culling = False
+    objs = []
+    rnd = random.Random(zlib.crc32(sc["id"].encode()) + li)
+    n = int(w.get("count", cfg["count"]))
+    from mathutils import Vector
+    dv = Vector(d)
+    length = 14.0
+    for k in range(n):
+        wdt = rnd.uniform(0.2, 0.6)
+        me = box_mesh(f"shaft_{sc['id']}_{li}_{k}", (wdt, 0.02, length))
+        o = new_obj(f"SHAFT {sc['id']} {k}", me, coll=coll)
+        o.data.materials.append(mat)
+        # spread across the area, centred about head height where they cross the action
+        px = cx + rnd.uniform(-0.45, 0.45) * (x1 - x0)
+        py = cy + rnd.uniform(-0.45, 0.45) * (y1 - y0)
+        mid = Vector((px + ox, py + oy, 1.6 + oz))
+        o.location = mid
+        o.rotation_mode = "QUATERNION"
+        o.rotation_quaternion = (-dv).to_track_quat("Z", "Y")
+        objs.append(o)
+    return objs
 
 
 # ===================================================================== characters
@@ -1281,19 +1469,30 @@ def face_material(cid, skin, atlases, detail_path):
         ln(top, mx.inputs["B"])
         return mx.outputs["Result"]
 
+    G = faces.GRID
     col = skin
-    ec, ea = lookup(atlases["extras"], attr("extra"))
-    col = mix(col, ec, ea)
-    yc, ya = lookup(atlases["eyes"], attr("eyes"))
+    for ch in ("extra", "extra2"):
+        ec, ea = lookup(atlases["extras"], attr(ch), grid=G["extras"])
+        col = mix(col, ec, ea)
+    yc, ya = lookup(atlases["eyes"], attr("eyes"), grid=G["eyes"])
     col = mix(col, yc, ya)
+    # pupils: shifted by the gaze, scaled about each eye's centre by the pupil size
     gxs = math_node("MULTIPLY", attr("gaze_x"), 0.032)
     gys = math_node("MULTIPLY", attr("gaze_y"), 0.03)
-    pc, pa = lookup(atlases["pupils"], None, du=gxs, dv=gys)
+    size = math_node("MAXIMUM", attr("pupil_size"), 0.3)
+    eye_u = math_node("ADD", 0.5 - faces.EYE_DU, math_node("MULTIPLY", math_node("GREATER_THAN", u, 0.5), 2 * faces.EYE_DU))
+    pu = math_node("SUBTRACT", u, math_node("ADD", eye_u, gxs))
+    pv = math_node("SUBTRACT", v, math_node("ADD", faces.PUPIL_CV, gys))
+    du = math_node("SUBTRACT", u, math_node("ADD", eye_u, math_node("DIVIDE", pu, size)))
+    dv = math_node("SUBTRACT", v, math_node("ADD", faces.PUPIL_CV, math_node("DIVIDE", pv, size)))
+    pc, pa = lookup(atlases["pupils"], attr("pupil"), du=du, dv=dv, grid=G["pupils"])
     sepc = n.new("ShaderNodeSeparateColor")
     ln(yc, sepc.inputs[0])
     white = math_node("MULTIPLY", math_node("GREATER_THAN", sepc.outputs[0], 0.6), ya)
     col = mix(col, pc, math_node("MULTIPLY", pa, white))
-    mc, ma = lookup(atlases["mouths"], attr("mouth"))
+    bc, ba = lookup(atlases["brows"], attr("brows"), grid=G["brows"])
+    col = mix(col, bc, ba)
+    mc, ma = lookup(atlases["mouths"], attr("mouth"), grid=G["mouths"])
     col = mix(col, mc, ma)
     if detail_path:
         dc, da = lookup(detail_path, None)
@@ -1487,9 +1686,17 @@ def build_character(cid, spec, performer, atlases, tex_dir, coll):
     head.location = hc
     detail = tex_dir / f"detail_{cid}.png"
     has_detail = faces.draw_detail(look, detail)
-    head.data.materials.append(face_material(cid, rgb(look["skin"]), atlases, detail if has_detail else None))
-    for k in ("eyes", "mouth", "extra", "gaze_x", "gaze_y"):
+    if HIDE_FACES:
+        # body-language check (studio.py lab --stills on a fixture with "_hide_faces"): a blank head
+        m = bpy.data.materials.new(f"{cid}.blank")
+        m.diffuse_color = (*rgb(look["skin"]), 1)
+        head.data.materials.append(m)
+    else:
+        head.data.materials.append(face_material(cid, rgb(look["skin"]), atlases, detail if has_detail else None))
+    for k in FACE_CHANNELS:
         head[k] = 0.0
+    head["brows"] = float(BROWS.index("neutral"))
+    head["pupil_size"] = 1.0
     hair = look.get("hair")
     if hair:
         build_hair(cid, hair["style"], hair["color"], head, s, coll)
@@ -1571,6 +1778,7 @@ def badge_objects(cid, values, coll):
 # ===================================================================== main build
 # ===================================================================== cinematic look
 LOOK = False
+HIDE_FACES = False
 # f-stop multipliers: close shots get a shallow, out-of-focus background (the reference reels'
 # lens look); wides stay readable.
 LOOK_FSTOP = {"ecu": 0.32, "cu": 0.35, "mcu": 0.4, "insert": 0.35, "ots": 0.42, "ms": 0.5, "two": 0.55, "fs": 0.65, "ws": 0.8, "ews": 0.9}
@@ -2022,9 +2230,11 @@ def main():
     sp = json.loads((ep / "screenplay.json").read_text())
     timing = L.load_timing(ep)
     plan = L.compile_plan(sp, timing)
+    sp = plan.sp                    # the compiled copy: cast presets resolved, background extras added
     slug = ep.name
-    global LOOK
+    global LOOK, HIDE_FACES
     LOOK = sp.get("look") == "cinematic"
+    HIDE_FACES = bool(sp.get("_hide_faces"))
     out = Path(a.out).resolve() if a.out else ROOT / "renders" / slug / a.preset
     out.mkdir(parents=True, exist_ok=True)
     tex_dir = out / "textures"
@@ -2080,7 +2290,7 @@ def main():
                 rows["pelvis_rot"].append((0, 0, 0))
                 for j in ("neck", "arm_r", "arm_l", "leg_r", "leg_l"):
                     rows[j].append((0, 0, 0))
-                rows["face"].append((0, 0, 0, 0, 0))
+                rows["face"].append(FACE_REST)
                 rows["badge"].append(None)
                 rows["vis"].append(False)
                 continue
@@ -2091,7 +2301,8 @@ def main():
             for j in ("neck", "arm_r", "arm_l", "leg_r", "leg_l"):
                 rows[j].append(tuple(pose.get(j, (0, 0, 0))))
             fc = pose["face"]
-            rows["face"].append((fc["eyes"], fc["mouth"], fc["extra"], fc["gaze"][0], fc["gaze"][1]))
+            rows["face"].append((fc["eyes"], fc["brows"], fc["mouth"], fc["extra"], fc["extra2"], fc["pupil"],
+                                 fc["size"], fc["gaze"][0], fc["gaze"][1]))
             rows["badge"].append((pose["badge"], pose["points"]["top"]) if pose["badge"] else None)
             rows["vis"].append(True)
         # Smooth the upper body within each shot (never across a cut or an appearance).
@@ -2100,8 +2311,8 @@ def main():
                   or plan.shot_at((bake_frames[i] - 1) / fps) is not plan.shot_at((bake_frames[i - 1] - 1) / fps)]
         for j in ("neck", "arm_r", "arm_l", "pelvis_rot"):
             rows[j] = smooth_track(rows[j], breaks)
-        gz = smooth_track([r[3:5] for r in rows["face"]], breaks)
-        rows["face"] = [r[:3] + g for r, g in zip(rows["face"], gz)]
+        gz = smooth_track([r[7:9] for r in rows["face"]], breaks)
+        rows["face"] = [r[:7] + g for r, g in zip(rows["face"], gz)]
         J = ch["joints"]
         bake_channels(J["root"], "location", bake_frames, rows["root_loc"])
         bake_channels(J["root"], "rotation_euler", bake_frames, rows["root_rot"])
@@ -2110,8 +2321,8 @@ def main():
         for j in ("neck", "arm_r", "arm_l", "leg_r", "leg_l"):
             bake_channels(J[j], "rotation_euler", bake_frames, rows[j])
         head = ch["head"]
-        for i, k in enumerate(("eyes", "mouth", "extra", "gaze_x", "gaze_y")):
-            bake_channels(head, f'["{k}"]', bake_frames, [r[i] for r in rows["face"]], interp="CONSTANT" if i < 3 else "LINEAR")
+        for i, k in enumerate(FACE_CHANNELS):
+            bake_channels(head, f'["{k}"]', bake_frames, [r[i] for r in rows["face"]], interp="CONSTANT" if i < 6 else "LINEAR")
         # Outfit visibility by scene.
         if len(ch["outfits"]) > 1:
             for name in ch["outfits"]:
@@ -2164,21 +2375,9 @@ def main():
         locs, rots, lens = [], [], []
         for f in fr_list:
             t = (f - 1) / fps
-            if len(keys) == 2:
-                u = (t - keys[0][0]) / max(keys[1][0] - keys[0][0], 1e-6)
-                u = max(0.0, min(1.0, u))
-                u = u * u * (3 - 2 * u) if sol["move"] in ("push", "pull", "arc", "rise") else u
-                loc = tuple(keys[0][1][i] + (keys[1][1][i] - keys[0][1][i]) * u for i in range(3))
-                aim = tuple(keys[0][2][i] + (keys[1][2][i] - keys[0][2][i]) * u for i in range(3))
-                ln = keys[0][3] + (keys[1][3] - keys[0][3]) * u
-            else:
-                k = min(keys, key=lambda kk: abs(kk[0] - t))
-                loc, aim, ln = k[1], k[2], k[3]
-            rot = camlib.look_rotation(loc, aim)
-            if hh:
-                from kit.mathx import noise1
-                rot = (rot[0] + math.radians(0.45 * hh) * noise1(t * 0.7, seed), rot[1] + math.radians(0.25 * hh) * noise1(t * 0.6, seed + 7),
-                       rot[2] + math.radians(0.55 * hh) * noise1(t * 0.65, seed + 3))
+            loc, rot, ln = camlib.view(sol, t, seed)
+            if rots:        # keep the heading continuous: a pan through due south must not spin round
+                rot = (rot[0], rot[1], rot[2] + 2 * math.pi * round((rots[-1][2] - rot[2]) / (2 * math.pi)))
             locs.append(loc)
             rots.append(rot)
             lens.append(ln)
@@ -2188,15 +2387,10 @@ def main():
         if abs(lens[-1] - lens[0]) > 0.01:
             bake_channels(cd, "lens", fr_list, lens)
         # Depth of field on the subject's eyes.
-        if sol.get("focus") and a.preset != "board":
+        if (sol.get("focus") or sol.get("rack")) and a.preset != "board":
             cd.dof.use_dof = True
             cd.dof.aperture_fstop = sol["fstop"] * (look_fstop(sol["size"]) if LOOK else 1.0)
-            dists = []
-            for f in fr_list:
-                t = (f - 1) / fps
-                pose = plan.stage.performers[sol["focus"]].pose(min(t, shot["t1"] - 0.01))
-                e = pose["points"]["eyes"] if pose else locs[0]
-                dists.append(max(0.1, (Vector(e) - Vector(locs[fr_list.index(f)])).length))
+            dists = [camlib.focus_distance(plan, shot, (f - 1) / fps, locs[i]) for i, f in enumerate(fr_list)]
             bake_channels(cd, "dof.focus_distance", fr_list, dists)
         elif sol["size"] == "insert" and a.preset != "board":
             cd.dof.use_dof = True
@@ -2378,7 +2572,35 @@ def main():
                 seq.append((f, v))
                 last = v
         key_vis(o, seq, n_frames)
+        # wheels turn with the distance rolled (and stop in a skid)
+        for ch in o.children:
+            part = ch.get("spin_part")
+            if part and part in (tr.meta.get("spin") or {}):
+                bake_channels(ch, "rotation_euler", bake_frames, [(tr.spin_angle(part, (f - 1) / fps), 0.0, 0.0) for f in bake_frames])
+            elif part and tr.creature is not None:
+                # an animal's legs, head and tail (kit/creature.py), smoothed like a person's limbs
+                angs = [tr.part_euler(part, (f - 1) / fps) or (0.0, 0.0, 0.0) for f in bake_frames]
+                bake_channels(ch, "rotation_euler", bake_frames, angs)
+            key_vis(ch, seq, n_frames)
         print(f"[build] prop {pid} ({tr.model}) baked", flush=True)
+
+    # ---- frame cheats: dressing a director adds for one angle (kit/direction.place_cheats)
+    for d in plan.dressing:
+        o = library_object(d["model"], d["variant"], f"FRAME {d['name']}", prop_coll, textures)
+        o.location = d["pos"]
+        o.rotation_euler = (0.0, 0.0, math.radians(d["yaw"]))
+        o.scale = (d["scale"],) * 3
+        st = plan.sets[d["set"]]
+        from kit.library import model as lib_model, sway_for
+        sw = sway_for(lib_model(d["model"]), getattr(st, "kind", None) == "exterior")
+        if sw:
+            add_sway(o, sw[0], sw[1], zlib.crc32(o.name.encode()) % 997)
+        seq = [(1, False), (plan.frame(d["t0"]), True), (plan.frame(d["t1"]), False)]
+        for ob in [o] + list(o.children):
+            key_vis(ob, seq, n_frames)
+            set_constant(ob)
+    if plan.dressing:
+        print(f"[build] {len(plan.dressing)} frame cheats", flush=True)
 
     # ---- world and sun per shot
     world = bpy.data.worlds.new("World")

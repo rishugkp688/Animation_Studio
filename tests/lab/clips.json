@@ -1,0 +1,153 @@
+{
+ "_lab": "Ten whole-body clips on one actor (roadmap Phase 1): every foot a clip plants must stay on its spot (feet.slide), the free foot steps.",
+ "title": "Lab",
+ "fps": 24,
+ "cast": {
+  "hero": {
+   "preset": "boy_kai"
+  }
+ },
+ "lines": [],
+ "scenes": [
+  {
+   "id": "sc1",
+   "set": "town_park",
+   "cast": {
+    "hero": {
+     "at": [
+      0.0,
+      0.0
+     ],
+     "yaw": 90
+    }
+   },
+   "shots": [
+    {
+     "id": "sh1",
+     "dur": 5.8,
+     "show": "A boy plays kneel, then cower.",
+     "cam": {
+      "size": "ws",
+      "on": "hero",
+      "side": -25,
+      "height": "eye"
+     },
+     "act": [
+      {
+       "who": "hero",
+       "t": 0.2,
+       "do": "kneel",
+       "dur": 2.0
+      },
+      {
+       "who": "hero",
+       "t": 3.1,
+       "do": "cower",
+       "dur": 1.6
+      }
+     ]
+    },
+    {
+     "id": "sh2",
+     "dur": 5.3,
+     "show": "A boy plays pant, then jump.",
+     "cam": {
+      "size": "ws",
+      "on": "hero",
+      "side": -25,
+      "height": "eye"
+     },
+     "act": [
+      {
+       "who": "hero",
+       "t": 0.2,
+       "do": "pant",
+       "dur": 2.0
+      },
+      {
+       "who": "hero",
+       "t": 3.1,
+       "do": "jump",
+       "dur": 1.1
+      }
+     ]
+    },
+    {
+     "id": "sh3",
+     "dur": 4.4,
+     "show": "A boy plays stumble, then startle.",
+     "cam": {
+      "size": "ws",
+      "on": "hero",
+      "side": -25,
+      "height": "eye"
+     },
+     "act": [
+      {
+       "who": "hero",
+       "t": 0.2,
+       "do": "stumble",
+       "dur": 1.2
+      },
+      {
+       "who": "hero",
+       "t": 2.3,
+       "do": "startle",
+       "dur": 1.0
+      }
+     ]
+    },
+    {
+     "id": "sh4",
+     "dur": 7.4,
+     "show": "A boy plays fall_get_up, then lie_down.",
+     "cam": {
+      "size": "ws",
+      "on": "hero",
+      "side": -25,
+      "height": "eye"
+     },
+     "act": [
+      {
+       "who": "hero",
+       "t": 0.2,
+       "do": "fall_get_up",
+       "dur": 2.8
+      },
+      {
+       "who": "hero",
+       "t": 3.9,
+       "do": "lie_down",
+       "dur": 2.4
+      }
+     ]
+    },
+    {
+     "id": "sh5",
+     "dur": 5.4,
+     "show": "A boy plays sit_ground, then skid_stop.",
+     "cam": {
+      "size": "ws",
+      "on": "hero",
+      "side": -25,
+      "height": "eye"
+     },
+     "act": [
+      {
+       "who": "hero",
+       "t": 0.2,
+       "do": "sit_ground",
+       "dur": 2.4
+      },
+      {
+       "who": "hero",
+       "t": 3.5,
+       "do": "skid_stop",
+       "dur": 0.8
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,100 @@
+{
+ "_lab": "A parcel left on the path is still there in the next scene in that place (clean twin of continuity_place).",
+ "title": "Lab",
+ "fps": 24,
+ "cast": {
+  "hero": {
+   "preset": "boy_kai"
+  }
+ },
+ "props": {
+  "parcel": {
+   "model": "parcel"
+  }
+ },
+ "lines": [],
+ "scenes": [
+  {
+   "id": "sc1",
+   "set": "town_park",
+   "cast": {
+    "hero": {
+     "at": [
+      -1.0,
+      0.0
+     ],
+     "yaw": 90
+    }
+   },
+   "props": {
+    "parcel": {
+     "at": [
+      0.6,
+      0.3
+     ]
+    }
+   },
+   "shots": [
+    {
+     "id": "sh1",
+     "dur": 2.0,
+     "show": "A boy and his parcel.",
+     "cam": {
+      "size": "ms",
+      "on": "hero",
+      "side": -30,
+      "height": "eye"
+     },
+     "act": [
+      {
+       "who": "hero",
+       "t": 0.3,
+       "do": "nod"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sc2",
+   "set": "town_park",
+   "cast": {
+    "hero": {
+     "at": [
+      -1.0,
+      0.0
+     ],
+     "yaw": 90
+    }
+   },
+   "props": {
+    "parcel": {
+     "at": [
+      0.6,
+      0.3
+     ]
+    }
+   },
+   "shots": [
+    {
+     "id": "sh2",
+     "dur": 2.0,
+     "show": "A boy and his parcel.",
+     "cam": {
+      "size": "ms",
+      "on": "hero",
+      "side": -30,
+      "height": "eye"
+     },
+     "act": [
+      {
+       "who": "hero",
+       "t": 0.3,
+       "do": "nod"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

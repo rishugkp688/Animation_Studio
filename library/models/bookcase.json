@@ -35,5 +35,39 @@
  ],
  "polys": 4400,
  "builder": "furniture.bookcase",
- "fingerprint": "e8ed54adb797"
+ "fingerprint": "e8ed54adb797",
+ "license": {
+  "source": "own",
+  "spdx": "own",
+  "author": "Blocky Studio procedural builder furniture.bookcase",
+  "url": null
+ },
+ "style": "blocky",
+ "placement": {
+  "on": "floor",
+  "clearance": 0.3,
+  "indoor": true,
+  "outdoor": false,
+  "zones": [
+   "room"
+  ],
+  "near": [],
+  "avoid": [
+   "door",
+   "doorstep"
+  ],
+  "scale": [
+   0.9,
+   1.1
+  ]
+ },
+ "affordances": {
+  "lean": {
+   "at": [
+    0.0,
+    -0.18,
+    0.0
+   ]
+  }
+ }
 }

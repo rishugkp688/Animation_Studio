@@ -8,6 +8,7 @@ end-to-end delivery tests also need ffmpeg (they render 4 s of synthetic picture
 
 import argparse
 import json
+import math
 import os
 import shutil
 import subprocess
@@ -347,6 +348,36 @@ class Staleness(Sandbox):
         real = {p.name for p in (ROOT / "scripts/kit").glob("*.py")}
         self.assertEqual(real - listed, set(), "add new kit modules to studio.KIT_FILES")
 
+    def test_each_stage_lists_every_kit_module_it_imports(self):
+        """A module a stage imports but does not list would not make that stage stale when edited."""
+        import ast
+        import re
+        kit = ROOT / "scripts/kit"
+
+        def deps(mod, seen):
+            if mod in seen or not (kit / mod).exists():
+                return seen
+            seen.add(mod)
+            src = (kit / mod).read_text()
+            for n in ast.walk(ast.parse(src)):
+                if isinstance(n, ast.ImportFrom) and (n.level == 1 or (n.module or "").startswith("kit")):
+                    parts = (n.module or "").split(".")
+                    sub = parts[0] if n.level == 1 else (parts[1] if len(parts) > 1 else None)
+                    for nm in ([sub] if sub else [a.name for a in n.names]):
+                        deps(f"{nm}.py", seen)
+            for nm in re.findall(r'__import__\("kit\.(\w+)"', src):
+                deps(f"{nm}.py", seen)
+            return seen
+
+        roots = dict(story=["story.py", "catalog.py", "layout.py"], layout=["layout.py", "qc.py", "shotreport.py"],
+                     repair=["layout.py", "qc.py", "repair.py"], render=["blender_build.py"], sound=["sound.py"],
+                     deliver=["captions.py"], voice=["voice.py", "align.py"])
+        for stage, mods in roots.items():
+            need = set()
+            for m in mods:
+                deps(m, need)
+            self.assertEqual(need - set(studio.KIT_FILES[stage]), set(), stage)
+
     def test_configuration_change_makes_story_stale(self):
         bar = Path(self.tmp.name) / "quality-bar.json"
         bar.write_text("{}")
@@ -363,6 +394,19 @@ class Staleness(Sandbox):
         self.sp["lines"][0]["text"] = "Hello again."
         self.write_sp()
         self.assertEqual(studio.changed_inputs("ep", "voice", studio.load_status("ep")["voice"]), ["screenplay.lines_and_voices"])
+
+    def test_picture_waivers_only_touch_the_story_stage(self):
+        # "not_shown" is a story-editor note: it must never ask for new takes, a new layout or a re-render
+        stages = ("story", "voice", "layout", "render.preview")
+        for st in stages:
+            studio.stamp("ep", st, True, {})
+        self.sp["lines"][0]["not_shown"] = {"hello": "a note for the story editor only"}
+        self.write_sp()
+        changed = {st: studio.changed_inputs("ep", st, studio.load_status("ep")[st]) for st in stages}
+        self.assertEqual(changed, {"story": ["screenplay"], "voice": [], "layout": [], "render.preview": []})
+        self.sp["lines"][0]["text"] = "Hello again."
+        self.write_sp()
+        self.assertIn("screenplay", studio.changed_inputs("ep", "layout", studio.load_status("ep")["layout"]))
 
     def test_new_takes_make_the_mix_stale(self):
         (self.out / "plan.json").write_text("{}")
@@ -524,6 +568,180 @@ class Retrospective(Sandbox):
         studio.cmd_retro(argparse.Namespace(slug="fresh"))       # refreshing keeps the written part
         self.assertEqual(p.read_text().count("## Measured"), 1)
         self.assertIn("Produced without modifying the core engine: yes", p.read_text())
+
+    def test_retro_lists_applied_repairs_apart_from_gate_runs(self):
+        """`repair --apply` writes a history event with no "ok"; retro once crashed on it."""
+        studio.cmd_new(argparse.Namespace(slug="fixed", title="Fixed"))
+        studio.stamp("fixed", "layout", False, dict(errors=2, error_rules=["prop.grip"]))
+        with open(studio.reports("fixed") / "history.jsonl", "a") as f:
+            f.write(json.dumps({"stage": "repair", "what": "apply", "id": "r1", "changes": 3, "at": "2026-12-01 13:30:32"}) + "\n")
+        studio.stamp("fixed", "layout", True, dict(errors=0))
+        studio.cmd_retro(argparse.Namespace(slug="fixed"))
+        text = (studio.ep_dir("fixed") / "retrospective.md").read_text()
+        self.assertIn("| layout | 2 | 1 | 1 |", text)
+        self.assertIn("Repairs: 2026-12-01 13:30:32 apply r1 (3 changes)", text)
+
+
+class Blocking(Sandbox):
+    def test_blocking_draws_every_scene_and_measures_every_frame(self):
+        src = ROOT / "episodes/the-last-delivery"
+        sp = json.loads((src / "screenplay.json").read_text())
+        (self.ep / "screenplay.json").write_text(json.dumps(sp))
+        shutil.copy(src / "voice/timing.json", self.ep / "voice/timing.json")
+        studio.cmd_blocking(argparse.Namespace(slug="ep"))
+        out = studio.reports("ep") / "blocking"
+        for sc in sp["scenes"]:
+            self.assertTrue((out / f"{sc['id']}.svg").read_text().startswith("<svg"), sc["id"])
+            if shutil.which("rsvg-convert"):
+                self.assertGreater((out / f"{sc['id']}.png").stat().st_size, 1000)
+        text = (out / "blocking.txt").read_text()
+        for sh in (s for sc in sp["scenes"] for s in sc["shots"]):
+            self.assertIn(sh["id"], text)
+        self.assertIn("have a foreground layer", text)
+
+
+class Measurement(Sandbox):
+    """Roadmap Phase 0: `metrics`, scripts/regress.py and the motion lab."""
+
+    def setUp(self):
+        super().setUp()
+        import regress
+        self.regress = regress
+        sp = json.loads((ROOT / "tests/lab/walk.json").read_text())
+        sh = sp["scenes"][0]["shots"][0]
+        sp["scenes"][0]["shots"].append(dict(sh, id="sh2", dur=1.5, act=[], cam={"size": "mcu", "on": "hero", "side": 10}))
+        sp["beats"] = [{"id": "walk"}]
+        self.sp = sp
+        self.write_sp()
+        (self.ep / "voice/timing.json").unlink()
+
+    def test_effort_counts_hand_authoring_not_line_relative_times(self):
+        sp = {"dress": {"x": [{"model": "a", "at": [1, 2]}, {"model": "b", "at": [3, 4]}]},
+              "scenes": [{"cast": {"a": {"at": [0, 0]}}, "shots": [
+                  {"id": "s1", "act": [{"t": 0.5, "to": [1, 2]}, {"t": "line:n01", "look": [1, 2, 3]}],
+                   "frame": [{"model": "c", "place": "fg_left"}, {"model": "d", "at": [5, 5]}]},
+                  {"id": "s2", "act": [{"t": "+0.3", "do": "nod"}]}]}]}
+        e = studio.authoring_effort(sp)
+        self.assertEqual(e["shots"], 2)
+        self.assertEqual(e["coords"], 4)            # to, look, frame at + the scene's cast at
+        self.assertEqual(e["abs_times"], 1)         # "line:" and "+n" are relative
+        self.assertEqual(e["hand_placed"], 3)       # two dress entries + one frame cheat with "at"
+
+    def test_regress_passes_unchanged_and_fails_on_a_lost_shot(self):
+        self.assertEqual(self.regress.main(["ep", "--save"]), 0)
+        base = json.loads((self.ep / "baseline.json").read_text())
+        self.assertEqual(base["plan"]["shots"], ["sh1", "sh2"])
+        self.assertEqual(self.regress.main(["ep"]), 0)
+        self.sp["scenes"][0]["shots"].pop()
+        self.write_sp()
+        self.assertEqual(self.regress.main(["ep"]), 1)
+
+    def test_regress_without_baseline_fails(self):
+        self.assertEqual(self.regress.main(["ep"]), 1)
+
+    def test_compare_fails_on_new_error_and_notes_new_warning_rules(self):
+        base = dict(plan=dict(shots=["a"], duration=2.0, beats=["b"], shot_beats={"a": "b"}),
+                    qc=dict(error_rules={}, warn_rules={"camera.solve": 2}))
+        now = json.loads(json.dumps(base))
+        self.assertEqual(self.regress.compare(base, now), ([], []))
+        now["qc"]["warn_rules"]["cut.direction"] = 1
+        fail, note = self.regress.compare(base, now)
+        self.assertEqual(fail, [])
+        self.assertTrue(any("NEW warning rule cut.direction" in n for n in note))
+        now["qc"]["warn_rules"]["camera.solve"] = 3
+        now["qc"]["error_rules"]["feet.slide"] = 1
+        fail, _ = self.regress.compare(base, now)
+        self.assertTrue(any("feet.slide" in f for f in fail) and any("camera.solve" in f for f in fail))
+        now = json.loads(json.dumps(base))
+        now["plan"]["duration"] = 2.2
+        self.assertTrue(self.regress.compare(base, now)[0])
+
+    def test_every_lab_fixture_passes_and_every_fault_has_a_clean_twin(self):
+        # roadmap Phase 1: each check catches its injected fault ("_expect") and passes the
+        # same fixture without it ("_expect": {"twin": NAME})
+        names = studio.lab_names()
+        self.assertGreaterEqual(len(names), 16)
+        faults = 0
+        for name in names:
+            m, _, sp = studio.run_lab(name)
+            self.assertTrue(m["ok"], (name, m["expect"], [i for i in m["qc"]["issues"] if i["severity"] == "error"]))
+            exp = sp.get("_expect")
+            if exp:
+                faults += 1
+                twin = exp.get("twin")
+                self.assertIn(twin, names, f"{name}: fault fixture without a clean twin")
+                tm, _, tsp = studio.run_lab(twin)
+                self.assertFalse(tsp.get("_expect"), f"{twin} is a twin, so it must have no injected fault")
+                fired = {i["rule"] for i in tm["qc"]["issues"]}
+                self.assertFalse(set(exp["rules"]) & fired, f"{twin} trips {exp['rules']}, the rule its fault twin tests")
+        self.assertGreaterEqual(faults, 8)
+
+    def test_whole_body_clips_have_no_unreported_foot_slide(self):
+        # roadmap Phase 1: in the 10-clip lab, any foot on the floor moving more than 2 cm in a
+        # frame is either one its clip leaves free (a step, a kick) or reported by QC as feet.slide.
+        # (Known limit: a rigid R6 leg near upright cannot lift its foot, so a crouch's free foot
+        # still slides the last few centimetres home as the clip blends out; it is declared free.)
+        from kit import library as lib
+        from kit.rig import part_boxes
+        m, plan, sp = studio.run_lab("clips")
+        played = {a["do"] for sc in sp["scenes"] for sh in sc["shots"] for a in sh.get("act", [])}
+        self.assertGreaterEqual(sum(1 for c in played if lib.whole_body(lib.motions()[c])), 10)
+        reported = [(i["t0"], i["t1"]) for i in m["qc"]["issues"] if i["rule"] == "feet.slide"]
+        p = plan.stage.performers["hero"]
+        prev, unreported, declared_free = None, [], 0
+        for f in range(int(plan.duration * plan.fps)):
+            t = f / plan.fps
+            pose = p.pose(t)
+            floor = p.base(t)["floor"]
+            boxes = part_boxes(p.body, pose["mats"])
+            cur = {sd: (pose["points"]["foot_" + sd], boxes["leg_" + sd].lowest() < floor + 0.03, pose["feet_planted"][sd]) for sd in "rl"}
+            if prev:
+                for sd in "rl":
+                    (a, on_a, was_planted), (b, on_b, planted) = prev[sd], cur[sd]
+                    if on_a and on_b and math.hypot(b[0] - a[0], b[1] - a[1]) > 0.02:
+                        # (a free foot landing on its spot is still the clip's own step)
+                        if not (planted and was_planted):
+                            declared_free += 1
+                        elif not any(t0 - 1e-6 <= t <= t1 + 1e-6 for t0, t1 in reported):
+                            unreported.append((round(t, 3), sd))
+            prev = cur
+        self.assertEqual(unreported, [])
+        self.assertEqual(m["qc"]["errors"], 0)
+
+    def test_lab_walk_compiles_and_passes_fast(self):
+        m, plan, _ = studio.run_lab("walk")
+        self.assertTrue(m["ok"], m["qc"]["issues"])
+        self.assertEqual(m["qc"]["errors"], 0)
+        self.assertLess(m["seconds"]["total"], 5.0)
+        self.assertFalse(any(i["rule"].startswith(studio.FILM_RULES) for i in m["qc"]["issues"]))
+
+    def test_lab_expectation_fails_when_the_injected_fault_is_not_caught(self):
+        saved = studio.LAB
+        studio.LAB = Path(self.tmp.name) / "lab"
+        studio.LAB.mkdir()
+        try:
+            sp = json.loads((ROOT / "tests/lab/walk.json").read_text())
+            sp["_expect"] = {"rules": ["collision.actor"]}
+            (studio.LAB / "fault.json").write_text(json.dumps(sp))
+            m, _, _ = studio.run_lab("fault")
+            self.assertFalse(m["ok"])
+            self.assertEqual(m["expect"]["missing"], ["collision.actor"])
+            self.assertEqual(self.gate_code(studio.cmd_lab, argparse.Namespace(name="fault", stills=False)),
+                             "lab failed: fault")
+        finally:
+            studio.LAB = saved
+
+
+class Regression(unittest.TestCase):
+    """The Last Delivery is the regression film (Agent_Docs/08-engine-roadmap.md): its committed
+    baseline holds the Phase 0 numbers, and the film today is no worse than it."""
+
+    def test_the_last_delivery_matches_its_baseline(self):
+        import regress
+        base = json.loads((ROOT / "episodes/the-last-delivery/baseline.json").read_text())
+        self.assertEqual(len(base["plan"]["shots"]), 25)
+        self.assertEqual(base["qc"]["errors"], 0)
+        self.assertEqual(regress.main(["the-last-delivery"]), 0)
 
 
 class Headless(unittest.TestCase):

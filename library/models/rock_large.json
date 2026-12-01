@@ -34,5 +34,33 @@
  ],
  "polys": 400,
  "builder": "outdoor.rock_large",
- "fingerprint": "98855542ec2d"
+ "fingerprint": "98855542ec2d",
+ "license": {
+  "source": "own",
+  "spdx": "own",
+  "author": "Blocky Studio procedural builder outdoor.rock_large",
+  "url": null
+ },
+ "style": "blocky",
+ "placement": {
+  "on": "floor",
+  "clearance": 0.3,
+  "indoor": false,
+  "outdoor": true,
+  "zones": [
+   "lawn",
+   "forest",
+   "beach"
+  ],
+  "near": [],
+  "avoid": [
+   "door",
+   "doorstep"
+  ],
+  "scale": [
+   0.8,
+   1.3
+  ]
+ },
+ "affordances": {}
 }

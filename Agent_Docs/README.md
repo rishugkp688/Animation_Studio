@@ -14,6 +14,7 @@ Together they hold enough to run the studio, and to rebuild it from nothing if t
 | [../library/README.md](../library/README.md) | Using or adding library models, motion clips, effects and cast presets; props in hands; the legibility check |
 | [06-style-seam.md](06-style-seam.md) | What is Roblox-R6-specific and what is not; coupling across modules; the enforced seam; the rig-proportion experiment |
 | [07-model-independence.md](07-model-independence.md) | The model/harness benchmark, its baseline results, and what was built from them (shot report, repair, catalog, schema, operator card) |
+| [08-engine-roadmap.md](08-engine-roadmap.md) | The development objective (2026-12-01): what exists, the new subsystems, phased plan with acceptance criteria, lab/regression/probe-story tests |
 | [05-gates-reviews-retros.md](05-gates-reviews-retros.md) | What blocks delivery and why, what makes a stage stale, the two visual review checkpoints, the per-film retrospective; the Nov 2026 changes, their tests and their limits |
 
 The department handbooks in `studio/departments/` are the short day-to-day versions; these

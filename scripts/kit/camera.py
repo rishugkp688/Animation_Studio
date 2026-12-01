@@ -1,6 +1,6 @@
 """Shot camera solver for vertical 9:16 frames.
 
-A shot asks for a size (ecu, cu, mcu, ms, fs, ws, ews, insert, ots, two), a
+A shot asks for a size (ecu, cu, mcu, ms, fs, ws, ews, insert, ots, two, pov), a
 subject, a side angle relative to the subject's facing, a height and a move.
 The solver places the lens, keeps the eyes on the upper third, tries nearby
 angles when geometry blocks the face or the lens lands inside furniture, and
@@ -18,9 +18,10 @@ ASPECT = 9 / 16
 # Visible frame height in studs of the subject. A 9:16 frame is width-limited and R6
 # heads are wide (1.3 studs), so a close-up shows head and shoulders, not just the face.
 SIZE_STUDS = {"ecu": 2.5, "cu": 3.4, "mcu": 4.7, "ms": 6.4, "fs": 8.6, "ws": 14.0, "ews": 24.0}
-LENS = {"ecu": 75, "cu": 58, "mcu": 48, "ms": 38, "fs": 30, "ws": 24, "ews": 20, "insert": 55, "ots": 40, "two": 35}
+LENS = {"ecu": 75, "cu": 58, "mcu": 48, "ms": 38, "fs": 30, "ws": 24, "ews": 20, "insert": 55, "ots": 40, "two": 35, "pov": 30}
 EYE_AT = {"ecu": 0.55, "cu": 0.6, "mcu": 0.66, "ms": 0.72}
 FSTOP = {"ecu": 2.0, "cu": 2.2, "mcu": 2.8, "ms": 3.5, "fs": 5.6, "ws": 8, "ews": 11, "insert": 2.4, "ots": 2.8, "two": 4.0}
+INSERT_FLOOR_CLEAR = 0.08   # metres: the lowest an insert camera goes over the floor
 HEIGHTS = {"eye": 0.0, "low": -14.0, "high": 24.0, "top": 62.0, "worm": -30.0, "slight_high": 10.0, "slight_low": -7.0}
 
 
@@ -114,10 +115,10 @@ class Solver:
         move = cam.get("move", "drift")
         base_side = cam.get("side", 0.0)
         tries = [0, 12, -12, 24, -24, 36, -36, 50, -50, 65, -65]
-        if cam.get("locked"):
+        if cam.get("locked") or size == "pov":
             tries = [0]
         cands = []
-        for el in (0, 10, 20):
+        for el in ((0,) if size == "pov" else (0, 10, 20)):
             for dist_scale in (1.0, 0.85, 0.72):
                 for dside in tries:
                     cost = abs(dside) + 1.6 * el + 60 * (1 - dist_scale)
@@ -167,6 +168,10 @@ class Solver:
                 el = math.radians(HEIGHTS.get(cam.get("height", "high"), 20))
                 dirv = (math.sin(yaw0 + fwd_side) * math.cos(el), -math.cos(yaw0 + fwd_side) * math.cos(el), math.sin(el))
                 loc = mx.v_add(p, mx.v_scale(dirv, d))
+                # a low insert on something on the floor must not sink the lens under the floor
+                floor = set_.offset[2] + INSERT_FLOOR_CLEAR
+                if loc[2] < floor and p[2] >= set_.offset[2] - 1e-3:
+                    loc = (loc[0], loc[1], floor)
                 return loc, p, lens_
             fr = self._subject_frame(subjects, t)
             if size == "ots":
@@ -233,6 +238,21 @@ class Solver:
 
         mv = move
         frames = []
+        if size == "pov":
+            # through someone's eyes at a target: the lens sits just in front of their face
+            who = subjects[0]
+            tgt = cam.get("at")
+            keys = []
+            n = max(2, int((t1 - t0) * 12) + 1)
+            for i in range(n):
+                t = t0 + (t1 - t0) * i / (n - 1)
+                pts = perf[who].pose(min(t, t1 - 0.03))["points"]
+                aim = self.plan.point(tgt, set_, t) if tgt else mx.v_add(pts["eyes"], mx.v_scale(pts["face_dir"], 3.0))
+                d = mx.v_norm(mx.v_sub(aim, pts["eyes"]))
+                keys.append((t, mx.v_add(pts["eyes"], mx.v_scale(d, 0.28 * perf[who].body.s)), aim, lens))
+            frames = keys
+            return dict(frames=frames, size=size, subjects=[], pov=who, focus=tgt if tgt in perf else None, fstop=cam.get("fstop", 2.8),
+                        side=side_deg, handheld=cam.get("handheld", 0.7), move=mv, **self._extras(cam, shot, set_))
         if mv == "track":
             n = max(2, int((t1 - t0) * 24) + 1)
             for i in range(n):
@@ -269,9 +289,57 @@ class Solver:
                 st = mx.v_add(st, (0, 0, -0.22))
                 en = mx.v_add(en, (0, 0, 0.12))
             frames = [(t0, st, aim, ln), (t1, en, aim, ln)]
+            if mv == "orbit":
+                # a real circle around the subject (a chord would swing in close at the middle)
+                sweep = math.radians(cam.get("arc", 40.0))
+                n = max(3, int((t1 - t0) * 12) + 1)
+                frames = []
+                for i in range(n):
+                    u = i / (n - 1)
+                    uu = u * u * (3 - 2 * u)
+                    frames.append((t0 + (t1 - t0) * u, mx.v_add(aim, orbit(off, sweep * (uu - 0.5))), aim, ln))
+            elif mv in ("crane_down", "crane_up"):
+                # high and wide looking down <-> the framing: a reveal (down) or a lift away (up)
+                up = cam.get("crane", 2.6)
+                high = mx.v_add(aim, mx.v_add(mx.v_scale(off, 1.25), (0, 0, up)))
+                frames = [(t0, high, aim, ln), (t1, loc, aim, ln)] if mv == "crane_down" else [(t0, loc, aim, ln), (t1, high, aim, ln)]
+            elif mv == "dolly_zoom":
+                # the subject keeps its size while the world behind stretches: dolly out, zoom in
+                k = cam.get("zoom", 1.6)
+                a0, a1 = 1.0 / math.sqrt(k), math.sqrt(k)
+                frames = [(t0, mx.v_add(aim, mx.v_scale(off, a0)), aim, ln * a0), (t1, mx.v_add(aim, mx.v_scale(off, a1)), aim, ln * a1)]
+            elif mv == "whip":
+                # hold on the subject, then a fast pan to `to` (an actor or a point): the cut-free reveal
+                tw = t0 + cam.get("whip_at", (t1 - t0) * 0.55)
+                tw = min(max(tw, t0 + 0.1), t1 - 0.3)
+                to = cam.get("to")
+                if to is None:
+                    raise ValueError(f"{shot['id']}: a whip pan needs \"to\" (an actor or a point)")
+                tgt = self.plan.point(to, set_, min(t1 - 0.03, tw + 0.3))
+                dur = cam.get("whip_dur", 0.24)
+                frames = [(t0, loc, aim, ln), (tw, loc, aim, ln), (tw + dur, loc, tgt, ln), (t1, loc, tgt, ln)]
+                if not cam.get("rack"):         # focus lands with the pan
+                    cam = dict(cam, rack={"to": to, "at": tw - t0, "dur": dur})
         focus = subjects[0] if subjects else None
         return dict(frames=frames, size=size, subjects=subjects, focus=focus, fstop=cam.get("fstop", FSTOP.get(size, 4)),
-                    side=side_deg, handheld=cam.get("handheld", 0.35 if mv != "static" else 0.0), move=mv)
+                    side=side_deg, handheld=cam.get("handheld", 0.35 if mv != "static" else 0.0), move=mv,
+                    **self._extras(cam, shot, set_))
+
+    def _extras(self, cam, shot, set_):
+        """Shakes and a focus pull, in absolute times."""
+        out = {}
+        sh = cam.get("shake")
+        if sh is not None:
+            items = sh if isinstance(sh, list) else [sh]
+            shakes = []
+            for s in items:
+                s = {"at": s} if isinstance(s, (int, float)) else dict(s)
+                shakes.append(dict(t=shot["t0"] + s.get("at", 0.0), amp=s.get("amp", 1.0), dur=s.get("dur", 0.5)))
+            out["shakes"] = shakes
+        if cam.get("rack"):
+            r = cam["rack"]
+            out["rack"] = dict(to=r["to"], t=shot["t0"] + r.get("at", (shot["t1"] - shot["t0"]) * 0.5), dur=r.get("dur", 0.45))
+        return out
 
     def _validate(self, sol, set_, shot, subjects, cam):
         problems = []
@@ -279,12 +347,23 @@ class Solver:
         fr = sol["frames"]
         samples = []
         for i in range(7):
-            u = i / 6
-            if len(fr) == 2:
-                uu = u * u * (3 - 2 * u)
-                samples.append((shot["t0"] + (shot["t1"] - shot["t0"]) * u, mx.v_lerp(fr[0][1], fr[1][1], uu), mx.v_lerp(fr[0][2], fr[1][2], uu), fr[0][3]))
-            else:
-                samples.append(fr[min(len(fr) - 1, int(u * (len(fr) - 1)))])
+            t = shot["t0"] + (shot["t1"] - shot["t0"]) * i / 6
+            samples.append((t,) + at(sol, t))
+        if len(fr) > 7:
+            # a tracking camera re-frames every frame: one key between the 7 samples can pass
+            # through a wall corner (a single black frame), so every key is checked for that
+            for (tk, loc, aim, _) in fr:
+                for e, b in solids:
+                    if not e.get("cut") and point_in_obb(loc, b, 0.12):
+                        problems.append(f"camera inside '{e['name']}'")
+                if sol["size"] in ("insert", "pov"):
+                    # ...and nothing solid wipes across an insert's one subject between samples
+                    tgt = mx.v_lerp(aim, loc, 0.08)
+                    for e, b in solids:
+                        if not (e.get("cut") or e.get("see_through")) and segment_hits_obb(loc, tgt, b, shrink=0.01):
+                            problems.append(f"'{e['name']}' blocks the {sol['size']} at t={tk:.2f}")
+                            break
+        whip_t = fr[1][0] if sol["move"] == "whip" else None
         for (t, loc, aim, lens) in samples:
             t = min(max(t, shot["t0"] + 0.02), shot["t1"] - 1.0 / 24)
             for e, b in solids:
@@ -296,21 +375,23 @@ class Solver:
                 x0, y0, x1, y1 = set_.camera_bounds
                 if not (x0 <= loc[0] - set_.offset[0] <= x1 and y0 <= loc[1] - set_.offset[1] <= y1):
                     problems.append("camera outside the set's camera bounds")
-            if sol["size"] == "insert":
+            if sol["size"] in ("insert", "pov"):
                 # an insert is for one thing: nothing may stand between the lens and it (a reaching
-                # arm in front of the stove's door made a blur of sleeve)
+                # arm in front of the stove's door made a blur of sleeve); a POV looks past its own head
                 tgt = mx.v_lerp(aim, loc, 0.08)
                 for e, b in solids:
                     if not (e.get("cut") or e.get("see_through")) and segment_hits_obb(loc, tgt, b, shrink=0.01):
-                        problems.append(f"'{e['name']}' blocks the insert at t={t:.2f}")
+                        problems.append(f"'{e['name']}' blocks the {sol['size']} at t={t:.2f}")
                         break
-                for name, b in self.actor_boxes(t):
+                for name, b in self.actor_boxes(t, exclude=(sol.get("pov"),)):
                     if point_in_obb(aim, b, 0.05):
                         continue            # the insert's own subject (the cup it is of)
                     if segment_hits_obb(loc, tgt, b, shrink=0.01):
-                        problems.append(f"{name} blocks the insert at t={t:.2f}")
+                        problems.append(f"{name} blocks the {sol['size']} at t={t:.2f}")
                         break
                 continue
+            if whip_t is not None and t > whip_t:
+                continue        # the pan has left the subject on purpose
             # Line of sight to every subject's face.
             excl = set(subjects)
             if sol["size"] == "ots":
@@ -366,3 +447,88 @@ class Solver:
     @staticmethod
     def _faces_wall(loc, aim, b, n):
         return True
+
+
+# ---------------------------------------------------------------------- sampling
+# The one place a solved camera is read at a time t: the renderer, QC and the shot report all
+# use these, so what QC measures is what is rendered.
+EASED = ("push", "pull", "arc", "rise", "crane_down", "crane_up", "dolly_zoom")
+
+
+def at(sol, t):
+    """(loc, aim, lens) of a solved camera at time t, without handheld noise or shakes."""
+    fr = sol["frames"]
+    if len(fr) == 1 or t <= fr[0][0]:
+        return fr[0][1], fr[0][2], fr[0][3]
+    if t >= fr[-1][0]:
+        return fr[-1][1], fr[-1][2], fr[-1][3]
+    if len(fr) == 2:
+        u = (t - fr[0][0]) / max(fr[1][0] - fr[0][0], 1e-6)
+        if sol.get("move") in EASED:
+            u = u * u * (3 - 2 * u)
+        return mx.v_lerp(fr[0][1], fr[1][1], u), mx.v_lerp(fr[0][2], fr[1][2], u), fr[0][3] + (fr[1][3] - fr[0][3]) * u
+    lo = 0
+    hi = len(fr) - 1
+    while hi - lo > 1:
+        mid = (lo + hi) // 2
+        if fr[mid][0] <= t:
+            lo = mid
+        else:
+            hi = mid
+    a, b = fr[lo], fr[hi]
+    u = (t - a[0]) / max(b[0] - a[0], 1e-6)
+    if sol.get("move") == "whip" and lo == 1:
+        u = u * u * (3 - 2 * u)     # the pan itself eases in and out; motion blur does the rest
+    return mx.v_lerp(a[1], b[1], u), mx.v_lerp(a[2], b[2], u), a[3] + (b[3] - a[3]) * u
+
+
+def shake_at(sol, t):
+    """Strength (0..) of the camera shakes at t: a hit that decays over its duration."""
+    s = 0.0
+    for k in sol.get("shakes", ()):
+        dt = t - k["t"]
+        if 0.0 <= dt < k["dur"]:
+            s += k["amp"] * (1.0 - dt / k["dur"]) ** 2
+    return s
+
+
+def view(sol, t, seed=0):
+    """(loc, euler rotation, lens) to render at t: the path, the operator's hand and any shakes."""
+    from .mathx import noise1
+    loc, aim, lens = at(sol, t)
+    rot = list(look_rotation(loc, aim))
+    hh = sol.get("handheld", 0.0)
+    if hh:
+        rot[0] += math.radians(0.45 * hh) * noise1(t * 0.7, seed)
+        rot[1] += math.radians(0.25 * hh) * noise1(t * 0.6, seed + 7)
+        rot[2] += math.radians(0.55 * hh) * noise1(t * 0.65, seed + 3)
+    sk = shake_at(sol, t)
+    if sk:
+        rot[0] += math.radians(2.0 * sk) * noise1(t * 16.0, seed + 11)
+        rot[1] += math.radians(1.2 * sk) * noise1(t * 13.0, seed + 13)
+        rot[2] += math.radians(2.0 * sk) * noise1(t * 15.0, seed + 17)
+        loc = mx.v_add(loc, (0.025 * sk * noise1(t * 14.0, seed + 19), 0.025 * sk * noise1(t * 14.0, seed + 23),
+                             0.025 * sk * noise1(t * 14.0, seed + 29)))
+    return loc, tuple(rot), lens
+
+
+def focus_distance(plan, shot, t, loc):
+    """Where the lens focuses at t: the first subject's eyes, pulled to `rack.to` over the rack."""
+    sol = shot["camera"]
+    set_ = plan.sets[shot["set"]]
+
+    def dist_to(target):
+        if target in plan.stage.performers:
+            pose = plan.stage.performers[target].pose(min(t, shot["t1"] - 0.01))
+            p = pose["points"]["eyes"] if pose else at(sol, t)[1]
+        else:
+            p = plan.point(target, set_, t)
+        return max(0.1, mx.v_len(mx.v_sub(p, loc)))
+
+    base = dist_to(sol["focus"]) if sol.get("focus") else max(0.1, mx.v_len(mx.v_sub(at(sol, t)[1], loc)))
+    r = sol.get("rack")
+    if not r or t <= r["t"]:
+        return base
+    u = min(1.0, (t - r["t"]) / max(r["dur"], 1e-6))
+    u = u * u * (3 - 2 * u)
+    return base + (dist_to(r["to"]) - base) * u

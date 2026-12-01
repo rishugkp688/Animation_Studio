@@ -27,7 +27,9 @@ from .mathx import hash01
 from . import props as P
 
 # Scene "weather" kinds; kit/blender_build.WEATHER holds how each one looks and falls.
-WEATHER_KINDS = ("rain", "storm", "snow", "dust", "embers")
+WEATHER_KINDS = ("rain", "storm", "snow", "dust", "embers", "leaves", "petals", "ash", "fireflies", "shafts")
+# The atmosphere layers a scene can stack ("weather": ["dust", "leaves", "shafts"]): falling
+# leaves or petals, drifting ash, fireflies, dust motes, and sun shafts along the sun.
 
 # Material kinds an element's "mat" may name ("kind:#hex[:extra]"); kit/blender_build.material
 # builds each one. Surfaces with a pattern you can see: planks, floor_wood, tile, tile_floor,
@@ -56,6 +58,8 @@ class Set:
         self.offset = (0.0, 0.0, 0.0)     # world placement, set by the layout
         self.surface = "wood"             # footstep sound: concrete | wood | vinyl
         self.reverb = (0.6, 0.08)         # room for on-screen dialogue: (IR seconds, wet)
+        self.zones = {}        # name -> dict(kind, rect (x0, y0, x1, y1), z, keep [rects], facing): kit/dressing.py
+        self.keep_clear = []   # rects nothing may be dressed into (paths, doorways, lanes)
 
     # ---------------------------------------------------------------- builders
     def add(self, name, shape="box", at=(0, 0, 0), size=(1, 1, 1), mat="plastic:#888888", **kw):
@@ -75,6 +79,15 @@ class Set:
 
     def seat(self, name, x, y, z, yaw=0.0, kind="chair"):
         self.seats[name] = dict(x=x, y=y, z=z, yaw=yaw, kind=kind)
+
+    def zone(self, name, kind, rect, z=0.0, keep=(), facing=None):
+        """A dressable area (kit/dressing.py): `kind` is a library zone kind (sidewalk, lawn, yard,
+        room, counter...), `rect` (x0, y0, x1, y1) on the floor or on a surface `z` metres up,
+        `keep` the rects inside it that stay clear, `facing` the yaw things there turn to."""
+        from .library import ZONES
+        if kind not in ZONES:
+            raise ValueError(f"{self.id}: zone kind '{kind}' is not one of {ZONES}")
+        self.zones[name] = dict(kind=kind, rect=tuple(rect), z=z, keep=[tuple(k) for k in keep], facing=facing)
 
     def light(self, **kw):
         self.lights.append(kw)
@@ -199,8 +212,9 @@ def school_gate():
     s.box("road", -30, -16, -0.05, 30, -4.2, 0.0, "asphalt:#3C3F45", solid=False, nav=False)
     for i in range(-6, 7):
         s.box(f"lane{i}", i * 4 - 1, -10.15, 0.0, i * 4 + 1, -9.95, 0.006, "paint:#F2D24B", solid=False, nav=False)
-    s.box("curb", -30, -4.35, 0.0, 30, -4.0, 0.12, "concrete:#B9B6AE", solid=False, nav=False)
-    s.box("sidewalk", -30, -4.0, -0.05, 30, 0.0, 0.10, "pavers:#CFCAC0", solid=False, nav=False)
+    # (paving flush with the floor people stand on, a low kerb lip: see sets_town.PAVING)
+    s.box("curb", -30, -4.35, 0.0, 30, -4.0, 0.06, "concrete:#B9B6AE", solid=False, nav=False)
+    s.box("sidewalk", -30, -4.0, -0.05, 30, 0.0, 0.02, "pavers:#CFCAC0", solid=False, nav=False)
     s.box("yard", -30, 0.0, -0.05, 30, 9.0, 0.02, "concrete:#B8B3A8", solid=False, nav=False)
     s.box("grass_l", -30, 0.3, 0.0, -4.0, 8.6, 0.05, "grass:#6FA34A", solid=False, nav=False)
     s.box("grass_r", 4.0, 0.3, 0.0, 30, 8.6, 0.05, "grass:#6FA34A", solid=False, nav=False)
@@ -636,6 +650,9 @@ def house_kitchen():
     s.light(name="oven", type="point", at=(1.3, 1.3, 0.85), color="#3DFF7A", power=0.8, radius=0.03)
     s.light(name="ceiling", type="area", at=(0.0, -0.3, H - 0.05), size=1.8, color="#FFE3BE", power=260)
     s.times["night"]["lights"] = {"ceiling": 0}
+    s.zone("floor", "kitchen", (-2.45, -2.9, 2.45, 1.3), keep=[(-2.7, -1.6, -1.6, -0.1)])     # the doorway stays clear
+    s.zone("worktop", "counter", (-2.45, 1.55, -0.6, 2.05), z=0.93)
+    s.zone("table", "table", (-0.7, -0.75, 0.7, 0.15), z=TT + 0.05, keep=[(-0.3, -0.6, 0.3, 0.0)])   # round the cake
     s.mark("door_in", -2.3, -0.85, 90)
     s.mark("by_switch", -2.2, -1.5, 90)
     s.mark("table_s", -0.6, -1.4, 180)
@@ -658,6 +675,8 @@ from . import sets_coast as _coast  # noqa: E402  (needs Set and the helpers abo
 LIBRARY.update(_coast.LIBRARY)
 from . import sets_library as _libsets  # noqa: E402  (sets dressed with library models)
 LIBRARY.update(_libsets.LIBRARY)
+from . import sets_town as _town  # noqa: E402  (the town: main street, park, junction, Grandma's cottage)
+LIBRARY.update(_town.LIBRARY)
 
 
 def load(sid):

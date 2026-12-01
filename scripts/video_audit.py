@@ -165,8 +165,16 @@ def judge(report, bar, holds=()):
         A("median_shot", f"median shot {report['median_shot_s']}s exceeds {limits['max_median_shot_s']}s")
     if report["longest_shot_s"] > limits["max_longest_shot_s"]:
         A("longest_shot", f"longest shot {report['longest_shot_s']}s exceeds {limits['max_longest_shot_s']}s")
-    if report["static_shot_ratio"] > limits["max_static_shot_ratio"]:
-        A("static_shots", f"{int(report['static_shot_ratio'] * 100)}% of shots are nearly motionless")
+    ratio = report["static_shot_ratio"]
+    listed = report.get("shot_list") or []
+    if holds and listed:
+        # a still shot the screenplay declares (a hold, or an intent with negative space) is a choice, not a miss
+        still = [s for s in listed if s["motion"] < 0.18]
+        held = [s for s in still if _covered((s["start"], s["length"]), holds)]
+        ratio = round((len(still) - len(held)) / max(1, len(listed)), 2)
+        excused += [dict(code="static_shots", msg=f"still shot at {s['start']}s ({s['length']}s) is a declared hold") for s in held]
+    if ratio > limits["max_static_shot_ratio"]:
+        A("static_shots", f"{int(ratio * 100)}% of shots are nearly motionless")
     spans = [tuple(s) for s in report["frozen_spans"]]
     unheld = [s for s in spans if not _covered(s, holds)]
     excused += [dict(code="frozen_picture", msg=f"held still {s[1]}s at {s[0]}s (declared hold)") for s in spans if s not in unheld]
@@ -193,8 +201,16 @@ def judge(report, bar, holds=()):
 
 
 def holds_from(plan, screenplay):
-    """[(t0, t1, why)] for every shot the screenplay marks with "hold": "why"."""
-    why = {sh["id"]: sh["hold"] for sc in screenplay["scenes"] for sh in sc["shots"] if sh.get("hold")}
+    """[(t0, t1, why)] for every shot the screenplay marks with "hold": "why", or whose intent
+    declares negative space (deliberate emptiness and stillness, kit/intent.py)."""
+    def why_of(sh):
+        if sh.get("hold"):
+            return sh["hold"]
+        it = sh.get("intent")
+        if isinstance(it, dict) and (it.get("space") == "negative" or (it.get("purpose") == "isolate" and not it.get("space"))):
+            return "intent: negative space" + (f" ({it['why']})" if it.get("why") else "")
+        return None
+    why = {sh["id"]: why_of(sh) for sc in screenplay["scenes"] for sh in sc["shots"] if why_of(sh)}
     return [(s["t0"], s["t1"], why[s["id"]]) for s in plan["shots"] if s["id"] in why]
 
 

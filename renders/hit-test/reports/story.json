@@ -1,0 +1,10 @@
+{
+ "errors": [
+  "missing 'voices'",
+  "missing 'lines'",
+  "missing 'beats'",
+  "missing 'setups'"
+ ],
+ "warns": [],
+ "facts": {}
+}

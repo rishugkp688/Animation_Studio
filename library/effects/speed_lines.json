@@ -1,0 +1,20 @@
+{
+ "type": "speed_lines",
+ "desc": "Cartoon speed lines streaming past a fast rider, runner or vehicle (shows only at speed)",
+ "tags": [
+  "fast",
+  "speed",
+  "chase",
+  "race",
+  "motion"
+ ],
+ "color": "#FFFFFF",
+ "count": 14,
+ "life": 0.25,
+ "radius": 0.7,
+ "length": 1.2,
+ "width": 0.012,
+ "opacity": 0.6,
+ "glow": 1.4,
+ "min_speed": 2.5
+}

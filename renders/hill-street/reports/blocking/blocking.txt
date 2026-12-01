@@ -1,0 +1,45 @@
+BLOCKING hill-street: floor plans in /home/rishabh/D/Codes/Roblox/renders/hill-street/reports/blocking
+Each frame at its key moment: how much is sky or bare surface, how many things it shows, and at which depth (fg in front of the subject, bg behind).
+
+sc1 at town_street: /home/rishabh/D/Codes/Roblox/renders/hill-street/reports/blocking/sc1.png
+        atmosphere: dust, leaves
+  sh01  fs     drift      bare  38%  things  5  fg 1 mid 1 bg 3  cheats lamp_post@fg_left
+        intent follow, space dense; attention kai at 0.49,0.56: on target
+  sh02  insert static     bare 100%  things  0  fg 0 mid 0 bg 0
+        intent insert; attention ball at 0.50,0.50: on target
+  sh03  mcu    track      bare  24%  things 10  fg 0 mid 1 bg 9
+        intent react/chaotic; attention kai at 0.60,0.64: on target
+  sh04  fs     track      bare  28%  things 10  fg 1 mid 1 bg 8  cheats trash_can@fg_right
+        intent follow, space dense; attention kai at 0.45,0.55: on target
+  sh05  mcu    track      bare  29%  things  5  fg 0 mid 5 bg 0
+        intent react; attention grimes at 0.50,0.66: on target
+
+sc2 at town_park: /home/rishabh/D/Codes/Roblox/renders/hill-street/reports/blocking/sc2.png
+        atmosphere: leaves, dust
+  sh06  fs     track      bare  12%  things  5  fg 1 mid 1 bg 3  cheats flower_bed@fg_left
+        intent follow/chaotic, space dense; attention kai at 0.47,0.55: on target
+  sh07  fs     track      bare  45%  things  8  fg 1 mid 1 bg 6  cheats flower_bed@fg_right
+        intent follow, space dense; attention kai at 0.46,0.54: on target
+  sh08  mcu    track      bare  40%  things  3  fg 0 mid 1 bg 2
+        intent react/tense; attention kai at 0.49,0.66: on target
+
+sc3 at town_crossing: /home/rishabh/D/Codes/Roblox/renders/hill-street/reports/blocking/sc3.png
+        atmosphere: dust
+  sh09  insert drift      bare  97%  things  1  fg 0 mid 1 bg 0
+        intent follow/tense, space dense; attention ball at 0.50,0.50: on target
+  sh10  ws     pull       bare  82%  things  8  fg 0 mid 7 bg 1
+        intent reveal, space dense; attention grimes at 0.49,0.42: on target
+        ! empty frame: 82% sky or bare surface, 8 things in view (dress the set, add a "frame" cheat, or find an angle with the world behind)
+  sh11  mcu    push       bare  38%  things  1  fg 0 mid 1 bg 0
+        intent react; attention kai at 0.50,0.66: on target
+  sh12  two    drift      bare  88%  things  5  fg 1 mid 4 bg 0
+        intent connect; attention grimes at 0.20,0.66: on target
+        ! empty frame: 88% sky or bare surface, 5 things in view (dress the set, add a "frame" cheat, or find an angle with the world behind)
+  sh13  mcu    push       bare  35%  things  3  fg 0 mid 2 bg 1
+        intent react/joyful; attention grimes at 0.50,0.66: on target
+  sh14  two    drift      bare  89%  things  5  fg 1 mid 4 bg 0
+        intent connect/joyful; attention kai at 0.81,0.62: on target
+        ! empty frame: 89% sky or bare surface, 5 things in view (dress the set, add a "frame" cheat, or find an angle with the world behind)
+
+attention: 14 of 14 shots with an intent land on their target
+film: 6 of 14 shots have a foreground layer; 3 flagged empty or flat (0 more excused by intent); 3 of 3 scenes have an atmosphere layer; 13 automatic effects ("vfx": "auto")

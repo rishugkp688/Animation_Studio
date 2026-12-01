@@ -42,5 +42,32 @@
  ],
  "polys": 534,
  "builder": "accessory.police_cap",
- "fingerprint": "8950542d4ac6"
+ "fingerprint": "8950542d4ac6",
+ "license": {
+  "source": "own",
+  "spdx": "own",
+  "author": "Blocky Studio procedural builder accessory.police_cap",
+  "url": null
+ },
+ "style": "blocky",
+ "placement": {
+  "on": "worn",
+  "clearance": 0.0,
+  "indoor": true,
+  "outdoor": false,
+  "zones": [
+   "any"
+  ],
+  "near": [],
+  "avoid": [],
+  "scale": [
+   0.9,
+   1.1
+  ]
+ },
+ "affordances": {
+  "wear": {
+   "anchor": "head_top"
+  }
+ }
 }

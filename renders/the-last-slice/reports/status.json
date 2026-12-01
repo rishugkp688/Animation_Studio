@@ -1,15 +1,17 @@
 {
  "story": {
   "ok": true,
-  "at": "2026-11-28 05:41:41",
-  "t": 1795824701.1,
-  "seconds": 0.2,
+  "at": "2026-12-01 21:53:00",
+  "t": 1796142180.4,
+  "seconds": 0.3,
   "inputs": {
-   "screenplay": "a3094ffcf4c6",
+   "screenplay": "9a6b712e7ce7",
    "voice.timing": "041bc701f8f8",
-   "config.quality_bar": "dc12a957f223",
-   "engine.kit": "0cc2be576869",
-   "engine.studio": "916970d1935c"
+   "config.quality_bar": "c179fe99d3ac",
+   "config.picture_words": "564244f254d7",
+   "engine.kit": "fd81242667dc",
+   "engine.studio": "e294575e960a",
+   "assets.library": "da39a3ee5e6b"
   },
   "facts": {
    "locations": 3,
@@ -41,10 +43,11 @@
    "duration": 61.58,
    "shots_per_minute": 24.4,
    "longest_shot": 5.21,
-   "words_per_minute": 65.3
+   "words_per_minute": 65.3,
+   "picture_waivers": 1
   },
   "n_errors": 0,
-  "n_warns": 0
+  "n_warns": 1
  },
  "voice": {
   "ok": true,

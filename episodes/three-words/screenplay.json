@@ -252,25 +252,37 @@
    "id": "a02",
    "who": "ava",
    "kind": "dialogue",
-   "text": "Eat your dinner. I'll be back late."
+   "text": "Eat your dinner. I'll be back late.",
+   "not_shown": {
+    "eat": "Made before the picture gate: Ava gives the order on her way out and no dinner is staged."
+   }
   },
   {
    "id": "n07",
    "who": "leo",
    "kind": "vo",
-   "text": "She never smiled. She never said anything nice."
+   "text": "She never smiled. She never said anything nice.",
+   "not_shown": {
+    "smiled": "Negation: the line says she never smiled, and her cold face is the picture."
+   }
   },
   {
    "id": "n08",
    "who": "leo",
    "kind": "vo",
-   "text": "Every night she left. So one night, I followed her."
+   "text": "Every night she left. So one night, I followed her.",
+   "not_shown": {
+    "night": "Made before the picture gate: grandpa_living only has an afternoon look."
+   }
   },
   {
    "id": "n09",
    "who": "leo",
    "kind": "vo",
-   "text": "She went to the hospital. To Mom."
+   "text": "She went to the hospital. To Mom.",
+   "not_shown": {
+    "mom": "Mom is behind the hospital door; she is revealed in the next scene."
+   }
   },
   {
    "id": "m01",

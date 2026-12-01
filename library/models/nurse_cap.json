@@ -42,5 +42,32 @@
  ],
  "polys": 66,
  "builder": "accessory.nurse_cap",
- "fingerprint": "1e257e0c0745"
+ "fingerprint": "1e257e0c0745",
+ "license": {
+  "source": "own",
+  "spdx": "own",
+  "author": "Blocky Studio procedural builder accessory.nurse_cap",
+  "url": null
+ },
+ "style": "blocky",
+ "placement": {
+  "on": "worn",
+  "clearance": 0.0,
+  "indoor": true,
+  "outdoor": false,
+  "zones": [
+   "any"
+  ],
+  "near": [],
+  "avoid": [],
+  "scale": [
+   0.9,
+   1.1
+  ]
+ },
+ "affordances": {
+  "wear": {
+   "anchor": "head_top"
+  }
+ }
 }

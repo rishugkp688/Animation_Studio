@@ -15,27 +15,98 @@
  "grip": null,
  "points": {},
  "seats": [],
+ "collide": null,
  "variants": {
   "color": "#3C7AC9"
  },
+ "inside": null,
+ "handle": null,
+ "spin": {
+  "spin_fr": {
+   "at": [
+    -0.78,
+    -1.15,
+    0.32
+   ],
+   "axis": "x",
+   "r": 0.32
+  },
+  "spin_fl": {
+   "at": [
+    0.78,
+    -1.15,
+    0.32
+   ],
+   "axis": "x",
+   "r": 0.32
+  },
+  "spin_rr": {
+   "at": [
+    -0.78,
+    1.15,
+    0.32
+   ],
+   "axis": "x",
+   "r": 0.32
+  },
+  "spin_rl": {
+   "at": [
+    0.78,
+    1.15,
+    0.32
+   ],
+   "axis": "x",
+   "r": 0.32
+  }
+ },
  "bbox": [
   [
-   -0.915,
+   -0.935,
    -1.84,
    0.0
   ],
   [
-   0.915,
+   0.935,
    1.822,
    1.35
   ]
  ],
  "size": [
-  1.83,
+  1.87,
   3.662,
   1.35
  ],
- "polys": 3642,
+ "polys": 3858,
  "builder": "outdoor.car",
- "fingerprint": "4f80c6854b29"
+ "fingerprint": "3f6235383995",
+ "license": {
+  "source": "own",
+  "spdx": "own",
+  "author": "Blocky Studio procedural builder outdoor.car",
+  "url": null
+ },
+ "style": "blocky",
+ "placement": {
+  "on": "floor",
+  "clearance": 0.3,
+  "indoor": false,
+  "outdoor": true,
+  "zones": [
+   "road"
+  ],
+  "near": [],
+  "avoid": [
+   "door",
+   "doorstep"
+  ],
+  "scale": [
+   0.9,
+   1.1
+  ]
+ },
+ "affordances": {
+  "drive": {
+   "kind": "car"
+  }
+ }
 }

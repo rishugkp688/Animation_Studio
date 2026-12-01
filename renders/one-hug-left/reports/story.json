@@ -1,6 +1,8 @@
 {
  "errors": [],
- "warns": [],
+ "warns": [
+  "picture: line n13 names 'grandpa' but does not show it on purpose: Grandpa has died; the line remembers him over Kai and Mom in the corridor."
+ ],
  "facts": {
   "locations": 4,
   "scenes": 4,
@@ -33,6 +35,7 @@
   "duration": 63.64,
   "shots_per_minute": 22.6,
   "longest_shot": 5.01,
-  "words_per_minute": 106.5
+  "words_per_minute": 106.5,
+  "picture_waivers": 1
  }
 }

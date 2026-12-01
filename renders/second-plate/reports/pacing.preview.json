@@ -1,0 +1,153 @@
+{
+ "movie": "/home/rishabh/D/Codes/Roblox/renders/second-plate/preview/second-plate-preview-clean.mp4",
+ "width": 540,
+ "height": 960,
+ "fps": 24.0,
+ "duration": 48.5,
+ "has_audio": true,
+ "shots": 15,
+ "cuts_per_minute": 17.3,
+ "median_shot_s": 3.0,
+ "longest_shot_s": 5.62,
+ "mean_motion": 3.14,
+ "static_shot_ratio": 0.27,
+ "frozen_spans": [
+  [
+   14.75,
+   1.96
+  ],
+  [
+   21.96,
+   1.08
+  ],
+  [
+   47.0,
+   1.46
+  ]
+ ],
+ "frozen_seconds": 4.5,
+ "first_second_motion": 1.38,
+ "flash_frames": [],
+ "black_frames_s": [],
+ "shot_list": [
+  {
+   "start": 0.0,
+   "length": 4.08,
+   "motion": 2.273
+  },
+  {
+   "start": 4.08,
+   "length": 2.42,
+   "motion": 4.746
+  },
+  {
+   "start": 6.5,
+   "length": 5.58,
+   "motion": 2.527
+  },
+  {
+   "start": 12.08,
+   "length": 2.62,
+   "motion": 1.215
+  },
+  {
+   "start": 14.71,
+   "length": 2.0,
+   "motion": 0.019
+  },
+  {
+   "start": 16.71,
+   "length": 3.33,
+   "motion": 1.264
+  },
+  {
+   "start": 20.04,
+   "length": 3.0,
+   "motion": 0.059
+  },
+  {
+   "start": 23.04,
+   "length": 2.21,
+   "motion": 0.518
+  },
+  {
+   "start": 25.25,
+   "length": 3.62,
+   "motion": 0.05
+  },
+  {
+   "start": 28.88,
+   "length": 2.17,
+   "motion": 11.718
+  },
+  {
+   "start": 31.04,
+   "length": 2.62,
+   "motion": 1.257
+  },
+  {
+   "start": 33.67,
+   "length": 3.38,
+   "motion": 7.169
+  },
+  {
+   "start": 37.04,
+   "length": 5.62,
+   "motion": 1.36
+  },
+  {
+   "start": 42.67,
+   "length": 2.79,
+   "motion": 2.631
+  },
+  {
+   "start": 45.46,
+   "length": 3.04,
+   "motion": 0.108
+  }
+ ],
+ "silent_gaps": [],
+ "lufs": -14.2,
+ "peak_dbfs": -1.4,
+ "hard": [],
+ "artistic": [
+  {
+   "code": "cuts_per_minute",
+   "msg": "only 17.3 cuts/min, bar is 18"
+  },
+  {
+   "code": "duration",
+   "msg": "duration 48.5s is outside the 50-100s target"
+  }
+ ],
+ "excused": [
+  {
+   "code": "static_shots",
+   "msg": "still shot at 14.71s (2.0s) is a declared hold"
+  },
+  {
+   "code": "static_shots",
+   "msg": "still shot at 20.04s (3.0s) is a declared hold"
+  },
+  {
+   "code": "static_shots",
+   "msg": "still shot at 25.25s (3.62s) is a declared hold"
+  },
+  {
+   "code": "static_shots",
+   "msg": "still shot at 45.46s (3.04s) is a declared hold"
+  },
+  {
+   "code": "frozen_picture",
+   "msg": "held still 1.96s at 14.75s (declared hold)"
+  },
+  {
+   "code": "frozen_picture",
+   "msg": "held still 1.08s at 21.96s (declared hold)"
+  },
+  {
+   "code": "frozen_picture",
+   "msg": "held still 1.46s at 47.0s (declared hold)"
+  }
+ ]
+}

@@ -47,5 +47,51 @@
  ],
  "polys": 520,
  "builder": "home.watering_can",
- "fingerprint": "7c914e545fca"
+ "fingerprint": "7c914e545fca",
+ "license": {
+  "source": "own",
+  "spdx": "own",
+  "author": "Blocky Studio procedural builder home.watering_can",
+  "url": null
+ },
+ "style": "blocky",
+ "placement": {
+  "on": "surface",
+  "clearance": 0.05,
+  "indoor": false,
+  "outdoor": true,
+  "zones": [
+   "yard",
+   "garden"
+  ],
+  "near": [],
+  "avoid": [],
+  "scale": [
+   0.9,
+   1.1
+  ]
+ },
+ "affordances": {
+  "hold": {
+   "grip": {
+    "one": [
+     0.12,
+     0,
+     0.2
+    ]
+   },
+   "hold": "upright",
+   "hands": "one"
+  },
+  "carry": {
+   "grip": {
+    "one": [
+     0.12,
+     0,
+     0.2
+    ]
+   },
+   "hands": "one"
+  }
+ }
 }

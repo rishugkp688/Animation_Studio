@@ -59,5 +59,52 @@
  ],
  "polys": 1080,
  "builder": "kitchen.kettle",
- "fingerprint": "14eeb75535ad"
+ "fingerprint": "14eeb75535ad",
+ "license": {
+  "source": "own",
+  "spdx": "own",
+  "author": "Blocky Studio procedural builder kitchen.kettle",
+  "url": null
+ },
+ "style": "blocky",
+ "placement": {
+  "on": "surface",
+  "clearance": 0.05,
+  "indoor": true,
+  "outdoor": false,
+  "zones": [
+   "kitchen",
+   "counter",
+   "table"
+  ],
+  "near": [],
+  "avoid": [],
+  "scale": [
+   0.9,
+   1.1
+  ]
+ },
+ "affordances": {
+  "hold": {
+   "grip": {
+    "one": [
+     0,
+     0,
+     0.3
+    ]
+   },
+   "hold": "upright",
+   "hands": "one"
+  },
+  "carry": {
+   "grip": {
+    "one": [
+     0,
+     0,
+     0.3
+    ]
+   },
+   "hands": "one"
+  }
+ }
 }

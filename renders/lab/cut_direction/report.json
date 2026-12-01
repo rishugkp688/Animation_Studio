@@ -1,0 +1,57 @@
+{
+ "plan": {
+  "duration": 4.4,
+  "frames": 106,
+  "shots": [
+   "sh1",
+   "sh2"
+  ],
+  "beats": [],
+  "shot_beats": {
+   "sh1": null,
+   "sh2": null
+  },
+  "scratch_timing": true,
+  "digest": "d9095e7aa883f892"
+ },
+ "effort": {
+  "shots": 2,
+  "coords": 2,
+  "coords_per_shot": 1.0,
+  "abs_times": 1,
+  "abs_times_per_shot": 0.5,
+  "hand_placed": 0,
+  "fields": 23,
+  "fields_per_shot": 11.5
+ },
+ "qc": {
+  "errors": 0,
+  "warns": 1,
+  "error_rules": {},
+  "warn_rules": {
+   "cut.direction": 1
+  },
+  "issues": [
+   {
+    "rule": "cut.direction",
+    "severity": "warn",
+    "shot": "sh2",
+    "t0": 2.4,
+    "t1": 2.4,
+    "msg": "hero travels left to right in sh1 and right to left in sh2: keep the camera on one side of their path, or cut through a neutral shot (travel toward or away from the lens)"
+   }
+  ]
+ },
+ "seconds": {
+  "compile": 0.66,
+  "qc": 0.13,
+  "total": 0.81
+ },
+ "expect": {
+  "rules": [
+   "cut.direction"
+  ],
+  "missing": []
+ },
+ "ok": true
+}

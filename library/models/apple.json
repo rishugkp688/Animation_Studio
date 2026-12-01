@@ -48,5 +48,43 @@
  ],
  "polys": 1330,
  "builder": "kitchen.apple",
- "fingerprint": "8d5419994389"
+ "fingerprint": "8d5419994389",
+ "license": {
+  "source": "own",
+  "spdx": "own",
+  "author": "Blocky Studio procedural builder kitchen.apple",
+  "url": null
+ },
+ "style": "blocky",
+ "placement": {
+  "on": "surface",
+  "clearance": 0.05,
+  "indoor": true,
+  "outdoor": false,
+  "zones": [
+   "kitchen",
+   "counter",
+   "table"
+  ],
+  "near": [],
+  "avoid": [],
+  "scale": [
+   0.9,
+   1.1
+  ]
+ },
+ "affordances": {
+  "hold": {
+   "grip": {
+    "one": [
+     0,
+     0,
+     0.04
+    ]
+   },
+   "hold": "upright",
+   "hands": "one"
+  },
+  "eat": {}
+ }
 }

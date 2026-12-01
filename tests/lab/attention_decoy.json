@@ -1,0 +1,84 @@
+{
+ "title": "Lab",
+ "fps": 24,
+ "cast": {
+  "hero": {
+   "preset": "boy_kai"
+  }
+ },
+ "props": {
+  "car": {
+   "model": "car"
+  }
+ },
+ "lines": [],
+ "scenes": [
+  {
+   "id": "sc1",
+   "set": "town_park",
+   "cast": {
+    "hero": {
+     "at": [
+      6.0,
+      -0.5
+     ],
+     "yaw": 0
+    }
+   },
+   "props": {
+    "car": {
+     "at": [
+      -6.0,
+      8.5
+     ],
+     "yaw": -90
+    }
+   },
+   "shots": [
+    {
+     "id": "sh1",
+     "dur": 2.6,
+     "show": "A boy hears his name and looks up, hopeful.",
+     "intent": {
+      "purpose": "react",
+      "attention": "hero"
+     },
+     "cam": {
+      "size": "ms",
+      "on": "hero",
+      "side": 0,
+      "height": "eye",
+      "move": "static",
+      "key": 0.5
+     },
+     "act": [
+      {
+       "who": "hero",
+       "t": 0.3,
+       "expr": "hopeful",
+       "look": "cam"
+      },
+      {
+       "who": "car",
+       "t": 0.0,
+       "do": "move",
+       "to": [
+        18.0,
+        8.5
+       ],
+       "dur": 2.6,
+       "ease": "none"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "_lab": "Injected fault: a car speeds across the frame right behind a boy's reaction shot; it is larger and faster on screen than his face, so attention.competes must fire.",
+ "_expect": {
+  "rules": [
+   "attention.competes"
+  ],
+  "twin": "attention_ok"
+ }
+}

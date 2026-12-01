@@ -1,0 +1,67 @@
+{
+ "_lab": "Quiet room probe (roadmap Phase 5): a grandmother alone at the kitchen table at night. The kitchen asks for \"sparse\" dressing: it must stay sparse (a thing or two per zone, no automatic foreground), the doorway and the cake stay clear, and the shot's negative space is excused.",
+ "title": "Lab: sparse kitchen",
+ "fps": 24,
+ "cast": {
+  "gran": {
+   "preset": "grandma_gentle"
+  }
+ },
+ "lines": [],
+ "dress": {
+  "house_kitchen": {
+   "density": "sparse",
+   "seed": 4
+  }
+ },
+ "scenes": [
+  {
+   "id": "sc1",
+   "set": "house_kitchen",
+   "cast": {
+    "gran": {
+     "seat": "chair_n"
+    }
+   },
+   "shots": [
+    {
+     "id": "sh1",
+     "dur": 3.0,
+     "show": "An old woman sits alone at the kitchen table at night.",
+     "intent": {
+      "purpose": "isolate",
+      "attention": "gran",
+      "feel": "lonely",
+      "space": "negative",
+      "why": "the empty chairs are the point"
+     },
+     "act": [
+      {
+       "who": "gran",
+       "t": 0.0,
+       "mood": "grief",
+       "look": "cake"
+      }
+     ]
+    },
+    {
+     "id": "sh2",
+     "dur": 2.0,
+     "show": "Close on her face in the moonlight.",
+     "intent": {
+      "purpose": "react",
+      "attention": "gran",
+      "feel": "intimate"
+     },
+     "act": [
+      {
+       "who": "gran",
+       "t": 0.3,
+       "expr": "sad"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

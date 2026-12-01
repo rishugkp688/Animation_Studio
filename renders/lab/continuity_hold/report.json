@@ -1,0 +1,57 @@
+{
+ "plan": {
+  "duration": 4.0,
+  "frames": 96,
+  "shots": [
+   "sh1",
+   "sh2"
+  ],
+  "beats": [],
+  "shot_beats": {
+   "sh1": null,
+   "sh2": null
+  },
+  "scratch_timing": true,
+  "digest": "a3b0f835fbe34a18"
+ },
+ "effort": {
+  "shots": 2,
+  "coords": 3,
+  "coords_per_shot": 1.5,
+  "abs_times": 2,
+  "abs_times_per_shot": 1.0,
+  "hand_placed": 0,
+  "fields": 20,
+  "fields_per_shot": 10.0
+ },
+ "qc": {
+  "errors": 1,
+  "warns": 0,
+  "error_rules": {
+   "continuity.hold": 1
+  },
+  "warn_rules": {},
+  "issues": [
+   {
+    "rule": "continuity.hold",
+    "severity": "error",
+    "shot": "sh2",
+    "t0": 2.0,
+    "t1": 2.0,
+    "msg": "hero holds parcel at the end of sc1 but in sc2, straight after in the same place, it is set down: start sc2 with it held (\"props\": {\"parcel\": {\"held_by\": \"hero\"}}) or show it put down"
+   }
+  ]
+ },
+ "seconds": {
+  "compile": 0.02,
+  "qc": 0.25,
+  "total": 0.28
+ },
+ "expect": {
+  "rules": [
+   "continuity.hold"
+  ],
+  "missing": []
+ },
+ "ok": true
+}

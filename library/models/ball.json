@@ -47,5 +47,43 @@
  ],
  "polys": 2304,
  "builder": "home.ball",
- "fingerprint": "066574b2423b"
+ "fingerprint": "066574b2423b",
+ "license": {
+  "source": "own",
+  "spdx": "own",
+  "author": "Blocky Studio procedural builder home.ball",
+  "url": null
+ },
+ "style": "blocky",
+ "placement": {
+  "on": "surface",
+  "clearance": 0.05,
+  "indoor": true,
+  "outdoor": false,
+  "zones": [
+   "lawn",
+   "yard",
+   "room"
+  ],
+  "near": [],
+  "avoid": [],
+  "scale": [
+   0.9,
+   1.1
+  ]
+ },
+ "affordances": {
+  "hold": {
+   "grip": {
+    "one": [
+     0,
+     0,
+     0.1
+    ]
+   },
+   "hold": "upright",
+   "hands": "one"
+  }
+ },
+ "shape": "sphere"
 }

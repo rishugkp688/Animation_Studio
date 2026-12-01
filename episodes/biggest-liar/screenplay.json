@@ -213,25 +213,37 @@
    "who": "maya",
    "voice": "maya_child",
    "kind": "dialogue",
-   "text": "Did you eat, Dad?"
+   "text": "Did you eat, Dad?",
+   "not_shown": {
+    "eat": "Made before the picture gate: the question is about Dad's lie and no food is staged."
+   }
   },
   {
    "id": "d01",
    "who": "dad",
    "kind": "dialogue",
-   "text": "I already ate, bug."
+   "text": "I already ate, bug.",
+   "not_shown": {
+    "ate": "Dad's answer is the lie, so there is nothing to show; made before the picture gate."
+   }
   },
   {
    "id": "n06",
    "who": "maya",
    "kind": "vo",
-   "text": "He said that every night."
+   "text": "He said that every night.",
+   "not_shown": {
+    "night": "Made before the picture gate: grandpa_living only has an afternoon look."
+   }
   },
   {
    "id": "n07",
    "who": "maya",
    "kind": "vo",
-   "text": "One night, there was no one to watch me."
+   "text": "One night, there was no one to watch me.",
+   "not_shown": {
+    "night": "Made before the picture gate: grandpa_living only has an afternoon look."
+   }
   },
   {
    "id": "d02",

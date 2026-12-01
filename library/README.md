@@ -6,9 +6,9 @@ four libraries that every film draws from and that grow one item at a time.
 
 | Library | What | Where | How a film uses it |
 | --- | --- | --- | --- |
-| Models | 121 in 12 categories: kitchen, home, furniture, outdoor, nature, vehicle, fantasy, horror, creature, accessory, school, hero | `builders/*.py` → `models/<id>.json`, `previews/<id>.png` | sets place them (`place_model`), scenes put props on surfaces, actors pick them up |
-| Motions | 30 keyframed R6 clips (knock, cower, cheer, clap, punch, power_blast, kneel...) | `motions/<id>.json` | any action: `{"who": "ada", "do": "cheer", "dur": 1.6}`; `"mirror": true` uses the other hand |
-| Effects | 27 presets (steam, smoke, fire, sparks, confetti, magic_orb, power_blast, fog_bank, hearts...) | `effects/<id>.json`, built by `scripts/kit/fx_build.py` | `{"do": "fx", "kind": "steam", "at": "pot.steam", "dur": 8}` |
+| Models | 130 in 12 categories: kitchen, home, furniture, outdoor, nature, vehicle, fantasy, horror, creature, accessory, school, hero | `builders/*.py` → `models/<id>.json`, `previews/<id>.png` | sets place them (`place_model`), scenes put props on surfaces, actors pick them up |
+| Motions | 44 keyframed R6 clips (knock, cower, cheer, clap, punch, kneel, jump, stumble, startle, double_take, pant, sit_ground, lie_down, fall_get_up, sigh, peek, fist_pump...) | `motions/<id>.json` | any action: `{"who": "ada", "do": "cheer", "dur": 1.6}`; `"mirror": true` uses the other hand |
+| Effects | 35 presets (steam, smoke, fire, sparks, confetti, magic_orb, power_blast, fog_bank, hearts, exclaim, question, sweat_drop, anger_mark, impact_star, whoosh_trail, speed_lines...) | `effects/<id>.json`, built by `scripts/kit/fx_build.py` | `{"do": "fx", "kind": "steam", "at": "pot.steam", "dur": 8}` |
 | Characters | 20 cast presets (mom, dad, grandparents, kids, teen, chef, nurse, officer, knight, wizard, witch, pirate, hero, villain, ghost...) | `characters/<id>.json` | cast entry `{"preset": "mom_warm", "name": "Mom"}` (any key overrides) |
 
 `python3 scripts/studio.py catalog library` lists everything with a one-line description. The
@@ -51,6 +51,11 @@ the model declares (a table is its top and four legs, not one block), so people 
 | `reach` with `"touch": true` | the fist must arrive at the point (contact-checked, hinted from the shoulder) |
 | `strike` (target, with, swing, windup, power) | a hit on one exact frame: bat on ball, fist on dummy or person; the target reacts on that frame |
 
+**Moving by itself**: a prop can be the `who` of `move` (a truck driving, a cat darting, a parcel
+flung in an arc `onto` another prop it then rides on) and a scene can start a prop `in` another
+(`{"in": "bike", "at": "basket"}`). A `bicycle` prop is ridden (`mount`, `ride`, `dismount`); its
+`saddle`, `crank`, `bar_r`/`bar_l` and `basket` points (and `kit/handling.BIKE`) pose the rider.
+
 A prop a scene does not mention is off stage in that scene, so list a carried prop again in the
 next scene (`{"held_by": "ada", "spot": "chest"}`). A scene that names an undeclared prop, a spot
 the hold cannot take (`mouth` is one-handed) or a tool `point` other than `up`, `along`, `back`,
@@ -83,6 +88,19 @@ prop lacks them is a compile error or a note, never a silent guess.
 is still until the hit and reacts on it, the hit is heard), that a held tool never goes into the
 floor, and smoothness everywhere (`motion.pop`).
 
+Vehicles have moving parts: `bicycle`, `car` and `garbage_truck` declare their wheels as `spin`
+parts (model metadata `spin`, drawn inside `with m.part(name):`), and the renderer turns each by
+the distance the prop has rolled (`PropTrack.spin_angle`). A part with `"lock": true` (the
+bicycle's back wheel) stops turning while its rider skids. New vehicles: declare `spin` and draw
+the wheel inside `m.part`, with something on it that shows the turn (spokes, a valve, wheel nuts).
+
+Animals walk on their own legs: a model with a `rig` (the `cat`: four legs, head and tail as
+parts at pivots, see `builders/__init__.py`) is animated by `kit/creature.py`. A `move` makes it
+walk, trot or gallop by its speed (its legs swing from the distance covered, so paws do not
+skate; never give it `hop`), and it faces where it goes. Where it is, it can `sit`, `lie`,
+`groom` (sit and lick a raised paw), `crouch`, `stand` and `look` (`"at"` a person or point);
+a scene can place it in a pose: `{"at": [x, y], "yaw": 0, "pose": "sit", "look": "sam"}`.
+
 ## Adding to a library (the library builder's job)
 
 One item at a time, made once, used by every later film:
@@ -100,19 +118,55 @@ One item at a time, made once, used by every later film:
    If not, fix it and build again. Add `--scale` to stand a child beside it.
 3. **Motion**: add `motions/<id>.json` (keys at normalised time `u` with `arm_r`/`arm_l` Euler
    radians, `neck`, `lean` [forward, sideways], `crouch`, `aim_r`/`aim_l` weights that point an arm
-   at the action's `at` target, optional `loop`, `contacts`). Render the key poses:
+   at the action's `at` target, optional `loop`, `contacts`). Whole-body moves add `leg_r`/`leg_l`
+   (Euler offsets from where the feet put the legs), `lift` (hips up in metres at scale 1;
+   negative sits down) and `body` ([forward, sideways] tilt about the feet); a body that would
+   go through the floor is raised. A clip that uses any of these (or `crouch`) must say which
+   feet stay on their spots with a `plant` channel (`"rl"`, `"r"`, `"l"` or `""`, held from its
+   key to the next): the engine moves the body over the planted feet and QC checks them for
+   `feet.slide`; a free foot steps (while a crouch changes it swings off the floor). Keep one
+   value through the clip where you can: switching mid-clip snaps the body to the new pin. Clips without aims or contacts are *acted*: a small wind-up,
+   an overshoot and a settle (`"acting": false` turns it off). A clip never takes a hand that
+   holds a prop. Render the key poses:
    `blender -b --factory-startup -P scripts/kit/library_build.py -- --poses` and look at
    `previews/motion_<id>.jpg`.
 4. **Effect**: add `effects/<id>.json` naming one of the types in `kit/library.EFFECT_TYPES`
-   (puffs, flame, sparks, glow, beam, fog_move, ring, flash, symbols, combo) with its settings.
+   (puffs, flame, sparks, glow, beam, fog_move, ring, flash, symbols, combo, trail, speed_lines,
+   pop) with its settings. `pop` is a comic mark beside a head (`shape`: `!`, `?`, `drop`, `vein`,
+   `burst`); `trail` follows its anchor while it moves; `speed_lines` stream past a fast mover.
    A genuinely new kind of effect is a new function in `scripts/kit/fx_build.py`.
 5. **Character**: add `characters/<id>.json`: a cast entry (scale, build, look with hair,
    outfits, accessories, `ghost: true` for spirits) plus a description and a voice hint.
 6. Run `python3 tests/test_kit.py` (the `Library` and `Handling` tests check every item).
 
-Models from free CC0 packs (Kenney, Quaternius, Poly Haven) or bought ones can join the same way:
-write a builder that imports the file and declares the same description; the JSON is still
-measured from the real geometry. Never edit a model inside a film's `.blend`.
+### What a model means: licence, style, placement, affordances
+
+Every `models/<id>.json` also says (roadmap Phase 4, `kit/library.py`):
+
+- `license`: `{"source": "own" | where it came from, "spdx": "own" | "CC0-1.0" | "CC-BY-4.0"...,
+  "author", "url"}`. Our procedural models are `own`. A model without one is refused.
+- `style`: `"blocky"` (or `"any"`).
+- `placement`: `{"on": floor | wall | surface | ceiling | hang | worn | held, "clearance": m,
+  "indoor", "outdoor", "zones": [sidewalk, lawn, yard, kitchen, counter, table, room...],
+  "near": [tags], "avoid": [tags], "scale": [lo, hi]}`: what the zone dresser
+  (`kit/dressing.py`) reads.
+- `affordances`: `sit`/`lie` (anchors from `seats`), `hold`/`carry` (grip), `put_on` (surface),
+  `ride`, `drive`, `open`, `lean`, `wear`, `contain`, `pour`, `drink`, `strike`, `pull`, `read`,
+  `eat`, `light`. The old keys (`seats`, `grip`, `surface`...) stay and are still read.
+- `swing: true` for something that hangs from the hand (it swings when its holder stops).
+
+New builder models get these from `python3 scripts/migrate_library.py` (derived from what the
+builder declares; a hand-written field is kept, and `library_build.py` keeps them on a rebuild).
+`python3 scripts/studio.py library check` validates all of them (a test does too). Query:
+`studio.py catalog library --affords sit --zone sidewalk --style blocky`.
+
+Models from free CC0 packs (Kenney, Quaternius, Poly Haven) or bought ones join through the
+import gate: `python3 scripts/studio.py library add DESCRIPTOR.json --mesh FILE.glb` where the
+descriptor gives `id`, `category`, `desc`, `tags`, `bbox` (metres, origin at the footprint centre
+on the floor, front -Y) and the semantic fields above with its real `license` (source, SPDX id,
+author, url). It is refused without them; the mesh is copied to `library/assets/` and the Blender
+build imports it (`builders._import_mesh`). Render a preview and look at it before a film uses it.
+Never edit a model inside a film's `.blend`.
 
 ## The legibility check
 

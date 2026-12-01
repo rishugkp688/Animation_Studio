@@ -1,0 +1,68 @@
+{
+ "_lab": "Injected fault: the cat is placed 12 cm under the ground: creature.feet must fire.",
+ "_expect": {
+  "rules": [
+   "creature.feet"
+  ],
+  "twin": "cat"
+ },
+ "title": "Lab",
+ "fps": 24,
+ "cast": {
+  "hero": {
+   "preset": "boy_kai"
+  }
+ },
+ "props": {
+  "cat": {
+   "model": "cat"
+  }
+ },
+ "lines": [],
+ "scenes": [
+  {
+   "id": "sc1",
+   "set": "town_park",
+   "cast": {
+    "hero": {
+     "at": [
+      -3.0,
+      3.0
+     ],
+     "yaw": 180
+    }
+   },
+   "props": {
+    "cat": {
+     "at": [
+      -2.0,
+      0.0,
+      -0.12
+     ],
+     "yaw": -90
+    }
+   },
+   "shots": [
+    {
+     "id": "sh1",
+     "dur": 2.0,
+     "show": "A grey cat crosses the park path.",
+     "cam": {
+      "size": "ws",
+      "on": "hero",
+      "side": -20,
+      "height": "eye"
+     },
+     "act": [
+      {
+       "who": "cat",
+       "t": 0.3,
+       "do": "look",
+       "at": "hero"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

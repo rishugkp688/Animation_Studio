@@ -1,0 +1,90 @@
+{
+ "_lab": "A cat walks, trots and gallops, then sits: paws that are down stay put and on the ground (creature.feet), its body clears people (creature.collision).",
+ "title": "Lab",
+ "fps": 24,
+ "cast": {
+  "hero": {
+   "preset": "boy_kai"
+  }
+ },
+ "props": {
+  "cat": {
+   "model": "cat"
+  }
+ },
+ "lines": [],
+ "scenes": [
+  {
+   "id": "sc1",
+   "set": "town_park",
+   "cast": {
+    "hero": {
+     "at": [
+      -3.0,
+      3.0
+     ],
+     "yaw": 180
+    }
+   },
+   "props": {
+    "cat": {
+     "at": [
+      -2.0,
+      0.0
+     ],
+     "yaw": -90
+    }
+   },
+   "shots": [
+    {
+     "id": "sh1",
+     "dur": 7.0,
+     "show": "A grey cat crosses the park path.",
+     "cam": {
+      "size": "ws",
+      "on": "hero",
+      "side": -20,
+      "height": "eye"
+     },
+     "act": [
+      {
+       "who": "cat",
+       "t": 0.3,
+       "do": "move",
+       "to": [
+        0.0,
+        0.0
+       ],
+       "speed": 0.6
+      },
+      {
+       "who": "cat",
+       "t": 3.0,
+       "do": "move",
+       "to": [
+        3.0,
+        0.0
+       ],
+       "speed": 1.8
+      },
+      {
+       "who": "cat",
+       "t": 5.0,
+       "do": "move",
+       "to": [
+        -1.0,
+        0.0
+       ],
+       "speed": 4.0
+      },
+      {
+       "who": "cat",
+       "t": 6.4,
+       "do": "sit"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

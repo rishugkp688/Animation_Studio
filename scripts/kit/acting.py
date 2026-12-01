@@ -18,47 +18,136 @@ from .rig import Body, joint_matrices, points, aim_euler, limb_dir
 
 FPS = 24
 
-# Face atlases (index -> name). Faces are drawn in kit/faces.py with the same order.
+# Face atlases (index -> name). Faces are drawn in kit/faces.py in the same order. A face is
+# layered: eye shape, brows, mouth, two overlays (tears, blush, sweat...), and a pupil style and
+# size, so a few dozen pieces mix into hundreds of faces. Brows are their own layer: the old eye
+# cells carried their brows, BROW_OF keeps each old eye's own brow so old faces look the same.
 EYES = ["open", "happy", "closed", "closed_happy", "closed_sad", "sad", "sad_wet", "wide",
-        "worried", "angry", "determined", "soft", "half", "grumpy", "shut_tight", "look_up"]
+        "worried", "angry", "determined", "soft", "half", "grumpy", "shut_tight", "look_up",
+        "squint", "wide_wet", "wince", "tired", "glare"]
+BROWS = ["none", "neutral", "happy", "low", "low_happy", "sad", "sad_soft", "raised", "worried",
+         "angry", "determined", "soft", "flat", "grumpy", "pained", "skeptical"]
 MOUTHS = ["flat", "smile", "grin", "frown", "wobble", "o_small", "o_big", "talk_a",
-          "talk_e", "talk_o", "smirk", "grit", "soft_smile", "flat_small", "frown_small", "shout"]
-EXTRAS = ["none", "tears", "tear_drop", "blush"]
+          "talk_e", "talk_o", "smirk", "grit", "soft_smile", "flat_small", "frown_small", "shout",
+          "bawl", "gasp", "teeth_smile", "wavy", "pout", "smile_open", "grimace", "tongue"]
+EXTRAS = ["none", "tears", "tear_drop", "blush", "ugly_tears", "sweat", "anger_vein", "gloom",
+          "blush_big", "dark_circles", "sniffle", "sparkle"]
+PUPILS = ["normal", "sparkle", "dot", "heart"]
+BROW_OF = {"open": "neutral", "happy": "happy", "closed": "low", "closed_happy": "low_happy",
+           "closed_sad": "sad", "sad": "sad", "sad_wet": "sad", "wide": "raised", "worried": "worried",
+           "angry": "angry", "determined": "determined", "soft": "soft", "half": "flat", "grumpy": "grumpy",
+           "shut_tight": "pained", "look_up": "sad_soft", "squint": "happy", "wide_wet": "worried",
+           "wince": "pained", "tired": "flat", "glare": "angry"}
 CLOSED_OF = {"sad": "closed_sad", "sad_wet": "closed_sad", "worried": "closed_sad", "wide": "closed",
-             "happy": "closed_happy", "soft": "closed", "look_up": "closed"}
+             "happy": "closed_happy", "soft": "closed", "look_up": "closed", "wide_wet": "closed_sad",
+             "squint": "closed_happy", "tired": "closed", "glare": "closed"}
+NO_BLINK = ("closed", "closed_happy", "closed_sad", "shut_tight", "wince")
+
+
+def _x(eyes, mouth, extra="none", brows=None, pupil="normal", size=1.0):
+    return dict(eyes=eyes, brows=brows or BROW_OF[eyes], mouth=mouth, extra=extra, pupil=pupil, size=size)
+
 
 EXPRESSIONS = {
-    "neutral": ("open", "flat", "none"),
-    "calm": ("soft", "flat_small", "none"),
-    "happy": ("happy", "smile", "none"),
-    "joy": ("closed_happy", "grin", "none"),
-    "tender": ("soft", "soft_smile", "none"),
-    "sad": ("sad", "frown_small", "none"),
-    "hurt": ("sad_wet", "wobble", "none"),
-    "teary": ("sad_wet", "wobble", "tear_drop"),
-    "cry": ("closed_sad", "wobble", "tears"),
-    "sob": ("shut_tight", "shout", "tears"),
-    "cry_smile": ("closed_happy", "soft_smile", "tears"),
-    "teary_smile": ("sad_wet", "soft_smile", "tear_drop"),
-    "shock": ("wide", "o_big", "none"),
-    "surprise": ("wide", "o_small", "none"),
-    "worried": ("worried", "flat_small", "none"),
-    "scared": ("wide", "grit", "none"),
-    "angry": ("angry", "grit", "none"),
-    "grumpy": ("grumpy", "frown_small", "none"),
-    "determined": ("determined", "flat", "none"),
-    "sleepy": ("half", "flat_small", "none"),
-    "smirk": ("half", "smirk", "none"),
-    "shy": ("soft", "soft_smile", "blush"),
-    "hopeful": ("look_up", "soft_smile", "none"),
-    "eyes_closed": ("closed", "flat_small", "none"),
-    "peaceful": ("closed", "soft_smile", "none"),
+    "neutral": _x("open", "flat"),
+    "calm": _x("soft", "flat_small"),
+    "happy": _x("happy", "smile"),
+    "joy": _x("closed_happy", "grin"),
+    "tender": _x("soft", "soft_smile", size=1.1),
+    "sad": _x("sad", "frown_small"),
+    "hurt": _x("sad_wet", "wobble", size=1.1),
+    "teary": _x("sad_wet", "wobble", "tear_drop", size=1.12),
+    "cry": _x("closed_sad", "wobble", "tears"),
+    "sob": _x("shut_tight", "shout", "tears"),
+    "cry_smile": _x("closed_happy", "soft_smile", "tears"),
+    "teary_smile": _x("sad_wet", "soft_smile", "tear_drop", size=1.1),
+    "shock": _x("wide", "o_big", size=0.7),
+    "surprise": _x("wide", "o_small", size=0.85),
+    "worried": _x("worried", "flat_small"),
+    "scared": _x("wide", "grit", size=0.72),
+    "angry": _x("angry", "grit", size=0.9),
+    "grumpy": _x("grumpy", "frown_small"),
+    "determined": _x("determined", "flat"),
+    "sleepy": _x("half", "flat_small"),
+    "smirk": _x("half", "smirk"),
+    "shy": _x("soft", "soft_smile", "blush"),
+    "hopeful": _x("look_up", "soft_smile", size=1.1),
+    "eyes_closed": _x("closed", "flat_small"),
+    "peaceful": _x("closed", "soft_smile"),
+    # layered faces (2026-12): brows, pupils and overlays mixed
+    "ugly_cry": _x("shut_tight", "bawl", "ugly_tears+blush_big", brows="pained"),
+    "bawl": _x("wince", "bawl", "ugly_tears+sniffle", brows="pained"),
+    "gasp": _x("wide", "gasp", brows="worried", size=0.7),
+    "horror": _x("wide", "grimace", "gloom+sweat", brows="worried", pupil="dot", size=0.6),
+    "realise": _x("wide_wet", "o_small", "gloom", brows="worried", size=0.75),
+    "nervous": _x("open", "wavy", "sweat", brows="worried", size=0.9),
+    "embarrassed": _x("squint", "wavy", "blush_big+sweat", brows="worried"),
+    "furious": _x("glare", "shout", "anger_vein", brows="angry", size=0.75),
+    "annoyed": _x("half", "flat", "anger_vein", brows="grumpy"),
+    "suspicious": _x("half", "smirk", brows="skeptical"),
+    "confused": _x("open", "pout", brows="skeptical"),
+    "pout": _x("soft", "pout", "blush", brows="sad_soft"),
+    "excited": _x("open", "smile_open", "sparkle", brows="raised", pupil="sparkle", size=1.2),
+    "in_love": _x("soft", "soft_smile", "blush_big", pupil="heart", size=1.15),
+    "proud": _x("closed_happy", "teeth_smile", brows="raised"),
+    "laugh": _x("squint", "smile_open", brows="happy"),
+    "exhausted": _x("tired", "o_small", "dark_circles+sweat", brows="sad_soft", size=0.95),
+    "pained": _x("wince", "grimace", "sweat", brows="pained"),
+    "relieved": _x("closed_happy", "smile", "sweat", brows="sad_soft"),
+    "silly": _x("squint", "tongue", brows="happy"),
+    "dazed": _x("half", "o_small", brows="flat", pupil="dot", size=0.8),
+    "heartbroken": _x("sad_wet", "frown", "tear_drop+gloom", brows="pained", size=1.12),
+    "touched": _x("wide_wet", "soft_smile", "tear_drop+blush", brows="sad_soft", size=1.15),
 }
+FACE_KEYS = ("eyes", "brows", "mouth", "extra", "pupil", "size")
+TABLES = {"eyes": EYES, "brows": BROWS, "mouth": MOUTHS, "pupil": PUPILS}
+# the face vocabulary other modules may use (the style seam): every layer and its pieces
+FACE_LAYERS = dict(TABLES, extra=EXTRAS)
+
+
+def face_spec(expr):
+    """The layers of an expression: a name from EXPRESSIONS, or a mix such as {"base": "sad",
+    "brows": "angry", "extra": "tears+blush", "size": 0.8} (any layer over a named face)."""
+    if isinstance(expr, str):
+        if expr not in EXPRESSIONS:
+            raise ValueError(f"unknown expression '{expr}'. Use one of {sorted(EXPRESSIONS)}, or a mix "
+                             f"{{\"base\": \"sad\", \"brows\": \"angry\"}} of layers {', '.join(FACE_KEYS)}")
+        return dict(EXPRESSIONS[expr])
+    if not isinstance(expr, dict):
+        raise ValueError(f"an expression is a name or a mix of layers, not {expr!r}")
+    bad = set(expr) - set(FACE_KEYS) - {"base"}
+    if bad:
+        raise ValueError(f"unknown face layer(s) {sorted(bad)}: use base, {', '.join(FACE_KEYS)}")
+    spec = face_spec(expr.get("base", "neutral"))
+    if "eyes" in expr and "brows" not in expr:
+        spec["brows"] = BROW_OF.get(expr["eyes"], spec["brows"])
+    spec.update({k: v for k, v in expr.items() if k != "base"})
+    for k, table in TABLES.items():
+        if spec[k] not in table:
+            raise ValueError(f"unknown {k} '{spec[k]}' (valid: {', '.join(table)})")
+    for x in str(spec["extra"]).split("+"):
+        if x not in EXTRAS:
+            raise ValueError(f"unknown face extra '{x}' (valid: {', '.join(EXTRAS)}; join two with '+')")
+    if len(str(spec["extra"]).split("+")) > 2:
+        raise ValueError("a face takes at most two extras ('tears+blush')")
+    if not 0.4 <= float(spec["size"]) <= 1.6:
+        raise ValueError(f"pupil size {spec['size']} is out of 0.4..1.6")
+    return spec
+
+
+def expr_name(expr):
+    """A label for an expression: its name, or the base of a mix plus what it changes."""
+    if isinstance(expr, str):
+        return expr
+    return expr.get("base", "neutral") + "+" + "+".join(f"{k}:{expr[k]}" for k in FACE_KEYS if k in expr)
 
 
 def face_code(expr):
-    e, m, x = EXPRESSIONS[expr]
-    return EYES.index(e), MOUTHS.index(m), EXTRAS.index(x)
+    """Atlas indices (eyes, brows, mouth, extra, extra2, pupil) and pupil size of an expression."""
+    f = face_spec(expr)
+    xs = (str(f["extra"]).split("+") + ["none"])[:2]
+    return (EYES.index(f["eyes"]), BROWS.index(f["brows"]), MOUTHS.index(f["mouth"]),
+            EXTRAS.index(xs[0]), EXTRAS.index(xs[1]), PUPILS.index(f["pupil"]), float(f["size"]))
 
 
 class Segment:
@@ -97,12 +186,58 @@ def _heading_at(pts, cum, s, look=0.35):
     return math.atan2(b[0] - a[0], -(b[1] - a[1]))
 
 
+RUN_FAST_STRIDE = 0.9  # a run faster than normal needs a stride no longer than this fraction
+RIDE_RAMP = 0.3     # fraction of a ride spent speeding up (and slowing down) at an eased end
+RIDE_LEAN = 0.32    # radians a rider leans forward over the handlebars
+CROUCH_STEP = 0.25    # extra radians the freed leg swings per unit of crouch change per second...
+CROUCH_STEP_MAX = 0.45  # ...at most: it lifts its foot and steps instead of skating
+CROUCH_STEP_LEAD = 0.12  # seconds either side the crouch change is measured over
+RIDE_SURGE = 0.06   # extra lean (radians) per m/s^2 of braking: the lurch that makes a hard stop read
+PEDAL_METRES_PER_TURN = 2.2   # one turn of the cranks moves the bike this far (scaled by bike size)
+SEAT_POSTURE = {"bed": "bed", "ride": "ride"}
+
+
+def ride_ease(u, ease="both", r=RIDE_RAMP):
+    """Distance fraction at time fraction u for a ride that starts from rest ("in"), stops
+    ("out"), does both, or cruises ("none"); speed is constant between the ramps."""
+    a = r if ease in ("both", "in") else 0.0
+    b = r if ease in ("both", "out") else 0.0
+    v = 1.0 / (1.0 - a / 2 - b / 2)
+    if a and u < a:
+        return v * u * u / (2 * a)
+    if b and u > 1 - b:
+        w = 1 - u
+        return 1 - v * w * w / (2 * b)
+    return v * (u - a / 2)
+
+
+# Walk styles: how a person moves says who they are and how they feel before they speak.
+# speed and stride scale the walk, lift the foot clearance; lean (radians forward), neck (head
+# pitch, + is down), swing (arm swing), arm_fwd/arm_out (arms carried forward or away from the
+# body), roll (side sway of the hips), limp (0..0.7: one step hurried, the other dragged).
+# They live in kit/attitude.py with the moods: every mood walks its own way, and every old walk
+# style is a preset there (one table, no duplicates).
+from . import attitude as _att  # noqa: E402
+WALK_STYLES = {n: _att.gait(n) for n in _att.names()}
+STYLE_DEFAULTS = dict(_att.GAIT)
+
+
+def walk_style(name):
+    if name is None:
+        name = "normal"
+    try:
+        return _att.gait_of(name)
+    except ValueError as e:
+        raise ValueError(f"unknown walk style '{name}' (valid: {', '.join(WALK_STYLES)})") from e
+
+
 class Walk:
     """Footprint plan for one walk/run segment along a path."""
 
-    def __init__(self, body, pts, t0, t1, start_feet, start_yaw, run=False, end_yaw=None, backward=False):
+    def __init__(self, body, pts, t0, t1, start_feet, start_yaw, run=False, end_yaw=None, backward=False, style=None):
         self.body, self.pts, self.t0, self.t1, self.run = body, pts, t0, t1, run
         self.backward = backward
+        self.style = style or walk_style(None)
         self.cum = _path_build(pts)
         self.L = self.cum[-1]
         self.start_yaw = start_yaw
@@ -110,7 +245,10 @@ class Walk:
         T = max(t1 - t0, 1e-3)
         self.ramp = min(0.28 if run else 0.38, T / 3)
         self.vmax = self.L / max(T - self.ramp, 1e-3)
-        stride = body.leg * (1.15 if run else 0.72)
+        # a run's stride is already at the rigid leg's limit (longer ones sink a foot corner or
+        # slide the planted foot): a style may shorten it, never lengthen it
+        k_stride = min(self.style["stride"], 1.0) if run else self.style["stride"]
+        stride = body.leg * (1.15 if run else 0.72) * k_stride
         self.n = max(1, round(self.L / stride)) if self.L > 0.05 else 0
         self.D = self.L / self.n if self.n else 0.0
         lat = body.lateral
@@ -141,6 +279,16 @@ class Walk:
         return 1.0
 
     def s_at(self, t):
+        s = self._s_even(t)
+        a = self.style["limp"]
+        if a and self.D > 0:
+            # a limp: over each pair of steps the body hurries off the hurt leg and drags onto
+            # it (distance warped, never backwards: the slope stays above 1 - a)
+            P = 2 * self.D
+            s = s - a * P / mx.TAU * math.sin(mx.TAU * s / P)
+        return s
+
+    def _s_even(self, t):
         u = t - self.t0
         T = self.t1 - self.t0
         r, v = self.ramp, self.vmax
@@ -173,7 +321,7 @@ class Walk:
                 continue
             p = mx.smooth((s - lift_s) / max(land_s - lift_s, 1e-6))
             a = prev[side]
-            lift = (0.07 if self.run else 0.035) * self.body.k * math.sin(math.pi * p)
+            lift = (0.07 if self.run else 0.035) * self.style["lift"] * self.body.k * math.sin(math.pi * p)
             feet[side] = (mx.lerp(a[0], pos[0], p), mx.lerp(a[1], pos[1], p), floor + lift)
             planted[side] = False
         for side in ("r", "l"):
@@ -198,6 +346,42 @@ class Walk:
         return yaw
 
 
+# Secondary motion: what the body does because it has mass. A damped spring driven by the body's
+# own acceleration: arms swing on after a stop and settle, the head nods, a turn leaves the head
+# behind for a beat. Gains are radians per (m/s^2 / (rad/s)^2) of spring displacement.
+SECONDARY_DT = 1.0 / 48
+SECONDARY_HZ = 1.7         # how fast the overlap swings (arms ~ a pendulum)
+SECONDARY_DAMP = 0.32      # how fast it settles (a couple of visible swings)
+SECONDARY_WINDOW = 1.2     # seconds of history the spring remembers
+SECONDARY_JUMP = 12.0      # m/s: faster than anyone moves is a cut or a placement, not motion
+SECONDARY_ARM = 3.2        # a walk stop (about 3 m/s^2) swings the arms ~0.18 rad forward
+SECONDARY_ARM_SIDE = 1.2
+SECONDARY_NOD = 1.1
+SECONDARY_HEAD_YAW = 0.35  # a quick quarter turn leaves the head ~0.1 rad behind
+
+# Layer masks: which parts of the body a gesture or clip may move. A layer stack resolves by
+# priority ("priority": n, higher wins where layers overlap) and weight ("intensity"), so a walk,
+# a carry, a wave, a look and a line combine without a dedicated clip.
+PARTS = ("legs", "hips", "spine", "arm_r", "arm_l", "head", "face")
+MASKS = {"full": frozenset(PARTS), "upper": frozenset(("spine", "arm_r", "arm_l", "head", "face")),
+         "lower": frozenset(("legs", "hips")), "arms": frozenset(("arm_r", "arm_l")), "head": frozenset(("head", "face")),
+         **{p: frozenset((p,)) for p in PARTS}}
+MASK_OF = {"arm_r": "arm_r", "arm_l": "arm_l", "neck": "head", "neck_set": "head", "gaze": "head", "leg_r": "legs",
+           "leg_l": "legs", "lift": "hips", "body": "hips"}     # "body" tilts the whole body about the feet
+
+
+def layer_mask(spec, name=""):
+    """A mask spec ("upper", "arm_r", ["arms", "head"]) as a set of parts; None: the layer's own channels."""
+    if spec in (None, "full"):
+        return None
+    out = set()
+    for x in ([spec] if isinstance(spec, str) else spec):
+        if x not in MASKS:
+            raise ValueError(f"{name}: unknown mask '{x}' (valid: {', '.join(MASKS)})")
+        out |= MASKS[x]
+    return frozenset(out)
+
+
 class Performer:
     def __init__(self, cid, scale=1.0, build=1.0, seed=0):
         self.id = cid
@@ -213,6 +397,8 @@ class Performer:
         self.stage = None
         self.events = []        # foley events: (t, kind, data)
         self.outfits = []       # (t, outfit name)
+        self.moods = []         # (t, mood spec): body attitude (kit/attitude.py), timed like faces
+        self.secondary = True   # overlap and settle after stops and turns (SECONDARY_*)
         self._walks = {}
         self.state = None       # running end state while compiling
 
@@ -224,19 +410,23 @@ class Performer:
         self.state = dict(pos=tuple(pos[:2]), yaw=yaw, floor=floor, posture=posture, seat=seat, feet=feet, where=where)
         self.segments.append(Segment("place", t, t, state=dict(self.state)))
 
-    def walk(self, t0, path, speed=1.15, run=False, end_yaw=None, duration=None, backward=False):
+    def walk(self, t0, path, speed=1.15, run=False, end_yaw=None, duration=None, backward=False, style=None):
         st = self.state
         pts = [st["pos"]] + [tuple(p[:2]) for p in path]
         L = sum(math.hypot(b[0] - a[0], b[1] - a[1]) for a, b in zip(pts, pts[1:]))
         k = self.body.k
+        sty = walk_style(style)
         if duration is None:
-            v = speed * (2.6 if run else 1.0) * (0.82 + 0.18 * k)
+            # a run's stride is at the rigid leg's limit: only a shortened stride may also be quicker
+            # (a full-length fast run slid the planted foot mid-stride: found by `studio.py lab grid`)
+            run_k = min(sty["speed"], 1.15) if min(sty["stride"], 1.0) <= RUN_FAST_STRIDE else min(sty["speed"], 1.0)
+            v = speed * (2.6 if run else 1.0) * (0.82 + 0.18 * k) * (run_k if run else sty["speed"])
             duration = L / v + (0.28 if run else 0.38)
         t1 = t0 + max(duration, 0.4)
         if backward:
             duration = duration or (L / (0.6 * speed) + 0.3)
             t1 = t0 + max(duration, 0.4)
-        w = Walk(self.body, pts, t0, t1, st["feet"], st["yaw"], run, end_yaw, backward)
+        w = Walk(self.body, pts, t0, t1, st["feet"], st["yaw"], run, end_yaw, backward, style=sty)
         seg = Segment("walk", t0, t1, walk=w, run=run)
         self.segments.append(seg)
         final_yaw = w.yaw_at(t1)
@@ -246,7 +436,7 @@ class Performer:
             land_s = min(w.L, (j - 0.5) * w.D) if j <= w.n else w.L
             # time when s reaches land_s
             tt = self._time_for_s(w, land_s)
-            self.events.append((tt, "run_step" if run else "step", {"side": side}))
+            self.events.append((tt, "run_step" if run else "step", {"side": side, "style": sty["name"]}))
         return t1
 
     @staticmethod
@@ -278,8 +468,36 @@ class Performer:
         t1 = t0 + duration
         self.segments.append(Segment("sit", t0, t1, a=dict(st), seat=seat))
         self.events.append((t0 + duration * 0.8, "sit", {}))
-        self.state = dict(st, posture="bed" if seat.get("kind") == "bed" else "sit", seat=seat, yaw=seat["yaw"])
+        self.state = dict(st, posture=SEAT_POSTURE.get(seat.get("kind"), "sit"), seat=seat, yaw=seat["yaw"])
         return t1
+
+    def ride(self, t0, path, duration, ease="both", skid=False):
+        """Ride a bicycle (posture "ride", mounted with sit() on a seat of kind "ride") along
+        `path` (points after the current position) in `duration` seconds. `ease`: "both" starts
+        and stops, "in" starts and keeps going, "out" arrives and brakes, "none" cruises (chain
+        rides across cuts with in / none / out so the speed never jumps)."""
+        st = self.state
+        if st.get("posture") != "ride":
+            raise ValueError(f"{self.id}: ride needs a mounted bicycle first (\"do\": \"mount\")")
+        pts = [st["pos"]] + [tuple(p[:2]) for p in path]
+        cum = _path_build(pts)
+        t1 = t0 + max(duration, 0.3)
+        seat0 = st["seat"]
+        seg = Segment("ride", t0, t1, pts=pts, cum=cum, ease=ease, seat=seat0, s0=seat0.get("s", 0.0), skid=skid)
+        self.segments.append(seg)
+        end_pos, _ = _path_at(pts, cum, cum[-1])
+        yaw = _heading_at(pts, cum, cum[-1]) if cum[-1] > 0.05 else st["yaw"]
+        seat = dict(seat0, x=end_pos[0], y=end_pos[1], yaw=yaw, s=seat0.get("s", 0.0) + cum[-1])
+        self.state = dict(st, pos=end_pos, yaw=yaw, seat=seat)
+        self.events.append((t0, "ride", {"dur": t1 - t0, "dist": cum[-1]}))
+        return t1
+
+    @staticmethod
+    def _ride_u(seg, t):
+        """Fraction of the ride's distance covered at t: constant speed with acceleration ramps
+        (RIDE_RAMP of the time) at the ends the segment's `ease` names."""
+        u = mx.clamp((t - seg.t0) / max(seg.t1 - seg.t0, 1e-6))
+        return ride_ease(u, seg.data["ease"])
 
     def stand_up(self, t0, to=None, duration=0.7):
         st = self.state
@@ -314,10 +532,30 @@ class Performer:
         self.looks.sort(key=lambda x: x[0])
 
     def face(self, t, expr):
-        if expr not in EXPRESSIONS:
-            raise ValueError(f"{self.id}: unknown expression '{expr}'. Use one of {sorted(EXPRESSIONS)}")
+        try:
+            face_spec(expr)
+        except ValueError as e:
+            raise ValueError(f"{self.id}: {e}")
         self.faces.append((t, expr))
         self.faces.sort(key=lambda x: x[0])
+
+    def mood(self, t, spec):
+        """From t the whole body carries this mood (posture, gait of later walks, gesture energy, idle)."""
+        try:
+            _att.posture(spec)
+        except ValueError as e:
+            raise ValueError(f"{self.id}: {e}")
+        self.moods.append((t, spec))
+        self.moods.sort(key=lambda x: x[0])
+
+    def mood_at(self, t):
+        """The mood spec in force at t (None: neutral)."""
+        cur = None
+        for (t0, spec) in self.moods:
+            if t0 > t + 1e-9:
+                break
+            cur = spec
+        return cur
 
     def talk(self, t0, envelope, env_fps):
         self.talks.append((t0, t0 + len(envelope) / env_fps, envelope, env_fps))
@@ -378,7 +616,7 @@ class Performer:
         out = dict(root=(state["pos"][0], state["pos"][1], state["floor"]), yaw=state["yaw"], floor=state["floor"],
                    posture=state["posture"], feet=dict(state["feet"]), planted={"r": True, "l": True},
                    sit=0.0, crouch=0.0, seat=state.get("seat"), moving=0.0, run=False, swing=0.0, where=state.get("where"))
-        if state["posture"] in ("sit", "bed"):
+        if state["posture"] in ("sit", "bed", "ride"):
             out["sit"] = 1.0
         if state["posture"] == "crouch":
             out["crouch"] = 1.0
@@ -391,7 +629,7 @@ class Performer:
             s, feet, planted = w.feet_at(t, state["floor"])
             pos, _ = _path_at(w.pts, w.cum, s)
             out.update(root=(pos[0], pos[1], state["floor"]), yaw=w.yaw_at(t), feet=feet, planted=planted,
-                       moving=1.0, run=active.data["run"], speed=w.speed_frac(t))
+                       moving=1.0, run=active.data["run"], speed=w.speed_frac(t), style=w.style, step=s / (w.D or 1.0))
         elif k == "turn":
             d = active.data
             yaw = mx.angle_lerp(d["a"], d["b"], mx.smooth(u))
@@ -433,6 +671,25 @@ class Performer:
             feet = {"r": (dest[0] - nx * lat, dest[1] - ny * lat, state["floor"]), "l": (dest[0] + nx * lat, dest[1] + ny * lat, state["floor"])}
             out.update(root=(mx.lerp(seat["x"], dest[0], q), mx.lerp(seat["y"], dest[1], q), state["floor"]),
                        yaw=y, sit=1 - mx.smooth((u - 0.35) / 0.65), seat=seat, feet=feet)
+        elif k == "ride":
+            d = active.data
+            L = d["cum"][-1]
+            sd = ride_ease(u, d["ease"]) * L
+            pos, _ = _path_at(d["pts"], d["cum"], sd)
+            head = _heading_at(d["pts"], d["cum"], sd) if L > 0.05 else d["seat"]["yaw"]
+            # turn onto the path over the first metre instead of snapping to its heading
+            yaw = mx.angle_lerp(d["seat"]["yaw"], head, mx.smooth(min(1.0, sd / 1.0))) if L > 0.05 else head
+            dt = 1.0 / 48
+            T = max(active.t1 - active.t0, 1e-6)
+
+            def vel(uu):
+                return (ride_ease(min(1.0, uu + dt / T), d["ease"]) - ride_ease(min(1.0, uu), d["ease"])) * L / dt
+            v = vel(u)
+            # braking (acc < 0) dips the bike's nose and throws the rider forward (kit/handling, pose)
+            acc = (vel(u + dt / T) - v) / dt if u < 1.0 else 0.0
+            seat = dict(d["seat"], x=pos[0], y=pos[1], yaw=yaw, s=d["s0"] + sd, v=v, acc=acc,
+                        skid=bool(d.get("skid")) and acc < -0.8 and v > 0.05)
+            out.update(root=(pos[0], pos[1], state["floor"]), yaw=yaw, sit=1.0, seat=seat)
         elif k == "crouch":
             out["crouch"] = mx.smooth(u)
         elif k == "uncrouch":
@@ -455,7 +712,12 @@ class Performer:
                                    "l": (p[0] + nx * lat, p[1] + ny * lat, st["floor"])})
         elif k == "sit":
             seat = seg.data["seat"]
-            st.update(posture="bed" if seat.get("kind") == "bed" else "sit", seat=seat, yaw=seat["yaw"], pos=(seat["x"], seat["y"]))
+            st.update(posture=SEAT_POSTURE.get(seat.get("kind"), "sit"), seat=seat, yaw=seat["yaw"], pos=(seat["x"], seat["y"]))
+        elif k == "ride":
+            d = seg.data
+            end, _ = _path_at(d["pts"], d["cum"], d["cum"][-1])
+            yaw = _heading_at(d["pts"], d["cum"], d["cum"][-1]) if d["cum"][-1] > 0.05 else st["yaw"]
+            st.update(pos=end, yaw=yaw, seat=dict(d["seat"], x=end[0], y=end[1], yaw=yaw, s=d["s0"] + d["cum"][-1]))
         elif k == "stand_up":
             d = seg.data["dest"]
             y = seg.data["seat"]["yaw"]
@@ -486,6 +748,113 @@ class Performer:
         bp = self.base_pose(t)
         return None if bp is None else bp["points"][name]
 
+    def _crouch_extra(self, t):
+        """How far the playing gestures crouch the body at t (0..1)."""
+        c = 0.0
+        for (g0, g1, name, params) in self.gestures:
+            if not (g0 <= t <= g1 + 0.5):
+                continue
+            g = GESTURES[name]
+            if not g.crouch or not self._legs_free(g, name, params, t):
+                continue
+            c = max(c, g.crouch(t - g0, g1 - g0, params) * mx.clamp(self._gesture_weight(g, t, g0, g1, params)))
+        return c
+
+    @staticmethod
+    def _gesture_weight(g, t, g0, g1, params):
+        bi, bo = params.get("blend_in", g.blend_in), params.get("blend_out", g.blend_out)
+        if getattr(g, "acting", False) and not params.get("snap") and "blend_in" not in params:
+            return acting_envelope(t, g0, g1, bi, bo, params.get("overshoot", ACT_OVERSHOOT))
+        return envelope(t, g0, g1, bi, bo)
+
+    def _step_lift(self, t):
+        """(radians, feet): how far a foot that a crouching clip leaves free swings off the floor at
+        t, from how fast the crouch changes (measured a beat either side, so the foot lifts before
+        it travels and lands after)."""
+        h = CROUCH_STEP_LEAD
+        free, wmax = set(), 0.0
+        for (g0, g1, name, params) in self.gestures:
+            g = GESTURES[name]
+            if not (getattr(g, "plant", None) and g.crouch) or not (g0 <= t <= g1 + 0.5) or not self._legs_free(g, name, params, t):
+                continue
+            w = mx.clamp(self._gesture_weight(g, t, g0, g1, params))
+            if w <= 0.01:
+                continue
+            free |= {"r", "l"} - set(g.plant(min(t - g0, g1 - g0), g1 - g0, params))
+            # (fading in and out with the clip's first and last quarter of weight: the swing grows
+            # from nothing, and the foot keeps stepping until it is nearly home)
+            wmax = max(wmax, min(1.0, 4.0 * w))
+        if not free or len(free) == 2:
+            return 0.0, set()
+        rate = abs(self._crouch_extra(t + h) - self._crouch_extra(t - h)) / (2 * h)
+        return min(CROUCH_STEP_MAX, CROUCH_STEP * rate) * wmax, free
+
+    @staticmethod
+    def _mask(g, name, params, travelling):
+        """The parts a layer may move: its "mask", or the upper body for a whole-body clip played
+        while walking, running or riding (the legs belong to the locomotion)."""
+        mask = layer_mask(params.get("mask"), name)
+        if mask is None and travelling and getattr(g, "whole_body", False):
+            mask = MASKS["upper"]
+        return mask
+
+    def _legs_free(self, g, name, params, t):
+        """May this layer move the legs at t (crouch, plant, step)?"""
+        if params.get("mask") is None and not getattr(g, "whole_body", False):
+            return True
+        bs = self.base(t)
+        travelling = bool(bs) and (bs["moving"] > 0.5 or bool(bs["seat"] and bs["seat"].get("kind") == "ride" and bs["sit"] > 0))
+        m = self._mask(g, name, params, travelling)
+        return m is None or "legs" in m
+
+    def _kin(self, i):
+        """(x, y, yaw, where) of the base layer at grid step i (SECONDARY_DT), cached."""
+        cache = self.__dict__.setdefault("_kin_cache", {})
+        if i not in cache:
+            if len(cache) > 60000:
+                cache.clear()
+            b = self.base(i * SECONDARY_DT)
+            cache[i] = None if b is None else (b["root"][0], b["root"][1], b["yaw"], b.get("where"), b["sit"] > 0)
+        return cache[i]
+
+    def _secondary(self, t):
+        """(arm swing, arm spread, head pitch, head yaw) offsets in radians: the body's own
+        acceleration (forward and sideways, in the body's frame) and turning, run through a damped
+        spring (SECONDARY_HZ, SECONDARY_DAMP). Pure: sampled from the base layer on a fixed grid,
+        never across a cut or a placement (a jump ends the history)."""
+        dt = SECONDARY_DT
+        i0 = int(math.floor(t / dt))
+        cur = self._kin(i0)
+        if cur is None or cur[4]:
+            return None
+        w = mx.TAU * SECONDARY_HZ
+        z = SECONDARY_DAMP
+        wd = w * math.sqrt(1 - z * z)
+        c, sn = math.cos(cur[2]), math.sin(cur[2])
+        yf, yl, yy = 0.0, 0.0, 0.0
+        n = int(SECONDARY_WINDOW / dt)
+        prev = self._kin(i0 + 1)
+        for k in range(n):
+            a, b, e = self._kin(i0 - k - 1), self._kin(i0 - k), prev
+            if a is None or b is None or e is None or a[3] != b[3] or b[3] != e[3] or a[4] or b[4] \
+                    or math.hypot(e[0] - b[0], e[1] - b[1]) > SECONDARY_JUMP * dt or math.hypot(b[0] - a[0], b[1] - a[1]) > SECONDARY_JUMP * dt:
+                break
+            ax = (e[0] - 2 * b[0] + a[0]) / (dt * dt)
+            ay = (e[1] - 2 * b[1] + a[1]) / (dt * dt)
+            ayaw = mx.wrap(mx.wrap(e[2] - b[2]) - mx.wrap(b[2] - a[2])) / (dt * dt)
+            # body frame: forward is (sin yaw, -cos yaw), left is (cos yaw, sin yaw)
+            af = ax * sn - ay * c
+            al = ax * c + ay * sn
+            s_ = (k + 0.5) * dt
+            h = math.exp(-z * w * s_) * math.sin(wd * s_) / wd * dt
+            yf += af * h
+            yl += al * h
+            yy += ayaw * h
+            prev = b
+        if abs(yf) + abs(yl) + abs(yy) < 1e-6:
+            return None
+        return (SECONDARY_ARM * yf, SECONDARY_ARM_SIDE * yl, -SECONDARY_NOD * yf, -SECONDARY_HEAD_YAW * yy)
+
     def pose(self, t, gestures=True, look=True):
         bs = self.base(t)
         if bs is None:
@@ -501,23 +870,50 @@ class Performer:
         sway = mx.noise1(t * 0.35, self.seed) * (1 - bs["moving"])
 
         # ---- gesture weights and lean
+        A = _att.blend(self.moods, t) if self.moods else None
+        if A is not None:
+            breath *= A["idle"]
+            sway *= A["idle"]
         active = []
         if gestures:
+            travelling = bs["moving"] > 0.5 or bool(bs["seat"] and bs["seat"].get("kind") == "ride" and bs["sit"] > 0)
             for (g0, g1, name, params) in self.gestures:
                 if g0 <= t <= g1 + 0.5:
                     g = GESTURES[name]
-                    w = envelope(t, g0, g1, params.get("blend_in", g.blend_in), params.get("blend_out", g.blend_out))
-                    if w > 0:
-                        active.append((g, w, t - g0, g1 - g0, params))
+                    bi, bo = params.get("blend_in", g.blend_in), params.get("blend_out", g.blend_out)
+                    # acted unless the screenplay times the blend itself or asks for a snap
+                    if getattr(g, "acting", False) and not params.get("snap") and "blend_in" not in params:
+                        w = acting_envelope(t, g0, g1, bi, bo, params.get("overshoot", ACT_OVERSHOOT))
+                    else:
+                        w = envelope(t, g0, g1, bi, bo)
+                    if w != 0:
+                        mask = self._mask(g, name, params, travelling)
+                        lt = (t - g0) * params.get("tempo", 1.0)
+                        # how far the layer goes: its "intensity", and a mood's energy on free gestures
+                        # (applied to the layer's effect in direction space, not to its weight: a
+                        # held weight below 1 flipped arms aimed near straight ahead)
+                        amp = params.get("intensity", 1.0)
+                        if A is not None and getattr(g, "acting", False):
+                            amp *= 1.0 + 0.5 * (A["energy"] - 1.0)
+                        active.append((g, w, lt, g1 - g0, dict(params, _amp=amp) if amp != 1.0 else params, mask))
+            # priority: higher layers are applied later and win where they overlap (stable order)
+            active.sort(key=lambda x: x[4].get("priority", 0))
         lean = [0.0, 0.0]
         crouch_extra = 0.0
-        for g, w, lt, dur, params in active:
-            if g.lean:
+        plant = None        # feet a playing clip keeps on their spots (None: no clip says)
+        for g, w, lt, dur, params, mask in active:
+            wc = mx.clamp(w) * params.get("_amp", 1.0)
+            if g.lean and (mask is None or "spine" in mask):
                 lx, ly = g.lean(lt, dur, params)
-                lean[0] += lx * w
-                lean[1] += ly * w
-            if g.crouch:
-                crouch_extra = max(crouch_extra, g.crouch(lt, dur, params) * w)
+                lean[0] += lx * wc
+                lean[1] += ly * wc
+            if g.crouch and (mask is None or "legs" in mask):
+                crouch_extra = max(crouch_extra, min(1.0, g.crouch(lt, dur, params) * wc))
+            if getattr(g, "plant", None) and wc > 0.01 and (mask is None or "legs" in mask):
+                sides = set(g.plant(lt, dur, params))
+                plant = sides if plant is None else plant & sides
+        # a foot a crouching clip frees steps while the crouch changes instead of skating along the floor
+        step_lift, step_free = self._step_lift(t) if gestures else (0.0, set())
 
         # ---- pelvis placement
         stand_h = b.hip_height
@@ -549,13 +945,28 @@ class Performer:
             if seat.get("kind") == "bed":
                 pelvis_rot[0] += -0.30 * sitw
             pelvis = (pelvis[0] * (1 - sitw), mx.lerp(0.0, 0.10 * s, sitw) * 0, mx.lerp(h, seat_h, mx.smooth(sitw)))
-            pelvis_rot[0] += 0.0
+            if seat.get("kind") == "ride":
+                # braking throws the rider forward over the bars, speeding up sits them back
+                surge = mx.clamp(-seat.get("acc", 0.0) * RIDE_SURGE, -0.08, 0.22)
+                pelvis_rot[0] += (RIDE_LEAN + surge) * mx.smooth(sitw)
         spd = bs.get("speed", 0.0)
+        sty = bs.get("style") or STYLE_DEFAULTS
         if bs["run"]:
             pelvis_rot[0] += 0.16 * spd
         elif bs["moving"] > 0.5:
             pelvis_rot[0] += 0.04 * spd
+        pelvis_rot[0] += sty["lean"] * spd * (0.45 if bs["run"] else 1.0)   # a run already leans
         pelvis_rot[2] += 0.05 * math.sin(self._swing_phase(bs, t)) * bs["moving"]
+        if sty["roll"] and bs["moving"] > 0.5 and not bs["run"]:   # (a run tips a foot corner into the floor)
+            # hips sway from side to side, one way per step (harder onto a limping leg)
+            side = math.sin(math.pi * bs.get("step", 0.0))
+            pelvis_rot[1] += sty["roll"] * spd * side * (1.6 if sty["limp"] and side > 0 else 1.0)
+        # body attitude (kit/attitude.py): the mood's posture while still; walking, the gait carries it
+        riding = bool(bs["seat"] and bs["seat"].get("kind") == "ride" and sitw > 0)
+        k_still = 1.0 - (spd if bs["moving"] > 0.5 else 0.0)
+        k_body = 0.0 if (A is None or riding) else (0.6 if sitw > 0 else 1.0) * k_still
+        if k_body:
+            pelvis_rot[0] += (A["spine"] - 0.6 * A["chest"]) * k_body
 
         pose = dict(root=root, yaw=yaw, lean=(0.0, 0.0), pelvis=pelvis, pelvis_rot=tuple(pelvis_rot))
         mats = joint_matrices(b, pose)
@@ -580,6 +991,9 @@ class Performer:
                 sign = -1 if side == "r" else 1
                 cr = (sign * 0.95 - lean[0], 0.0, 0.0)
                 stand_rot = tuple(mx.lerp(a, c, crouch) for a, c in zip(stand_rot, cr))
+            if step_lift and side in step_free and sitw == 0:
+                # the freed foot swings further the way the crouch takes it, off the floor
+                stand_rot = (stand_rot[0] + (-1 if side == "r" else 1) * step_lift,) + tuple(stand_rot[1:])
             if sitw > 0:
                 seat = bs["seat"]
                 down = 0.0
@@ -597,31 +1011,44 @@ class Performer:
                     d1 = mx.v_norm(to_local_dir(pm, sit_dir))
                     stand_rot = aim_euler(mx.v_norm(tuple(mx.lerp(a, c, w) for a, c in zip(d0, d1))))
             legs[side] = stand_rot
+        ride = bs["seat"] if (sitw > 0 and bs["seat"] and bs["seat"].get("kind") == "ride") else None
+        if ride:
+            bike = self._bike_points(ride, z, t)
+            w = mx.smooth(sitw)
+            for side in ("r", "l"):
+                aim = leg_toward(side, bike["pedal_" + side])
+                legs[side] = tuple(mx.lerp(a, c, w) for a, c in zip(legs[side], aim))
         pose["leg_r"], pose["leg_l"] = legs["r"], legs["l"]
         if sitw == 0:
             # Rigid block feet pivot on their corners: lift the hips by any corner that dips under the floor.
             # (Not while sitting down or standing up: it re-aimed the legs as standing and threw away
             # the sit blend, so the legs jumped when the sit weight crossed the old 0.5 limit.)
+            # (One pass only: more rounds stop the sinking on a long stride, but lift the hips
+            # off the planted foot's target, and the foot then slides; see WALK_STYLES.)
             from .rig import part_boxes as _boxes
-            m2 = joint_matrices(b, pose)
-            bx = _boxes(b, m2)
-            low = min(bx["leg_r"].lowest(), bx["leg_l"].lowest())
-            if low < z:
+            for _ in range(1):
+                bx = _boxes(b, joint_matrices(b, pose))
+                low = min(bx["leg_r"].lowest(), bx["leg_l"].lowest())
+                if low >= z - 0.002:
+                    break
                 px, py, pz = pose["pelvis"]
                 pose["pelvis"] = (px, py, pz + (z - low))
                 mats = joint_matrices(b, pose)
                 pm = mats["pelvis"]
-                legs = {sd: (leg_toward(sd, bs["feet"][sd]) if crouch == 0 else legs[sd]) for sd in ("r", "l")}
+                legs = {sd: (leg_toward(sd, bs["feet"][sd]) if crouch == 0 and not (step_lift and sd in step_free) else legs[sd])
+                        for sd in ("r", "l")}
                 pose["leg_r"], pose["leg_l"] = legs["r"], legs["l"]
 
         # ---- arms: rest + walk swing
         swing = 0.0
         if bs["moving"] > 0.5:
             swing = legs["l"][0] - legs["r"][0]
-        amp = 1.25 if bs["run"] else 0.85
-        rest_out = 0.07 + 0.012 * breath
+        amp = (1.25 if bs["run"] else 0.85) * sty["swing"]
+        rest_out = 0.07 + 0.012 * breath + sty["arm_out"] * spd
         arm_r = [-(swing * 0.5 * amp) if bs["moving"] > 0.5 else 0.0, -rest_out, 0.0]
         arm_l = [(swing * 0.5 * amp) if bs["moving"] > 0.5 else 0.0, rest_out, 0.0]
+        arm_r[0] += sty["arm_fwd"] * spd
+        arm_l[0] += sty["arm_fwd"] * spd
         if bs["run"]:
             arm_r[0] -= 0.25 * spd
             arm_l[0] -= 0.25 * spd
@@ -631,9 +1058,32 @@ class Performer:
         if crouch > 0:
             arm_r[0] = mx.lerp(arm_r[0], -0.75, crouch)
             arm_l[0] = mx.lerp(arm_l[0], -0.75, crouch)
+        if k_body:
+            # arms held forward with tension, out or tucked in, pulled in by raised shoulders
+            fwd = -0.22 * A["arm_tension"] * k_body
+            out = (A["arm_spread"] - 0.04 * A["shoulders"]) * k_body
+            arm_r[0] += fwd
+            arm_l[0] += fwd
+            arm_r[1] -= out
+            arm_l[1] += out
+        sec = self._secondary(t) if (self.secondary and sitw == 0 and crouch == 0) else None
+        if sec:
+            # overlap: after a stop the arms swing on and settle; a turn leaves them behind
+            arm_r[0] += sec[0]
+            arm_l[0] += sec[0]
+            arm_r[1] -= sec[1]
+            arm_l[1] -= sec[1]
         # Counter the pelvis lean so hanging arms stay roughly vertical.
         arm_r[0] -= pelvis_rot[0] * 0.8
         arm_l[0] -= pelvis_rot[0] * 0.8
+        if ride:
+            # hands on the handlebar grips
+            w = mx.smooth(sitw)
+            for side, arm in (("r", arm_r), ("l", arm_l)):
+                pv = mats["arm_" + side]
+                piv = (pv[0][3], pv[1][3], pv[2][3])
+                aim = aim_euler(to_local_dir(pm, mx.v_sub(bike["bar_" + side], piv)))
+                arm[:] = [mx.lerp(a, c, w) for a, c in zip(arm, aim)]
 
         # ---- neck from look-at
         neck = [0.0, 0.0, 0.0]
@@ -644,43 +1094,128 @@ class Performer:
         # idle head life
         neck[2] += 0.035 * mx.noise1(t * 0.5, self.seed + 3)
         neck[0] += 0.02 * mx.noise1(t * 0.4, self.seed + 5) + 0.01 * breath
+        if A is not None and not riding:
+            # head carriage, measured from the world: a hunched spine does not also bury the head
+            kh = k_still
+            neck[0] += (A["head"] + 0.08 * A["shoulders"] - 0.5 * (A["spine"] - 0.6 * A["chest"]) * (0.6 if sitw > 0 else 1.0)) * kh
+        if sec:
+            neck[0] += sec[2]
+            neck[2] += sec[3]
         talk_amt = self._talk_level(t)
         neck[0] += 0.05 * talk_amt * math.sin(t * 9.0 + ph)
         neck[1] += 0.025 * talk_amt * math.sin(t * 5.3 + ph)
         if bs["moving"] > 0.5:
             neck[0] -= pelvis_rot[0] * 0.6
+            neck[0] += sty["neck"] * spd
 
         pose["arm_r"], pose["arm_l"], pose["neck"] = tuple(arm_r), tuple(arm_l), tuple(neck)
 
-        # ---- gestures override arms / add neck
+        # ---- gestures override arms / add neck (and, for whole-body clips, legs, hips and body)
+        whole_body = False
         if active:
             ctx = GestureContext(self, t, mats, pose)
-            for g, w, lt, dur, params in active:
+            lift, tilt = 0.0, [0.0, 0.0]
+            for g, w, lt, dur, params, mask in active:
                 out = g.fn(ctx, lt, dur, params)
+                if mask is not None:
+                    out = {k: v for k, v in out.items() if MASK_OF.get(k) in mask}
+                amp = params.get("_amp", 1.0)
+                wc = mx.clamp(w) * amp
                 # new gestures (props, library clips) blend arms by direction; the hand-tuned ones
-                # (hugs above all) keep the Euler blend they were tuned with
+                # (hugs above all) keep the Euler blend they were tuned with. A wind-up or an
+                # overshoot (w outside 0..1) carries the arm a little past either end.
                 by_dir = getattr(g, "dir_blend", False) or params.get("dir_blend", False)
                 for j in ("arm_r", "arm_l"):
                     if j in out:
-                        pose[j] = blend_limb(pose[j], out[j], w) if by_dir else tuple(mx.lerp(a, c, w) for a, c in zip(pose[j], out[j]))
+                        pre = pose[j]
+                        pose[j] = blend_limb_ex(pose[j], out[j], w) if by_dir else tuple(mx.lerp(a, c, w) for a, c in zip(pose[j], out[j]))
+                        if amp != 1.0:
+                            pose[j] = scale_limb(pre, pose[j], amp)
+                for j in ("leg_r", "leg_l"):
+                    if j in out:
+                        # legs are offsets from where the feet put them: a kick back, a tuck, a stride
+                        pose[j] = tuple(a + c * wc for a, c in zip(pose[j], out[j]))
+                        whole_body = whole_body or max(abs(c) for c in out[j]) * wc > 0.02
+                if "lift" in out:
+                    lift += out["lift"] * wc
+                if "body" in out:
+                    tilt[0] += out["body"][0] * wc
+                    tilt[1] += out["body"][1] * wc
                 if "neck" in out:
-                    pose["neck"] = tuple(a + c * w for a, c in zip(pose["neck"], out["neck"]))
+                    pose["neck"] = tuple(a + c * w * amp for a, c in zip(pose["neck"], out["neck"]))
                 if "neck_set" in out:
-                    pose["neck"] = tuple(mx.lerp(a, c, w) for a, c in zip(pose["neck"], out["neck_set"]))
+                    pose["neck"] = tuple(mx.lerp(a, c, wc) for a, c in zip(pose["neck"], out["neck_set"]))
                 if "gaze" in out:
-                    gaze = [mx.lerp(gaze[0], out["gaze"][0], w), mx.lerp(gaze[1], out["gaze"][1], w)]
+                    gaze = [mx.lerp(gaze[0], out["gaze"][0], wc), mx.lerp(gaze[1], out["gaze"][1], wc)]
+            if abs(lift) > 1e-4:
+                px, py, pz = pose["pelvis"]
+                pose["pelvis"] = (px, py, pz + lift * b.k)
+                whole_body = whole_body or lift > 0.01
+            if abs(tilt[0]) + abs(tilt[1]) > 1e-4:
+                pose["lean"] = (tilt[0], tilt[1])
+                whole_body = True
+            if whole_body:
+                # a fall, a sit on the ground or a landing: never through the floor
+                from .rig import part_boxes as _boxes
+                low = min(bx.lowest() for bx in _boxes(b, joint_matrices(b, pose)).values())
+                if low < z:
+                    pose["root"] = (x, y, z + (z - low))
+        pinned = set()
+        if plant is not None and sitw == 0:
+            # the feet the clip plants stay on their spots: the body moves over them (a tilt, a
+            # kick or a crouch would otherwise drag them), so QC can hold the clip to its word
+            pinned = {sd for sd in plant if bs["planted"].get(sd)}
+            if pinned:
+                fp = points(b, joint_matrices(b, pose))
+                dx = sum(bs["feet"][sd][0] - fp["foot_" + sd][0] for sd in pinned) / len(pinned)
+                dy = sum(bs["feet"][sd][1] - fp["foot_" + sd][1] for sd in pinned) / len(pinned)
+                rx_, ry_, rz_ = pose["root"]
+                pose["root"] = (rx_ + dx, ry_ + dy, rz_)
 
         mats = joint_matrices(b, pose)
         pose["mats"] = mats
         pose["points"] = points(b, mats)
         pose["face"] = self._face(t, gaze, talk_amt)
         pose["badge"] = self._badge(t)
-        pose["feet_planted"] = bs["planted"] if posture != "sit" and sitw == 0 else {"r": False, "l": False}
+        if plant is not None and sitw == 0:
+            pose["feet_planted"] = {sd: sd in pinned for sd in ("r", "l")}
+        elif 0.0 < bs["crouch"] < 1.0 and sitw == 0:
+            # going down into (or up from) the crouch posture the legs split, one knee forward and one
+            # back: both feet step to their new places (rigid legs cannot hold them), not planted
+            pose["feet_planted"] = {"r": False, "l": False}
+        else:
+            pose["feet_planted"] = bs["planted"] if posture != "sit" and sitw == 0 and not whole_body else {"r": False, "l": False}
         pose["posture"] = posture
         pose["moving"] = bs["moving"]
         pose["where"] = bs.get("where")
         pose["sit"] = sitw
         return pose
+
+    def _bike_points(self, seat, floor, t):
+        """World points of the bicycle under a rider: pedals (turning with the distance ridden)
+        and handlebar grips. The seat dict holds the saddle position, heading and bike scale."""
+        B = _handling.BIKE
+        k = seat.get("k", 1.0)
+        yaw = seat["yaw"]
+        f = (math.sin(yaw), -math.cos(yaw), 0.0)          # rider's forward = the bike's front
+        n = (math.cos(yaw), math.sin(yaw), 0.0)           # rider's left
+        sx, sy = seat["x"], seat["y"]
+
+        def at(fwd, left, up):
+            return (sx + f[0] * fwd + n[0] * left, sy + f[1] * fwd + n[1] * left, floor + up)
+        cf = (B["crank"][1] - B["saddle"][1]) * k
+        cz = B["crank"][2] * k
+        R = B["pedal"] * k
+        lat = B["pedal_lat"] * k
+        phi = seat.get("s", 0.0) / (PEDAL_METRES_PER_TURN * max(k, 0.3)) * mx.TAU
+        out = {}
+        for side, sg, ph in (("r", -1, 0.0), ("l", 1, math.pi)):
+            a = phi + ph
+            out["pedal_" + side] = at(cf + R * math.cos(a), sg * lat, cz + R * math.sin(a))
+        bf = (B["bar"][1] - B["saddle"][1]) * k
+        for side, sg in (("r", -1), ("l", 1)):
+            out["bar_" + side] = at(bf, sg * B["bar"][0] * k, B["bar"][2] * k)
+        return out
 
     def _swing_phase(self, bs, t):
         return t * (9.0 if bs["run"] else 6.0)
@@ -766,18 +1301,37 @@ class Performer:
                 return env[min(i, len(env) - 1)]
         return 0.0
 
+    # nervous faces dart their eyes often; calm ones rest on a point for a second or two
+    DART_FAST = {"worried", "scared", "nervous", "embarrassed", "horror", "suspicious", "shock", "gasp"}
+
+    def _darts(self, t, expr):
+        """Small saccades: the eyes jump to a nearby point and rest there, as living eyes do."""
+        fast = expr_name(expr).split("+")[0] in self.DART_FAST
+        period = 0.45 if fast else 1.5
+        k = int((t + self.seed * 0.71) / period)
+        if mx.hash01(self.seed, k, 7) < (0.25 if fast else 0.45):
+            return (0.0, 0.0)          # back on the target
+        amp = 0.34 if fast else 0.18
+        return (amp * (2 * mx.hash01(self.seed, k, 1) - 1), 0.5 * amp * (2 * mx.hash01(self.seed, k, 2) - 1))
+
     def _face(self, t, gaze, talk):
-        expr = "neutral"
+        expr, prev = "neutral", "neutral"
         t_expr = -1e9
+        nxt = None
         for tt, e in self.faces:
             if tt <= t + 1e-9:
-                expr, t_expr = e, tt
-        eyes, mouth, extra = face_code(expr)
+                prev, expr, t_expr = expr, e, tt
+            elif nxt is None:
+                nxt = tt
+        eyes, brows, mouth, extra, extra2, pupil, size = face_code(expr)
         eye_name = EYES[eyes]
-        # Blinks: periodic, at expression changes and at big look changes.
+        # Blinks: periodic, at big look changes, and around every change of expression so the
+        # switch happens with the eyes shut (the blink starts a frame before it).
         blink = False
-        if eye_name not in ("closed", "closed_happy", "closed_sad", "shut_tight"):
-            if 0.0 <= t - t_expr < 0.12 and t_expr > 0:
+        if eye_name not in NO_BLINK:
+            if t_expr > 0 and -0.05 <= t - t_expr < 0.1:
+                blink = True
+            if nxt is not None and 0.0 <= nxt - t < 0.05:
                 blink = True
             period = 2.6 + 1.9 * mx.hash01(self.seed, int(t / 3.1))
             phase = (t + self.seed * 0.13) % period
@@ -788,6 +1342,13 @@ class Performer:
                     blink = True
         if blink:
             eyes = EYES.index(CLOSED_OF.get(eye_name, "closed"))
+        # pupils ease to their new size (shock shrinks them, tenderness opens them)
+        if t_expr > 0:
+            old_size = face_code(prev)[6]
+            size = mx.lerp(old_size, size, mx.smooth((t - t_expr) / 0.25))
+        # brows lift on stressed syllables when the face leaves them free
+        if talk > 0.55 and BROWS[brows] in ("neutral", "soft", "happy") and mx.hash01(self.seed, int(t / 0.35), 3) > 0.45:
+            brows = BROWS.index("raised" if BROWS[brows] == "neutral" else "happy")
         if talk > 0.04:
             m_name = MOUTHS[mouth]
             frame = int(t * FPS)
@@ -796,8 +1357,12 @@ class Performer:
             elif talk > 0.16:
                 mouth = MOUTHS.index("talk_e")
             else:
-                mouth = MOUTHS.index("flat_small" if m_name not in ("smile", "soft_smile") else "soft_smile")
-        return dict(eyes=eyes, mouth=mouth, extra=extra, gaze=(gaze[0], gaze[1]), expr=expr)
+                mouth = MOUTHS.index("flat_small" if m_name not in ("smile", "soft_smile", "smile_open", "teeth_smile") else "soft_smile")
+        dx, dy = self._darts(t, expr) if talk < 0.3 else (0.0, 0.0)
+        gx = mx.clamp(gaze[0] + dx, -1.0, 1.0)
+        gy = mx.clamp(gaze[1] + dy, -1.0, 1.0)
+        return dict(eyes=eyes, brows=brows, mouth=mouth, extra=extra, extra2=extra2, pupil=pupil, size=size,
+                    gaze=(gx, gy), expr=expr_name(expr))
 
     def _badge(self, t):
         if not self.badges:
@@ -875,6 +1440,58 @@ def envelope(t, t0, t1, a, d):
     return 1.0
 
 
+ACT_OVERSHOOT = 0.08   # how far past the pose an acted gesture swings before it settles
+
+
+def acting_envelope(t, t0, t1, a, d, over=ACT_OVERSHOOT):
+    """The weight of an acted gesture: a small wind-up the other way, the move, an overshoot
+    past the pose and a settle into it, the hold, then the release (the animator's basics:
+    anticipation, follow-through, hold). Values run a little outside 0..1 on purpose."""
+    if t < t0 or t > t1 + d:
+        return 0.0
+    if t > t1:
+        return 1 - mx.smooth((t - t1) / d) if d > 0 else 0.0
+    wind = 0.12                      # three frames: long enough to survive the bake's smoothing
+    move = max(a, 0.22)
+    lt = t - t0
+    if lt < wind:
+        return -0.6 * over * math.sin(math.pi * lt / wind)
+    if lt < wind + move:
+        q = (lt - wind) / move
+        # ease-out-back: passes 1 + over late in the move and settles onto 1 with zero speed
+        c = 1.0 + 9.0 * over
+        return 1 + (c + 1) * (q - 1) ** 3 + c * (q - 1) ** 2
+    return 1.0
+
+
+def scale_limb(e0, e1, k):
+    """The limb turned k times as far from e0 as e1 is, measured on its direction (k < 1 a smaller
+    gesture, k > 1 a bigger one): continuous wherever the Euler angles are not (straight ahead)."""
+    d0, d1 = limb_dir(e0), limb_dir(e1)
+    cos = mx.clamp(mx.v_dot(d0, d1), -1.0, 1.0)
+    th = math.acos(cos)
+    if th < 1e-6:
+        return tuple(e1)
+    u = mx.v_sub(d1, mx.v_scale(d0, cos))
+    if mx.v_len(u) < 1e-3:
+        # straight up from straight down: the arm swings through the front (the limb's own -Y plane)
+        u = mx.v_sub((0.0, -1.0, 0.0), mx.v_scale(d0, d0[1] * -1.0))
+    u = mx.v_norm(u)
+    d = mx.v_add(mx.v_scale(d0, math.cos(k * th)), mx.v_scale(u, math.sin(k * th)))     # along the great circle
+    a, b, _ = aim_euler(d)
+    return (a, b, mx.lerp(e0[2], e1[2], k))
+
+
+def blend_limb_ex(e0, e1, w):
+    """blend_limb that may run past either end (a wind-up or an overshoot), by angle when the
+    two poses are close on the circle; far apart it stays within the ends."""
+    if 0.0 <= w <= 1.0:
+        return blend_limb(e0, e1, w)
+    if abs(mx.wrap(e1[1] - e0[1])) < math.pi / 2 and abs(e1[0] - e0[0]) < 2.2:
+        return (mx.lerp(e0[0], e1[0], w), e0[1] + mx.wrap(e1[1] - e0[1]) * w, mx.lerp(e0[2], e1[2], w))
+    return blend_limb(e0, e1, mx.clamp(w))
+
+
 # ===================================================================== gestures
 class GestureContext:
     def __init__(self, performer, t, mats, pose):
@@ -910,9 +1527,12 @@ class GestureContext:
 
 
 class Gesture:
-    def __init__(self, fn, blend_in=0.25, blend_out=0.3, lean=None, contacts=None, crouch=None):
+    def __init__(self, fn, blend_in=0.25, blend_out=0.3, lean=None, contacts=None, crouch=None, plant=None):
         self.fn, self.blend_in, self.blend_out = fn, blend_in, blend_out
         self.lean, self.contacts, self.crouch = lean, contacts, crouch
+        # plant(lt, dur, params) -> the feet ("r", "l") this gesture keeps on their spots while it
+        # plays (a whole-body clip's "plant" channel); None: the gesture says nothing about feet
+        self.plant = plant
 
 
 def _osc(lt, hz, amp, phase=0.0):
@@ -1174,6 +1794,10 @@ from . import handling as _handling  # noqa: E402
 from . import library as _library  # noqa: E402
 _handling.register(GESTURES, Gesture)
 _library.register_clips(GESTURES, Gesture)
+# Free gestures that land on a pose get the wind-up, overshoot and settle; the ones that must
+# arrive exactly (hugs, reaches, holds, props in hands) do not.
+for _name in ("wave", "point", "shrug", "open_arms", "offer", "nod", "shake_head", "flinch", "look_around", "think"):
+    GESTURES[_name].acting = True
 
 
 class Stage:

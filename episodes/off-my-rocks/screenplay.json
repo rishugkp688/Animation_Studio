@@ -304,7 +304,10 @@
    "id": "n12",
    "who": "ada",
    "kind": "vo",
-   "text": "He climbs one hundred and twelve stairs every night."
+   "text": "He climbs one hundred and twelve stairs every night.",
+   "not_shown": {
+    "stairs": "The keeper walks to the tower door; the stairs are saved for Ada's climb in the tower."
+   }
   },
   {
    "id": "n13",
@@ -341,7 +344,10 @@
    "who": "brand",
    "voice": "brand_weak",
    "kind": "dialogue",
-   "text": "Can't see the stairs anymore, Ada."
+   "text": "Can't see the stairs anymore, Ada.",
+   "not_shown": {
+    "stairs": "Said in the keeper's room about the tower stairs Ada climbs next."
+   }
   },
   {
    "id": "n18",
@@ -407,7 +413,10 @@
    "id": "n28",
    "who": "ada",
    "kind": "vo",
-   "text": "He wasn't chasing me off. He was counting who came back."
+   "text": "He wasn't chasing me off. He was counting who came back.",
+   "not_shown": {
+    "chasing": "Negation: the line says he was not chasing her off."
+   }
   },
   {
    "id": "n29",

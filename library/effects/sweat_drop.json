@@ -1,0 +1,20 @@
+{
+ "type": "pop",
+ "desc": "A big cartoon sweat drop sliding down beside the head: nerves, embarrassment, effort",
+ "tags": [
+  "nervous",
+  "awkward",
+  "embarrassed",
+  "comedy",
+  "mark"
+ ],
+ "shape": "drop",
+ "color": "#9FD8FF",
+ "outline": "#1C3A5A",
+ "size": 0.2,
+ "up": -0.02,
+ "side": 0.2,
+ "glow": 0.9,
+ "slide": 0.08,
+ "wobble": 0.08
+}

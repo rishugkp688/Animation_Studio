@@ -1,0 +1,55 @@
+BLOCKING second-plate: floor plans in /home/rishabh/D/Codes/Roblox/renders/second-plate/reports/blocking
+Each frame at its key moment: how much is sky or bare surface, how many things it shows, and at which depth (fg in front of the subject, bg behind).
+
+sc1 at house_hall: /home/rishabh/D/Codes/Roblox/renders/second-plate/reports/blocking/sc1.png
+        atmosphere: dust
+  sh01  fs     track      bare  49%  things  5  fg 0 mid 3 bg 2
+        intent follow/calm, space dense; attention nana at 0.48,0.56: on target
+  sh02  cu     track      bare  17%  things  3  fg 0 mid 2 bg 1
+        intent react/intimate; attention nana at 0.50,0.60: on target
+
+sc2 at house_kitchen: /home/rishabh/D/Codes/Roblox/renders/second-plate/reports/blocking/sc2.png
+        atmosphere: dust
+  sh03  ws     track      bare  54%  things 14  fg 1 mid 13 bg 0
+        intent establish, space dense; attention nana at 0.50,0.42: on target
+  sh04  fs     drift      bare  40%  things 11  fg 3 mid 4 bg 4
+        intent follow, space dense; attention nana at 0.49,0.57: on target
+  sh05  insert static     bare  65%  things 10  fg 1 mid 8 bg 1
+        intent insert; attention plate_his at 0.95,0.45: on target
+  sh06  mcu    push       bare   1%  things 10  fg 5 mid 2 bg 3
+        intent react; attention nana at 0.50,0.66: on target
+  sh07  ews    static     bare 100%  things  0  fg 0 mid 0 bg 0
+        intent isolate/lonely, space negative; attention nana at 0.47,0.44: on target
+        (excused: hold: The empty chair is the answer; nothing should move but her breathing.) empty frame: 100% sky or bare surface, 0 things in view (dress the set, add a "frame" cheat, or find an angle with the world behind)
+        (excused: hold: The empty chair is the answer; nothing should move but her breathing.) flat frame: nothing in the foreground or the background (a "frame" cheat at fg_left/fg_right or bg_*)
+  sh08  cu     track      bare   0%  things  6  fg 0 mid 3 bg 3
+        intent react/intimate; attention nana at 0.50,0.60: on target
+
+sc3 at house_living: /home/rishabh/D/Codes/Roblox/renders/second-plate/reports/blocking/sc3.png
+        atmosphere: dust
+  sh09  ews    static     bare 100%  things  0  fg 0 mid 0 bg 0
+        intent isolate/lonely, space negative; attention nana at 0.46,0.42: on target
+        (excused: hold: Her back is the picture: a still, bowed figure at the night window.) empty frame: 100% sky or bare surface, 0 things in view (dress the set, add a "frame" cheat, or find an angle with the world behind)
+        (excused: hold: Her back is the picture: a still, bowed figure at the night window.) flat frame: nothing in the foreground or the background (a "frame" cheat at fg_left/fg_right or bg_*)
+  sh10  cu     track      bare  21%  things  3  fg 1 mid 2 bg 0
+        intent react/intimate; attention nana at 0.49,0.59: on target
+
+sc4 at house_kitchen: /home/rishabh/D/Codes/Roblox/renders/second-plate/reports/blocking/sc4.png
+        atmosphere: dust
+  sh11  fs     drift      bare  36%  things 12  fg 3 mid 4 bg 5
+        intent follow, space dense; attention nana at 0.49,0.56: on target
+  sh12  fs     track      bare   0%  things  1  fg 1 mid 0 bg 0
+        intent follow, space dense; attention nana at 0.53,0.61: on target
+
+sc5 at house_kitchen: /home/rishabh/D/Codes/Roblox/renders/second-plate/reports/blocking/sc5.png
+        atmosphere: dust
+  sh13  mcu    push       bare  32%  things  8  fg 4 mid 4 bg 0
+        intent react; attention nana at 0.50,0.66: on target
+  sh14  cu     push       bare  34%  things  3  fg 0 mid 3 bg 0
+        intent react; attention nana at 0.50,0.60: on target
+  sh15  ws     static     bare  72%  things  6  fg 0 mid 6 bg 0
+        intent isolate/calm, space negative; attention nana at 0.50,0.42: on target
+        (excused: hold: The last picture rests: one woman, one cup, the cake, a quiet kitchen.) flat frame: nothing in the foreground or the background (a "frame" cheat at fg_left/fg_right or bg_*)
+
+attention: 15 of 15 shots with an intent land on their target
+film: 8 of 15 shots have a foreground layer; 0 flagged empty or flat (3 more excused by intent); 5 of 5 scenes have an atmosphere layer; 2 automatic effects ("vfx": "auto")

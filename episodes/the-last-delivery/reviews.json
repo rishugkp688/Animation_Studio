@@ -1,0 +1,69 @@
+[
+ {
+  "kind": "board",
+  "preset": null,
+  "verdict": "revise",
+  "reviewer": "Claude (agent)",
+  "at": "2026-11-30 23:48:22",
+  "saw": "Workbench board, 26 frames viewed. Riding reads (sh01 bike+parcel in basket, sh04 truck ahead in lane), cat insert sh05 good, chase sh09-11 good, red light sh14, hand-over sh20, badge sh26. Fails: sh07 insert sees the truck's side, no parcel; sh22 card insert is blocked (brown blur, inside a head); sh03 a shoulder fills the frame; sh18 Mrs Rose not in frame; sh24/sh25 back of Sam's head, badge cut off; sh26 she is not in frame waving.",
+  "notes": {},
+  "required": [],
+  "artifacts": {
+   "storyboard.jpg": "03cdc7993ec5"
+  }
+ },
+ {
+  "kind": "board",
+  "preset": null,
+  "verdict": "approve",
+  "reviewer": "Claude (agent)",
+  "at": "2026-11-30 23:51:16",
+  "saw": "Second revision, 25 Workbench frames viewed. Fixed: sh07 now shows the parcel landing on the truck's rear lip; sh03 full shot shows bike, basket and parcel; sh18 holds on Mrs Rose waiting at the door with the cat; sh24 insert of the cat on her step; sh25 NEW ORDER badge over his head; sh26 he walks out with her in the doorway. Known weak: sh02 mcu is mostly torso; sh19 has Sam's shoulder big in the foreground; sh18 Sam not yet in frame; faces are blank in Workbench so expressions must be judged on the preview.",
+  "notes": {},
+  "required": [],
+  "artifacts": {
+   "storyboard.jpg": "14f28bbcaad9"
+  }
+ },
+ {
+  "kind": "picture",
+  "preset": "preview",
+  "verdict": "revise",
+  "reviewer": "Claude (agent)",
+  "at": "2026-12-01 00:05:36",
+  "saw": "Viewed frames.jpg and 24 frames from sh05/06/07/09/16/20. Sunset look reads warm; faces act (joy, shock, determined, teary). Brake, parcel arc landing on the truck lip, dismount-and-run and the doorstep hand-over all read. Fails: sh05 the cat leaves frame in ~0.3 s and the bush holds empty for ~1 s; sh16 the truck's side panel fills the foreground so the pick-up of the parcel is never seen. Not listened to by ear: sound judged only from the ASR intelligibility check (worst 0.75) and loudness QC.",
+  "notes": {},
+  "required": [],
+  "artifacts": {
+   "the-last-delivery-preview.mp4": "207eb2943542",
+   "frames.jpg": "b05405e5cea7"
+  }
+ },
+ {
+  "kind": "board",
+  "preset": null,
+  "verdict": "approve",
+  "reviewer": "Claude (agent)",
+  "at": "2026-12-01 00:07:18",
+  "saw": "Third board after the picture review: sh05 cat insert cut to 0.8 s, cat starts at 0.12 s; brake (sh06) lengthened with the same stop speed; sh16 now a full shot in profile, parcel in both hands, truck behind (checked the tile). Rest unchanged from the approved second board.",
+  "notes": {},
+  "required": [],
+  "artifacts": {
+   "storyboard.jpg": "e505ba139c23"
+  }
+ },
+ {
+  "kind": "picture",
+  "preset": "preview",
+  "verdict": "approve",
+  "reviewer": "Claude (agent)",
+  "at": "2026-12-01 00:20:56",
+  "saw": "Second preview. Viewed frames.jpg and frame strips of the fixed shots: sh05 the cat sits in frame for half the 0.8 s insert then darts out (a short empty tail remains, reads as the dart); sh16 the parcel is visible on the truck's lip, he reaches and takes it, profile with the truck behind. Unchanged and still reading: warm sunset look, ride and brake, parcel arc onto the truck, run, red light, the doorstep hand-over, the card, the cat reveal, the NEW ORDER badge. Known weak: sh02 framed mostly on the torso; sh19 has Sam's shoulder big in the foreground; the cat slides with a hop (no walk cycle); wheels do not turn. No artistic pacing notes from the audit. Sound not heard by ear: judged from ASR (worst line 0.75) and loudness QC only.",
+  "notes": {},
+  "required": [],
+  "artifacts": {
+   "the-last-delivery-preview.mp4": "43d7158d926d",
+   "frames.jpg": "702811666fbd"
+  }
+ }
+]

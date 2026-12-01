@@ -5,7 +5,10 @@
     python3 scripts/studio.py story   SLUG                   story editor: structure lint
     python3 scripts/studio.py voice   SLUG                   casting/recording: offline TTS + word alignment
     python3 scripts/studio.py layout  SLUG                   layout + animation QC (collisions, feet, cameras)
+    python3 scripts/studio.py repair  SLUG [--apply|--undo]  propose / apply / undo small mechanical fixes for layout errors
     python3 scripts/studio.py board   SLUG [--animatic]      storyboard sheet (+ fast animatic with scratch sound)
+    python3 scripts/studio.py blocking SLUG                  floor plans per scene + empty/flat frame flags
+    python3 scripts/studio.py legibility SLUG                lit still per shot under its "show" sentence (sound-off check)
     python3 scripts/studio.py review  SLUG board   --verdict approve|revise --saw "..."
     python3 scripts/studio.py render  SLUG --preset preview|final [--frames A-B] [--unreviewed "why"]
     python3 scripts/studio.py sound   SLUG --preset ...      ambience, foley, score, mix (needs a build)
@@ -15,6 +18,11 @@
                                                              and at the storyboard review checkpoint
     python3 scripts/studio.py status  SLUG                   what has been done, what is stale and why
     python3 scripts/studio.py retro   SLUG                   refresh the measured part of the retrospective
+    python3 scripts/studio.py metrics SLUG [--json]          authoring effort + blocking + QC numbers (scripts/regress.py diffs them)
+    python3 scripts/studio.py lab     [NAME|all] [--stills]  motion lab: micro screenplays in tests/lab/, compiled + QC'd
+    python3 scripts/studio.py catalog [SECTION]              what a screenplay can use (sets, actions, camera, library...)
+    python3 scripts/studio.py schema  [SLUG]                 print the screenplay JSON Schema, or validate SLUG against it
+    python3 scripts/studio.py library check|add ...          library import gate
 
 Generated files go to renders/SLUG/<preset>/. Reports go to renders/SLUG/reports/.
 Reviews (human/agent judgement) go to episodes/SLUG/reviews.json; the engine records them and
@@ -25,7 +33,9 @@ No stage calls a language model; re-rendering costs no credits.
 import argparse
 import hashlib
 import json
+import math
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -41,6 +51,7 @@ ASR_PY = ROOT / ".audio-tools/asr/bin/python"
 BLENDER = shutil.which("blender") or "blender"
 KIT = ROOT / "scripts/kit"
 QUALITY_PATH = ROOT / "studio/quality-bar.json"
+PICTURE_WORDS_PATH = ROOT / "studio/picture-words.json"
 QUALITY = json.loads(QUALITY_PATH.read_text())
 # Where episodes and renders live; tests point these at a temporary folder.
 EPISODES = ROOT / "episodes"
@@ -105,6 +116,20 @@ def fingerprint(*paths):
     return h.hexdigest()[:12]
 
 
+# Story-editor notes that never change a picture or a sound: the downstream stages hash the
+# screenplay without them, so waiving a word in the picture check never asks for a re-render.
+STORY_NOTES = re.compile(r',\s*"not_shown":\s*\{[^{}]*\}')
+
+
+def screenplay_fingerprint(path):
+    """fingerprint() of the screenplay with story-only notes removed (identical to
+    fingerprint(path) when it has none)."""
+    p = Path(path)
+    if not p.exists():
+        return fingerprint(p)
+    return hashlib.sha1(STORY_NOTES.sub("", p.read_text()).encode()).hexdigest()[:12]
+
+
 def json_fingerprint(obj):
     return hashlib.sha1(json.dumps(obj, sort_keys=True).encode()).hexdigest()[:12]
 
@@ -140,9 +165,9 @@ def split_stage(stage):
 
 
 # The kit modules each stage actually runs (imports followed by hand; tests/test_studio.py
-# checks every kit module is listed somewhere). A change elsewhere in the kit does not make
+# checks each list against the real import graph). A change elsewhere in the kit does not make
 # the stage stale, so editing the story gate never asks for a 75-minute re-render.
-_LAYOUT = ["__init__.py", "mathx.py", "rig.py", "acting.py", "sets.py", "sets_coast.py", "props.py", "geom.py", "camera.py", "layout.py", "library.py", "handling.py", "contact.py", "sets_library.py"]
+_LAYOUT = ["__init__.py", "mathx.py", "rig.py", "acting.py", "sets.py", "sets_coast.py", "props.py", "geom.py", "camera.py", "layout.py", "library.py", "handling.py", "contact.py", "sets_library.py", "sets_town.py", "direction.py", "creature.py", "vfx.py", "intent.py", "attitude.py", "dressing.py", "choreo.py"]
 KIT_FILES = {
     "story": _LAYOUT + ["story.py", "catalog.py"],
     "voice": ["voice.py", "align.py"],
@@ -151,7 +176,7 @@ KIT_FILES = {
     "sound": ["sound.py", "listen.py"],
     "deliver": ["captions.py", "fonts.py"],
     # Not a stage: `repair` proposes screenplay edits, which the layout gate then validates.
-    "repair": _LAYOUT + ["qc.py", "repair.py"],
+    "repair": _LAYOUT + ["qc.py", "shotreport.py", "repair.py"],
 }
 
 
@@ -222,26 +247,29 @@ def stage_inputs(slug, stage):
         except Exception as ex:          # a screenplay the gates will reject still gets a fingerprint
             eng["assets.library"] = f"unreadable:{type(ex).__name__}"
     if kind == "story":
-        return {"screenplay": fingerprint(sp_path), **timing, "config.quality_bar": fingerprint(QUALITY_PATH), **eng}
+        return {"screenplay": fingerprint(sp_path), **timing, "config.quality_bar": fingerprint(QUALITY_PATH),
+                "config.picture_words": fingerprint(PICTURE_WORDS_PATH), **eng}
     if kind == "voice":
         # Only what casting reads: a camera change must not ask for new takes.
         sp = json.loads(sp_path.read_text()) if sp_path.exists() else {}
         cast = {k: sp.get(k) for k in ("lines", "voices", "narrator")}
+        if cast["lines"]:
+            cast["lines"] = [{k: v for k, v in l.items() if k != "not_shown"} for l in cast["lines"]]
         return {"screenplay.lines_and_voices": json_fingerprint(cast), "tools.tts": venv_fingerprint(ROOT / ".audio-tools/venv"), **eng}
     if kind == "layout":
-        return {"screenplay": fingerprint(sp_path), **timing, **eng}
+        return {"screenplay": screenplay_fingerprint(sp_path), **timing, "config.hook": json_fingerprint(QUALITY["scene"]["hook"]), **eng}
     if kind in ("board", "render"):
-        return {"screenplay": fingerprint(sp_path), **timing, "assets.fonts": fonts_fingerprint(),
+        return {"screenplay": screenplay_fingerprint(sp_path), **timing, "assets.fonts": fonts_fingerprint(),
                 "tools.blender": tool_fingerprint(BLENDER), **eng}
     if kind == "review.board":
         return {"board.sheet": fingerprint(out_dir(slug, "board") / "storyboard.jpg")}
     out = out_dir(slug, preset)
     if kind == "sound":
-        return {"screenplay": fingerprint(sp_path), "render.plan": fingerprint(out / "plan.json"),
+        return {"screenplay": screenplay_fingerprint(sp_path), "render.plan": fingerprint(out / "plan.json"),
                 "assets.voice_takes": fingerprint(e / "voice"), "tools.audio": venv_fingerprint(ROOT / ".audio-tools/venv"),
                 "tools.asr": venv_fingerprint(ROOT / ".audio-tools/asr"), **eng}
     if kind == "deliver":
-        return {"screenplay": fingerprint(sp_path), "render.plan": fingerprint(out / "plan.json"),
+        return {"screenplay": screenplay_fingerprint(sp_path), "render.plan": fingerprint(out / "plan.json"),
                 "render.frames": fingerprint(out / "frames/manifest.json"), "sound.mix": fingerprint(out / "sound/mix.wav"),
                 "config.quality_bar": fingerprint(QUALITY_PATH), "engine.audit": fingerprint(ROOT / "scripts/video_audit.py"),
                 "assets.fonts": fonts_fingerprint(), "tools.ffmpeg": tool_fingerprint("ffmpeg"), **eng}
@@ -635,6 +663,406 @@ def cmd_layout(a):
     gate(not errors, "layout", msg)
 
 
+def cmd_blocking(a):
+    """The director's floor plans: one top-down drawing per scene (set, paths, cameras with their
+    field of view, frame cheats) and what every frame holds. A tool for staging, not a gate."""
+    import shutil
+    import subprocess
+    from kit.layout import compile_plan
+    from kit import direction, intent
+    sp, timing = load(a.slug)
+    plan = compile_plan(sp, timing)
+    out = reports(a.slug) / "blocking"
+    out.mkdir(parents=True, exist_ok=True)
+    conv = shutil.which("rsvg-convert")
+    rows = [f"BLOCKING {a.slug}: floor plans in {out}", "Each frame at its key moment: how much is sky or bare surface, how many "
+            "things it shows, and at which depth (fg in front of the subject, bg behind).", ""]
+    for sc in sp["scenes"]:
+        svg = out / f"{sc['id']}.svg"
+        svg.write_text(direction.blocking_svg(plan, sc["id"]))
+        if conv:
+            subprocess.run([conv, "-b", "#FAFAF7", "-o", str(svg.with_suffix(".png")), str(svg)], check=False)
+        rows.append(f"{sc['id']} at {sc['set']}: {svg.with_suffix('.png' if conv else '.svg')}")
+        if not direction.atmosphere_of(sc):
+            rows.append("        ! no atmosphere layer: give the scene \"weather\" (dust motes, leaves, petals, ash, "
+                        "fireflies, shafts, rain, snow...) so the air itself is alive")
+        else:
+            rows.append(f"        atmosphere: {', '.join(direction.atmosphere_of(sc))}")
+        for sh in plan.shots:
+            if sh["scene"] != sc["id"]:
+                continue
+            d = direction.frame_density(plan, sh)
+            flags, excused = direction.judge_density(sh, d)
+            cheats = [f"{x['model']}@{x['place']}" for x in plan.dressing if x["shot"] == sh["id"]]
+            lay = d["layers"]
+            rows.append(f"  {sh['id']:<6}{sh['camera']['size']:<7}{sh['camera']['move']:<11}bare {d['bare']:>4.0%}  things {d['n_things']:>2}  "
+                        f"fg {len(lay['fg'])} mid {len(lay['mid'])} bg {len(lay['bg'])}" + (f"  cheats {', '.join(cheats)}" if cheats else ""))
+            it = intent.of(sh["spec"])
+            if it:
+                m = intent.measure(plan, sh)
+                att = "on target" if m["on_target"] else "; ".join(m["problems"] + [f"{c['id']} competes" for c in m["competes"]])
+                where = f" at {m['screen'][0]:.2f},{m['screen'][1]:.2f}" if m.get("screen") else ""
+                rows.append(f"        intent {it['purpose']}" + (f"/{it['feel']}" if it.get("feel") else "") + (f", space {it['space']}" if it.get("space") else "")
+                            + f"; attention {m['target']}{where}: {att}")
+            for f in flags:
+                rows.append(f"        ! {f}")
+            for f, why in excused:
+                rows.append(f"        (excused: {why}) {f}")
+        rows.append("")
+    dens = [direction.frame_density(plan, sh) for sh in plan.shots]
+    fg = sum(1 for d in dens if d["layers"]["fg"])
+    empty = sum(1 for sh, d in zip(plan.shots, dens) if direction.judge_density(sh, d)[0])
+    excused = sum(1 for sh, d in zip(plan.shots, dens) if direction.judge_density(sh, d)[1])
+    att = intent.film_summary(plan)
+    if att["shots"]:
+        rows.append(f"attention: {att['on_target']} of {att['shots']} shots with an intent land on their target")
+    rows.append(f"film: {fg} of {len(dens)} shots have a foreground layer; {empty} flagged empty or flat ({excused} more excused by intent); "
+                f"{sum(1 for sc in sp['scenes'] if direction.atmosphere_of(sc))} of {len(sp['scenes'])} scenes have an atmosphere layer; "
+                f"{sum(1 for f in plan.fx if f.get('auto'))} automatic effects (\"vfx\": \"auto\")")
+    for n in plan.notes:
+        if "frame cheat" in n:
+            rows.append("note: " + n)
+    (out / "blocking.txt").write_text("\n".join(rows) + "\n")
+    print("\n".join(rows))
+
+
+# ---------------------------------------------------------------- measurement (roadmap Phase 0)
+# Film-level rules judge a whole film (variety of sizes, the hook); a lab fixture is not a film.
+FILM_RULES = ("film.", "hook.")
+
+
+def _is_coord(v):
+    return isinstance(v, list) and 2 <= len(v) <= 3 and all(isinstance(x, (int, float)) and not isinstance(x, bool) for x in v)
+
+
+def _walk(node, key=None):
+    """Yield (key, value) for every value in a JSON tree (lists inherit their parent's key)."""
+    yield key, node
+    if isinstance(node, dict):
+        for k, v in node.items():
+            yield from _walk(v, k)
+    elif isinstance(node, list) and not _is_coord(node):
+        for v in node:
+            yield from _walk(v, key)
+
+
+def authoring_effort(sp):
+    """How much the screenplay spells out by hand, per shot: absolute coordinates, absolute times
+    (numeric "t"; line-relative "line:"/"end:" times are not counted), hand-placed objects (film
+    dressing and frame cheats with coordinates) and leaf fields. Lower for the same quality is better."""
+    shots = [sh for sc in sp.get("scenes", []) for sh in sc.get("shots", [])]
+    n = max(1, len(shots))
+
+    def count(tree):
+        coords = times = leaves = 0
+        for k, v in _walk(tree):
+            if _is_coord(v):
+                coords += 1
+                leaves += 1
+            elif not isinstance(v, (dict, list)):
+                leaves += 1
+                if k == "t" and isinstance(v, (int, float)) and not isinstance(v, bool):
+                    times += 1
+        return coords, times, leaves
+
+    shot_c = [count(sh) for sh in shots]
+    scene_c = [count({k: v for k, v in sc.items() if k != "shots"}) for sc in sp.get("scenes", [])]
+    dress = sum(len(v) for v in (sp.get("dress") or {}).values() if isinstance(v, list))
+    cheats_at = sum(1 for sh in shots for f in sh.get("frame", []) if isinstance(f, dict) and "at" in f)
+    coords = sum(c for c, _, _ in shot_c) + sum(c for c, _, _ in scene_c)
+    times = sum(t for _, t, _ in shot_c)
+    fields = sum(f for _, _, f in shot_c)
+    return dict(shots=len(shots), coords=coords, coords_per_shot=round(coords / n, 2), abs_times=times,
+                abs_times_per_shot=round(times / n, 2), hand_placed=dress + cheats_at, fields=fields,
+                fields_per_shot=round(fields / n, 2))
+
+
+def blocking_summary(plan, sp):
+    """The numbers `blocking` prints for the film: foreground layers, empty/flat flags, atmosphere, auto effects."""
+    from kit import direction, intent
+    per_shot, fg, flagged, excused = {}, 0, [], []
+    for sh in plan.shots:
+        d = direction.frame_density(plan, sh)
+        flags, exc = direction.judge_density(sh, d)
+        fg += bool(d["layers"]["fg"])
+        if flags:
+            flagged.append(sh["id"])
+        if exc:
+            excused.append(sh["id"])
+        per_shot[sh["id"]] = dict(bare=round(d["bare"], 3), things=d["n_things"], fg=len(d["layers"]["fg"]),
+                                  mid=len(d["layers"]["mid"]), bg=len(d["layers"]["bg"]), flags=flags,
+                                  **({"excused": [f"{w}: {f}" for f, w in exc]} if exc else {}))
+    att = intent.film_summary(plan)
+    # the shots whose framing and intent leave room for a foreground (not inserts, close-ups or negative space)
+    elig = [sh["id"] for sh in plan.shots if sh["camera"]["size"] not in direction.NO_DENSITY and not intent.excuses(sh["spec"])]
+    dressed = getattr(plan, "dressed", {})
+    return dict(fg_eligible=len(elig), fg_eligible_with_fg=sum(1 for i in elig if per_shot[i]["fg"]),
+                dressed={k: len(v["items"]) for k, v in dressed.items()}, shots_with_fg=fg, flagged=len(flagged), flagged_shots=flagged, excused=len(excused), excused_shots=excused,
+                attention=dict(shots=att["shots"], on_target=att["on_target"],
+                               off=[m["shot"] for m in att["per_shot"] if not m["on_target"]]),
+                scenes_with_atmosphere=sum(1 for sc in sp["scenes"] if direction.atmosphere_of(sc)), scenes=len(sp["scenes"]),
+                auto_fx=sum(1 for f in plan.fx if f.get("auto")), per_shot=per_shot)
+
+
+def qc_summary(merged, skip=()):
+    """Layout QC as counts by rule; `skip` drops rules by prefix (film-level rules in a lab)."""
+    keep = [i for i in merged if not i["rule"].startswith(tuple(skip))] if skip else merged
+    errs = [i for i in keep if i["severity"] == "error"]
+    warns = [i for i in keep if i["severity"] != "error"]
+    by = lambda lst: dict(sorted({r: sum(1 for i in lst if i["rule"] == r) for r in {i["rule"] for i in lst}}.items()))
+    return dict(errors=len(errs), warns=len(warns), error_rules=by(errs), warn_rules=by(warns),
+                issues=[dict(rule=i["rule"], severity=i["severity"], shot=i["shot"], t0=i["t0"], t1=i["t1"], msg=i["msg"]) for i in keep])
+
+
+def measure(sp, timing, blocking=True, skip=()):
+    """Everything `metrics` and `lab` report for one screenplay, as plain JSON (no Blender)."""
+    from kit.layout import compile_plan
+    from kit import qc
+    sp = json.loads(json.dumps(sp))      # compile resolves presets in place
+    t0 = time.time()
+    plan = compile_plan(sp, timing)
+    t_compile = time.time() - t0
+    rep = qc.run(plan)
+    t_qc = time.time() - t0 - t_compile
+    out = dict(
+        plan=dict(duration=round(plan.duration, 3), frames=plan.frame(plan.duration) - 1, shots=[s["id"] for s in plan.shots],
+                  beats=[b["id"] for b in sp.get("beats", [])], shot_beats={s["id"]: s.get("beat") for s in plan.shots},
+                  scratch_timing=plan.scratch_timing, digest=plan.digest()),
+        effort=authoring_effort(sp),
+        qc=qc_summary(rep.merged(), skip),
+        seconds=dict(compile=round(t_compile, 2), qc=round(t_qc, 2)),
+    )
+    if blocking:
+        out["blocking"] = blocking_summary(plan, sp)
+    return out, plan
+
+
+def cmd_metrics(a):
+    """Authoring effort + blocking + QC summary as JSON (renders/SLUG/reports/metrics.json).
+    `scripts/regress.py SLUG` compares it with episodes/SLUG/baseline.json."""
+    sp, timing = load(a.slug)
+    if timing is None:
+        print("note: no voice timing yet; using scratch estimates", file=sys.stderr)
+    m, _ = measure(sp, timing)
+    m["slug"] = a.slug
+    m["measured"] = time.strftime("%Y-%m-%d")
+    (reports(a.slug) / "metrics.json").write_text(json.dumps(m, indent=1))
+    if a.json:
+        print(json.dumps(m, indent=1))
+        return
+    e, q, b = m["effort"], m["qc"], m["blocking"]
+    print(f"METRICS {a.slug}: {len(m['plan']['shots'])} shots, {m['plan']['frames']} frames, {m['plan']['duration']} s"
+          + (" (scratch timing)" if m["plan"]["scratch_timing"] else ""))
+    print(f"  qc:       {q['errors']} errors {q['error_rules'] or ''}, {q['warns']} warnings {q['warn_rules']}")
+    print(f"  intent:   attention on target in {b['attention']['on_target']}/{b['attention']['shots']} shots with an intent"
+          + (f" (off: {', '.join(b['attention']['off'])})" if b["attention"]["off"] else ""))
+    print(f"  blocking: {b['shots_with_fg']}/{len(m['plan']['shots'])} shots with a foreground layer "
+          f"({b['fg_eligible_with_fg']}/{b['fg_eligible']} where intent allows one), {b['flagged']} flagged empty/flat "
+          f"({b['excused']} excused by intent), "
+          f"{b['scenes_with_atmosphere']}/{b['scenes']} scenes with atmosphere, {b['auto_fx']} auto effects")
+    print(f"  effort:   {e['coords_per_shot']} coordinates/shot, {e['abs_times_per_shot']} absolute times/shot, "
+          f"{e['hand_placed']} hand-placed objects, {e['fields_per_shot']} fields/shot")
+    print(f"  wrote {reports(a.slug) / 'metrics.json'}")
+
+
+LAB = ROOT / "tests/lab"
+
+
+def lab_names():
+    return sorted(p.stem for p in LAB.glob("*.json"))
+
+
+def run_lab(name):
+    """Compile and QC one lab fixture (tests/lab/NAME.json). A fixture may say what it expects:
+    "_expect": {"rules": ["feet.slide"]} for an injected fault the checks must catch (mutation
+    test); without it, the fixture must pass with 0 errors. Film-level rules are skipped."""
+    sp = json.loads((LAB / f"{name}.json").read_text())
+    t0 = time.time()
+    m, plan = measure(sp, None, blocking=False, skip=FILM_RULES)
+    m["seconds"]["total"] = round(time.time() - t0, 2)
+    want = sp.get("_expect", {}).get("rules", [])
+    fired = {i["rule"] for i in m["qc"]["issues"]}
+    missing = [r for r in want if r not in fired]
+    m["expect"] = dict(rules=want, missing=missing)
+    m["ok"] = not missing if want else m["qc"]["errors"] == 0
+    return m, plan, sp
+
+
+def lab_stills(name, sp, plan):
+    """Workbench stills at each shot's key moment, on one sheet (renders/lab/NAME/sheet.jpg)."""
+    base = RENDERS / "lab" / name
+    ep = base / "episode"
+    (ep / "voice").mkdir(parents=True, exist_ok=True)
+    (ep / "screenplay.json").write_text(json.dumps(sp))
+    frames = [plan.frame(sh["t0"] + (sh["t1"] - sh["t0"]) * sh["cam"].get("key", 0.6)) for sh in plan.shots]
+    out = base / "board"
+    r = run([BLENDER, "-b", "--factory-startup", "--python-exit-code", "1", "-P", KIT / "blender_build.py", "--", ep,
+             "--preset", "board", "--out", out, "--stills", ",".join(map(str, frames))], capture_output=True, text=True)
+    if r.returncode:
+        print(r.stdout[-1500:], r.stderr[-800:])
+        sys.exit("lab: blender build failed")
+    bold, _ = fonts.require("bold")
+    shots = [dict(id=s["id"], show=s["spec"].get("show", ""), f=f) for s, f in zip(plan.shots, frames)]
+    script = f"""
+from PIL import Image, ImageDraw, ImageFont
+shots = {json.dumps(shots)}
+W, H = 360, 640
+sheet = Image.new('RGB', (len(shots) * W, H + 40), (18, 18, 22))
+d = ImageDraw.Draw(sheet)
+font = ImageFont.truetype({bold!r}, 15)
+for i, s in enumerate(shots):
+    sheet.paste(Image.open('{out}/stills/%04d.png' % s['f']).convert('RGB').resize((W, H)), (i * W, 0))
+    d.text((i * W + 6, H + 4), s['id'] + '  ' + s['show'][:40], fill=(255, 214, 110), font=font)
+sheet.save('{base}/sheet.jpg', quality=88)
+"""
+    run([BLENDER, "-b", "--factory-startup", "--python-exit-code", "1", "--python-expr", script], capture_output=True, text=True)
+    return base / "sheet.jpg"
+
+
+# The acting grid (roadmap Phase 3): every locomotion state x every gesture x every mood, as one
+# tiny screenplay each, compiled and QC'd. A layer stack must compose without a dedicated clip.
+GRID_LOCOMOTION = ("stand", "walk", "run", "sit", "crouch", "ride")
+GRID_GESTURES = ("wave", "point", "nod", "shake_head", "shrug", "hand_chest", "think", "look_around", "cheer", "facepalm")
+GRID_MOODS = ("joy", "grief", "dread", "anger", "pride")
+
+
+def grid_fixture(loco, gesture, mood):
+    """One acting-grid screenplay: a boy in the park in `loco`, playing `gesture` in `mood`."""
+    cast = {"hero": {"at": [-6.0, 0.0], "yaw": 90}}
+    props, scene_props = {}, {}
+    act = [{"who": "hero", "t": 0.0, "mood": mood}]
+    if loco in ("walk", "run"):
+        act.append({"who": "hero", "t": 0.1, "do": loco, "to": [3.0 if loco == "walk" else 6.0, 0.0], "direct": True})
+    elif loco == "sit":
+        cast = {"hero": {"seat": "bench2.seat0"}}
+    elif loco == "crouch":
+        act.append({"who": "hero", "t": 0.1, "do": "crouch"})
+    elif loco == "ride":
+        props = {"bike": {"model": "bicycle"}}
+        cast = {"hero": {"at": [-8.0, 0.0], "yaw": 90, "rides": "bike"}}
+        act.append({"who": "hero", "t": 0.0, "do": "ride", "to": [8.0, 0.0], "dur": 3.6, "ease": "both"})
+    act.append({"who": "hero", "t": 0.9, "do": gesture, "dur": 1.6, **({"at": "path_e"} if gesture == "point" else {})})
+    return {"title": f"grid {loco} {gesture} {mood}", "fps": 24, "cast": {"hero": {"preset": "boy_kai"}}, "props": props,
+            "lines": [], "scenes": [{"id": "sc1", "set": "town_park", "cast": cast, "props": scene_props,
+                                     "shots": [{"id": "sh1", "dur": 3.4, "show": f"A boy, {mood}, {gesture} while {loco}.",
+                                                "cam": {"size": "fs", "on": "hero", "side": -20, "height": "eye", "move": "track"},
+                                                "act": act}]}]}
+
+
+def run_grid(limit=None):
+    """Compile + QC every cell of the acting grid. Returns rows of {cell, ok, errors, slide, rules}."""
+    rows = []
+    cells = [(l, g, m) for l in GRID_LOCOMOTION for g in GRID_GESTURES for m in GRID_MOODS]
+    for loco, gesture, mood in cells[:limit]:
+        sp = grid_fixture(loco, gesture, mood)
+        try:
+            m, _ = measure(sp, None, blocking=False, skip=FILM_RULES)
+        except Exception as e:          # a cell that does not compile is a failed cell, by name
+            rows.append(dict(cell=f"{loco}/{gesture}/{mood}", ok=False, errors=1, slide=False, rules=[f"compile: {e}"]))
+            continue
+        q = m["qc"]
+        slide = any(i["rule"] == "feet.slide" for i in q["issues"])
+        rows.append(dict(cell=f"{loco}/{gesture}/{mood}", ok=q["errors"] == 0 and not slide, errors=q["errors"], slide=slide,
+                         rules=sorted(q["error_rules"])))
+    return rows
+
+
+# Body-only legibility (roadmap Phase 3): the moods' silhouettes, measured from the poses with
+# the face left out. Each feature is divided by a just-noticeable step; two moods read as
+# different when their feature vectors are at least MOOD_DISTINCT steps apart.
+MOOD_STEPS = dict(stand_spine=0.06, stand_head=0.08, stand_arm_fwd=0.06, stand_arm_out=0.04, walk_speed=0.12,
+                  walk_swing=0.12, walk_head=0.08, walk_spine=0.05, walk_lift=0.015, idle=0.002)
+MOOD_DISTINCT = 1.5
+
+
+def mood_features(plan, who, t_stand, t_walk0, t_walk1):
+    """Pose features of one performer: standing still at t_stand, walking over [t_walk0, t_walk1]."""
+    p = plan.stage.performers[who]
+    st = p.pose(t_stand)
+    ts = [t_walk0 + (t_walk1 - t_walk0) * i / 24 for i in range(25)]
+    ws = [p.pose(t) for t in ts]
+    still = [p.pose(t_stand - 0.6 + 0.05 * i) for i in range(25)]
+    dist = math.dist(ws[0]["root"][:2], ws[-1]["root"][:2])
+    lift = max(max(w["points"]["foot_r"][2], w["points"]["foot_l"][2]) - w["root"][2] for w in ws)
+    return dict(stand_spine=st["pelvis_rot"][0], stand_head=st["neck"][0], stand_arm_fwd=(st["arm_r"][0] + st["arm_l"][0]) / 2,
+                stand_arm_out=(st["arm_l"][1] - st["arm_r"][1]) / 2, walk_speed=dist / (t_walk1 - t_walk0),
+                walk_swing=max(w["arm_r"][0] for w in ws) - min(w["arm_r"][0] for w in ws),
+                walk_head=sum(w["neck"][0] for w in ws) / len(ws), walk_spine=sum(w["pelvis_rot"][0] for w in ws) / len(ws),
+                walk_lift=lift, idle=max(s["points"]["chest"][2] for s in still) - min(s["points"]["chest"][2] for s in still))
+
+
+def mood_legibility(name="moods"):
+    """Pairwise distances between the lab fixture's moods (one performer per mood, named after it),
+    in just-noticeable steps, with the face hidden. Returns (rows, closest pair, its distance)."""
+    sp = json.loads((LAB / f"{name}.json").read_text())
+    from kit.layout import compile_plan
+    plan = compile_plan(sp, None, solve_cameras=False)
+    # the fixture stands everyone still for the first half (one shot each), then walks them
+    half = next(s for s in plan.shots if s["id"].startswith("w"))["t0"]
+    feats = {m: mood_features(plan, m, half - 0.1, half + 1.0, half + 2.2) for m in sp["cast"]}
+    vec = {m: [f[k] / MOOD_STEPS[k] for k in MOOD_STEPS] for m, f in feats.items()}
+    pairs = []
+    ms = list(vec)
+    for i, a in enumerate(ms):
+        for b in ms[i + 1:]:
+            pairs.append((math.dist(vec[a], vec[b]), a, b))
+    pairs.sort()
+    return feats, pairs
+
+
+def cmd_lab(a):
+    """Motion lab: micro screenplays in tests/lab/ that isolate one behaviour, compiled and
+    measured by QC without Blender (--stills adds a Workbench sheet for eyes)."""
+    if a.name == "moods" and not a.stills:
+        feats, pairs = mood_legibility()
+        for m, f in feats.items():
+            print(f"  {m:<8} " + "  ".join(f"{k} {v:+.3f}" for k, v in f.items()))
+        d, x, y = pairs[0]
+        print(f"{'PASS' if d >= MOOD_DISTINCT else 'FAIL'} lab moods: closest pair {x}/{y} {d:.2f} steps apart "
+              f"(bar {MOOD_DISTINCT}); faces hidden. `lab moods --stills` renders the sheet")
+        if d < MOOD_DISTINCT:
+            sys.exit(1)
+        return
+    if a.name == "grid":
+        rows = run_grid()
+        ok = sum(r["ok"] for r in rows)
+        out = RENDERS / "lab" / "grid"
+        out.mkdir(parents=True, exist_ok=True)
+        (out / "report.json").write_text(json.dumps(rows, indent=1))
+        for r in rows:
+            if not r["ok"]:
+                print(f"  FAIL {r['cell']:<32} {r['errors']} errors {r['rules']}" + (" (foot slide)" if r["slide"] else ""))
+        print(f"{'PASS' if ok >= 0.95 * len(rows) else 'FAIL'} lab grid: {ok}/{len(rows)} cells compile with 0 errors and no foot slide "
+              f"({ok / len(rows):.0%}; bar 95%); report {out / 'report.json'}")
+        if ok < 0.95 * len(rows):
+            sys.exit(1)
+        return
+    names = lab_names() if a.name in (None, "all") else [a.name]
+    if a.name is None:
+        print("lab fixtures (tests/lab/):", ", ".join(names) or "none")
+        return
+    if not names or not (LAB / f"{names[0]}.json").exists():
+        sys.exit(f"no lab fixture tests/lab/{a.name}.json (have: {', '.join(lab_names())})")
+    bad = []
+    for name in names:
+        m, plan, sp = run_lab(name)
+        out = RENDERS / "lab" / name
+        out.mkdir(parents=True, exist_ok=True)
+        (out / "report.json").write_text(json.dumps(m, indent=1))
+        q = m["qc"]
+        print(f"{'PASS' if m['ok'] else 'FAIL'} lab {name}: {q['errors']} errors, {q['warns']} warnings, "
+              f"{m['plan']['frames']} frames in {m['seconds']['total']} s"
+              + (f"; expected rules {m['expect']['rules']}, missing {m['expect']['missing']}" if m["expect"]["rules"] else ""))
+        for i in q["issues"]:
+            print(f"  {i['severity'][:4]:4} {i['rule']:16} {i['shot'] or '-':5} {i['t0']:6.2f}-{i['t1']:6.2f}s  {i['msg']}")
+        if a.stills:
+            print(f"  sheet: {lab_stills(name, sp, plan)}")
+        if not m["ok"]:
+            bad.append(name)
+    if bad:
+        sys.exit(f"lab failed: {', '.join(bad)}")
+
+
 def blender_build(slug, preset, extra):
     out = out_dir(slug, preset)
     cmd = [BLENDER, "-b", "--factory-startup", "--python-exit-code", "1", "-P", KIT / "blender_build.py", "--", ep_dir(slug), "--preset", preset, "--out", out] + extra
@@ -740,13 +1168,16 @@ def cmd_board(a):
     out = blender_build(a.slug, "board", ["--stills", ",".join(map(str, frames))] + (["--render", "--fast-bake"] if a.animatic else []))
     stills = out / "stills"
     lines = {l["id"]: l["text"] for l in sp["lines"]}
+    # the size the shot will be framed at: written, or derived from its intent (kit/intent.py)
+    from kit import intent
+    sizes = {s["id"]: s["cam"].get("size") or intent.camera(plan, s).get("size") for s in plan.shots}
     bold, _ = fonts.require("bold")
     regular, _ = fonts.require("regular")
     # Labelled contact sheet with PIL (via Blender's Python, which ships Pillow).
     script = f"""
 import json
 from PIL import Image, ImageDraw, ImageFont
-shots = {json.dumps([dict(id=s['id'], size=s['cam'].get('size'), beat=s.get('beat'), text=' / '.join(lines.get(e if isinstance(e, str) else e['id'], '') for e in s['spec'].get('lines', [])), f=f) for s, f in zip(plan.shots, frames)])}
+shots = json.loads({json.dumps(json.dumps([dict(id=s['id'], size=sizes[s['id']], beat=s.get('beat'), text=' / '.join(lines.get(e if isinstance(e, str) else e['id'], '') for e in s['spec'].get('lines', [])), f=f) for s, f in zip(plan.shots, frames)]))})
 W, H = 270, 480
 cols = 6
 rows = (len(shots) + cols - 1) // cols
@@ -848,11 +1279,66 @@ def cmd_repair(a):
 def cmd_catalog(a):
     """What a screenplay can use, read from the engine (kit/catalog.py)."""
     from kit import catalog
+    if any(getattr(a, k, None) for k in ("affords", "zone", "style", "on")):
+        from kit import library as L
+        hits = L.query(affords=a.affords, zone=a.zone, style=a.style, on=a.on)
+        print(json.dumps({m: L.model(m)["desc"] for m in hits}, indent=1))
+        return
     data = catalog.catalog(a.section)
     if a.json or a.section in (None, "actions", "sets"):
         print(json.dumps(data, indent=1, ensure_ascii=False))
     else:
         print(json.dumps(data, ensure_ascii=False))
+
+
+def cmd_library(a):
+    """The library's import gate and checks (roadmap Phase 4).
+    `library check`: every model validates (licence, style, placement, affordances).
+    `library add DESCRIPTOR.json [--mesh FILE]`: add a model made outside the studio (a CC0 pack,
+    say). Refused without a licence that names its source; the mesh is copied to library/assets/."""
+    from kit import library as L
+    import shutil
+    if a.what == "check":
+        bad = [p for m in L.models().values() for p in L.validate_model(m)]
+        for b in bad:
+            print("INVALID", b)
+        gate(not bad, "library", f"{len(L.models())} models, {len(bad)} problems")
+        return
+    if a.what != "add" or not a.path:
+        sys.exit("usage: studio.py library check | library add DESCRIPTOR.json [--mesh FILE]")
+    d = json.loads(Path(a.path).read_text())
+    for k, v in dict(hold=None, solid=False, surface=None, attach=None, grip=None, points={}, seats=[], collide=None,
+                     variants={}, inside=None, handle=None, tags=[]).items():
+        d.setdefault(k, v)
+    probs = []
+    for k in ("id", "category", "desc", "bbox"):
+        if k not in d:
+            probs.append(f"missing '{k}'")
+    if "bbox" in d:
+        lo, hi = d["bbox"]
+        d.setdefault("size", [round(hi[i] - lo[i], 4) for i in range(3)])
+    d.setdefault("builder", "imported")
+    probs += L.validate_model(d)
+    if d.get("id") in L.models():
+        probs.append(f"'{d['id']}' is already in the library")
+    if a.mesh and not Path(a.mesh).exists():
+        probs.append(f"no mesh file {a.mesh}")
+    if not a.mesh:
+        probs.append("an imported model needs its mesh (--mesh FILE.glb|.gltf|.obj)")
+    if probs:
+        for p_ in probs:
+            print("REFUSED", p_)
+        gate(False, "library add", f"{d.get('id', '?')}: {len(probs)} problems; nothing added")
+    assets = ROOT / "library/assets"
+    assets.mkdir(parents=True, exist_ok=True)
+    dest = assets / f"{d['id']}{Path(a.mesh).suffix.lower()}"
+    shutil.copyfile(a.mesh, dest)
+    d["mesh"] = str(dest.relative_to(ROOT / "library"))
+    d.setdefault("polys", 0)
+    d.setdefault("fingerprint", fingerprint(dest))
+    (ROOT / "library/models" / f"{d['id']}.json").write_text(json.dumps(d, indent=1) + "\n")
+    gate(True, "library add", f"{d['id']} added from {d['license']['source']} ({d['license']['spdx']}); "
+         f"render a preview and look at it before a film uses it")
 
 
 def cmd_schema(a):
@@ -1111,7 +1597,9 @@ def measured_retro(slug):
     """The measured half of the retrospective, from history.jsonl, reviews.json and git."""
     hp = reports(slug) / "history.jsonl"
     events = [json.loads(l) for l in hp.read_text().splitlines() if l.strip()] if hp.exists() else []
-    stages = [e for e in events if e["stage"] != "manual"]
+    # gate runs carry "ok"; `repair --apply` events (screenplay edits it proposed) are listed apart
+    stages = [e for e in events if e["stage"] not in ("manual", "repair") and "ok" in e]
+    repairs = [e for e in events if e["stage"] == "repair"]
     out = ["_Generated by `studio.py retro`; edits here are overwritten._", ""]
     if not events:
         out.append("No production history recorded (history.jsonl starts with the first stage run after Nov 2026).")
@@ -1124,6 +1612,9 @@ def measured_retro(slug):
             secs = sum(e.get("seconds", 0) for e in ev)
             out.append(f"| {k} | {len(ev)} | {sum(e['ok'] for e in ev)} | {sum(not e['ok'] for e in ev)} | "
                        f"{secs / 60:.1f} min | {'pass' if ev[-1]['ok'] else 'FAIL'} |")
+        if repairs:
+            out += ["", "Repairs: " + "; ".join(f"{e['at']} {e.get('what', '?')} {e.get('id', '')} ({e.get('changes', 0)} changes)"
+                                               for e in repairs)]
         renders = [e for e in stages if e["stage"].startswith("render.") and e.get("render_seconds") and e.get("frames")]
         if renders:
             out += ["", "Render times: " + "; ".join(f"{e['stage']} {e['frames']} frames in {e['render_seconds'] / 60:.1f} min "
@@ -1181,9 +1672,17 @@ def main():
     p = sub.add_parser("layout")
     p.add_argument("slug")
     p.add_argument("--quick", action="store_true", help="every 2nd frame, no foot-slide check; informational, not recorded as the gate")
-    p = sub.add_parser("catalog", help="what a screenplay can use: sets, actions, expressions, camera, sound, looks, voices")
-    p.add_argument("section", nargs="?", choices=["sets", "actions", "expressions", "camera", "sound", "looks", "voices", "library"])
+    p = sub.add_parser("catalog", help="what a screenplay can use: sets, actions, expressions, faces, camera, intent, sound, looks, voices, library")
+    p.add_argument("--affords", help="library models a person can do this with (sit, hold, carry, ride, lean, put_on...)")
+    p.add_argument("--zone", help="library models that belong in this zone kind (sidewalk, lawn, kitchen...)")
+    p.add_argument("--style", help="library models drawn in this style (blocky)")
+    p.add_argument("--on", help="library models placed on: floor, wall, surface, ceiling, hang, worn, held")
+    p.add_argument("section", nargs="?", choices=["sets", "actions", "expressions", "faces", "camera", "sound", "looks", "voices", "library", "intent", "acting", "dressing"])
     p.add_argument("--json", action="store_true")
+    p = sub.add_parser("library", help="library import gate: `library check`, `library add DESCRIPTOR.json --mesh FILE`")
+    p.add_argument("what", choices=["check", "add"])
+    p.add_argument("path", nargs="?")
+    p.add_argument("--mesh")
     p = sub.add_parser("schema", help="print the screenplay JSON Schema, or validate SLUG against it")
     p.add_argument("slug", nargs="?")
     p = sub.add_parser("repair", help="propose / apply / undo mechanical staging fixes for layout errors")
@@ -1196,6 +1695,14 @@ def main():
     p = sub.add_parser("board")
     p.add_argument("slug")
     p.add_argument("--animatic", action="store_true")
+    p = sub.add_parser("blocking", help="floor plans per scene (paths, cameras, cheats) and how full each frame is")
+    p.add_argument("slug")
+    p = sub.add_parser("metrics", help="authoring effort + blocking + QC summary as JSON (compare with scripts/regress.py)")
+    p.add_argument("slug")
+    p.add_argument("--json", action="store_true")
+    p = sub.add_parser("lab", help="motion lab: compile + QC micro screenplays in tests/lab/ (no Blender unless --stills)")
+    p.add_argument("name", nargs="?", help="fixture name, or 'all'; omit to list them")
+    p.add_argument("--stills", action="store_true", help="also render a Workbench sheet (renders/lab/NAME/sheet.jpg)")
     p = sub.add_parser("legibility", help="one lit still per shot captioned with its \"show\" sentence, to judge with the sound off")
     p.add_argument("slug")
     p = sub.add_parser("review")

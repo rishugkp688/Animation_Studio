@@ -41,5 +41,50 @@
  ],
  "polys": 1690,
  "builder": "creature.fish",
- "fingerprint": "3fe678475f74"
+ "fingerprint": "3fe678475f74",
+ "license": {
+  "source": "own",
+  "spdx": "own",
+  "author": "Blocky Studio procedural builder creature.fish",
+  "url": null
+ },
+ "style": "blocky",
+ "placement": {
+  "on": "surface",
+  "clearance": 0.05,
+  "indoor": true,
+  "outdoor": true,
+  "zones": [
+   "any"
+  ],
+  "near": [],
+  "avoid": [],
+  "scale": [
+   0.9,
+   1.1
+  ]
+ },
+ "affordances": {
+  "hold": {
+   "grip": {
+    "one": [
+     0.05,
+     0,
+     0.04
+    ]
+   },
+   "hold": "upright",
+   "hands": "one"
+  },
+  "carry": {
+   "grip": {
+    "one": [
+     0.05,
+     0,
+     0.04
+    ]
+   },
+   "hands": "one"
+  }
+ }
 }

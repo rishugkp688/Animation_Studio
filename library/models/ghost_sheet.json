@@ -43,5 +43,28 @@
  ],
  "polys": 5568,
  "builder": "creature.ghost_sheet",
- "fingerprint": "9d9d4711efc6"
+ "fingerprint": "9d9d4711efc6",
+ "license": {
+  "source": "own",
+  "spdx": "own",
+  "author": "Blocky Studio procedural builder creature.ghost_sheet",
+  "url": null
+ },
+ "style": "blocky",
+ "placement": {
+  "on": "floor",
+  "clearance": 0.05,
+  "indoor": true,
+  "outdoor": false,
+  "zones": [
+   "any"
+  ],
+  "near": [],
+  "avoid": [],
+  "scale": [
+   0.9,
+   1.1
+  ]
+ },
+ "affordances": {}
 }

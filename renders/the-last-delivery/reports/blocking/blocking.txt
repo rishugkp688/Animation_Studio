@@ -1,0 +1,77 @@
+BLOCKING the-last-delivery: floor plans in /home/rishabh/D/Codes/Roblox/renders/the-last-delivery/reports/blocking
+Each frame at its key moment: how much is sky or bare surface, how many things it shows, and at which depth (fg in front of the subject, bg behind).
+
+sc1 at town_street: /home/rishabh/D/Codes/Roblox/renders/the-last-delivery/reports/blocking/sc1.png
+        atmosphere: dust, leaves
+  sh01  ws     track      bare  38%  things  5  fg 1 mid 2 bg 2  cheats lamp_post@fg_left
+        intent establish/joyful, space dense; attention sam at 0.47,0.47: on target
+  sh02  mcu    track      bare  29%  things  4  fg 0 mid 2 bg 2
+        intent react/joyful; attention sam at 0.50,0.66: on target
+  sh03  fs     track      bare  30%  things 11  fg 0 mid 3 bg 8
+        intent follow, space dense; attention sam at 0.43,0.66: on target
+  sh04  ws     track      bare  60%  things  8  fg 0 mid 2 bg 6
+        intent follow, space dense; attention sam at 0.51,0.47: on target
+  sh05  insert drift      bare  27%  things  2  fg 0 mid 2 bg 0
+        intent insert; attention cat at 0.50,0.50: on target
+  sh06  ws     track      bare  69%  things  9  fg 0 mid 2 bg 7
+        intent follow/chaotic, space dense; attention sam at 0.45,0.47: on target
+  sh07  insert drift      bare  50%  things  3  fg 0 mid 2 bg 1
+        intent insert; attention parcel at 0.50,0.47: on target
+  sh08  cu     dolly_zoom bare   7%  things  2  fg 0 mid 1 bg 1
+        intent react/tense; attention sam at 0.50,0.60: on target
+  sh09  ws     track      bare  82%  things 12  fg 0 mid 1 bg 11
+        intent follow/chaotic, space dense; attention sam at 0.50,0.40: on target
+        ! empty frame: 82% sky or bare surface, 12 things in view (dress the set, add a "frame" cheat, or find an angle with the world behind)
+
+sc2 at town_park: /home/rishabh/D/Codes/Roblox/renders/the-last-delivery/reports/blocking/sc2.png
+        atmosphere: leaves, dust
+  sh10  ws     track      bare  59%  things  4  fg 0 mid 1 bg 3  cheats pine_tree@bg_right
+        intent follow, space dense; attention sam at 0.47,0.40: on target
+  sh11  mcu    track      bare  26%  things  2  fg 0 mid 1 bg 1
+        intent react/tense; attention sam at 0.48,0.66: on target
+  sh12  ms     drift      bare  31%  things  3  fg 0 mid 3 bg 0  cheats flower_bed@fg_left
+        intent react; attention oldman at 0.50,0.72: on target
+        ! flat frame: nothing in the foreground or the background (a "frame" cheat at fg_left/fg_right or bg_*)
+
+sc3 at town_crossing: /home/rishabh/D/Codes/Roblox/renders/the-last-delivery/reports/blocking/sc3.png
+        atmosphere: dust
+  sh13  ws     drift      bare  69%  things  5  fg 0 mid 2 bg 3
+        intent establish, space dense; attention truck at 0.82,0.50: on target
+        ! empty frame: 69% sky or bare surface, 5 things in view (dress the set, add a "frame" cheat, or find an angle with the world behind)
+  sh14  insert static     bare  22%  things  5  fg 0 mid 4 bg 1
+        intent insert; attention signal at 0.50,0.50: on target
+  sh15  fs     track      bare  35%  things  2  fg 1 mid 1 bg 0  cheats trash_can@fg_right, street_sign@bg_left
+        intent follow, space dense; attention sam at 0.45,0.55: on target
+  sh16  fs     push       bare  55%  things 13  fg 0 mid 2 bg 11
+        intent climax; attention sam at 0.49,0.57: on target
+  sh17  cu     drift      bare  22%  things  2  fg 1 mid 1 bg 0
+        intent react/calm; attention sam at 0.50,0.60: on target
+
+sc4 at granny_house: /home/rishabh/D/Codes/Roblox/renders/the-last-delivery/reports/blocking/sc4.png
+        atmosphere: dust, shafts, petals
+  sh18  ws     crane_down bare  70%  things  4  fg 0 mid 4 bg 0  cheats bush_round@fg_left
+        intent establish, space dense; attention sam at 0.03,-1.04: sam is out of frame at the key moment (x 0.03, y -1.04)
+        ! empty frame: 70% sky or bare surface, 4 things in view (dress the set, add a "frame" cheat, or find an angle with the world behind)
+        ! flat frame: nothing in the foreground or the background (a "frame" cheat at fg_left/fg_right or bg_*)
+  sh19  mcu    push       bare   6%  things  2  fg 0 mid 2 bg 0
+        intent react; attention rose at 0.50,0.66: on target
+  sh20  two    drift      bare  53%  things  4  fg 0 mid 4 bg 0
+        intent connect; attention sam at 0.59,0.62: on target
+        ! flat frame: nothing in the foreground or the background (a "frame" cheat at fg_left/fg_right or bg_*)
+  sh21  ms     push       bare   6%  things  3  fg 1 mid 2 bg 0
+        intent react/intimate; attention rose at 0.50,0.72: on target
+  sh23  cu     push       bare   3%  things  4  fg 1 mid 3 bg 0
+        intent climax/intimate; attention rose at 0.50,0.60: on target
+  sh24  insert static     bare  62%  things  1  fg 0 mid 1 bg 0
+        intent insert; attention cat.head at 0.50,0.50: on target
+
+sc5 at granny_house: /home/rishabh/D/Codes/Roblox/renders/the-last-delivery/reports/blocking/sc5.png
+        atmosphere: dust, shafts, fireflies
+  sh25  ms     push       bare  46%  things  2  fg 0 mid 1 bg 1
+        intent react; attention sam at 0.50,0.71: on target
+  sh26  ws     crane_up   bare  82%  things  8  fg 0 mid 6 bg 2
+        intent isolate/lonely, space negative; attention sam at 0.51,0.47: on target
+        (excused: intent isolate (negative space)) empty frame: 82% sky or bare surface, 8 things in view (dress the set, add a "frame" cheat, or find an angle with the world behind)
+
+attention: 24 of 25 shots with an intent land on their target
+film: 5 of 25 shots have a foreground layer; 5 flagged empty or flat (1 more excused by intent); 5 of 5 scenes have an atmosphere layer; 8 automatic effects ("vfx": "auto")

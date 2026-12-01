@@ -1,0 +1,134 @@
+{
+ "_lab": "Choreography: a throw caught on cue, a run that knocks a bucket over on the frame it is reached, a bystander who reacts to the crash, a camera shake timed to the landing. No absolute times after the first.",
+ "title": "Lab",
+ "fps": 24,
+ "cast": {
+  "kid": {
+   "preset": "boy_kai"
+  },
+  "dad": {
+   "preset": "dad_tired"
+  },
+  "oldman": {
+   "preset": "grandpa_kind"
+  }
+ },
+ "props": {
+  "ball": {
+   "model": "ball"
+  },
+  "bucket": {
+   "model": "bucket"
+  }
+ },
+ "lines": [],
+ "scenes": [
+  {
+   "id": "sc1",
+   "set": "town_park",
+   "cast": {
+    "kid": {
+     "at": [
+      -6.0,
+      0.0
+     ],
+     "yaw": 90
+    },
+    "dad": {
+     "at": [
+      -2.6,
+      1.6
+     ],
+     "yaw": -120
+    },
+    "oldman": {
+     "seat": "bench2.seat0"
+    }
+   },
+   "props": {
+    "ball": {
+     "held_by": "kid",
+     "hands": "r"
+    },
+    "bucket": {
+     "at": [
+      2.0,
+      0.3
+     ]
+    }
+   },
+   "shots": [
+    {
+     "id": "sh1",
+     "dur": 2.6,
+     "show": "The boy throws the ball and his dad catches it.",
+     "cam": {
+      "size": "ws",
+      "on": [
+       "kid",
+       "dad"
+      ],
+      "side": -40,
+      "height": "eye"
+     },
+     "act": [
+      {
+       "who": "kid",
+       "t": 0.3,
+       "do": "throw",
+       "prop": "ball",
+       "to": "dad",
+       "cue": "toss"
+      },
+      {
+       "who": "dad",
+       "t": "@toss.catch",
+       "expr": "happy"
+      }
+     ]
+    },
+    {
+     "id": "sh2",
+     "dur": 4.0,
+     "show": "The boy runs off, knocks a bucket over and an old man on a bench jumps.",
+     "cam": {
+      "size": "ws",
+      "on": "kid",
+      "side": -80,
+      "height": "eye",
+      "move": "track",
+      "shake": {
+       "at": "@crash.land",
+       "amp": "auto",
+       "dur": 0.4
+      }
+     },
+     "act": [
+      {
+       "who": "bucket",
+       "do": "knock",
+       "by": "kid",
+       "cue": "crash"
+      },
+      {
+       "who": "kid",
+       "t": "@toss.catch+0.4",
+       "do": "run",
+       "to": [
+        7.0,
+        0.3
+       ],
+       "direct": true,
+       "cue": "dash"
+      },
+      {
+       "who": "oldman",
+       "do": "react",
+       "to": "@crash"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

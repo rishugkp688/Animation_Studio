@@ -50,5 +50,55 @@
  ],
  "polys": 446,
  "builder": "fantasy.lever_arm",
- "fingerprint": "3627ef7a2715"
+ "fingerprint": "3627ef7a2715",
+ "license": {
+  "source": "own",
+  "spdx": "own",
+  "author": "Blocky Studio procedural builder fantasy.lever_arm",
+  "url": null
+ },
+ "style": "blocky",
+ "placement": {
+  "on": "surface",
+  "clearance": 0.05,
+  "indoor": true,
+  "outdoor": false,
+  "zones": [
+   "any"
+  ],
+  "near": [],
+  "avoid": [],
+  "scale": [
+   0.9,
+   1.1
+  ]
+ },
+ "affordances": {
+  "hold": {
+   "grip": {
+    "one": [
+     0,
+     0,
+     0.44
+    ]
+   },
+   "hold": "upright",
+   "hands": "one"
+  },
+  "carry": {
+   "grip": {
+    "one": [
+     0,
+     0,
+     0.44
+    ]
+   },
+   "hands": "one"
+  },
+  "pull": {
+   "points": [
+    "knob"
+   ]
+  }
+ }
 }

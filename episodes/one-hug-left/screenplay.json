@@ -317,7 +317,10 @@
    "id": "n13",
    "who": "kai",
    "kind": "vo",
-   "text": "Grandpa saved his last hug for ten years."
+   "text": "Grandpa saved his last hug for ten years.",
+   "not_shown": {
+    "grandpa": "Grandpa has died; the line remembers him over Kai and Mom in the corridor."
+   }
   },
   {
    "id": "n14",

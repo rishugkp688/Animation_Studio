@@ -1,0 +1,33 @@
+{
+ "worst": 0.9,
+ "lines": {
+  "n01": {
+   "match": 1.0,
+   "heard": "50 years, I carried two plates down this hall"
+  },
+  "n02": {
+   "match": 1.0,
+   "heard": "And I always poured his tea first."
+  },
+  "n03": {
+   "match": 1.0,
+   "heard": "Walter said I worried too much. I said he was slow."
+  },
+  "n04": {
+   "match": 1.0,
+   "heard": "Sit down, Rosie. I'm right here."
+  },
+  "n05": {
+   "match": 1.0,
+   "heard": "Tonight, he would have been 80."
+  },
+  "n06": {
+   "match": 1.0,
+   "heard": "Some habits outlive the people they were for."
+  },
+  "n07": {
+   "match": 0.9,
+   "heard": "So tonight for the first time I poured my first"
+  }
+ }
+}

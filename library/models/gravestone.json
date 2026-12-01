@@ -50,5 +50,31 @@
  ],
  "polys": 2645,
  "builder": "outdoor.gravestone",
- "fingerprint": "5eaf4276b5c4"
+ "fingerprint": "5eaf4276b5c4",
+ "license": {
+  "source": "own",
+  "spdx": "own",
+  "author": "Blocky Studio procedural builder outdoor.gravestone",
+  "url": null
+ },
+ "style": "blocky",
+ "placement": {
+  "on": "floor",
+  "clearance": 0.3,
+  "indoor": false,
+  "outdoor": true,
+  "zones": [
+   "cemetery"
+  ],
+  "near": [],
+  "avoid": [
+   "door",
+   "doorstep"
+  ],
+  "scale": [
+   0.9,
+   1.1
+  ]
+ },
+ "affordances": {}
 }

@@ -1,0 +1,127 @@
+{
+ "id": "parcel",
+ "category": "home",
+ "desc": "Cardboard delivery parcel with tape and an address label",
+ "tags": [
+  "parcel",
+  "package",
+  "box",
+  "delivery",
+  "post"
+ ],
+ "hold": "upright",
+ "solid": false,
+ "surface": null,
+ "attach": null,
+ "grip": {
+  "two": [
+   [
+    -0.2,
+    0,
+    0.15
+   ],
+   [
+    0.2,
+    0,
+    0.15
+   ]
+  ]
+ },
+ "points": {
+  "top": [
+   0,
+   0,
+   0.3
+  ],
+  "label": [
+   0,
+   -0.17,
+   0.2
+  ]
+ },
+ "seats": [],
+ "collide": null,
+ "variants": {},
+ "inside": null,
+ "handle": null,
+ "bbox": [
+  [
+   -0.205,
+   -0.169,
+   0.0
+  ],
+  [
+   0.205,
+   0.1625,
+   0.305
+  ]
+ ],
+ "size": [
+  0.41,
+  0.3315,
+  0.305
+ ],
+ "polys": 288,
+ "builder": "home.parcel",
+ "fingerprint": "28bff475d9e4",
+ "license": {
+  "source": "own",
+  "spdx": "own",
+  "author": "Blocky Studio procedural builder home.parcel",
+  "url": null
+ },
+ "style": "blocky",
+ "placement": {
+  "on": "surface",
+  "clearance": 0.05,
+  "indoor": true,
+  "outdoor": false,
+  "zones": [
+   "room",
+   "table"
+  ],
+  "near": [],
+  "avoid": [],
+  "scale": [
+   0.9,
+   1.1
+  ]
+ },
+ "affordances": {
+  "hold": {
+   "grip": {
+    "two": [
+     [
+      -0.2,
+      0,
+      0.15
+     ],
+     [
+      0.2,
+      0,
+      0.15
+     ]
+    ]
+   },
+   "hold": "upright",
+   "hands": "two"
+  },
+  "carry": {
+   "grip": {
+    "two": [
+     [
+      -0.2,
+      0,
+      0.15
+     ],
+     [
+      0.2,
+      0,
+      0.15
+     ]
+    ]
+   },
+   "hands": "two"
+  }
+ }
+}

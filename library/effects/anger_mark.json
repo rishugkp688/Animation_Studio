@@ -1,0 +1,20 @@
+{
+ "type": "pop",
+ "desc": "The throbbing red anger mark beside the head: annoyance, rage",
+ "tags": [
+  "angry",
+  "annoyed",
+  "rage",
+  "comedy",
+  "mark"
+ ],
+ "shape": "vein",
+ "color": "#E8343A",
+ "outline": "#3A0A0C",
+ "size": 0.26,
+ "up": 0.06,
+ "side": 0.2,
+ "glow": 1.2,
+ "pulse": 3.5,
+ "wobble": 0.1
+}

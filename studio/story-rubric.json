@@ -1,14 +1,49 @@
 {
-  "version": 2,
-  "revision_note": "v2 fixes two instrument bugs found by cold-reading real drafts. (1) 'withholding' punished a spoken world-rule, contradicting the story method; rule clarity is now scored separately. (2) 'cliche_audit' demanded 0-1 familiar items, which no genre film can pass; it now scores load-bearing dependence instead.",
-  "applies_to": "Blocky Studio emotional shorts, 45-65 s, narrated with sparse dialogue",
+  "version": 3,
+  "revision_note": "v3 (Nov 2026) adds hook, momentum, contrast and send_reason after transcribing all ten reference reels (studio/reel-breakdowns.md): our films passed v2 yet felt thin because nothing scored the first two sentences, the pull of the middle, laughs before the turn, or a reason to share. v2 fixed withholding vs rule clarity and the cliche audit.",
+  "applies_to": "Blocky Studio narrated shorts, 50-105 s, one narrator with sparse dialogue",
   "gate": {
     "minimum_each": 2,
     "minimum_mean": 2.5,
-    "scale": [0, 3],
+    "scale": [
+      0,
+      3
+    ],
     "note": "Do not enter production below the gate. Revise the lowest two dimensions only, then rescore. If three or more dimensions score 0, the draft needs a structural rewrite from the premise, not a polish pass."
   },
   "dimensions": [
+    {
+      "id": "hook",
+      "name": "Hook",
+      "question": "Do the first two sentences make a stranger ask 'wait, why?'",
+      "zero": "The film opens on setting, a name or a mood.",
+      "three": "Sentence one is the most provocative fact in the story; sentence two shows what it cost someone on screen; the rule's object is in frame one.",
+      "reject_if": "The first line could open a different film, or the cost arrives after 5 s."
+    },
+    {
+      "id": "momentum",
+      "name": "Momentum",
+      "question": "Does a new question open every 8-10 s before the last one closes, with each beat caused by the one before?",
+      "zero": "Beats are 'and then'; a stretch of 15 s adds nothing new.",
+      "three": "Catalogue, ladder, clue and mentor line keep a question open the whole way; every beat is a 'but' or a 'therefore'.",
+      "reject_if": "Two beats could swap places without changing the story."
+    },
+    {
+      "id": "contrast",
+      "name": "Laughs before the turn",
+      "question": "Is there something funny or delightful before the film turns serious?",
+      "zero": "Sincere from the first second; the sad turn has nothing to turn from.",
+      "three": "At least two specific, visual laughs in the first half, and at least one comes back later with a new meaning.",
+      "reject_if": "The jokes are generic or explained."
+    },
+    {
+      "id": "send_reason",
+      "name": "Reason to send",
+      "question": "Why would a viewer DM this to a friend, rewatch it, or argue in the comments?",
+      "zero": "It is 'nice'; nothing to discuss, quote, check or pass on.",
+      "three": "A twist the viewer replays to check the clue, a moral question left open, or an ending that loops or speaks to the viewer.",
+      "reject_if": "The writer cannot name the send reason in one sentence in notes.md."
+    },
     {
       "id": "specificity",
       "name": "Specificity",
@@ -136,6 +171,7 @@
   ],
   "process": [
     "Write the constraint sheet before inventing anything.",
+    "Pick a story engine different from the last film's (01-story.md, Step 1).",
     "For an open brief, compare a batch of premises on specificity, dilemma and producibility.",
     "Test the rule: literal, visual, one sentence, carries a price, hides a loophole in its wording.",
     "Write want, need, lie, and the action that proves the lie broke.",

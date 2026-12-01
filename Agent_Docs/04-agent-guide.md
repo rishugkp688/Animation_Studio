@@ -347,18 +347,18 @@ Results are merged into frame ranges (rule, shot, message) with the maximum dept
   and previews library models, motion pose strips and cast line-ups), `kit/set_tour.py`
   (establishing stills of a set before a film uses it).
 
-Tests, no Blender needed. `python3 tests/test_kit.py` (about 90 tests, ~3.5 min): stance feet stay
+Tests, no Blender needed. `python3 tests/test_kit.py` (200+ tests, ~10 min): stance feet stay
 planted while walking; feet never sink; every expression resolves; OBB overlap depth; sets
 are R6 scale; gestures can target set points; sound and captions follow the screenplay's
 narrator and speakers (no hard-coded cast); every set declares its sound; duration limits
 come from the quality bar; a `hold` must say why; font fallback; and for **every film in `FILMS`**
-(One Hug Left, Three Words, Biggest Liar, The Last Slice, Off My Rocks): story gate passes, no layout errors, close-up eye line,
+(One Hug Left, Three Words, Biggest Liar, The Last Slice, Off My Rocks, The Last Delivery): story gate passes, no layout errors, close-up eye line,
 narrator, duration within the limit; the style seam (`06-style-seam.md`); unknown names list
 the valid ones; catalog and schema (every film validates); the shot report flags a hidden face;
 repair is bounded, mechanical, exact to undo and fixes a start mark inside furniture; hug
 defaults by height (Three Words passes with every hug value removed); a route to a blocked
 point beside the actor is never empty; every library model, clip, effect and preset is valid,
-props are gripped, handed over and put down, and soup-test has no layout errors. `python3 tests/test_studio.py` (46 tests): the
+props are gripped, handed over and put down, and soup-test has no layout errors. `python3 tests/test_studio.py` (about 60 tests, ~2 min): the
 pipeline's gates, including invalid frames, mixes and frozen picture that must stop
 delivery (`05-gates-reviews-retros.md` lists them), a board cannot be approved before layout
 passes, and headless Blender gets the null audio driver. Add a test for every new behaviour;

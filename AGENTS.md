@@ -25,6 +25,7 @@ python3 scripts/studio.py new SLUG --title "Title"     # producer
 python3 scripts/studio.py story SLUG                   # writer + story editor gate
 python3 scripts/studio.py voice SLUG                   # casting and recording (offline TTS)
 python3 scripts/studio.py board SLUG                   # storyboard sheet (Workbench, seconds)
+python3 scripts/studio.py blocking SLUG                # director's floor plans per scene + empty/flat frame flags
 python3 scripts/studio.py legibility SLUG              # lit still per shot under its "show" sentence (sound-off check)
 python3 scripts/studio.py layout SLUG                  # layout + animation QC on every frame; writes reports/shots.txt
 python3 scripts/studio.py repair SLUG [--apply|--undo]  # propose small mechanical fixes for layout errors
@@ -36,6 +37,9 @@ python3 scripts/studio.py review SLUG picture --preset preview --verdict ... --s
 python3 scripts/studio.py make SLUG --preset final     # everything; stops at a failed gate or the board review
 python3 scripts/studio.py status SLUG                  # what is stale and why, reviews, DONE
 python3 scripts/studio.py retro SLUG                   # producer: measured half of the retrospective
+python3 scripts/studio.py metrics SLUG                 # engine work: effort + blocking + QC numbers as JSON
+python3 scripts/regress.py SLUG [--save]              # engine work: diff metrics against episodes/SLUG/baseline.json
+python3 scripts/studio.py lab [NAME|all] [--stills]    # engine work: micro screenplays in tests/lab/, compiled + QC'd
 ```
 
 The two review checkpoints are judgement, kept outside the engine: you look (storyboard;
@@ -54,9 +58,10 @@ director against the critique checklist before building anything.
 ## The libraries (`library/`)
 
 Recognisable things come from libraries made once and reused by every film, never from boxes
-generated per film: 128 **models** (props, furniture, outdoor, vehicles, creatures, wearable
-accessories), 30 **motion clips** (knock, cower, cheer, punch, power_blast...), 28 **effects**
-(steam, fire, sparks, confetti, magic, beams, fog banks) and 20 **cast presets**. Sets place
+generated per film: 130 **models** (props, furniture, outdoor, vehicles, creatures, wearable
+accessories; the cat is rigged and walks on its own legs), 44 **motion clips** (knock, cower, cheer, jump,
+stumble, lie_down, fall_get_up...), 35 **effects** (steam, fire, sparks, confetti, magic, beams, fog banks,
+comic marks, trails, speed lines) and 20 **cast presets**. Sets place
 models (`kit/library.place_model`), scenes put props on surfaces, actors `pick_up`, `give`,
 `put_down`, `drink`, `pour`... (`kit/handling.py`), and effects follow props or people.
 `studio.py catalog library` lists everything; [library/README.md](library/README.md) explains
@@ -71,13 +76,25 @@ One shared engine replaces per-episode builders. The screenplay (`episodes/SLUG/
 is the single source of truth: cast and looks, voices, lines, beats, setups, music cues,
 scenes, shots, actions and cameras. [Worked example: One Hug Left](episodes/one-hug-left/screenplay.json).
 
-- `rig.py` true R6 proportions and forward kinematics; `acting.py` planted-foot walking,
+- `layout.py` compiles the screenplay into a timed, staged, camera-solved plan; `choreo.py` named
+  cues shared by actors, props, camera, sound and effects; `direction.py` what is in each frame
+  and where it stands (blocking, foreground cheats); `handling.py`/`contact.py` props in the hands
+  and what each use must achieve, measured every frame; `library.py` the libraries without Blender.
+- `intent.py` shot purpose and attention (camera defaults from intent, `attention.*` checks);
+  `attitude.py` moods as posture + gait (walk styles live here); `dressing.py` zone + rule set
+  dressing, keep-clear passes and background life (roadmap phases 2, 3, 5).
+- `creature.py` four-legged animals (gait from speed, sit/lie/groom, looks, tail); `vfx.py` effects that
+  follow from what happens (`"vfx": "auto"`: marks on faces, trails, landings, speed lines).
+- `rig.py` true R6 proportions and forward kinematics; `acting.py` planted-foot walking (walk styles),
   sitting, gestures that aim at real targets, eyes-lead-head looks, blinks, lip-sync, idle life.
 - `sets.py` the location library as data (geometry, marks, seats, lights, times of day);
-  `sets_coast.py` the coastal village; `props.py` set dressing (furniture, crowded shelves,
+  `sets_coast.py` the coastal village, `sets_town.py` the sunset town, `sets_library.py` sets
+  dressed with library models; `props.py` set dressing (furniture, crowded shelves,
   practical lights, cottages, boats, rocks); `set_tour.py` renders establishing stills of a set.
 - `camera.py` shot sizes for 9:16, angle search around blocked faces, wild-wall hiding.
-- `qc.py` per-frame collision, foot, framing and continuity checks; `story.py` the story gate.
+- `qc.py` per-frame collision, foot, framing and continuity checks; `story.py` the story gate;
+  `shotreport.py` a text description of every shot; `repair.py` bounded mechanical staging fixes;
+  `catalog.py` the catalog and screenplay schema, read from the engine.
 - `blender_build.py` builds characters, faces, sets, lights, cameras, counters and FX in Blender.
 - `voice.py`/`align.py` offline TTS (Qwen3-TTS, Kokoro) with word timing; `sound.py` ambience,
   foley from animation events, procedural score, −14 LUFS master; `captions.py` word-timed captions.
@@ -97,8 +114,27 @@ current plan, every line understood through the mix, and delivery QC on the actu
 failure). Both review checkpoints approve the current pictures (`status` prints `DONE` for the
 final). Then fill `episodes/SLUG/retrospective.md` (was the film made without changing the
 engine?), run `studio.py retro SLUG`, and add the film's row to `studio/generalization.md`.
-The current goal is to show the engine generalises across very different films, not to grow
-the architecture: no new agents, model calls, render backends or styles. Report the movie path and the rebuild command. If something
+## Development objective (creator, 2026-12-01)
+
+Grow the studio into a **general-purpose automated animation production system**: strong
+direction, full-body character acting, physical interactions and cinematic storytelling, so that
+every new film is easier to direct, animate and produce well. The plan, phases and acceptance
+criteria are in [Agent_Docs/08-engine-roadmap.md](Agent_Docs/08-engine-roadmap.md). In short:
+
+- Solve the underlying limitations (direction by shot intent and attention, composable layered
+  acting, full-body emotion, event-driven choreography, a semantic library with licences and
+  placement rules, rule-based environment dressing, contact and continuity validation) rather
+  than adding more clips, models, camera moves or effects. Extend existing modules first.
+- Motion, density, camera movement and effects serve the narrative. Stillness, negative space and
+  a locked camera are valid choices when the shot's intent says so; never force them into every shot.
+- Stay art-style-agnostic (Roblox R6 is the current style, not an architectural constraint; respect
+  the style seam, `Agent_Docs/06-style-seam.md`) and model-agnostic (no stage calls a language model).
+- Measure every phase: isolated lab tests, The Last Delivery as the regression film, and new probe
+  stories made without engine changes, so we improve the engine rather than overfit one film.
+
+Still no new agents, model calls or render backends. Run `studio.py blocking SLUG` while staging: it
+draws every scene from above and flags empty or flat frames (judge them against the shot's intent).
+Report the movie path and the rebuild command. If something
 could not be verified (for example, listening by ear), say so plainly. Posting to Instagram
 needs the creator's explicit go-ahead.
 

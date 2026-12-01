@@ -1,0 +1,108 @@
+{
+ "desc": "Scratch the back of the head: puzzled, sheepish, caught out",
+ "tags": [
+  "confused",
+  "embarrassed",
+  "think",
+  "sheepish"
+ ],
+ "dur": 1.6,
+ "blend_in": 0.25,
+ "blend_out": 0.3,
+ "loop": [
+  0.3,
+  0.7
+ ],
+ "self_target": "head",
+ "keys": [
+  {
+   "u": 0.0,
+   "aim_r": 0.0,
+   "neck": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "u": 0.25,
+   "aim_r": 1.0,
+   "aim_r_offset": [
+    0.06,
+    0.12,
+    0.06
+   ],
+   "neck": [
+    0.08,
+    0.14,
+    0.12
+   ]
+  },
+  {
+   "u": 0.35,
+   "aim_r": 1.0,
+   "aim_r_offset": [
+    0.1,
+    0.12,
+    0.1
+   ]
+  },
+  {
+   "u": 0.45,
+   "aim_r": 1.0,
+   "aim_r_offset": [
+    0.04,
+    0.12,
+    0.04
+   ]
+  },
+  {
+   "u": 0.55,
+   "aim_r": 1.0,
+   "aim_r_offset": [
+    0.1,
+    0.12,
+    0.1
+   ]
+  },
+  {
+   "u": 0.65,
+   "aim_r": 1.0,
+   "aim_r_offset": [
+    0.04,
+    0.12,
+    0.04
+   ]
+  },
+  {
+   "u": 0.75,
+   "aim_r": 1.0,
+   "aim_r_offset": [
+    0.08,
+    0.12,
+    0.08
+   ],
+   "neck": [
+    0.08,
+    0.14,
+    0.12
+   ]
+  },
+  {
+   "u": 1.0,
+   "aim_r": 0.0,
+   "neck": [
+    0,
+    0,
+    0
+   ]
+  }
+ ],
+ "contacts": [
+  [
+   "arm_r",
+   "self:head",
+   0.12
+  ]
+ ]
+}

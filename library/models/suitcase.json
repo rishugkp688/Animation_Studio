@@ -46,5 +46,51 @@
  ],
  "polys": 524,
  "builder": "home.suitcase",
- "fingerprint": "0955c153bbfe"
+ "fingerprint": "0955c153bbfe",
+ "swing": true,
+ "license": {
+  "source": "own",
+  "spdx": "own",
+  "author": "Blocky Studio procedural builder home.suitcase",
+  "url": null
+ },
+ "style": "blocky",
+ "placement": {
+  "on": "floor",
+  "clearance": 0.05,
+  "indoor": true,
+  "outdoor": false,
+  "zones": [
+   "room"
+  ],
+  "near": [],
+  "avoid": [],
+  "scale": [
+   0.9,
+   1.1
+  ]
+ },
+ "affordances": {
+  "hold": {
+   "grip": {
+    "one": [
+     0,
+     0,
+     0.58
+    ]
+   },
+   "hold": "upright",
+   "hands": "one"
+  },
+  "carry": {
+   "grip": {
+    "one": [
+     0,
+     0,
+     0.58
+    ]
+   },
+   "hands": "one"
+  }
+ }
 }

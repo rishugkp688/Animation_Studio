@@ -26,6 +26,15 @@ of the footprint, front facing -Y):
           against this (kit/contact.py), so a spoon in the soup is a fact QC checks every frame.
   handle  for a tool, the stretch of its +Z axis a fist may hold: (lo, hi) in metres. The hand
           chokes up or down the handle so the working end lands where the action needs it.
+  spin    moving parts that turn as the prop travels (wheels): {"wheel_f": {"at": pivot xyz,
+          "axis": "x", "r": rolling radius, "lock": true if it stops turning in a skid}}. The
+          builder draws each inside `with m.part("wheel_f"):`; kit/handling.PropTrack.spin_angle
+          gives its angle at any time from the distance the prop has rolled.
+  rig     a four-legged animal (kit/creature.py): {"kind": "quadruped", "size": 1.0, "parts":
+          {"leg_fl": {"at": hip pivot}, "leg_fr", "leg_bl", "leg_br", "head": {"at": neck
+          pivot}, "tail": {"at": tail root}}}. The builder draws each inside `with m.part(name)`,
+          standing square on all fours with the head level; gait, poses (sit, lie, groom,
+          crouch), looks and the tail are solved per frame from where the prop goes.
 
 `kit/library_build.py` builds every model, measures its real bounding box and writes
 `library/models/<id>.json`, which pure-Python code (kit/library.py) reads without Blender.
@@ -40,7 +49,7 @@ CATEGORIES = ("kitchen", "home", "furniture", "outdoor", "fantasy", "horror", "h
 
 
 def model(mid, category, desc, tags=(), grip=None, hold=None, points=None, solid=False, surface=None,
-          seats=None, attach=None, variants=None, collide=None, inside=None, handle=None):
+          seats=None, attach=None, variants=None, collide=None, inside=None, handle=None, spin=None, rig=None):
     assert category in CATEGORIES, category
     if grip and hold not in ("upright", "tool"):
         raise ValueError(f"{mid}: a model with a grip needs hold='upright' or 'tool'")
@@ -49,7 +58,7 @@ def model(mid, category, desc, tags=(), grip=None, hold=None, points=None, solid
         MODELS[mid] = dict(id=mid, category=category, desc=desc, tags=list(tags), grip=grip, hold=hold,
                            points=points or {}, solid=solid, surface=surface, seats=seats or [],
                            attach=attach, variants=variants or {}, collide=collide, inside=inside, handle=handle,
-                           fn=fn, module=fn.__module__)
+                           spin=spin or {}, rig=rig, fn=fn, module=fn.__module__)
         return fn
     return deco
 
@@ -73,8 +82,54 @@ def build(mid, materials, coll=None, name=None, **variant):
     if not MODELS:
         load_all()
     if mid not in MODELS:
+        imported = _imported(mid)
+        if imported:
+            return _import_mesh(mid, imported, coll=coll, name=name)
         raise KeyError(f"no builder for model '{mid}'")
     meta = MODELS[mid]
-    m = mk.Model(name or f"MODEL {mid}")
+    m = mk.Model(name or f"MODEL {mid}", spin=meta.get("spin"), rig=meta.get("rig"))
     meta["fn"](m, **dict(meta["variants"], **variant))
     return m.finish(coll, materials=materials)
+
+
+# ---------------------------------------------------------------- imported models (studio.py library add)
+def _imported(mid):
+    """The mesh file of a model added from outside (library/models/<id>.json "mesh"), or None."""
+    import json
+    from pathlib import Path
+    j = Path(__file__).resolve().parents[1] / "models" / f"{mid}.json"
+    if not j.exists():
+        return None
+    mesh = json.loads(j.read_text()).get("mesh")
+    return (Path(__file__).resolve().parents[1] / mesh) if mesh else None
+
+
+def _import_mesh(mid, path, coll=None, name=None):
+    """Bring an imported model (glTF/GLB or OBJ, origin at the bottom centre of its footprint, front
+    facing -Y, metres) into the scene as one object with its own materials."""
+    import bpy
+    before = set(bpy.data.objects)
+    ext = path.suffix.lower()
+    if ext in (".glb", ".gltf"):
+        bpy.ops.import_scene.gltf(filepath=str(path))
+    elif ext == ".obj":
+        bpy.ops.wm.obj_import(filepath=str(path), forward_axis="NEGATIVE_Y", up_axis="Z")
+    else:
+        raise ValueError(f"{mid}: cannot import {path.name} (glb, gltf or obj)")
+    new = [o for o in bpy.data.objects if o not in before and o.type == "MESH"]
+    if not new:
+        raise ValueError(f"{mid}: {path.name} has no mesh")
+    for o in bpy.context.selected_objects:
+        o.select_set(False)
+    for o in new:
+        o.select_set(True)
+    bpy.context.view_layer.objects.active = new[0]
+    if len(new) > 1:
+        bpy.ops.object.join()
+    ob = bpy.context.view_layer.objects.active
+    ob.name = name or f"MODEL {mid}"
+    if coll is not None:
+        for c in list(ob.users_collection):
+            c.objects.unlink(ob)
+        coll.objects.link(ob)
+    return ob

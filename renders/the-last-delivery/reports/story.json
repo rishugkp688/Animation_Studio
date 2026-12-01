@@ -1,0 +1,38 @@
+{
+ "errors": [],
+ "warns": [],
+ "facts": {
+  "locations": 4,
+  "scenes": 5,
+  "shots": 25,
+  "beats": 7,
+  "shot_sizes": [
+   "cu",
+   "fs",
+   "insert",
+   "mcu",
+   "ms",
+   "two",
+   "ws"
+  ],
+  "lead_expressions": [
+   "determined",
+   "determined+extra:sweat",
+   "exhausted",
+   "gasp",
+   "happy",
+   "joy",
+   "realise",
+   "relieved",
+   "shock",
+   "sleepy",
+   "surprise",
+   "tender"
+  ],
+  "duration": 56.5,
+  "shots_per_minute": 26.5,
+  "longest_shot": 3.6,
+  "words_per_minute": 30.8,
+  "picture_waivers": 0
+ }
+}

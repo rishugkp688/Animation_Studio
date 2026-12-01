@@ -1,0 +1,178 @@
+{
+ "id": "garbage_truck",
+ "category": "vehicle",
+ "desc": "Green garbage truck with a cab, a compactor body and an open rear hopper",
+ "tags": [
+  "truck",
+  "garbage",
+  "rubbish",
+  "bin",
+  "street",
+  "drive"
+ ],
+ "hold": null,
+ "solid": true,
+ "surface": null,
+ "attach": null,
+ "grip": null,
+ "points": {
+  "hopper": [
+   0,
+   2.72,
+   1.0
+  ],
+  "rear": [
+   0,
+   3.6,
+   0.0
+  ],
+  "cab": [
+   0,
+   -2.4,
+   2.0
+  ],
+  "lip": [
+   0,
+   3.05,
+   1.25
+  ]
+ },
+ "seats": [],
+ "collide": [
+  [
+   0,
+   -2.3,
+   1.45,
+   2.3,
+   1.6,
+   2.9
+  ],
+  [
+   0,
+   0.45,
+   1.75,
+   2.3,
+   3.7,
+   2.3
+  ],
+  [
+   0,
+   2.7,
+   0.85,
+   2.3,
+   0.8,
+   1.1
+  ]
+ ],
+ "variants": {
+  "color": "#3E8A4F"
+ },
+ "inside": null,
+ "handle": null,
+ "spin": {
+  "spin_0r": {
+   "at": [
+    -1.0,
+    -2.2,
+    0.52
+   ],
+   "axis": "x",
+   "r": 0.52
+  },
+  "spin_0l": {
+   "at": [
+    1.0,
+    -2.2,
+    0.52
+   ],
+   "axis": "x",
+   "r": 0.52
+  },
+  "spin_1r": {
+   "at": [
+    -1.0,
+    1.0,
+    0.52
+   ],
+   "axis": "x",
+   "r": 0.52
+  },
+  "spin_1l": {
+   "at": [
+    1.0,
+    1.0,
+    0.52
+   ],
+   "axis": "x",
+   "r": 0.52
+  },
+  "spin_2r": {
+   "at": [
+    -1.0,
+    2.2,
+    0.52
+   ],
+   "axis": "x",
+   "r": 0.52
+  },
+  "spin_2l": {
+   "at": [
+    1.0,
+    2.2,
+    0.52
+   ],
+   "axis": "x",
+   "r": 0.52
+  }
+ },
+ "bbox": [
+  [
+   -1.28,
+   -3.25,
+   0.0
+  ],
+  [
+   1.28,
+   3.5,
+   3.15
+  ]
+ ],
+ "size": [
+  2.56,
+  6.75,
+  3.15
+ ],
+ "polys": 8394,
+ "builder": "outdoor.garbage_truck",
+ "fingerprint": "552c7521a7ae",
+ "license": {
+  "source": "own",
+  "spdx": "own",
+  "author": "Blocky Studio procedural builder outdoor.garbage_truck",
+  "url": null
+ },
+ "style": "blocky",
+ "placement": {
+  "on": "floor",
+  "clearance": 0.3,
+  "indoor": false,
+  "outdoor": true,
+  "zones": [
+   "road"
+  ],
+  "near": [],
+  "avoid": [
+   "door",
+   "doorstep"
+  ],
+  "scale": [
+   0.9,
+   1.1
+  ]
+ },
+ "affordances": {
+  "drive": {
+   "kind": "garbage_truck"
+  }
+ }
+}

@@ -176,7 +176,8 @@ AI failure modes and their counters:
 ### 4.5 Line rules
 
 - ≤ 14 words per line (usually 4–9); captions show 1–3 words at a time.
-- 90–140 words per minute overall (One Hug Left: 106).
+- 170–220 words per minute overall; the gate stops at 220 (the reference reels speak 147–280,
+  the best 262–280; One Hug Left spoke 106 and felt thin).
 - A line within the first 0.6 s.
 - Leave silence after the reveal and before the button.
 
@@ -193,7 +194,7 @@ scenes); fewer than 3 locations; duplicate shot ids; a line over 14 words; a lin
 fewer than 5 beats; emotional range < 4; first shot not the hook; undeclared beat; fewer
 than 2 setups or a payoff before its setup; a shot without a camera size; fewer than 4
 shot sizes; the lead shows fewer than 6 expressions; a shot where nothing happens;
-duration outside the `duration_s.limit` of `studio/quality-bar.json` (30–105 s); a `hold` that does not say why; fewer than 18 shots per minute; more than 165 words per minute;
+duration outside the `duration_s.limit` of `studio/quality-bar.json` (30–105 s); a `hold` that does not say why; fewer than 18 shots per minute; more than 220 words per minute;
 no line in the first 0.6 s. Warnings: unused lines, fewer than 2 emotional flips, a shot
 longer than 6 s, a hook longer than 4.5 s, a duration outside the 50–100 s target, fewer than 2.5 locations per minute,
 mispronounced takes.
@@ -492,9 +493,10 @@ measured numbers, and an honest list of open issues.
 ## 13. Checklist for the next film
 
 - [ ] Brief and constraints in `notes.md`
-- [ ] 10–20 premises → 3 → 1; rule test; character sheet with want/need/lie
+- [ ] Engine chosen (not the last film's); 10–20 premises with two-sentence hooks → 3 → 1; rule test; want/need/lie
 - [ ] Beat sheet with emotions; ≥ 2 setups/payoffs; ≥ 3 locations; 18+ shots a minute
-- [ ] Lines last; ≤ 14 words; ~90–140 wpm; hook line at 0 s
+- [ ] Lines last; ≤ 14 words; ~170–220 wpm; hook line at 0 s
+- [ ] Business test in notes.md: why send it, what to argue about, where the rewatch is, title
 - [ ] Critic pass in a fresh context ≥ 2 each, ≥ 2.5 mean
 - [ ] Story gate passes
 - [ ] Cast designed (unique colour per lead), sets exist or designed and test-rendered

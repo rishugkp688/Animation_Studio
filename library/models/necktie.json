@@ -44,5 +44,32 @@
  ],
  "polys": 125,
  "builder": "accessory.necktie",
- "fingerprint": "010b54cbda1a"
+ "fingerprint": "010b54cbda1a",
+ "license": {
+  "source": "own",
+  "spdx": "own",
+  "author": "Blocky Studio procedural builder accessory.necktie",
+  "url": null
+ },
+ "style": "blocky",
+ "placement": {
+  "on": "worn",
+  "clearance": 0.0,
+  "indoor": true,
+  "outdoor": false,
+  "zones": [
+   "any"
+  ],
+  "near": [],
+  "avoid": [],
+  "scale": [
+   0.9,
+   1.1
+  ]
+ },
+ "affordances": {
+  "wear": {
+   "anchor": "chest"
+  }
+ }
 }

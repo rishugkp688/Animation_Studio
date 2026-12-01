@@ -1,7 +1,10 @@
 {
  "errors": [],
  "warns": [
-  "duration 66.9s is outside the 45-65 s target; the picture review must justify it"
+  "picture: line a02 names 'eat' but does not show it on purpose: Made before the picture gate: Ava gives the order on her way out and no dinner is staged.",
+  "picture: line n07 names 'smiled' but does not show it on purpose: Negation: the line says she never smiled, and her cold face is the picture.",
+  "picture: line n08 names 'night' but does not show it on purpose: Made before the picture gate: grandpa_living only has an afternoon look.",
+  "picture: line n09 names 'mom' but does not show it on purpose: Mom is behind the hospital door; she is revealed in the next scene."
  ],
  "facts": {
   "locations": 4,
@@ -31,6 +34,7 @@
   "duration": 66.87,
   "shots_per_minute": 19.7,
   "longest_shot": 5.11,
-  "words_per_minute": 110.4
+  "words_per_minute": 110.4,
+  "picture_waivers": 4
  }
 }

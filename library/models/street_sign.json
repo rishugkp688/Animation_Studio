@@ -42,5 +42,40 @@
  ],
  "polys": 216,
  "builder": "outdoor.street_sign",
- "fingerprint": "d399f3f4dc7e"
+ "fingerprint": "d399f3f4dc7e",
+ "license": {
+  "source": "own",
+  "spdx": "own",
+  "author": "Blocky Studio procedural builder outdoor.street_sign",
+  "url": null
+ },
+ "style": "blocky",
+ "placement": {
+  "on": "floor",
+  "clearance": 0.3,
+  "indoor": false,
+  "outdoor": true,
+  "zones": [
+   "sidewalk",
+   "street_corner"
+  ],
+  "near": [],
+  "avoid": [
+   "door",
+   "doorstep"
+  ],
+  "scale": [
+   0.9,
+   1.1
+  ]
+ },
+ "affordances": {
+  "lean": {
+   "at": [
+    0.0,
+    -0.35,
+    0.0
+   ]
+  }
+ }
 }

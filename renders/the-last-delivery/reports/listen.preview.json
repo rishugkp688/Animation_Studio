@@ -1,0 +1,49 @@
+{
+ "worst": 0.75,
+ "lines": {
+  "n01": {
+   "match": 0.75,
+   "heard": "Blast delivery before sunset."
+  },
+  "n02": {
+   "match": 1.0,
+   "heard": "Easy!"
+  },
+  "d01": {
+   "match": 1.0,
+   "heard": "Watch out!"
+  },
+  "d02": {
+   "match": 1.0,
+   "heard": "No, no, no."
+  },
+  "d03": {
+   "match": 1.0,
+   "heard": "Hey, wait!"
+  },
+  "d04": {
+   "match": 1.0,
+   "heard": "Got you."
+  },
+  "d05": {
+   "match": 1.0,
+   "heard": "Delivery for Mrs. Rose."
+  },
+  "r01": {
+   "match": 1.0,
+   "heard": "It's from my grandson."
+  },
+  "r02": {
+   "match": 1.0,
+   "heard": "He made it himself."
+  },
+  "d06": {
+   "match": 1.0,
+   "heard": "You!"
+  },
+  "d07": {
+   "match": 1.0,
+   "heard": "Last delivery"
+  }
+ }
+}

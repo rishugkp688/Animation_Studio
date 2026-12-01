@@ -44,5 +44,47 @@
  ],
  "polys": 698,
  "builder": "outdoor.rowboat",
- "fingerprint": "035abdd0eb57"
+ "fingerprint": "035abdd0eb57",
+ "license": {
+  "source": "own",
+  "spdx": "own",
+  "author": "Blocky Studio procedural builder outdoor.rowboat",
+  "url": null
+ },
+ "style": "blocky",
+ "placement": {
+  "on": "floor",
+  "clearance": 0.45,
+  "indoor": false,
+  "outdoor": true,
+  "zones": [
+   "beach",
+   "dock"
+  ],
+  "near": [],
+  "avoid": [
+   "door",
+   "doorstep"
+  ],
+  "scale": [
+   0.9,
+   1.1
+  ]
+ },
+ "affordances": {
+  "sit": [
+   {
+    "at": [
+     0,
+     0.05,
+     0.3
+    ],
+    "yaw": 0,
+    "kind": "chair"
+   }
+  ],
+  "ride": {
+   "kind": "rowboat"
+  }
+ }
 }

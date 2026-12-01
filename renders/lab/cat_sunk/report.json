@@ -1,0 +1,55 @@
+{
+ "plan": {
+  "duration": 2.0,
+  "frames": 48,
+  "shots": [
+   "sh1"
+  ],
+  "beats": [],
+  "shot_beats": {
+   "sh1": null
+  },
+  "scratch_timing": true,
+  "digest": "47a87abb733bd970"
+ },
+ "effort": {
+  "shots": 1,
+  "coords": 2,
+  "coords_per_shot": 2.0,
+  "abs_times": 1,
+  "abs_times_per_shot": 1.0,
+  "hand_placed": 0,
+  "fields": 11,
+  "fields_per_shot": 11.0
+ },
+ "qc": {
+  "errors": 1,
+  "warns": 0,
+  "error_rules": {
+   "creature.feet": 1
+  },
+  "warn_rules": {},
+  "issues": [
+   {
+    "rule": "creature.feet",
+    "severity": "error",
+    "shot": "sh1",
+    "t0": 0.0,
+    "t1": 1.958,
+    "msg": "cat's paws 0.12 m under the ground"
+   }
+  ]
+ },
+ "seconds": {
+  "compile": 0.01,
+  "qc": 0.65,
+  "total": 0.68
+ },
+ "expect": {
+  "rules": [
+   "creature.feet"
+  ],
+  "missing": []
+ },
+ "ok": true
+}

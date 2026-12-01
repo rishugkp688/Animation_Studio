@@ -1,0 +1,67 @@
+{
+ "_lab": "Injected fault: the parcel rests 20 cm into the ground: prop.sink must fire.",
+ "_expect": {
+  "rules": [
+   "prop.sink"
+  ],
+  "twin": "prop_rest"
+ },
+ "title": "Lab",
+ "fps": 24,
+ "cast": {
+  "hero": {
+   "preset": "boy_kai"
+  }
+ },
+ "props": {
+  "parcel": {
+   "model": "parcel"
+  }
+ },
+ "lines": [],
+ "scenes": [
+  {
+   "id": "sc1",
+   "set": "town_park",
+   "cast": {
+    "hero": {
+     "at": [
+      -1.0,
+      0.0
+     ],
+     "yaw": 90
+    }
+   },
+   "props": {
+    "parcel": {
+     "at": [
+      0.6,
+      0.3,
+      -0.2
+     ]
+    }
+   },
+   "shots": [
+    {
+     "id": "sh1",
+     "dur": 2.0,
+     "show": "A parcel lies on the path.",
+     "cam": {
+      "size": "ms",
+      "on": "hero",
+      "side": -30,
+      "height": "eye"
+     },
+     "act": [
+      {
+       "who": "hero",
+       "t": 0.3,
+       "do": "look",
+       "at": "parcel"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

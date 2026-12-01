@@ -1,0 +1,177 @@
+{
+ "story": {
+  "ok": true,
+  "at": "2026-12-01 21:52:41",
+  "t": 1796142161.2,
+  "seconds": 9.4,
+  "inputs": {
+   "screenplay": "2ad6b1787ef6",
+   "voice.timing": "a18e27904944",
+   "config.quality_bar": "c179fe99d3ac",
+   "config.picture_words": "564244f254d7",
+   "engine.kit": "fd81242667dc",
+   "engine.studio": "e294575e960a",
+   "assets.library": "44435164f7a1"
+  },
+  "facts": {
+   "locations": 3,
+   "scenes": 3,
+   "shots": 14,
+   "beats": 5,
+   "shot_sizes": [
+    "fs",
+    "insert",
+    "mcu",
+    "ms",
+    "two",
+    "ws"
+   ],
+   "lead_expressions": [
+    "determined",
+    "determined+extra:sweat",
+    "happy",
+    "joy",
+    "relieved",
+    "scared",
+    "shock",
+    "surprise"
+   ],
+   "duration": 40.68,
+   "shots_per_minute": 20.6,
+   "longest_shot": 4.34,
+   "words_per_minute": 82.6,
+   "picture_waivers": 1
+  },
+  "n_errors": 0,
+  "n_warns": 2
+ },
+ "voice": {
+  "ok": true,
+  "at": "2026-12-01 13:43:54",
+  "t": 1796112834.2,
+  "seconds": 46.2,
+  "inputs": {
+   "screenplay.lines_and_voices": "9e13198dd224",
+   "tools.tts": "dddde31a800c",
+   "engine.kit": "652321c3e70c"
+  },
+  "lines": 9,
+  "unclear": []
+ },
+ "layout": {
+  "ok": true,
+  "at": "2026-12-01 21:57:06",
+  "t": 1796142426.5,
+  "seconds": 20.7,
+  "inputs": {
+   "screenplay": "a52b0e2a72b4",
+   "voice.timing": "a18e27904944",
+   "config.hook": "39dc74ab2434",
+   "engine.kit": "63293babeb61",
+   "engine.studio": "e294575e960a",
+   "assets.library": "44435164f7a1"
+  },
+  "errors": 0,
+  "error_rules": [],
+  "warns": 4
+ },
+ "board": {
+  "ok": true,
+  "at": "2026-12-01 21:37:34",
+  "t": 1796141254.6,
+  "seconds": 34.3,
+  "inputs": {
+   "screenplay": "a52b0e2a72b4",
+   "voice.timing": "a18e27904944",
+   "assets.fonts": "04a01412a140",
+   "tools.blender": "2002a4b8ca13",
+   "engine.kit": "037cc1c46508",
+   "engine.studio": "e294575e960a",
+   "assets.library": "40188a234ccd"
+  },
+  "sheet": "/home/rishabh/D/Codes/Roblox/renders/hill-street/board/storyboard.jpg",
+  "layout_current": true
+ },
+ "review.board": {
+  "ok": true,
+  "at": "2026-12-01 21:37:46",
+  "t": 1796141266.6,
+  "seconds": 0.0,
+  "inputs": {
+   "board.sheet": "61b7fd7680b9"
+  },
+  "verdict": "approve"
+ },
+ "render.preview": {
+  "ok": true,
+  "at": "2026-12-01 21:39:20",
+  "t": 1796141360.9,
+  "seconds": 31.9,
+  "inputs": {
+   "screenplay": "a52b0e2a72b4",
+   "voice.timing": "a18e27904944",
+   "assets.fonts": "04a01412a140",
+   "tools.blender": "2002a4b8ca13",
+   "engine.kit": "037cc1c46508",
+   "assets.library": "40188a234ccd"
+  },
+  "frames": 976,
+  "expected": 976,
+  "partial": null,
+  "render_seconds": 19.2,
+  "unreviewed": null,
+  "problems": []
+ },
+ "sound.preview": {
+  "ok": true,
+  "at": "2026-12-01 21:39:51",
+  "t": 1796141391.5,
+  "seconds": 30.4,
+  "inputs": {
+   "screenplay": "a52b0e2a72b4",
+   "render.plan": "c14d66e283e3",
+   "assets.voice_takes": "35696c33de44",
+   "tools.audio": "dddde31a800c",
+   "tools.asr": "172ed25f3205",
+   "engine.kit": "072a9d8b35bd"
+  },
+  "worst_line_match": 0.667
+ },
+ "deliver.preview": {
+  "ok": true,
+  "at": "2026-12-01 21:40:07",
+  "t": 1796141407.4,
+  "seconds": 15.7,
+  "inputs": {
+   "screenplay": "a52b0e2a72b4",
+   "render.plan": "c14d66e283e3",
+   "render.frames": "927f455f6753",
+   "sound.mix": "2a802d02ebc8",
+   "config.quality_bar": "c179fe99d3ac",
+   "engine.audit": "4a5a77b94aad",
+   "assets.fonts": "04a01412a140",
+   "tools.ffmpeg": "426f2e3a3843",
+   "engine.kit": "7565918f7400",
+   "engine.studio": "e294575e960a"
+  },
+  "movie": "/home/rishabh/D/Codes/Roblox/renders/hill-street/preview/hill-street-preview.mp4",
+  "failed": [],
+  "hard": [],
+  "artistic": [
+   "cuts_per_minute",
+   "median_shot",
+   "duration"
+  ]
+ },
+ "review.picture.preview": {
+  "ok": true,
+  "at": "2026-12-01 21:40:12",
+  "t": 1796141412.6,
+  "seconds": 0.0,
+  "inputs": {
+   "deliver.movie": "216b7ce4b260",
+   "deliver.sheet": "25d557b91f56"
+  },
+  "verdict": "approve"
+ }
+}

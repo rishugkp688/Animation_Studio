@@ -55,5 +55,67 @@
  ],
  "polys": 5848,
  "builder": "fantasy.crown",
- "fingerprint": "6b5fa544e6b4"
+ "fingerprint": "6b5fa544e6b4",
+ "license": {
+  "source": "own",
+  "spdx": "own",
+  "author": "Blocky Studio procedural builder fantasy.crown",
+  "url": null
+ },
+ "style": "blocky",
+ "placement": {
+  "on": "worn",
+  "clearance": 0.0,
+  "indoor": true,
+  "outdoor": false,
+  "zones": [
+   "any"
+  ],
+  "near": [],
+  "avoid": [],
+  "scale": [
+   0.9,
+   1.1
+  ]
+ },
+ "affordances": {
+  "hold": {
+   "grip": {
+    "two": [
+     [
+      -0.11,
+      0,
+      0.05
+     ],
+     [
+      0.11,
+      0,
+      0.05
+     ]
+    ]
+   },
+   "hold": "upright",
+   "hands": "two"
+  },
+  "carry": {
+   "grip": {
+    "two": [
+     [
+      -0.11,
+      0,
+      0.05
+     ],
+     [
+      0.11,
+      0,
+      0.05
+     ]
+    ]
+   },
+   "hands": "two"
+  },
+  "wear": {
+   "anchor": "head_top"
+  }
+ }
 }

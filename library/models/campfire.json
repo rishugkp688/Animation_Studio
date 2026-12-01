@@ -42,5 +42,32 @@
  ],
  "polys": 1350,
  "builder": "outdoor.campfire",
- "fingerprint": "f662f38a20ea"
+ "fingerprint": "f662f38a20ea",
+ "license": {
+  "source": "own",
+  "spdx": "own",
+  "author": "Blocky Studio procedural builder outdoor.campfire",
+  "url": null
+ },
+ "style": "blocky",
+ "placement": {
+  "on": "floor",
+  "clearance": 0.05,
+  "indoor": false,
+  "outdoor": true,
+  "zones": [
+   "camp",
+   "beach",
+   "forest"
+  ],
+  "near": [],
+  "avoid": [],
+  "scale": [
+   0.9,
+   1.1
+  ]
+ },
+ "affordances": {
+  "light": {}
+ }
 }

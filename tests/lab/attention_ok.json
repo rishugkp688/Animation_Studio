@@ -1,0 +1,67 @@
+{
+ "title": "Lab",
+ "fps": 24,
+ "cast": {
+  "hero": {
+   "preset": "boy_kai"
+  }
+ },
+ "props": {
+  "car": {
+   "model": "car"
+  }
+ },
+ "lines": [],
+ "scenes": [
+  {
+   "id": "sc1",
+   "set": "town_park",
+   "cast": {
+    "hero": {
+     "at": [
+      6.0,
+      -0.5
+     ],
+     "yaw": 0
+    }
+   },
+   "props": {
+    "car": {
+     "at": [
+      4.0,
+      8.5
+     ],
+     "yaw": -90
+    }
+   },
+   "shots": [
+    {
+     "id": "sh1",
+     "dur": 2.6,
+     "show": "A boy hears his name and looks up, hopeful.",
+     "intent": {
+      "purpose": "react",
+      "attention": "hero"
+     },
+     "cam": {
+      "size": "ms",
+      "on": "hero",
+      "side": 0,
+      "height": "eye",
+      "move": "static",
+      "key": 0.5
+     },
+     "act": [
+      {
+       "who": "hero",
+       "t": 0.3,
+       "expr": "hopeful",
+       "look": "cam"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "_lab": "Clean twin of attention_decoy: the same car parked behind the boy. Large but still, it does not compete with his face; attention lands on target."
+}

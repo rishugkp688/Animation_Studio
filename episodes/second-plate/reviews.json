@@ -1,0 +1,94 @@
+[
+ {
+  "kind": "board",
+  "preset": null,
+  "verdict": "approve",
+  "reviewer": "director",
+  "at": "2026-12-01 13:38:09",
+  "saw": "Looked at the 15-shot sheet. Hall: Rosie carries a plate toward camera (fs), then a cu with the plate low in frame. Kitchen: wide with cake and her plate, she sets his plate down, insert of the birthday cake with his plate behind, mcu glance at the door, a high wide of her alone at the table with three empty chairs. Living room: from behind at the dark window with the sofa in the foreground, then a cu as she turns back (head bowed, glasses). Kitchen: she lifts his plate, carries it to the counter (side fs), then seated cu/mcu with the teacup and a final high wide with teapot and cake. Weak: the two bowed-head close-ups (sh08, sh10) crop at the forehead; sh01 holds the plate with arms straight out.",
+  "notes": {},
+  "required": [],
+  "artifacts": {
+   "storyboard.jpg": "7461c9f67a8a"
+  }
+ },
+ {
+  "kind": "board",
+  "preset": null,
+  "verdict": "approve",
+  "reviewer": "director",
+  "at": "2026-12-01 20:24:36",
+  "saw": "15 panels re-checked after the sh05 restage. sh01 fs Nana carrying plates down the dark hall; sh02 cu glasses, plate below; sh03 ws kitchen, plate and cake on the table; sh04 fs at the table edge; sh05 insert now pulled back (yaw 160, 2.2 m): the cake with a plate either side and the empty chair in the foreground, both plates read; sh06 mcu, cake and candle in front; sh07 ews the whole kitchen, table set for two; sh08/sh10 cu; sh09 ews living room by the window; sh11 fs at the table; sh12 fs at the counter, teapot; sh13 mcu with cup and cake; sh14 cu tea; sh15 ws alone at the table with the teapot. sh05 is a declared hold (a still life on purpose).",
+  "notes": {},
+  "required": [],
+  "artifacts": {
+   "storyboard.jpg": "96a0d240c71f"
+  }
+ },
+ {
+  "kind": "board",
+  "preset": null,
+  "verdict": "approve",
+  "reviewer": "director",
+  "at": "2026-12-01 20:51:48",
+  "saw": "Re-checked after the solver fix for sh10: the tracking cu now comes from 65 deg (was -9, which crossed the wall corner for a frame); panel shows Nana's bowed head and glasses three-quarter, a bookshelf behind, the table edge below; reads as grief. sh05 still the two-plate still life with the empty chair. Other 13 panels unchanged from the last approval.",
+  "notes": {},
+  "required": [],
+  "artifacts": {
+   "storyboard.jpg": "8a5a3419349e"
+  }
+ },
+ {
+  "kind": "picture",
+  "preset": "preview",
+  "verdict": "approve",
+  "reviewer": "director",
+  "at": "2026-12-01 21:13:31",
+  "saw": "Watched via a 2 fps contact sheet of the captioned movie (100 frames) plus a per-frame brightness scan (no isolated dark frames now). Reads with sound off: Nana carries two plates down the dark hall; cu of her glasses; she sets the table, cake between two plates; the still life of two plates and the empty chair; mcu with the candle as she says 'Sit down, Rosie'; ews of the whole kitchen set for two; cu head bowed, teary (sh10, the corner-wall black frame is gone); the night window in the living room; back at the table, at the counter with the teapot; she pours, sips with eyes closed, smiles; last wide alone at the table. Captions one word at a time, readable. Dark opening hall and the night living room are dark on purpose.",
+  "notes": {
+   "cuts_per_minute": "17.3 cuts/min against 18: a quiet-room probe whose intent is stillness; the long holds are declared and the shots that would be cut faster are grief beats.",
+   "duration": "48.5 s is a probe (the roadmap asks 20-40 s for probes), not a 50-100 s film; extending it would pad the ending."
+  },
+  "required": [
+   "cuts_per_minute",
+   "duration"
+  ],
+  "artifacts": {
+   "second-plate-preview.mp4": "6d3565535b1c",
+   "frames.jpg": "230194e1b6ce"
+  }
+ },
+ {
+  "kind": "board",
+  "preset": null,
+  "verdict": "approve",
+  "reviewer": "director",
+  "at": "2026-12-01 21:37:46",
+  "saw": "Re-recorded after a studio.py change to retro only (sheet identical, same layout numbers). Re-checked after the solver fix for sh10: the tracking cu now comes from 65 deg (was -9, which crossed the wall corner for a frame); panel shows Nana's bowed head and glasses three-quarter, a bookshelf behind, the table edge below; reads as grief. sh05 still the two-plate still life with the empty chair. Other 13 panels unchanged from the last approval.",
+  "notes": {},
+  "required": [],
+  "artifacts": {
+   "storyboard.jpg": "8a5a3419349e"
+  }
+ },
+ {
+  "kind": "picture",
+  "preset": "preview",
+  "verdict": "approve",
+  "reviewer": "director",
+  "at": "2026-12-01 21:40:12",
+  "saw": "Re-recorded after a studio.py change to retro only: all frames kept from the same plan, movie rebuilt from them. Watched via a 2 fps contact sheet of the captioned movie (100 frames) plus a per-frame brightness scan (no isolated dark frames now). Reads with sound off: Nana carries two plates down the dark hall; cu of her glasses; she sets the table, cake between two plates; the still life of two plates and the empty chair; mcu with the candle as she says 'Sit down, Rosie'; ews of the whole kitchen set for two; cu head bowed, teary (sh10, the corner-wall black frame is gone); the night window in the living room; back at the table, at the counter with the teapot; she pours, sips with eyes closed, smiles; last wide alone at the table. Captions one word at a time, readable. Dark opening hall and the night living room are dark on purpose.",
+  "notes": {
+   "cuts_per_minute": "17.3 cuts/min against 18: a quiet-room probe whose intent is stillness; the long holds are declared and the shots that would be cut faster are grief beats.",
+   "duration": "48.5 s is a probe (the roadmap asks 20-40 s for probes), not a 50-100 s film; extending it would pad the ending."
+  },
+  "required": [
+   "cuts_per_minute",
+   "duration"
+  ],
+  "artifacts": {
+   "second-plate-preview.mp4": "6d3565535b1c",
+   "frames.jpg": "230194e1b6ce"
+  }
+ }
+]

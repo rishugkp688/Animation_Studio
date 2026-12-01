@@ -26,22 +26,50 @@ def dog(m, fur="#D9A04A"):
     m.cyl(0.025, 0.008, "metal:#D9AE4A", loc=(0, -0.27, 0.38), rot=(70, 0, 0), base=False)
 
 
-@model("cat", "creature", "Grey tabby cat sitting with its tail curled", tags=["cat", "pet", "kitten"], grip={"two": [(-0.1, 0, 0.15), (0.1, 0, 0.15)]},
-       hold="upright", points={"head": (0, -0.08, 0.36)}, variants={"fur": "#8E8A86"})
-def cat(m, fur="#8E8A86"):
-    F = f"fabric:{fur}"
-    m.box((0.18, 0.24, 0.24), F, loc=(0, 0.02, 0.0), base=True, bevel=0.06, segs=3)
-    m.box((0.2, 0.17, 0.16), F, loc=(0, -0.06, 0.24), base=True, bevel=0.05, segs=3)
-    for sd in (-1, 1):
-        m.extrude([(-0.03, 0), (0.03, 0), (0, 0.06)], 0.025, F, loc=(sd * 0.06, -0.06, 0.39), bevel=0.006)
-        m.sphere(0.02, "emit:#A8E05A:1.2", loc=(sd * 0.045, -0.145, 0.33), scale=(1, 0.5, 1.2))
-        m.sphere(0.008, "rubber:#111111", loc=(sd * 0.045, -0.155, 0.33), scale=(0.5, 0.5, 1.5))
-        for k in range(2):
-            m.tube([(sd * 0.03, -0.15, 0.3 - 0.01 * k), (sd * 0.13, -0.17, 0.31 - 0.03 * k)], 0.002, "ceramic:#F2EEE6", smooth=0)
-    m.extrude([(-0.015, 0.012), (0.015, 0.012), (0, -0.01)], 0.01, "plastic:#E89AA6", loc=(0, -0.145, 0.3))
-    m.tube([(0.08, 0.12, 0.03), (0.15, 0.0, 0.03), (0.12, -0.12, 0.03), (0.04, -0.13, 0.04)], 0.025, F, radii=[0.03, 0.026, 0.022, 0.018])
-    for k in range(3):
-        m.box((0.185, 0.03, 0.02), "fabric:#5E5A56", loc=(0, 0.06 - 0.07 * k, 0.24), bevel=0.008)
+CAT_RIG = {"kind": "quadruped", "size": 1.0, "parts": {
+    "leg_fl": {"at": (0.06, -0.12, 0.2)}, "leg_fr": {"at": (-0.06, -0.12, 0.2)},
+    "leg_bl": {"at": (0.06, 0.15, 0.21)}, "leg_br": {"at": (-0.06, 0.15, 0.21)},
+    "head": {"at": (0.0, -0.17, 0.31)}, "tail": {"at": (0.0, 0.205, 0.3)}}}
+
+
+@model("cat", "creature", "Grey tabby cat on all fours: it walks, trots, gallops, sits, lies, grooms and looks about",
+       tags=["cat", "pet", "kitten", "animal"], grip={"two": [(-0.11, 0.0, 0.25), (0.11, 0.0, 0.25)]},
+       hold="upright", points={"head": (0, -0.28, 0.4), "back": (0, 0.02, 0.34)}, variants={"fur": "#8E8A86", "belly": "#D9D4CC"},
+       rig=CAT_RIG)
+def cat(m, fur="#8E8A86", belly="#D9D4CC"):
+    F, Bl, D = f"fabric:{fur}", f"fabric:{belly}", "fabric:#5E5A56"
+    # body: a long rounded block, chest a little deeper, tabby stripes over the back
+    m.box((0.19, 0.4, 0.17), F, loc=(0, 0.02, 0.165), base=True, bevel=0.065, segs=3)
+    m.box((0.2, 0.16, 0.185), F, loc=(0, -0.12, 0.16), base=True, bevel=0.07, segs=3)
+    m.box((0.15, 0.3, 0.02), Bl, loc=(0, -0.01, 0.16), base=True, bevel=0.01)
+    for k in range(4):
+        m.box((0.11, 0.03, 0.012), D, loc=(0, 0.16 - 0.08 * k, 0.33 + (0.012 if k == 3 else 0)), bevel=0.005)
+    for name, part in CAT_RIG["parts"].items():
+        if not name.startswith("leg"):
+            continue
+        x, y, z = part["at"]
+        hind = name[4] == "b"
+        with m.part(name):
+            if hind:
+                m.box((0.07, 0.11, 0.1), F, loc=(x, y + 0.01, z - 0.1), base=True, bevel=0.03, segs=2)
+            m.box((0.055, 0.06, z - 0.02), F, loc=(x, y + (0.015 if hind else 0.0), 0.02), base=True, bevel=0.022, segs=2)
+            m.box((0.064, 0.08, 0.035), Bl, loc=(x, y - 0.008, 0.0), base=True, bevel=0.016, segs=2)
+    with m.part("head"):
+        m.box((0.18, 0.15, 0.15), F, loc=(0, -0.265, 0.3), base=True, bevel=0.055, segs=3)
+        m.box((0.1, 0.05, 0.06), Bl, loc=(0, -0.335, 0.305), base=True, bevel=0.022, segs=2)
+        m.box((0.13, 0.015, 0.025), D, loc=(0, -0.29, 0.445), bevel=0.008)
+        for sd in (-1, 1):
+            m.extrude([(-0.032, 0), (0.032, 0), (0, 0.065)], 0.025, F, loc=(sd * 0.055, -0.255, 0.44), bevel=0.006)
+            m.extrude([(-0.018, 0.006), (0.018, 0.006), (0, 0.04)], 0.008, "fabric:#E8A6AE", loc=(sd * 0.055, -0.27, 0.44), bevel=0.003)
+            m.sphere(0.022, "emit:#A8E05A:1.2", loc=(sd * 0.045, -0.338, 0.385), scale=(1, 0.5, 1.15))
+            m.sphere(0.009, "rubber:#111111", loc=(sd * 0.045, -0.35, 0.385), scale=(0.45, 0.5, 1.5))
+            m.sphere(0.004, "ceramic:#FFFFFF", loc=(sd * 0.045 + 0.007, -0.352, 0.395))
+            for k in range(2):
+                m.tube([(sd * 0.04, -0.36, 0.33 - 0.012 * k), (sd * 0.14, -0.375, 0.34 - 0.035 * k)], 0.002, "ceramic:#F2EEE6", smooth=0)
+        m.extrude([(-0.016, 0.012), (0.016, 0.012), (0, -0.01)], 0.01, "plastic:#E89AA6", loc=(0, -0.362, 0.345))
+    with m.part("tail"):
+        m.tube([(0, 0.205, 0.3), (0, 0.29, 0.33), (0, 0.34, 0.43), (0.015, 0.33, 0.53)], 0.026, F, radii=[0.03, 0.026, 0.022, 0.018])
+        m.sphere(0.02, D, loc=(0.015, 0.33, 0.535))
 
 
 @model("bird", "creature", "Little round songbird", tags=["bird", "robin", "spring", "messenger"], grip={"one": (0, 0, 0.03)}, hold="upright",

@@ -1,0 +1,64 @@
+{
+ "plan": {
+  "duration": 6.0,
+  "frames": 144,
+  "shots": [
+   "s1",
+   "s2",
+   "s3",
+   "s4",
+   "s5",
+   "s6",
+   "w1",
+   "w2",
+   "w3",
+   "w4",
+   "w5",
+   "w6"
+  ],
+  "beats": [],
+  "shot_beats": {
+   "s1": null,
+   "s2": null,
+   "s3": null,
+   "s4": null,
+   "s5": null,
+   "s6": null,
+   "w1": null,
+   "w2": null,
+   "w3": null,
+   "w4": null,
+   "w5": null,
+   "w6": null
+  },
+  "scratch_timing": true,
+  "digest": "8f5a5f9bfc638630"
+ },
+ "effort": {
+  "shots": 12,
+  "coords": 12,
+  "coords_per_shot": 1.0,
+  "abs_times": 12,
+  "abs_times_per_shot": 1.0,
+  "hand_placed": 0,
+  "fields": 150,
+  "fields_per_shot": 12.5
+ },
+ "qc": {
+  "errors": 0,
+  "warns": 0,
+  "error_rules": {},
+  "warn_rules": {},
+  "issues": []
+ },
+ "seconds": {
+  "compile": 0.97,
+  "qc": 1.85,
+  "total": 2.95
+ },
+ "expect": {
+  "rules": [],
+  "missing": []
+ },
+ "ok": true
+}

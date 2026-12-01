@@ -59,5 +59,31 @@
  ],
  "polys": 19824,
  "builder": "fantasy.fresnel_lens",
- "fingerprint": "e2211705e80f"
+ "fingerprint": "e2211705e80f",
+ "license": {
+  "source": "own",
+  "spdx": "own",
+  "author": "Blocky Studio procedural builder fantasy.fresnel_lens",
+  "url": null
+ },
+ "style": "blocky",
+ "placement": {
+  "on": "floor",
+  "clearance": 0.3,
+  "indoor": true,
+  "outdoor": true,
+  "zones": [
+   "any"
+  ],
+  "near": [],
+  "avoid": [
+   "door",
+   "doorstep"
+  ],
+  "scale": [
+   0.9,
+   1.1
+  ]
+ },
+ "affordances": {}
 }

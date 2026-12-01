@@ -89,5 +89,28 @@
  ],
  "polys": 1360,
  "builder": "fantasy.training_dummy",
- "fingerprint": "c2d5ca449aac"
+ "fingerprint": "c2d5ca449aac",
+ "license": {
+  "source": "own",
+  "spdx": "own",
+  "author": "Blocky Studio procedural builder fantasy.training_dummy",
+  "url": null
+ },
+ "style": "blocky",
+ "placement": {
+  "on": "floor",
+  "clearance": 0.05,
+  "indoor": true,
+  "outdoor": false,
+  "zones": [
+   "any"
+  ],
+  "near": [],
+  "avoid": [],
+  "scale": [
+   0.9,
+   1.1
+  ]
+ },
+ "affordances": {}
 }

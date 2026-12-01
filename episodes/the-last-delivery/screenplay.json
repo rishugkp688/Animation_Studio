@@ -1,0 +1,1681 @@
+{
+ "title": "The Last Delivery",
+ "logline": "A delivery boy racing the sunset loses his last parcel to a cat and a garbage truck, chases it across town, and hands an old woman the birthday card her grandson made, just as the next order pings.",
+ "theme": "The small jobs nobody notices carry the things people wait all day for.",
+ "audience": "Instagram Reels / TikTok, phone in hand.",
+ "style": "roblox-r6",
+ "look": "cinematic",
+ "fps": 24,
+ "narrator": "sam",
+ "cast": {
+  "sam": {
+   "name": "Sam",
+   "role": "lead, delivery boy, age 13, narrator",
+   "scale": 0.85,
+   "badge": true,
+   "look": {
+    "skin": "#C98F65",
+    "hair": {
+     "style": "messy",
+     "color": "#2B211D"
+    },
+    "accessories": [
+     "baseball_cap"
+    ],
+    "outfits": {
+     "default": {
+      "top": {
+       "style": "tee",
+       "color": "#E8A33A",
+       "trim": "#F4EEE4"
+      },
+      "pants": "#2C3E50",
+      "shoes": "#C23B30"
+     }
+    }
+   }
+  },
+  "rose": {
+   "preset": "grandma_gentle",
+   "name": "Mrs. Rose",
+   "role": "grandmother waiting for a parcel on her birthday",
+   "badge": false
+  },
+  "passer": {
+   "preset": "mom_warm",
+   "name": "Passer-by",
+   "role": "a woman walking home along the shops",
+   "badge": false
+  },
+  "oldman": {
+   "preset": "grandpa_kind",
+   "name": "Old man",
+   "role": "a man resting on a park bench",
+   "badge": false
+  },
+  "officer": {
+   "preset": "officer_dean",
+   "name": "Officer",
+   "role": "a police officer at the junction",
+   "badge": false
+  }
+ },
+ "voices": {
+  "sam": {
+   "engine": "qwen3",
+   "speaker": "aiden",
+   "seed": 515,
+   "pitch": 2.0,
+   "instruct": "A cheerful thirteen-year-old delivery boy talking to himself as he cycles, quick and confident, a little breathless, every word clear."
+  },
+  "sam_shout": {
+   "engine": "qwen3",
+   "speaker": "aiden",
+   "seed": 523,
+   "pitch": 2.0,
+   "instruct": "A thirteen-year-old boy shouting after a truck that is driving away with his parcel, panicked and loud."
+  },
+  "sam_tired": {
+   "engine": "qwen3",
+   "speaker": "aiden",
+   "seed": 531,
+   "pitch": 2.0,
+   "instruct": "An exhausted thirteen-year-old boy, out of breath and deadpan, sighing the words."
+  },
+  "rose": {
+   "engine": "qwen3",
+   "speaker": "serena",
+   "seed": 611,
+   "instruct": "A gentle seventy-five-year-old grandmother on her doorstep, warm and moved, speaking softly with a smile in her voice."
+  }
+ },
+ "props": {
+  "bike": {
+   "model": "bicycle",
+   "scale": 0.85
+  },
+  "parcel": {
+   "model": "parcel"
+  },
+  "truck": {
+   "model": "garbage_truck"
+  },
+  "cat": {
+   "model": "cat"
+  },
+  "card": {
+   "model": "open_letter",
+   "scale": 0.8
+  },
+  "phone": {
+   "model": "phone"
+  }
+ },
+ "lines": [
+  {
+   "id": "n01",
+   "who": "sam",
+   "kind": "vo",
+   "text": "Last delivery before sunset."
+  },
+  {
+   "id": "n02",
+   "who": "sam",
+   "kind": "vo",
+   "text": "Easy."
+  },
+  {
+   "id": "d01",
+   "who": "sam",
+   "kind": "dialogue",
+   "text": "Watch out!"
+  },
+  {
+   "id": "d02",
+   "who": "sam",
+   "kind": "dialogue",
+   "text": "No, no, no!"
+  },
+  {
+   "id": "d03",
+   "who": "sam",
+   "kind": "dialogue",
+   "voice": "sam_shout",
+   "text": "Hey! Wait!"
+  },
+  {
+   "id": "d04",
+   "who": "sam",
+   "kind": "dialogue",
+   "voice": "sam_tired",
+   "text": "Got you."
+  },
+  {
+   "id": "d05",
+   "who": "sam",
+   "kind": "dialogue",
+   "voice": "sam_tired",
+   "text": "Delivery for Mrs. Rose."
+  },
+  {
+   "id": "r01",
+   "who": "rose",
+   "kind": "dialogue",
+   "text": "It's from my grandson."
+  },
+  {
+   "id": "r02",
+   "who": "rose",
+   "kind": "dialogue",
+   "text": "He made it himself."
+  },
+  {
+   "id": "d06",
+   "who": "sam",
+   "kind": "dialogue",
+   "text": "You!"
+  },
+  {
+   "id": "d07",
+   "who": "sam",
+   "kind": "dialogue",
+   "voice": "sam_tired",
+   "text": "Last delivery."
+  }
+ ],
+ "beats": [
+  {
+   "id": "hook",
+   "purpose": "A boy races the sunset on his bike with one parcel in the basket.",
+   "emotion": 2
+  },
+  {
+   "id": "easy",
+   "purpose": "Everything is easy: the town, the bell, the truck rolling ahead.",
+   "emotion": 3
+  },
+  {
+   "id": "turn",
+   "purpose": "A cat darts out, he brakes, the parcel flies into the garbage truck, which drives off.",
+   "emotion": -3
+  },
+  {
+   "id": "chase",
+   "purpose": "He drops the bike and runs after it through the park.",
+   "emotion": -2
+  },
+  {
+   "id": "catch",
+   "purpose": "The truck stops at a red light; he grabs the parcel just before it turns green.",
+   "emotion": 3
+  },
+  {
+   "id": "gift",
+   "purpose": "Mrs. Rose has waited at her door all day: inside is her grandson's handmade birthday card.",
+   "emotion": 4
+  },
+  {
+   "id": "button",
+   "purpose": "The cat was hers; and his phone pings with the next order.",
+   "emotion": 1
+  }
+ ],
+ "setups": [
+  {
+   "id": "last",
+   "setup": "sh01",
+   "payoff": "sh25",
+   "note": "'Last delivery before sunset' comes back deadpan when the next order pings."
+  },
+  {
+   "id": "cat",
+   "setup": "sh05",
+   "payoff": "sh24",
+   "note": "The cat that cost him the parcel is sitting on Mrs. Rose's doorstep: it is hers."
+  },
+  {
+   "id": "bike",
+   "setup": "sh09",
+   "payoff": "sh26",
+   "note": "He left his bike on the main street; he walks home."
+  }
+ ],
+ "music": [
+  {
+   "at": "sh01",
+   "mood": "warm"
+  },
+  {
+   "at": "sh05",
+   "mood": "sparse"
+  },
+  {
+   "at": "sh09",
+   "mood": "drive"
+  },
+  {
+   "at": "sh16",
+   "mood": "resolve"
+  },
+  {
+   "at": "sh18",
+   "mood": "hush"
+  },
+  {
+   "at": "sh21",
+   "mood": "swell"
+  },
+  {
+   "at": "sh25",
+   "mood": "outro",
+   "offset": 0.8
+  }
+ ],
+ "scenes": [
+  {
+   "id": "sc1",
+   "set": "town_street",
+   "time": "sunset",
+   "beat": "hook",
+   "ambience": "town",
+   "cast": {
+    "sam": {
+     "at": [
+      -16.0,
+      -1.8
+     ],
+     "yaw": 90,
+     "rides": "bike"
+    },
+    "passer": {
+     "at": [
+      -9.0,
+      5.0
+     ],
+     "yaw": 90
+    }
+   },
+   "props": {
+    "parcel": {
+     "in": "bike",
+     "at": "basket"
+    },
+    "truck": {
+     "at": [
+      2.0,
+      -1.8
+     ],
+     "yaw": 90
+    },
+    "cat": {
+     "at": [
+      9.6,
+      -6.05
+     ],
+     "yaw": 180
+    }
+   },
+   "start_expr": {
+    "sam": "happy",
+    "passer": "calm"
+   },
+   "start_look": {
+    "passer": "street_far"
+   },
+   "shots": [
+    {
+     "id": "sh01",
+     "beat": "hook",
+     "dur": 2.6,
+     "lines": [
+      {
+       "id": "n01",
+       "at": 0.25
+      }
+     ],
+     "show": "At sunset a boy rides his bicycle down the main street towards us, a parcel in the basket.",
+     "intent": {
+      "purpose": "establish",
+      "attention": "sam",
+      "feel": "joyful"
+     },
+     "cam": {
+      "size": "ws",
+      "on": "sam",
+      "side": -35,
+      "height": "low",
+      "move": "track",
+      "lens": 24
+     },
+     "act": [
+      {
+       "who": "sam",
+       "t": 0.0,
+       "mood": "joy",
+       "do": "ride",
+       "to": [
+        -10.28,
+        -1.8
+       ],
+       "dur": 2.6,
+       "ease": "none",
+       "expr": "happy"
+      },
+      {
+       "who": "truck",
+       "t": 0.0,
+       "do": "move",
+       "to": [
+        40.0,
+        -1.8
+       ],
+       "dur": 31.7,
+       "ease": "none"
+      },
+      {
+       "who": "passer",
+       "t": 0.0,
+       "do": "walk",
+       "to": [
+        9.0,
+        5.0
+       ],
+       "dur": 15.0
+      }
+     ],
+     "frame": [
+      {
+       "model": "lamp_post",
+       "place": "fg_left"
+      }
+     ]
+    },
+    {
+     "id": "sh02",
+     "beat": "hook",
+     "dur": 1.4,
+     "show": "Close on the boy's face over the handlebars, the parcel bouncing in the basket.",
+     "intent": {
+      "purpose": "react",
+      "attention": "sam",
+      "feel": "joyful"
+     },
+     "cam": {
+      "size": "mcu",
+      "on": "sam",
+      "side": 25,
+      "height": "slight_low",
+      "move": "track"
+     },
+     "act": [
+      {
+       "who": "sam",
+       "t": 0.0,
+       "do": "ride",
+       "to": [
+        -7.2,
+        -1.8
+       ],
+       "dur": 1.4,
+       "ease": "none",
+       "look": "street_far"
+      }
+     ]
+    },
+    {
+     "id": "sh03",
+     "beat": "easy",
+     "dur": 2.2,
+     "lines": [
+      {
+       "id": "n02",
+       "at": 1.1
+      }
+     ],
+     "show": "He rings his bell to a woman on the sidewalk, grinning, the shops sliding past.",
+     "intent": {
+      "purpose": "follow",
+      "attention": [
+       "sam",
+       "passer"
+      ]
+     },
+     "cam": {
+      "size": "fs",
+      "on": "sam",
+      "side": -70,
+      "height": "eye",
+      "move": "track"
+     },
+     "act": [
+      {
+       "who": "sam",
+       "t": 0.0,
+       "do": "ride",
+       "to": [
+        -2.36,
+        -1.8
+       ],
+       "dur": 2.2,
+       "ease": "none",
+       "bell": 0.3,
+       "look": "passer",
+       "expr": "joy"
+      },
+      {
+       "who": "passer",
+       "t": 0.5,
+       "look": "sam",
+       "expr": "happy"
+      },
+      {
+       "who": "passer",
+       "t": 0.7,
+       "do": "wave",
+       "dur": 1.2
+      }
+     ]
+    },
+    {
+     "id": "sh04",
+     "beat": "easy",
+     "dur": 2.4,
+     "show": "From behind: the boy cycles down the glowing street behind a slow garbage truck.",
+     "intent": {
+      "purpose": "follow",
+      "attention": [
+       "sam",
+       "truck"
+      ]
+     },
+     "cam": {
+      "size": "ws",
+      "on": "sam",
+      "side": 165,
+      "height": "high",
+      "move": "track",
+      "lens": 24
+     },
+     "act": [
+      {
+       "who": "sam",
+       "t": 0.0,
+       "do": "ride",
+       "to": [
+        2.92,
+        -1.8
+       ],
+       "dur": 2.4,
+       "ease": "none",
+       "look": "truck"
+      }
+     ]
+    },
+    {
+     "id": "sh05",
+     "beat": "turn",
+     "dur": 0.8,
+     "show": "A grey cat darts out of the park bush and across the road.",
+     "intent": {
+      "purpose": "insert",
+      "attention": "cat"
+     },
+     "cam": {
+      "size": "insert",
+      "at": "cat",
+      "yaw": 200,
+      "dist": 1.6,
+      "height": "slight_high",
+      "key": 0.05
+     },
+     "act": [
+      {
+       "who": "sam",
+       "t": 0.0,
+       "do": "ride",
+       "to": [
+        4.68,
+        -1.8
+       ],
+       "dur": 0.8,
+       "ease": "none"
+      },
+      {
+       "who": "cat",
+       "t": 0.12,
+       "do": "move",
+       "to": [
+        9.6,
+        4.5
+       ],
+       "dur": 1.6,
+       "ease": "in",
+       "sfx": "meow",
+       "sfx_at": 0.1
+      }
+     ]
+    },
+    {
+     "id": "sh06",
+     "beat": "turn",
+     "dur": 1.7,
+     "lines": [
+      {
+       "id": "d01",
+       "at": 0.15
+      }
+     ],
+     "show": "Low beside the road: the boy slams on the brakes, the back wheel skids in a puff of dust and he lurches over the bars as the cat flashes past.",
+     "intent": {
+      "purpose": "follow",
+      "attention": [
+       "sam",
+       "cat"
+      ],
+      "feel": "chaotic"
+     },
+     "cam": {
+      "size": "ws",
+      "on": "sam",
+      "side": -85,
+      "height": "low",
+      "move": "track",
+      "lens": 30,
+      "shake": [
+       {
+        "at": "@skid.brake",
+        "amp": 0.9,
+        "dur": 0.45
+       }
+      ]
+     },
+     "act": [
+      {
+       "who": "sam",
+       "t": 0.0,
+       "do": "ride",
+       "to": [
+        7.86,
+        -1.8
+       ],
+       "dur": 1.7,
+       "ease": "out",
+       "skid": true,
+       "expr": "shock",
+       "look": "cat",
+       "cue": "skid"
+      },
+      {
+       "who": "parcel",
+       "t": "@skid.brake-0.05",
+       "do": "move",
+       "to": "truck.lip",
+       "dur": 1.0,
+       "arc": 1.4,
+       "spin": 200,
+       "ease": "none",
+       "onto": "truck",
+       "sfx": "thump",
+       "sfx_at": "land",
+       "cue": "parcel"
+      }
+     ]
+    },
+    {
+     "id": "sh07",
+     "beat": "turn",
+     "dur": 1.8,
+     "show": "The parcel sails through the air and lands in the back of the garbage truck.",
+     "intent": {
+      "purpose": "insert",
+      "attention": [
+       "parcel",
+       "truck"
+      ]
+     },
+     "cam": {
+      "size": "insert",
+      "at": "truck.lip",
+      "yaw": -90,
+      "dist": 3.6,
+      "height": "slight_high",
+      "key": 0.4,
+      "lens": 30
+     },
+     "act": [
+      {
+       "who": "sam",
+       "t": "@parcel+0.7",
+       "expr": "gasp",
+       "look": "parcel",
+       "mark": false
+      }
+     ]
+    },
+    {
+     "id": "sh08",
+     "beat": "turn",
+     "dur": 1.8,
+     "lines": [
+      {
+       "id": "d02",
+       "at": 0.4
+      }
+     ],
+     "show": "His face falls as the truck speeds away with his parcel.",
+     "intent": {
+      "purpose": "react",
+      "attention": "sam",
+      "feel": "tense",
+      "with": [
+       "truck"
+      ]
+     },
+     "cam": {
+      "size": "cu",
+      "on": "sam",
+      "side": 20,
+      "height": "eye",
+      "move": "dolly_zoom"
+     },
+     "act": [
+      {
+       "who": "sam",
+       "t": "@parcel.land+1.4",
+       "expr": "realise",
+       "look": "truck",
+       "mark": false
+      },
+      {
+       "who": "truck",
+       "t": "@parcel.land+1.6",
+       "do": "move",
+       "to": [
+        60.0,
+        -1.8
+       ],
+       "dur": 10.5,
+       "ease": "none",
+       "sfx": "truck"
+      }
+     ]
+    },
+    {
+     "id": "sh09",
+     "beat": "chase",
+     "dur": 2.6,
+     "lines": [
+      {
+       "id": "d03",
+       "at": 0.5
+      }
+     ],
+     "show": "He jumps off the bike, leaves it in the road and runs after the truck, shouting.",
+     "intent": {
+      "purpose": "follow",
+      "attention": "sam",
+      "feel": "chaotic"
+     },
+     "cam": {
+      "size": "ws",
+      "on": "sam",
+      "side": -60,
+      "height": "eye",
+      "move": "track",
+      "lens": 24
+     },
+     "act": [
+      {
+       "who": "sam",
+       "t": 0.0,
+       "mood": "determined",
+       "do": "dismount",
+       "to": [
+        8.02,
+        -0.95
+       ],
+       "dur": 0.5,
+       "expr": "determined"
+      },
+      {
+       "who": "sam",
+       "t": 0.55,
+       "do": "run",
+       "to": [
+        20.0,
+        -0.95
+       ],
+       "dur": 4.0,
+       "direct": true,
+       "style": "sprint"
+      }
+     ],
+     "frame": [
+      {
+       "model": "fire_hydrant",
+       "place": "fg_right"
+      }
+     ]
+    }
+   ],
+   "weather": [
+    "dust",
+    {
+     "kind": "leaves",
+     "amount": 0.6
+    }
+   ]
+  },
+  {
+   "id": "sc2",
+   "set": "town_park",
+   "time": "sunset",
+   "beat": "chase",
+   "ambience": "town",
+   "cast": {
+    "sam": {
+     "at": [
+      -7.4,
+      0.0
+     ],
+     "yaw": 90
+    },
+    "oldman": {
+     "seat": "bench1.seat0"
+    }
+   },
+   "start_expr": {
+    "sam": "determined",
+    "oldman": "calm"
+   },
+   "start_look": {
+    "oldman": [
+     8.0,
+     -3.0,
+     0.5
+    ]
+   },
+   "shots": [
+    {
+     "id": "sh10",
+     "beat": "chase",
+     "dur": 2.4,
+     "show": "He sprints along the park path past the trees, taking the shortcut.",
+     "intent": {
+      "purpose": "follow",
+      "attention": "sam"
+     },
+     "cam": {
+      "size": "ws",
+      "on": "sam",
+      "side": -50,
+      "height": "low",
+      "move": "track",
+      "lens": 24
+     },
+     "act": [
+      {
+       "who": "sam",
+       "t": 0.0,
+       "do": "run",
+       "to": [
+        20.0,
+        0.0
+       ],
+       "dur": 9.1,
+       "direct": true,
+       "style": "sprint"
+      }
+     ],
+     "frame": [
+      {
+       "model": "pine_tree",
+       "place": "bg_right"
+      }
+     ]
+    },
+    {
+     "id": "sh11",
+     "beat": "chase",
+     "dur": 1.8,
+     "show": "Close on his face as he runs: jaw set, determined.",
+     "intent": {
+      "purpose": "react",
+      "attention": "sam",
+      "feel": "tense"
+     },
+     "cam": {
+      "size": "mcu",
+      "on": "sam",
+      "side": 10,
+      "height": "eye",
+      "move": "track"
+     },
+     "act": [
+      {
+       "who": "sam",
+       "t": 0.3,
+       "expr": {
+        "base": "determined",
+        "extra": "sweat"
+       }
+      }
+     ]
+    },
+    {
+     "id": "sh12",
+     "beat": "chase",
+     "dur": 2.2,
+     "show": "An old man on a bench watches, startled, as the boy rushes past him.",
+     "intent": {
+      "purpose": "react",
+      "attention": [
+       "oldman",
+       "sam"
+      ]
+     },
+     "cam": {
+      "size": "ms",
+      "on": "oldman",
+      "side": 25,
+      "height": "eye",
+      "move": "drift"
+     },
+     "act": [
+      {
+       "who": "oldman",
+       "t": 0.2,
+       "look": "sam",
+       "expr": "surprise"
+      },
+      {
+       "who": "oldman",
+       "t": 1.2,
+       "do": "shake_head",
+       "dur": 0.9,
+       "expr": "happy"
+      }
+     ],
+     "frame": [
+      {
+       "model": "trash_can",
+       "place": "fg_right"
+      },
+      {
+       "model": "lamp_post",
+       "place": "bg_right"
+      }
+     ]
+    }
+   ],
+   "weather": [
+    {
+     "kind": "leaves",
+     "amount": 1.2
+    },
+    "dust"
+   ]
+  },
+  {
+   "id": "sc3",
+   "set": "town_crossing",
+   "time": "sunset",
+   "beat": "catch",
+   "ambience": "town",
+   "lights": {
+    "signal_red": 1,
+    "signal_green": 0
+   },
+   "cast": {
+    "sam": {
+     "at": [
+      -20.8,
+      -4.8
+     ],
+     "yaw": 90
+    },
+    "officer": {
+     "at": [
+      -7.0,
+      -5.4
+     ],
+     "yaw": 200
+    }
+   },
+   "props": {
+    "truck": {
+     "at": [
+      -26.0,
+      -1.8
+     ],
+     "yaw": 90
+    },
+    "parcel": {
+     "in": "truck",
+     "at": "lip"
+    }
+   },
+   "start_expr": {
+    "sam": "determined",
+    "officer": "calm"
+   },
+   "start_look": {
+    "officer": "truck"
+   },
+   "shots": [
+    {
+     "id": "sh13",
+     "beat": "catch",
+     "dur": 2.6,
+     "show": "At the junction the garbage truck rolls up to the red light and stops.",
+     "intent": {
+      "purpose": "establish",
+      "attention": [
+       "truck",
+       "officer"
+      ]
+     },
+     "cam": {
+      "size": "ws",
+      "on": "officer",
+      "side": -120,
+      "height": "eye",
+      "move": "drift",
+      "lens": 22
+     },
+     "act": [
+      {
+       "who": "truck",
+       "t": 0.0,
+       "do": "move",
+       "to": [
+        -8.7,
+        -1.8
+       ],
+       "dur": 2.4,
+       "ease": "out",
+       "sfx": "truck"
+      },
+      {
+       "who": "officer",
+       "t": 0.3,
+       "look": "truck"
+      }
+     ],
+     "frame": [
+      {
+       "model": "mailbox",
+       "place": "fg_left"
+      },
+      {
+       "model": "street_sign",
+       "place": "bg_right"
+      }
+     ]
+    },
+    {
+     "id": "sh14",
+     "beat": "catch",
+     "dur": 1.1,
+     "show": "The traffic light glows red.",
+     "intent": {
+      "purpose": "insert",
+      "attention": "signal"
+     },
+     "cam": {
+      "size": "insert",
+      "at": "signal",
+      "yaw": -90,
+      "dist": 1.3,
+      "height": "slight_low"
+     },
+     "act": [
+      {
+       "who": "officer",
+       "t": 0.0,
+       "look": "signal"
+      }
+     ]
+    },
+    {
+     "id": "sh15",
+     "beat": "catch",
+     "dur": 3.2,
+     "show": "The boy runs in along the sidewalk and up to the back of the stopped truck.",
+     "intent": {
+      "purpose": "follow",
+      "attention": [
+       "sam",
+       "truck"
+      ]
+     },
+     "cam": {
+      "size": "fs",
+      "on": "sam",
+      "side": -40,
+      "height": "slight_low",
+      "move": "track",
+      "lens": 24
+     },
+     "act": [
+      {
+       "who": "sam",
+       "t": 0.0,
+       "do": "run",
+       "to": [
+        -12.45,
+        -1.8
+       ],
+       "dur": 3.2,
+       "direct": true,
+       "face": "parcel",
+       "style": "sprint"
+      },
+      {
+       "who": "officer",
+       "t": 0.8,
+       "look": "sam",
+       "expr": "surprise"
+      }
+     ],
+     "frame": [
+      {
+       "model": "trash_can",
+       "place": "fg_right"
+      },
+      {
+       "model": "street_sign",
+       "place": "bg_left"
+      }
+     ]
+    },
+    {
+     "id": "sh16",
+     "beat": "catch",
+     "dur": 2.3,
+     "lines": [
+      {
+       "id": "d04",
+       "at": 1.3
+      }
+     ],
+     "show": "He grabs his parcel off the back of the truck.",
+     "intent": {
+      "purpose": "climax",
+      "attention": [
+       "sam",
+       "parcel",
+       "truck"
+      ]
+     },
+     "cam": {
+      "size": "fs",
+      "on": "sam",
+      "side": -100,
+      "height": "slight_high",
+      "move": "push",
+      "relative": "body"
+     },
+     "act": [
+      {
+       "who": "sam",
+       "t": 0.1,
+       "mood": "joy",
+       "do": "pick_up",
+       "prop": "parcel",
+       "spot": "chest",
+       "expr": "joy"
+      }
+     ]
+    },
+    {
+     "id": "sh17",
+     "beat": "catch",
+     "dur": 2.4,
+     "lights": {
+      "signal_red": 0,
+      "signal_green": 1
+     },
+     "show": "Hugging the parcel, he sighs with relief as the light turns green and the truck pulls away.",
+     "intent": {
+      "purpose": "react",
+      "attention": "sam",
+      "feel": "calm",
+      "with": [
+       "truck"
+      ]
+     },
+     "cam": {
+      "size": "cu",
+      "on": "sam",
+      "side": 25,
+      "height": "eye",
+      "move": "drift"
+     },
+     "act": [
+      {
+       "who": "sam",
+       "t": 0.0,
+       "do": "hug_prop",
+       "prop": "parcel",
+       "dur": 1.8,
+       "expr": "relieved"
+      },
+      {
+       "who": "truck",
+       "t": 0.5,
+       "do": "move",
+       "to": [
+        40.0,
+        -1.8
+       ],
+       "dur": 12.0,
+       "ease": "in",
+       "sfx": "truck"
+      },
+      {
+       "who": "officer",
+       "t": 0.4,
+       "do": "shake_head",
+       "dur": 1.0,
+       "expr": "happy"
+      }
+     ]
+    }
+   ],
+   "weather": [
+    "dust"
+   ]
+  },
+  {
+   "id": "sc4",
+   "set": "granny_house",
+   "time": "sunset",
+   "beat": "gift",
+   "ambience": "town",
+   "cast": {
+    "sam": {
+     "mark": "kerb"
+    },
+    "rose": {
+     "mark": "door"
+    }
+   },
+   "props": {
+    "parcel": {
+     "held_by": "sam",
+     "spot": "carry"
+    },
+    "card": {
+     "in": "parcel"
+    },
+    "cat": {
+     "at": [
+      1.05,
+      2.8
+     ],
+     "yaw": 0,
+     "pose": "sit",
+     "look": "sam"
+    }
+   },
+   "start_expr": {
+    "sam": "sleepy",
+    "rose": "hopeful"
+   },
+   "start_look": {
+    "rose": "gate",
+    "sam": "door"
+   },
+   "shots": [
+    {
+     "id": "sh18",
+     "beat": "gift",
+     "dur": 3.6,
+     "show": "Worn out, the boy carries the parcel up the garden path to a cottage where an old woman waits at the door.",
+     "intent": {
+      "purpose": "establish",
+      "attention": [
+       "sam",
+       "rose"
+      ]
+     },
+     "cam": {
+      "size": "ws",
+      "on": "sam",
+      "side": 0,
+      "height": "high",
+      "move": "crane_down",
+      "lens": 24
+     },
+     "act": [
+      {
+       "who": "sam",
+       "t": 0.0,
+       "mood": "exhausted",
+       "do": "walk",
+       "to": "doorstep",
+       "speed": 0.9,
+       "style": "tired",
+       "expr": "exhausted"
+      }
+     ],
+     "frame": [
+      {
+       "model": "bush_round",
+       "place": "fg_left"
+      }
+     ]
+    },
+    {
+     "id": "sh19",
+     "beat": "gift",
+     "dur": 1.8,
+     "show": "The old woman lights up when she sees the parcel.",
+     "intent": {
+      "purpose": "react",
+      "attention": "rose",
+      "with": [
+       "parcel"
+      ]
+     },
+     "cam": {
+      "size": "mcu",
+      "on": "rose",
+      "side": 10,
+      "height": "eye",
+      "move": "push"
+     },
+     "act": [
+      {
+       "who": "rose",
+       "t": 0.2,
+       "look": "parcel",
+       "expr": "joy"
+      }
+     ]
+    },
+    {
+     "id": "sh20",
+     "beat": "gift",
+     "dur": 3.2,
+     "lines": [
+      {
+       "id": "d05",
+       "at": 0.2
+      }
+     ],
+     "show": "He holds out the parcel; she lifts a handmade card out of it.",
+     "intent": {
+      "purpose": "connect",
+      "attention": [
+       "sam",
+       "rose"
+      ],
+      "with": [
+       "parcel",
+       "card"
+      ]
+     },
+     "cam": {
+      "size": "two",
+      "on": [
+       "sam",
+       "rose"
+      ],
+      "side": 0,
+      "height": "eye",
+      "move": "drift"
+     },
+     "act": [
+      {
+       "who": "sam",
+       "t": 0.1,
+       "mood": "shy",
+       "do": "offer",
+       "prop": "parcel",
+       "dur": 3.0,
+       "expr": "tender"
+      },
+      {
+       "who": "rose",
+       "t": 1.4,
+       "do": "pick_up",
+       "prop": "card",
+       "spot": "read",
+       "expr": "happy"
+      }
+     ],
+     "frame": [
+      {
+       "model": "flower_bed",
+       "place": "fg_left"
+      },
+      {
+       "model": "lamp_post",
+       "place": "bg_right"
+      }
+     ]
+    },
+    {
+     "id": "sh21",
+     "beat": "gift",
+     "dur": 2.4,
+     "lines": [
+      {
+       "id": "r01",
+       "at": 0.3
+      }
+     ],
+     "show": "She reads the card, moved.",
+     "intent": {
+      "purpose": "react",
+      "attention": "rose",
+      "feel": "intimate"
+     },
+     "cam": {
+      "size": "ms",
+      "on": "rose",
+      "side": 20,
+      "height": "eye",
+      "move": "push"
+     },
+     "act": [
+      {
+       "who": "rose",
+       "t": 0.0,
+       "do": "read",
+       "prop": "card",
+       "dur": 2.2,
+       "expr": "touched"
+      }
+     ]
+    },
+    {
+     "id": "sh23",
+     "beat": "gift",
+     "dur": 2.2,
+     "lines": [
+      {
+       "id": "r02",
+       "at": 0.3
+      }
+     ],
+     "show": "She hugs the card to her chest, eyes shining.",
+     "intent": {
+      "purpose": "climax",
+      "attention": "rose",
+      "feel": "intimate"
+     },
+     "cam": {
+      "size": "cu",
+      "on": "rose",
+      "side": -15,
+      "height": "eye",
+      "move": "push"
+     },
+     "act": [
+      {
+       "who": "rose",
+       "t": 0.0,
+       "do": "hug_prop",
+       "prop": "card",
+       "dur": 2.0,
+       "look": "sam",
+       "expr": "cry_smile"
+      }
+     ]
+    },
+    {
+     "id": "sh24",
+     "beat": "button",
+     "dur": 2.0,
+     "lines": [
+      {
+       "id": "d06",
+       "at": 0.9
+      }
+     ],
+     "show": "The grey cat sits on her step, licking a paw: the same cat that cost him the parcel.",
+     "intent": {
+      "purpose": "insert",
+      "attention": "cat.head"
+     },
+     "cam": {
+      "size": "insert",
+      "at": "cat.head",
+      "yaw": 0,
+      "dist": 1.35,
+      "height": "slight_high",
+      "key": 0.5
+     },
+     "act": [
+      {
+       "who": "cat",
+       "t": 0.0,
+       "do": "groom",
+       "dur": 2.0
+      },
+      {
+       "who": "sam",
+       "t": 0.0,
+       "do": "double_take",
+       "dur": 1.3,
+       "look": "cat",
+       "expr": "shock"
+      },
+      {
+       "who": "sam",
+       "t": 0.3,
+       "do": "sfx",
+       "kind": "meow"
+      }
+     ]
+    }
+   ],
+   "weather": [
+    "dust",
+    "shafts",
+    {
+     "kind": "petals",
+     "amount": 0.5
+    }
+   ]
+  },
+  {
+   "id": "sc5",
+   "set": "granny_house",
+   "time": "sunset",
+   "beat": "button",
+   "later": "A few seconds on: Sam has set the empty box down on the path and taken out his phone; Rose still holds the card.",
+   "ambience": "town",
+   "cast": {
+    "sam": {
+     "at": [
+      0.0,
+      1.6
+     ],
+     "yaw": 0
+    },
+    "rose": {
+     "mark": "door"
+    }
+   },
+   "props": {
+    "parcel": {
+     "at": [
+      0.75,
+      2.1
+     ],
+     "yaw": 20
+    },
+    "phone": {
+     "held_by": "sam",
+     "hands": "r",
+     "point": "up"
+    },
+    "cat": {
+     "at": [
+      1.05,
+      2.8
+     ],
+     "yaw": 0,
+     "pose": "sit",
+     "look": "sam"
+    },
+    "card": {
+     "held_by": "rose",
+     "hands": "r",
+     "spot": "low"
+    }
+   },
+   "start_expr": {
+    "sam": "tender",
+    "rose": "happy"
+   },
+   "start_look": {
+    "rose": "sam",
+    "sam": "phone"
+   },
+   "shots": [
+    {
+     "id": "sh25",
+     "beat": "button",
+     "dur": 2.6,
+     "lines": [
+      {
+       "id": "d07",
+       "at": 1.3
+      }
+     ],
+     "show": "His phone pings: a new order pops up over his head. His face drops.",
+     "intent": {
+      "purpose": "react",
+      "attention": "sam"
+     },
+     "cam": {
+      "size": "ms",
+      "on": "sam",
+      "side": 0,
+      "height": "slight_low",
+      "move": "push"
+     },
+     "act": [
+      {
+       "who": "sam",
+       "t": 0.15,
+       "do": "sfx",
+       "kind": "ding"
+      },
+      {
+       "who": "sam",
+       "t": 0.25,
+       "do": "badge",
+       "text": "NEW ORDER"
+      },
+      {
+       "who": "sam",
+       "t": 0.4,
+       "mood": "dread",
+       "expr": "surprise",
+       "mark": false
+      },
+      {
+       "who": "sam",
+       "t": 1.0,
+       "do": "sigh",
+       "dur": 1.6,
+       "expr": "exhausted",
+       "mark": false
+      }
+     ]
+    },
+    {
+     "id": "sh26",
+     "beat": "button",
+     "dur": 3.4,
+     "show": "He trudges back down the path into the sunset while she waves from the door, the cat beside her.",
+     "intent": {
+      "purpose": "isolate",
+      "attention": [
+       "sam",
+       "rose",
+       "cat"
+      ],
+      "feel": "lonely"
+     },
+     "cam": {
+      "size": "ws",
+      "on": "sam",
+      "side": 10,
+      "height": "high",
+      "move": "crane_up",
+      "lens": 22
+     },
+     "act": [
+      {
+       "who": "sam",
+       "t": 0.1,
+       "mood": "exhausted",
+       "do": "walk",
+       "to": "gate",
+       "speed": 0.8,
+       "expr": "sleepy",
+       "style": "tired"
+      },
+      {
+       "who": "rose",
+       "t": 0.6,
+       "do": "wave",
+       "dur": 2.0,
+       "expr": "joy",
+       "hand": "l"
+      }
+     ]
+    }
+   ],
+   "weather": [
+    "dust",
+    "shafts",
+    {
+     "kind": "fireflies",
+     "amount": 0.8
+    }
+   ]
+  }
+ ],
+ "dress": {
+  "granny_house": [
+   {
+    "model": "pine_tree",
+    "at": [
+     -7.6,
+     -1.2
+    ]
+   },
+   {
+    "model": "lamp_post",
+    "at": [
+     2.4,
+     -3.4
+    ]
+   },
+   {
+    "model": "trash_can",
+    "at": [
+     -2.6,
+     -3.6
+    ],
+    "yaw": 10
+   },
+   {
+    "model": "tree_oak",
+    "at": [
+     7.2,
+     -4.6
+    ]
+   }
+  ]
+ },
+ "vfx": "auto"
+}

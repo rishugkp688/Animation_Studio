@@ -1,0 +1,1734 @@
+[
+ {
+  "id": "sh01",
+  "beat": "hook",
+  "t0": 0.0,
+  "t1": 2.6,
+  "key_t": 1.56,
+  "size": "ws",
+  "subjects": [
+   "sam"
+  ],
+  "side": -35,
+  "move": "track",
+  "lines": [
+   {
+    "id": "n01",
+    "who": "sam",
+    "text": "Last delivery before sunset."
+   }
+  ],
+  "actors": [
+   {
+    "id": "sam",
+    "fill": 0.182,
+    "height": 0.38,
+    "eyes": [
+     0.5,
+     0.56
+    ],
+    "face_in_frame": true,
+    "facing": "front",
+    "facing_deg": 32,
+    "face_blocked_by": null,
+    "expr": "happy",
+    "subject": true
+   },
+   {
+    "id": "passer",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": [
+     4.25,
+     0.56
+    ],
+    "face_in_frame": false,
+    "facing": "profile",
+    "facing_deg": 97,
+    "face_blocked_by": null,
+    "expr": "calm",
+    "subject": false
+   }
+  ],
+  "flags": [],
+  "density": {
+   "sky": 0.319,
+   "surface": 0.188,
+   "things": 0.403,
+   "actors": 0.09,
+   "bare": 0.507,
+   "n_things": 6,
+   "layers": {
+    "fg": [
+     "sh01.frame0.lamp_post"
+    ],
+    "mid": [
+     "prop:bike",
+     "sam"
+    ],
+    "bg": [
+     "parked_car",
+     "shop0.shutter2-1",
+     "shop0.winframe1"
+    ]
+   }
+  },
+  "cheats": [
+   "lamp_post at fg_left"
+  ]
+ },
+ {
+  "id": "sh02",
+  "beat": "hook",
+  "t0": 2.6,
+  "t1": 4.0,
+  "key_t": 3.44,
+  "size": "mcu",
+  "subjects": [
+   "sam"
+  ],
+  "side": 25,
+  "move": "track",
+  "lines": [],
+  "actors": [
+   {
+    "id": "sam",
+    "fill": 0.799,
+    "height": 0.8,
+    "eyes": [
+     0.5,
+     0.66
+    ],
+    "face_in_frame": true,
+    "facing": "front",
+    "facing_deg": 20,
+    "face_blocked_by": null,
+    "expr": "happy",
+    "subject": true
+   },
+   {
+    "id": "passer",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": null,
+    "face_in_frame": false,
+    "facing": "profile",
+    "facing_deg": 90,
+    "face_blocked_by": null,
+    "expr": "calm",
+    "subject": false
+   }
+  ],
+  "flags": [],
+  "density": {
+   "sky": 0.271,
+   "surface": 0.021,
+   "things": 0.111,
+   "actors": 0.597,
+   "bare": 0.292,
+   "n_things": 4,
+   "layers": {
+    "fg": [],
+    "mid": [
+     "prop:parcel",
+     "sam"
+    ],
+    "bg": [
+     "lamp_s0",
+     "park_tree0"
+    ]
+   }
+  },
+  "cheats": []
+ },
+ {
+  "id": "sh03",
+  "beat": "easy",
+  "t0": 4.0,
+  "t1": 6.2,
+  "key_t": 5.32,
+  "size": "fs",
+  "subjects": [
+   "sam"
+  ],
+  "side": -70,
+  "move": "track",
+  "lines": [
+   {
+    "id": "n02",
+    "who": "sam",
+    "text": "Easy."
+   }
+  ],
+  "actors": [
+   {
+    "id": "sam",
+    "fill": 0.47,
+    "height": 0.71,
+    "eyes": [
+     0.5,
+     0.79
+    ],
+    "face_in_frame": true,
+    "facing": "back of head",
+    "facing_deg": 132,
+    "face_blocked_by": null,
+    "expr": "joy",
+    "subject": true
+   },
+   {
+    "id": "passer",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": [
+     1.12,
+     0.56
+    ],
+    "face_in_frame": false,
+    "facing": "three-quarter",
+    "facing_deg": 67,
+    "face_blocked_by": null,
+    "expr": "happy",
+    "subject": false
+   }
+  ],
+  "flags": [],
+  "density": {
+   "sky": 0.097,
+   "surface": 0.201,
+   "things": 0.403,
+   "actors": 0.299,
+   "bare": 0.299,
+   "n_things": 11,
+   "layers": {
+    "fg": [],
+    "mid": [
+     "prop:bike",
+     "prop:parcel",
+     "sam"
+    ],
+    "bg": [
+     "bench",
+     "road",
+     "shop2.door_lamp",
+     "shop2.shutter0-1",
+     "shop2.shutter11",
+     "shop2.winframe0",
+     "shop2.winframe1",
+     "shop2.winframe2"
+    ]
+   }
+  },
+  "cheats": []
+ },
+ {
+  "id": "sh04",
+  "beat": "easy",
+  "t0": 6.2,
+  "t1": 8.6,
+  "key_t": 7.64,
+  "size": "ws",
+  "subjects": [
+   "sam"
+  ],
+  "side": 165,
+  "move": "track",
+  "lines": [],
+  "actors": [
+   {
+    "id": "sam",
+    "fill": 0.253,
+    "height": 0.42,
+    "eyes": [
+     0.5,
+     0.57
+    ],
+    "face_in_frame": true,
+    "facing": "back of head",
+    "facing_deg": 164,
+    "face_blocked_by": null,
+    "expr": "joy",
+    "subject": true
+   },
+   {
+    "id": "passer",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": null,
+    "face_in_frame": false,
+    "facing": "front",
+    "facing_deg": 35,
+    "face_blocked_by": null,
+    "expr": "happy",
+    "subject": false
+   }
+  ],
+  "flags": [],
+  "density": {
+   "sky": 0.125,
+   "surface": 0.479,
+   "things": 0.292,
+   "actors": 0.104,
+   "bare": 0.604,
+   "n_things": 8,
+   "layers": {
+    "fg": [],
+    "mid": [
+     "prop:bike",
+     "sam"
+    ],
+    "bg": [
+     "park",
+     "park_bush5",
+     "park_tree4",
+     "prop:cat",
+     "prop:truck",
+     "sign"
+    ]
+   }
+  },
+  "cheats": []
+ },
+ {
+  "id": "sh05",
+  "beat": "turn",
+  "t0": 8.6,
+  "t1": 9.4,
+  "key_t": 8.64,
+  "size": "insert",
+  "subjects": [],
+  "side": 0,
+  "move": "drift",
+  "lines": [],
+  "actors": [
+   {
+    "id": "sam",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": null,
+    "face_in_frame": false,
+    "facing": "front",
+    "facing_deg": 25,
+    "face_blocked_by": null,
+    "expr": "joy",
+    "subject": false
+   },
+   {
+    "id": "passer",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": null,
+    "face_in_frame": false,
+    "facing": "front",
+    "facing_deg": 13,
+    "face_blocked_by": null,
+    "expr": "happy",
+    "subject": false
+   }
+  ],
+  "flags": [
+   "mostly set: actors fill 0% of the frame"
+  ],
+  "density": {
+   "sky": 0.0,
+   "surface": 0.347,
+   "things": 0.653,
+   "actors": 0.0,
+   "bare": 0.347,
+   "n_things": 2,
+   "layers": {
+    "fg": [],
+    "mid": [
+     "park_bush4",
+     "prop:cat"
+    ],
+    "bg": []
+   }
+  },
+  "cheats": []
+ },
+ {
+  "id": "sh06",
+  "beat": "turn",
+  "t0": 9.4,
+  "t1": 11.1,
+  "key_t": 10.42,
+  "size": "ws",
+  "subjects": [
+   "sam"
+  ],
+  "side": -85,
+  "move": "track",
+  "lines": [
+   {
+    "id": "d01",
+    "who": "sam",
+    "text": "Watch out!"
+   }
+  ],
+  "actors": [
+   {
+    "id": "sam",
+    "fill": 0.13,
+    "height": 0.39,
+    "eyes": [
+     0.49,
+     0.56
+    ],
+    "face_in_frame": true,
+    "facing": "three-quarter",
+    "facing_deg": 39,
+    "face_blocked_by": null,
+    "expr": "shock",
+    "subject": true
+   },
+   {
+    "id": "passer",
+    "fill": 0.016,
+    "height": 0.14,
+    "eyes": [
+     0.06,
+     0.37
+    ],
+    "face_in_frame": true,
+    "facing": "front",
+    "facing_deg": 6,
+    "face_blocked_by": null,
+    "expr": "happy",
+    "subject": false
+   }
+  ],
+  "flags": [],
+  "density": {
+   "sky": 0.354,
+   "surface": 0.333,
+   "things": 0.229,
+   "actors": 0.083,
+   "bare": 0.688,
+   "n_things": 9,
+   "layers": {
+    "fg": [],
+    "mid": [
+     "prop:bike",
+     "sam"
+    ],
+    "bg": [
+     "prop:cat",
+     "shop3.shutter21",
+     "shop4.shutter0-1",
+     "shop4.shutter01",
+     "shop4.shutter2-1",
+     "shop4.winframe0",
+     "shop4.winframe2"
+    ]
+   }
+  },
+  "cheats": []
+ },
+ {
+  "id": "sh07",
+  "beat": "turn",
+  "t0": 11.1,
+  "t1": 12.9,
+  "key_t": 11.82,
+  "size": "insert",
+  "subjects": [],
+  "side": 0,
+  "move": "drift",
+  "lines": [],
+  "actors": [
+   {
+    "id": "sam",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": null,
+    "face_in_frame": false,
+    "facing": "front",
+    "facing_deg": 1,
+    "face_blocked_by": null,
+    "expr": "gasp",
+    "subject": false
+   },
+   {
+    "id": "passer",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": null,
+    "face_in_frame": false,
+    "facing": "front",
+    "facing_deg": 3,
+    "face_blocked_by": null,
+    "expr": "happy",
+    "subject": false
+   }
+  ],
+  "flags": [
+   "mostly set: actors fill 0% of the frame"
+  ],
+  "density": {
+   "sky": 0.181,
+   "surface": 0.319,
+   "things": 0.5,
+   "actors": 0.0,
+   "bare": 0.5,
+   "n_things": 3,
+   "layers": {
+    "fg": [],
+    "mid": [
+     "prop:parcel",
+     "prop:truck"
+    ],
+    "bg": [
+     "parked_car2"
+    ]
+   }
+  },
+  "cheats": []
+ },
+ {
+  "id": "sh08",
+  "beat": "turn",
+  "t0": 12.9,
+  "t1": 14.7,
+  "key_t": 13.98,
+  "size": "cu",
+  "subjects": [
+   "sam"
+  ],
+  "side": 20,
+  "move": "dolly_zoom",
+  "lines": [
+   {
+    "id": "d02",
+    "who": "sam",
+    "text": "No, no, no!"
+   }
+  ],
+  "actors": [
+   {
+    "id": "sam",
+    "fill": 0.788,
+    "height": 0.79,
+    "eyes": [
+     0.5,
+     0.6
+    ],
+    "face_in_frame": true,
+    "facing": "front",
+    "facing_deg": 19,
+    "face_blocked_by": null,
+    "expr": "realise",
+    "subject": true
+   },
+   {
+    "id": "passer",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": null,
+    "face_in_frame": false,
+    "facing": "front",
+    "facing_deg": 12,
+    "face_blocked_by": null,
+    "expr": "happy",
+    "subject": false
+   }
+  ],
+  "flags": [],
+  "density": {
+   "sky": 0.069,
+   "surface": 0.0,
+   "things": 0.229,
+   "actors": 0.701,
+   "bare": 0.069,
+   "n_things": 2,
+   "layers": {
+    "fg": [],
+    "mid": [
+     "sam"
+    ],
+    "bg": [
+     "park_tree2"
+    ]
+   }
+  },
+  "cheats": []
+ },
+ {
+  "id": "sh09",
+  "beat": "chase",
+  "t0": 14.7,
+  "t1": 17.3,
+  "key_t": 16.26,
+  "size": "ws",
+  "subjects": [
+   "sam"
+  ],
+  "side": -60,
+  "move": "track",
+  "lines": [
+   {
+    "id": "d03",
+    "who": "sam",
+    "text": "Hey! Wait!"
+   }
+  ],
+  "actors": [
+   {
+    "id": "sam",
+    "fill": 0.18,
+    "height": 0.43,
+    "eyes": [
+     0.5,
+     0.5
+    ],
+    "face_in_frame": true,
+    "facing": "three-quarter",
+    "facing_deg": 52,
+    "face_blocked_by": null,
+    "expr": "determined",
+    "subject": true
+   },
+   {
+    "id": "passer",
+    "fill": 0.022,
+    "height": 0.13,
+    "eyes": [
+     0.66,
+     0.46
+    ],
+    "face_in_frame": true,
+    "facing": "front",
+    "facing_deg": 4,
+    "face_blocked_by": null,
+    "expr": "happy",
+    "subject": false
+   }
+  ],
+  "flags": [
+   "empty frame: 82% sky or bare surface, 12 things in view (dress the set, add a \"frame\" cheat, or find an angle with the world behind)"
+  ],
+  "density": {
+   "sky": 0.312,
+   "surface": 0.507,
+   "things": 0.069,
+   "actors": 0.111,
+   "bare": 0.819,
+   "n_things": 12,
+   "layers": {
+    "fg": [],
+    "mid": [
+     "sam"
+    ],
+    "bg": [
+     "lamp_n3",
+     "passer",
+     "prop:cat",
+     "shop3.door_lamp",
+     "shop3.flowerbox0",
+     "shop3.shutter11",
+     "shop3.winframe0",
+     "shop3.winframe2",
+     "shop4.shutter01",
+     "shop4.winframe0",
+     "shop4.winframe2"
+    ]
+   }
+  },
+  "cheats": []
+ },
+ {
+  "id": "sh10",
+  "beat": "chase",
+  "t0": 17.3,
+  "t1": 19.7,
+  "key_t": 18.74,
+  "size": "ws",
+  "subjects": [
+   "sam"
+  ],
+  "side": -50,
+  "move": "track",
+  "lines": [],
+  "actors": [
+   {
+    "id": "sam",
+    "fill": 0.21,
+    "height": 0.43,
+    "eyes": [
+     0.5,
+     0.49
+    ],
+    "face_in_frame": true,
+    "facing": "three-quarter",
+    "facing_deg": 45,
+    "face_blocked_by": null,
+    "expr": "determined",
+    "subject": true
+   },
+   {
+    "id": "oldman",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": null,
+    "face_in_frame": false,
+    "facing": "three-quarter",
+    "facing_deg": 67,
+    "face_blocked_by": null,
+    "expr": "calm",
+    "subject": false
+   }
+  ],
+  "flags": [],
+  "density": {
+   "sky": 0.368,
+   "surface": 0.222,
+   "things": 0.264,
+   "actors": 0.146,
+   "bare": 0.59,
+   "n_things": 4,
+   "layers": {
+    "fg": [],
+    "mid": [
+     "sam"
+    ],
+    "bg": [
+     "bench0",
+     "sh10.frame0.pine_tree",
+     "tree0"
+    ]
+   }
+  },
+  "cheats": [
+   "pine_tree at bg_right"
+  ]
+ },
+ {
+  "id": "sh11",
+  "beat": "chase",
+  "t0": 19.7,
+  "t1": 21.5,
+  "key_t": 20.78,
+  "size": "mcu",
+  "subjects": [
+   "sam"
+  ],
+  "side": 10,
+  "move": "track",
+  "lines": [],
+  "actors": [
+   {
+    "id": "sam",
+    "fill": 0.8,
+    "height": 0.8,
+    "eyes": [
+     0.48,
+     0.66
+    ],
+    "face_in_frame": true,
+    "facing": "front",
+    "facing_deg": 12,
+    "face_blocked_by": null,
+    "expr": "determined+extra:sweat",
+    "subject": true
+   },
+   {
+    "id": "oldman",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": null,
+    "face_in_frame": false,
+    "facing": "three-quarter",
+    "facing_deg": 60,
+    "face_blocked_by": null,
+    "expr": "calm",
+    "subject": false
+   }
+  ],
+  "flags": [],
+  "density": {
+   "sky": 0.215,
+   "surface": 0.042,
+   "things": 0.097,
+   "actors": 0.646,
+   "bare": 0.257,
+   "n_things": 2,
+   "layers": {
+    "fg": [],
+    "mid": [
+     "sam"
+    ],
+    "bg": [
+     "tree1"
+    ]
+   }
+  },
+  "cheats": []
+ },
+ {
+  "id": "sh12",
+  "beat": "chase",
+  "t0": 21.5,
+  "t1": 23.7,
+  "key_t": 22.82,
+  "size": "ms",
+  "subjects": [
+   "oldman"
+  ],
+  "side": 25,
+  "move": "drift",
+  "lines": [],
+  "actors": [
+   {
+    "id": "sam",
+    "fill": 1.0,
+    "height": 1.0,
+    "eyes": null,
+    "face_in_frame": false,
+    "facing": "back of head",
+    "facing_deg": 178,
+    "face_blocked_by": null,
+    "expr": "determined+extra:sweat",
+    "subject": false
+   },
+   {
+    "id": "oldman",
+    "fill": 0.677,
+    "height": 0.68,
+    "eyes": [
+     0.5,
+     0.72
+    ],
+    "face_in_frame": true,
+    "facing": "front",
+    "facing_deg": 11,
+    "face_blocked_by": null,
+    "expr": "happy",
+    "subject": true
+   }
+  ],
+  "flags": [
+   "flat frame: nothing in the foreground or the background (a \"frame\" cheat at fg_left/fg_right or bg_*)"
+  ],
+  "density": {
+   "sky": 0.278,
+   "surface": 0.035,
+   "things": 0.257,
+   "actors": 0.431,
+   "bare": 0.312,
+   "n_things": 3,
+   "layers": {
+    "fg": [],
+    "mid": [
+     "bench1",
+     "oldman",
+     "sh12.frame0.flower_bed"
+    ],
+    "bg": []
+   }
+  },
+  "cheats": [
+   "flower_bed at fg_left"
+  ]
+ },
+ {
+  "id": "sh13",
+  "beat": "catch",
+  "t0": 23.7,
+  "t1": 26.3,
+  "key_t": 25.26,
+  "size": "ws",
+  "subjects": [
+   "officer"
+  ],
+  "side": -120,
+  "move": "drift",
+  "lines": [],
+  "actors": [
+   {
+    "id": "officer",
+    "fill": 0.195,
+    "height": 0.47,
+    "eyes": [
+     0.5,
+     0.5
+    ],
+    "face_in_frame": true,
+    "facing": "back of head",
+    "facing_deg": 177,
+    "face_blocked_by": null,
+    "expr": "calm",
+    "subject": true
+   },
+   {
+    "id": "sam",
+    "fill": 0.004,
+    "height": 0.06,
+    "eyes": [
+     0.39,
+     0.49
+    ],
+    "face_in_frame": true,
+    "facing": "front",
+    "facing_deg": 3,
+    "face_blocked_by": null,
+    "expr": "determined",
+    "subject": false
+   }
+  ],
+  "flags": [
+   "empty frame: 72% sky or bare surface, 5 things in view (dress the set, add a \"frame\" cheat, or find an angle with the world behind)"
+  ],
+  "density": {
+   "sky": 0.41,
+   "surface": 0.306,
+   "things": 0.146,
+   "actors": 0.139,
+   "bare": 0.715,
+   "n_things": 5,
+   "layers": {
+    "fg": [],
+    "mid": [
+     "bin",
+     "officer"
+    ],
+    "bg": [
+     "house0",
+     "prop:truck",
+     "sam"
+    ]
+   }
+  },
+  "cheats": []
+ },
+ {
+  "id": "sh14",
+  "beat": "catch",
+  "t0": 26.3,
+  "t1": 27.4,
+  "key_t": 26.96,
+  "size": "insert",
+  "subjects": [],
+  "side": 0,
+  "move": "drift",
+  "lines": [],
+  "actors": [
+   {
+    "id": "sam",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": null,
+    "face_in_frame": false,
+    "facing": "front",
+    "facing_deg": 1,
+    "face_blocked_by": null,
+    "expr": "determined",
+    "subject": false
+   },
+   {
+    "id": "officer",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": null,
+    "face_in_frame": false,
+    "facing": "front",
+    "facing_deg": 2,
+    "face_blocked_by": null,
+    "expr": "calm",
+    "subject": false
+   }
+  ],
+  "flags": [
+   "mostly set: actors fill 0% of the frame"
+  ],
+  "density": {
+   "sky": 0.146,
+   "surface": 0.076,
+   "things": 0.778,
+   "actors": 0.0,
+   "bare": 0.222,
+   "n_things": 4,
+   "layers": {
+    "fg": [],
+    "mid": [
+     "signal",
+     "signal_amber",
+     "signal_green",
+     "signal_red"
+    ],
+    "bg": []
+   }
+  },
+  "cheats": []
+ },
+ {
+  "id": "sh15",
+  "beat": "catch",
+  "t0": 27.4,
+  "t1": 30.6,
+  "key_t": 29.32,
+  "size": "fs",
+  "subjects": [
+   "sam"
+  ],
+  "side": -76,
+  "move": "track",
+  "lines": [],
+  "actors": [
+   {
+    "id": "sam",
+    "fill": 0.49,
+    "height": 0.7,
+    "eyes": [
+     0.5,
+     0.69
+    ],
+    "face_in_frame": true,
+    "facing": "profile",
+    "facing_deg": 72,
+    "face_blocked_by": null,
+    "expr": "determined",
+    "subject": true
+   },
+   {
+    "id": "officer",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": null,
+    "face_in_frame": false,
+    "facing": "front",
+    "facing_deg": 7,
+    "face_blocked_by": null,
+    "expr": "surprise",
+    "subject": false
+   }
+  ],
+  "flags": [],
+  "density": {
+   "sky": 0.271,
+   "surface": 0.076,
+   "things": 0.382,
+   "actors": 0.271,
+   "bare": 0.347,
+   "n_things": 2,
+   "layers": {
+    "fg": [
+     "sh15.frame0.trash_can"
+    ],
+    "mid": [
+     "sam"
+    ],
+    "bg": []
+   }
+  },
+  "cheats": [
+   "trash_can at fg_right",
+   "street_sign at bg_left"
+  ]
+ },
+ {
+  "id": "sh16",
+  "beat": "catch",
+  "t0": 30.6,
+  "t1": 32.9,
+  "key_t": 31.98,
+  "size": "fs",
+  "subjects": [
+   "sam"
+  ],
+  "side": -100,
+  "move": "push",
+  "lines": [
+   {
+    "id": "d04",
+    "who": "sam",
+    "text": "Got you."
+   }
+  ],
+  "actors": [
+   {
+    "id": "sam",
+    "fill": 0.406,
+    "height": 0.69,
+    "eyes": [
+     0.5,
+     0.72
+    ],
+    "face_in_frame": true,
+    "facing": "profile",
+    "facing_deg": 96,
+    "face_blocked_by": null,
+    "expr": "joy",
+    "subject": true
+   },
+   {
+    "id": "officer",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": null,
+    "face_in_frame": false,
+    "facing": "front",
+    "facing_deg": 20,
+    "face_blocked_by": null,
+    "expr": "surprise",
+    "subject": false
+   }
+  ],
+  "flags": [],
+  "density": {
+   "sky": 0.0,
+   "surface": 0.549,
+   "things": 0.229,
+   "actors": 0.222,
+   "bare": 0.549,
+   "n_things": 13,
+   "layers": {
+    "fg": [],
+    "mid": [
+     "prop:truck",
+     "sam"
+    ],
+    "bg": [
+     "road",
+     "shop0.shutter01",
+     "shop0.shutter21",
+     "shop0.winbar_v0",
+     "shop0.winframe2",
+     "shop1.door",
+     "shop1.door_lamp",
+     "shop1.shutter11",
+     "shop1.shutter2-1",
+     "shop1.winbar_h1",
+     "shop1.winframe2"
+    ]
+   }
+  },
+  "cheats": []
+ },
+ {
+  "id": "sh17",
+  "beat": "catch",
+  "t0": 32.9,
+  "t1": 35.3,
+  "key_t": 34.34,
+  "size": "cu",
+  "subjects": [
+   "sam"
+  ],
+  "side": 25,
+  "move": "drift",
+  "lines": [],
+  "actors": [
+   {
+    "id": "sam",
+    "fill": 0.814,
+    "height": 0.81,
+    "eyes": [
+     0.5,
+     0.6
+    ],
+    "face_in_frame": true,
+    "facing": "front",
+    "facing_deg": 21,
+    "face_blocked_by": null,
+    "expr": "relieved",
+    "subject": true
+   },
+   {
+    "id": "officer",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": null,
+    "face_in_frame": false,
+    "facing": "front",
+    "facing_deg": 5,
+    "face_blocked_by": null,
+    "expr": "happy",
+    "subject": false
+   }
+  ],
+  "flags": [],
+  "density": {
+   "sky": 0.194,
+   "surface": 0.028,
+   "things": 0.458,
+   "actors": 0.319,
+   "bare": 0.222,
+   "n_things": 2,
+   "layers": {
+    "fg": [
+     "prop:truck"
+    ],
+    "mid": [
+     "sam"
+    ],
+    "bg": []
+   }
+  },
+  "cheats": []
+ },
+ {
+  "id": "sh18",
+  "beat": "gift",
+  "t0": 35.3,
+  "t1": 38.9,
+  "key_t": 37.46,
+  "size": "ws",
+  "subjects": [
+   "rose"
+  ],
+  "side": 0,
+  "move": "crane_down",
+  "lines": [],
+  "actors": [
+   {
+    "id": "rose",
+    "fill": 0.089,
+    "height": 0.23,
+    "eyes": [
+     0.5,
+     0.49
+    ],
+    "face_in_frame": true,
+    "facing": "front",
+    "facing_deg": 1,
+    "face_blocked_by": null,
+    "expr": "hopeful",
+    "subject": true
+   },
+   {
+    "id": "sam",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": [
+     -0.1,
+     -1.67
+    ],
+    "face_in_frame": false,
+    "facing": "front",
+    "facing_deg": 15,
+    "face_blocked_by": null,
+    "expr": "exhausted",
+    "subject": false
+   }
+  ],
+  "flags": [
+   "empty frame: 72% sky or bare surface, 4 things in view (dress the set, add a \"frame\" cheat, or find an angle with the world behind)",
+   "flat frame: nothing in the foreground or the background (a \"frame\" cheat at fg_left/fg_right or bg_*)"
+  ],
+  "density": {
+   "sky": 0.0,
+   "surface": 0.715,
+   "things": 0.236,
+   "actors": 0.049,
+   "bare": 0.715,
+   "n_things": 4,
+   "layers": {
+    "fg": [],
+    "mid": [
+     "cottage",
+     "prop:cat",
+     "rose",
+     "sh18.frame0.bush_round"
+    ],
+    "bg": []
+   }
+  },
+  "cheats": [
+   "bush_round at fg_left"
+  ]
+ },
+ {
+  "id": "sh19",
+  "beat": "gift",
+  "t0": 38.9,
+  "t1": 40.7,
+  "key_t": 39.98,
+  "size": "mcu",
+  "subjects": [
+   "rose"
+  ],
+  "side": 10,
+  "move": "push",
+  "lines": [],
+  "actors": [
+   {
+    "id": "rose",
+    "fill": 0.793,
+    "height": 0.79,
+    "eyes": [
+     0.5,
+     0.66
+    ],
+    "face_in_frame": true,
+    "facing": "front",
+    "facing_deg": 10,
+    "face_blocked_by": null,
+    "expr": "joy",
+    "subject": true
+   },
+   {
+    "id": "sam",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": null,
+    "face_in_frame": false,
+    "facing": "front",
+    "facing_deg": 31,
+    "face_blocked_by": null,
+    "expr": "exhausted",
+    "subject": false
+   }
+  ],
+  "flags": [],
+  "density": {
+   "sky": 0.0,
+   "surface": 0.062,
+   "things": 0.278,
+   "actors": 0.66,
+   "bare": 0.062,
+   "n_things": 2,
+   "layers": {
+    "fg": [],
+    "mid": [
+     "cottage",
+     "rose"
+    ],
+    "bg": []
+   }
+  },
+  "cheats": []
+ },
+ {
+  "id": "sh20",
+  "beat": "gift",
+  "t0": 40.7,
+  "t1": 43.9,
+  "key_t": 42.62,
+  "size": "two",
+  "subjects": [
+   "sam",
+   "rose"
+  ],
+  "side": 65,
+  "move": "drift",
+  "lines": [
+   {
+    "id": "d05",
+    "who": "sam",
+    "text": "Delivery for Mrs. Rose."
+   }
+  ],
+  "actors": [
+   {
+    "id": "sam",
+    "fill": 0.449,
+    "height": 0.6,
+    "eyes": [
+     0.59,
+     0.62
+    ],
+    "face_in_frame": true,
+    "facing": "back of head",
+    "facing_deg": 150,
+    "face_blocked_by": null,
+    "expr": "tender",
+    "subject": true
+   },
+   {
+    "id": "rose",
+    "fill": 0.287,
+    "height": 0.45,
+    "eyes": [
+     0.43,
+     0.66
+    ],
+    "face_in_frame": true,
+    "facing": "front",
+    "facing_deg": 19,
+    "face_blocked_by": null,
+    "expr": "happy",
+    "subject": true
+   }
+  ],
+  "flags": [
+   "flat frame: nothing in the foreground or the background (a \"frame\" cheat at fg_left/fg_right or bg_*)"
+  ],
+  "density": {
+   "sky": 0.0,
+   "surface": 0.528,
+   "things": 0.153,
+   "actors": 0.319,
+   "bare": 0.528,
+   "n_things": 4,
+   "layers": {
+    "fg": [],
+    "mid": [
+     "cottage",
+     "prop:cat",
+     "rose",
+     "sam"
+    ],
+    "bg": []
+   }
+  },
+  "cheats": []
+ },
+ {
+  "id": "sh21",
+  "beat": "gift",
+  "t0": 43.9,
+  "t1": 46.3,
+  "key_t": 45.34,
+  "size": "ms",
+  "subjects": [
+   "rose"
+  ],
+  "side": 32,
+  "move": "push",
+  "lines": [
+   {
+    "id": "r01",
+    "who": "rose",
+    "text": "It's from my grandson."
+   }
+  ],
+  "actors": [
+   {
+    "id": "sam",
+    "fill": 0.725,
+    "height": 0.96,
+    "eyes": [
+     0.17,
+     0.72
+    ],
+    "face_in_frame": true,
+    "facing": "back of head",
+    "facing_deg": 134,
+    "face_blocked_by": null,
+    "expr": "tender",
+    "subject": false
+   },
+   {
+    "id": "rose",
+    "fill": 0.682,
+    "height": 0.83,
+    "eyes": [
+     0.5,
+     0.72
+    ],
+    "face_in_frame": true,
+    "facing": "front",
+    "facing_deg": 33,
+    "face_blocked_by": null,
+    "expr": "touched",
+    "subject": true
+   }
+  ],
+  "flags": [],
+  "density": {
+   "sky": 0.0,
+   "surface": 0.062,
+   "things": 0.194,
+   "actors": 0.743,
+   "bare": 0.062,
+   "n_things": 3,
+   "layers": {
+    "fg": [
+     "sam"
+    ],
+    "mid": [
+     "cottage",
+     "rose"
+    ],
+    "bg": []
+   }
+  },
+  "cheats": []
+ },
+ {
+  "id": "sh23",
+  "beat": "gift",
+  "t0": 46.3,
+  "t1": 48.5,
+  "key_t": 47.62,
+  "size": "cu",
+  "subjects": [
+   "rose"
+  ],
+  "side": -27,
+  "move": "push",
+  "lines": [
+   {
+    "id": "r02",
+    "who": "rose",
+    "text": "He made it himself."
+   }
+  ],
+  "actors": [
+   {
+    "id": "sam",
+    "fill": 0.902,
+    "height": 0.9,
+    "eyes": [
+     1.11,
+     0.51
+    ],
+    "face_in_frame": false,
+    "facing": "back of head",
+    "facing_deg": 134,
+    "face_blocked_by": null,
+    "expr": "tender",
+    "subject": false
+   },
+   {
+    "id": "rose",
+    "fill": 0.79,
+    "height": 0.79,
+    "eyes": [
+     0.5,
+     0.6
+    ],
+    "face_in_frame": true,
+    "facing": "front",
+    "facing_deg": 22,
+    "face_blocked_by": null,
+    "expr": "cry_smile",
+    "subject": true
+   }
+  ],
+  "flags": [],
+  "density": {
+   "sky": 0.0,
+   "surface": 0.028,
+   "things": 0.236,
+   "actors": 0.736,
+   "bare": 0.028,
+   "n_things": 4,
+   "layers": {
+    "fg": [
+     "sam"
+    ],
+    "mid": [
+     "cottage",
+     "prop:card",
+     "rose"
+    ],
+    "bg": []
+   }
+  },
+  "cheats": []
+ },
+ {
+  "id": "sh24",
+  "beat": "button",
+  "t0": 48.5,
+  "t1": 50.5,
+  "key_t": 49.5,
+  "size": "insert",
+  "subjects": [],
+  "side": 0,
+  "move": "drift",
+  "lines": [
+   {
+    "id": "d06",
+    "who": "sam",
+    "text": "You!"
+   }
+  ],
+  "actors": [
+   {
+    "id": "sam",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": [
+     -3.57,
+     2.18
+    ],
+    "face_in_frame": false,
+    "facing": "profile",
+    "facing_deg": 72,
+    "face_blocked_by": null,
+    "expr": "shock",
+    "subject": false
+   },
+   {
+    "id": "rose",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": [
+     -1.9,
+     1.69
+    ],
+    "face_in_frame": false,
+    "facing": "front",
+    "facing_deg": 35,
+    "face_blocked_by": null,
+    "expr": "cry_smile",
+    "subject": false
+   }
+  ],
+  "flags": [
+   "mostly set: actors fill 0% of the frame"
+  ],
+  "density": {
+   "sky": 0.0,
+   "surface": 0.618,
+   "things": 0.382,
+   "actors": 0.0,
+   "bare": 0.618,
+   "n_things": 1,
+   "layers": {
+    "fg": [],
+    "mid": [
+     "prop:cat"
+    ],
+    "bg": []
+   }
+  },
+  "cheats": []
+ },
+ {
+  "id": "sh25",
+  "beat": "button",
+  "t0": 50.5,
+  "t1": 53.1,
+  "key_t": 52.06,
+  "size": "ms",
+  "subjects": [
+   "sam"
+  ],
+  "side": 0,
+  "move": "push",
+  "lines": [
+   {
+    "id": "d07",
+    "who": "sam",
+    "text": "Last delivery."
+   }
+  ],
+  "actors": [
+   {
+    "id": "sam",
+    "fill": 0.734,
+    "height": 0.88,
+    "eyes": [
+     0.5,
+     0.71
+    ],
+    "face_in_frame": true,
+    "facing": "three-quarter",
+    "facing_deg": 62,
+    "face_blocked_by": null,
+    "expr": "exhausted",
+    "subject": true
+   },
+   {
+    "id": "rose",
+    "fill": 0.373,
+    "height": 0.53,
+    "eyes": [
+     0.62,
+     0.64
+    ],
+    "face_in_frame": true,
+    "facing": "front",
+    "facing_deg": 2,
+    "face_blocked_by": "sam's torso",
+    "expr": "happy",
+    "subject": false
+   }
+  ],
+  "flags": [],
+  "density": {
+   "sky": 0.0,
+   "surface": 0.458,
+   "things": 0.049,
+   "actors": 0.493,
+   "bare": 0.458,
+   "n_things": 2,
+   "layers": {
+    "fg": [],
+    "mid": [
+     "sam"
+    ],
+    "bg": [
+     "cottage"
+    ]
+   }
+  },
+  "cheats": []
+ },
+ {
+  "id": "sh26",
+  "beat": "button",
+  "t0": 53.1,
+  "t1": 56.5,
+  "key_t": 55.14,
+  "size": "ws",
+  "subjects": [
+   "sam"
+  ],
+  "side": 10,
+  "move": "crane_up",
+  "lines": [],
+  "actors": [
+   {
+    "id": "sam",
+    "fill": 0.048,
+    "height": 0.16,
+    "eyes": [
+     0.5,
+     0.49
+    ],
+    "face_in_frame": true,
+    "facing": "front",
+    "facing_deg": 11,
+    "face_blocked_by": null,
+    "expr": "sleepy",
+    "subject": true
+   },
+   {
+    "id": "rose",
+    "fill": 0.047,
+    "height": 0.17,
+    "eyes": [
+     0.59,
+     0.71
+    ],
+    "face_in_frame": true,
+    "facing": "front",
+    "facing_deg": 6,
+    "face_blocked_by": null,
+    "expr": "joy",
+    "subject": false
+   }
+  ],
+  "flags": [
+   "empty frame: 83% sky or bare surface, 8 things in view (dress the set, add a \"frame\" cheat, or find an angle with the world behind)"
+  ],
+  "density": {
+   "sky": 0.0,
+   "surface": 0.826,
+   "things": 0.118,
+   "actors": 0.056,
+   "bare": 0.826,
+   "n_things": 8,
+   "layers": {
+    "fg": [],
+    "mid": [
+     "fence_l",
+     "flowers0",
+     "postbox",
+     "prop:parcel",
+     "rose",
+     "sam"
+    ],
+    "bg": [
+     "cottage",
+     "oak"
+    ]
+   }
+  },
+  "cheats": []
+ }
+]

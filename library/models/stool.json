@@ -42,5 +42,44 @@
  ],
  "polys": 1994,
  "builder": "furniture.stool",
- "fingerprint": "0a2c7159d66d"
+ "fingerprint": "0a2c7159d66d",
+ "license": {
+  "source": "own",
+  "spdx": "own",
+  "author": "Blocky Studio procedural builder furniture.stool",
+  "url": null
+ },
+ "style": "blocky",
+ "placement": {
+  "on": "floor",
+  "clearance": 0.45,
+  "indoor": true,
+  "outdoor": false,
+  "zones": [
+   "kitchen",
+   "room"
+  ],
+  "near": [],
+  "avoid": [
+   "door",
+   "doorstep"
+  ],
+  "scale": [
+   0.9,
+   1.1
+  ]
+ },
+ "affordances": {
+  "sit": [
+   {
+    "at": [
+     0,
+     0,
+     0.5
+    ],
+    "yaw": 0,
+    "kind": "chair"
+   }
+  ]
+ }
 }

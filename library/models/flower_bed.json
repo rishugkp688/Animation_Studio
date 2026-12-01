@@ -34,5 +34,34 @@
  ],
  "polys": 8460,
  "builder": "outdoor.flower_bed",
- "fingerprint": "b9318fd4fcb2"
+ "fingerprint": "b9318fd4fcb2",
+ "license": {
+  "source": "own",
+  "spdx": "own",
+  "author": "Blocky Studio procedural builder outdoor.flower_bed",
+  "url": null
+ },
+ "style": "blocky",
+ "placement": {
+  "on": "floor",
+  "clearance": 0.05,
+  "indoor": false,
+  "outdoor": true,
+  "zones": [
+   "yard",
+   "garden",
+   "lawn"
+  ],
+  "near": [
+   "fence",
+   "house",
+   "bush"
+  ],
+  "avoid": [],
+  "scale": [
+   0.8,
+   1.3
+  ]
+ },
+ "affordances": {}
 }

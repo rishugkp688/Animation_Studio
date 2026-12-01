@@ -85,5 +85,35 @@
  ],
  "polys": 1132,
  "builder": "furniture.dining_table",
- "fingerprint": "2290ff87f5b4"
+ "fingerprint": "2290ff87f5b4",
+ "license": {
+  "source": "own",
+  "spdx": "own",
+  "author": "Blocky Studio procedural builder furniture.dining_table",
+  "url": null
+ },
+ "style": "blocky",
+ "placement": {
+  "on": "floor",
+  "clearance": 0.3,
+  "indoor": true,
+  "outdoor": false,
+  "zones": [
+   "room"
+  ],
+  "near": [],
+  "avoid": [
+   "door",
+   "doorstep"
+  ],
+  "scale": [
+   0.9,
+   1.1
+  ]
+ },
+ "affordances": {
+  "put_on": {
+   "z": 0.91
+  }
+ }
 }

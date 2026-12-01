@@ -1,0 +1,2110 @@
+[
+ {
+  "cell": "stand/wave/joy",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "stand/wave/grief",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "stand/wave/dread",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "stand/wave/anger",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "stand/wave/pride",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "stand/point/joy",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "stand/point/grief",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "stand/point/dread",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "stand/point/anger",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "stand/point/pride",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "stand/nod/joy",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "stand/nod/grief",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "stand/nod/dread",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "stand/nod/anger",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "stand/nod/pride",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "stand/shake_head/joy",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "stand/shake_head/grief",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "stand/shake_head/dread",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "stand/shake_head/anger",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "stand/shake_head/pride",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "stand/shrug/joy",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "stand/shrug/grief",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "stand/shrug/dread",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "stand/shrug/anger",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "stand/shrug/pride",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "stand/hand_chest/joy",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "stand/hand_chest/grief",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "stand/hand_chest/dread",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "stand/hand_chest/anger",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "stand/hand_chest/pride",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "stand/think/joy",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "stand/think/grief",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "stand/think/dread",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "stand/think/anger",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "stand/think/pride",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "stand/look_around/joy",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "stand/look_around/grief",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "stand/look_around/dread",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "stand/look_around/anger",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "stand/look_around/pride",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "stand/cheer/joy",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "stand/cheer/grief",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "stand/cheer/dread",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "stand/cheer/anger",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "stand/cheer/pride",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "stand/facepalm/joy",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "stand/facepalm/grief",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "stand/facepalm/dread",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "stand/facepalm/anger",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "stand/facepalm/pride",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "walk/wave/joy",
+  "ok": false,
+  "errors": 1,
+  "slide": false,
+  "rules": [
+   "motion.pop"
+  ]
+ },
+ {
+  "cell": "walk/wave/grief",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "walk/wave/dread",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "walk/wave/anger",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "walk/wave/pride",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "walk/point/joy",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "walk/point/grief",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "walk/point/dread",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "walk/point/anger",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "walk/point/pride",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "walk/nod/joy",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "walk/nod/grief",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "walk/nod/dread",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "walk/nod/anger",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "walk/nod/pride",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "walk/shake_head/joy",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "walk/shake_head/grief",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "walk/shake_head/dread",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "walk/shake_head/anger",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "walk/shake_head/pride",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "walk/shrug/joy",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "walk/shrug/grief",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "walk/shrug/dread",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "walk/shrug/anger",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "walk/shrug/pride",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "walk/hand_chest/joy",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "walk/hand_chest/grief",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "walk/hand_chest/dread",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "walk/hand_chest/anger",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "walk/hand_chest/pride",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "walk/think/joy",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "walk/think/grief",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "walk/think/dread",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "walk/think/anger",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "walk/think/pride",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "walk/look_around/joy",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "walk/look_around/grief",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "walk/look_around/dread",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "walk/look_around/anger",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "walk/look_around/pride",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "walk/cheer/joy",
+  "ok": false,
+  "errors": 1,
+  "slide": false,
+  "rules": [
+   "motion.pop"
+  ]
+ },
+ {
+  "cell": "walk/cheer/grief",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "walk/cheer/dread",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "walk/cheer/anger",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "walk/cheer/pride",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "walk/facepalm/joy",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "walk/facepalm/grief",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "walk/facepalm/dread",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "walk/facepalm/anger",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "walk/facepalm/pride",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "run/wave/joy",
+  "ok": false,
+  "errors": 2,
+  "slide": false,
+  "rules": [
+   "motion.pop"
+  ]
+ },
+ {
+  "cell": "run/wave/grief",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "run/wave/dread",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "run/wave/anger",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "run/wave/pride",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "run/point/joy",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "run/point/grief",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "run/point/dread",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "run/point/anger",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "run/point/pride",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "run/nod/joy",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "run/nod/grief",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "run/nod/dread",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "run/nod/anger",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "run/nod/pride",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "run/shake_head/joy",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "run/shake_head/grief",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "run/shake_head/dread",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "run/shake_head/anger",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "run/shake_head/pride",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "run/shrug/joy",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "run/shrug/grief",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "run/shrug/dread",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "run/shrug/anger",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "run/shrug/pride",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "run/hand_chest/joy",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "run/hand_chest/grief",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "run/hand_chest/dread",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "run/hand_chest/anger",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "run/hand_chest/pride",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "run/think/joy",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "run/think/grief",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "run/think/dread",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "run/think/anger",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "run/think/pride",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "run/look_around/joy",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "run/look_around/grief",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "run/look_around/dread",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "run/look_around/anger",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "run/look_around/pride",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "run/cheer/joy",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "run/cheer/grief",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "run/cheer/dread",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "run/cheer/anger",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "run/cheer/pride",
+  "ok": false,
+  "errors": 1,
+  "slide": false,
+  "rules": [
+   "motion.pop"
+  ]
+ },
+ {
+  "cell": "run/facepalm/joy",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "run/facepalm/grief",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "run/facepalm/dread",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "run/facepalm/anger",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "run/facepalm/pride",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "sit/wave/joy",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "sit/wave/grief",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "sit/wave/dread",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "sit/wave/anger",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "sit/wave/pride",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "sit/point/joy",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "sit/point/grief",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "sit/point/dread",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "sit/point/anger",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "sit/point/pride",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "sit/nod/joy",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "sit/nod/grief",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "sit/nod/dread",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "sit/nod/anger",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "sit/nod/pride",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "sit/shake_head/joy",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "sit/shake_head/grief",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "sit/shake_head/dread",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "sit/shake_head/anger",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "sit/shake_head/pride",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "sit/shrug/joy",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "sit/shrug/grief",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "sit/shrug/dread",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "sit/shrug/anger",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "sit/shrug/pride",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "sit/hand_chest/joy",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "sit/hand_chest/grief",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "sit/hand_chest/dread",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "sit/hand_chest/anger",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "sit/hand_chest/pride",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "sit/think/joy",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "sit/think/grief",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "sit/think/dread",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "sit/think/anger",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "sit/think/pride",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "sit/look_around/joy",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "sit/look_around/grief",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "sit/look_around/dread",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "sit/look_around/anger",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "sit/look_around/pride",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "sit/cheer/joy",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "sit/cheer/grief",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "sit/cheer/dread",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "sit/cheer/anger",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "sit/cheer/pride",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "sit/facepalm/joy",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "sit/facepalm/grief",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "sit/facepalm/dread",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "sit/facepalm/anger",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "sit/facepalm/pride",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "crouch/wave/joy",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "crouch/wave/grief",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "crouch/wave/dread",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "crouch/wave/anger",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "crouch/wave/pride",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "crouch/point/joy",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "crouch/point/grief",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "crouch/point/dread",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "crouch/point/anger",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "crouch/point/pride",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "crouch/nod/joy",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "crouch/nod/grief",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "crouch/nod/dread",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "crouch/nod/anger",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "crouch/nod/pride",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "crouch/shake_head/joy",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "crouch/shake_head/grief",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "crouch/shake_head/dread",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "crouch/shake_head/anger",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "crouch/shake_head/pride",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "crouch/shrug/joy",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "crouch/shrug/grief",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "crouch/shrug/dread",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "crouch/shrug/anger",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "crouch/shrug/pride",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "crouch/hand_chest/joy",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "crouch/hand_chest/grief",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "crouch/hand_chest/dread",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "crouch/hand_chest/anger",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "crouch/hand_chest/pride",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "crouch/think/joy",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "crouch/think/grief",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "crouch/think/dread",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "crouch/think/anger",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "crouch/think/pride",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "crouch/look_around/joy",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "crouch/look_around/grief",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "crouch/look_around/dread",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "crouch/look_around/anger",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "crouch/look_around/pride",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "crouch/cheer/joy",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "crouch/cheer/grief",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "crouch/cheer/dread",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "crouch/cheer/anger",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "crouch/cheer/pride",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "crouch/facepalm/joy",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "crouch/facepalm/grief",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "crouch/facepalm/dread",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "crouch/facepalm/anger",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "crouch/facepalm/pride",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "ride/wave/joy",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "ride/wave/grief",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "ride/wave/dread",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "ride/wave/anger",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "ride/wave/pride",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "ride/point/joy",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "ride/point/grief",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "ride/point/dread",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "ride/point/anger",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "ride/point/pride",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "ride/nod/joy",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "ride/nod/grief",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "ride/nod/dread",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "ride/nod/anger",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "ride/nod/pride",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "ride/shake_head/joy",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "ride/shake_head/grief",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "ride/shake_head/dread",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "ride/shake_head/anger",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "ride/shake_head/pride",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "ride/shrug/joy",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "ride/shrug/grief",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "ride/shrug/dread",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "ride/shrug/anger",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "ride/shrug/pride",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "ride/hand_chest/joy",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "ride/hand_chest/grief",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "ride/hand_chest/dread",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "ride/hand_chest/anger",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "ride/hand_chest/pride",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "ride/think/joy",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "ride/think/grief",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "ride/think/dread",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "ride/think/anger",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "ride/think/pride",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "ride/look_around/joy",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "ride/look_around/grief",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "ride/look_around/dread",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "ride/look_around/anger",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "ride/look_around/pride",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "ride/cheer/joy",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "ride/cheer/grief",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "ride/cheer/dread",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "ride/cheer/anger",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "ride/cheer/pride",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "ride/facepalm/joy",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "ride/facepalm/grief",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "ride/facepalm/dread",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "ride/facepalm/anger",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ },
+ {
+  "cell": "ride/facepalm/pride",
+  "ok": true,
+  "errors": 0,
+  "slide": false,
+  "rules": []
+ }
+]

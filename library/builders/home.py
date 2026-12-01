@@ -79,6 +79,18 @@ def gift_box(m, color="#3C7AC9", ribbon="#F2C94C"):
     m.sphere(0.022, f"fabric:{ribbon}", loc=(0, 0, 0.255))
 
 
+@model("parcel", "home", "Cardboard delivery parcel with tape and an address label", tags=["parcel", "package", "box", "delivery", "post"],
+       grip={"two": [(-0.2, 0, 0.15), (0.2, 0, 0.15)]}, hold="upright", points={"top": (0, 0, 0.3), "label": (0, -0.17, 0.2)})
+def parcel(m):
+    m.box((0.4, 0.32, 0.3), "paint:#C49A6C", loc=(0, 0, 0), base=True, bevel=0.008)
+    m.box((0.41, 0.06, 0.305), "plastic:#E2C08E", loc=(0, 0, 0), base=True, bevel=0.002)
+    m.box((0.06, 0.325, 0.305), "plastic:#E2C08E", loc=(0, 0, 0), base=True, bevel=0.002)
+    m.box((0.16, 0.006, 0.1), "paint:#F5F2EA", loc=(0.09, -0.163, 0.12), base=True, bevel=0.002)
+    for i in range(3):
+        m.box((0.11, 0.004, 0.008), "paint:#3A3A3A", loc=(0.09, -0.167, 0.19 - i * 0.025), base=True, bevel=0.0)
+    m.box((0.08, 0.006, 0.05), "paint:#C9553F", loc=(-0.1, -0.163, 0.2), base=True, bevel=0.002)
+
+
 @model("teddy_bear", "home", "Worn teddy bear with a patched ear and a bow", tags=["teddy", "toy", "child", "comfort"],
        grip={"two": [(-0.11, 0, 0.17), (0.11, 0, 0.17)]}, hold="upright", points={"face": (0, -0.1, 0.33)},
        variants={"fur": "#A8743F", "bow": "#C2476B"})

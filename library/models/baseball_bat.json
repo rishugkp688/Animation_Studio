@@ -59,5 +59,53 @@
  ],
  "polys": 720,
  "builder": "home.baseball_bat",
- "fingerprint": "d9a50fb7e2bf"
+ "fingerprint": "d9a50fb7e2bf",
+ "license": {
+  "source": "own",
+  "spdx": "own",
+  "author": "Blocky Studio procedural builder home.baseball_bat",
+  "url": null
+ },
+ "style": "blocky",
+ "placement": {
+  "on": "held",
+  "clearance": 0.0,
+  "indoor": true,
+  "outdoor": false,
+  "zones": [
+   "room"
+  ],
+  "near": [],
+  "avoid": [],
+  "scale": [
+   0.9,
+   1.1
+  ]
+ },
+ "affordances": {
+  "hold": {
+   "grip": {
+    "one": [
+     0,
+     0,
+     0.0
+    ]
+   },
+   "hold": "tool",
+   "hands": "one"
+  },
+  "strike": {
+   "grip": {
+    "one": [
+     0,
+     0,
+     0.0
+    ]
+   },
+   "handle": [
+    -0.06,
+    0.16
+   ]
+  }
+ }
 }

@@ -45,5 +45,43 @@
  ],
  "polys": 928,
  "builder": "furniture.armchair",
- "fingerprint": "cf7796588b17"
+ "fingerprint": "cf7796588b17",
+ "license": {
+  "source": "own",
+  "spdx": "own",
+  "author": "Blocky Studio procedural builder furniture.armchair",
+  "url": null
+ },
+ "style": "blocky",
+ "placement": {
+  "on": "floor",
+  "clearance": 0.45,
+  "indoor": true,
+  "outdoor": false,
+  "zones": [
+   "room"
+  ],
+  "near": [],
+  "avoid": [
+   "door",
+   "doorstep"
+  ],
+  "scale": [
+   0.9,
+   1.1
+  ]
+ },
+ "affordances": {
+  "sit": [
+   {
+    "at": [
+     0,
+     -0.05,
+     0.47
+    ],
+    "yaw": 0,
+    "kind": "chair"
+   }
+  ]
+ }
 }

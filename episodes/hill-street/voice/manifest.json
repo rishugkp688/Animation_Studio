@@ -1,0 +1,65 @@
+{
+ "n01": {
+  "key": "c5cf9dc53498",
+  "voice": "kai",
+  "engine": "qwen3",
+  "speaker": "aiden",
+  "text": "On Hill Street, everything rolls downhill."
+ },
+ "n02": {
+  "key": "618fd184cb3e",
+  "voice": "kai",
+  "engine": "qwen3",
+  "speaker": "aiden",
+  "text": "Bikes. Trash cans. Today, my brand-new ball."
+ },
+ "d01": {
+  "key": "6bb1329656e6",
+  "voice": "kai_shout",
+  "engine": "qwen3",
+  "speaker": "aiden",
+  "text": "No, no, no, no!"
+ },
+ "n03": {
+  "key": "570576563dcd",
+  "voice": "kai",
+  "engine": "qwen3",
+  "speaker": "aiden",
+  "text": "Past Mr. Grimes, who hates noise. And kids."
+ },
+ "n04": {
+  "key": "690db0c33aa1",
+  "voice": "kai",
+  "engine": "qwen3",
+  "speaker": "aiden",
+  "text": "Through the park, faster than me."
+ },
+ "n05": {
+  "key": "c6f670844828",
+  "voice": "kai",
+  "engine": "qwen3",
+  "speaker": "aiden",
+  "text": "Straight for the busy road."
+ },
+ "d02": {
+  "key": "e8eea0267571",
+  "voice": "grimes",
+  "engine": "qwen3",
+  "speaker": "ryan",
+  "text": "Got you!"
+ },
+ "n06": {
+  "key": "890cb27ebb92",
+  "voice": "kai",
+  "engine": "qwen3",
+  "speaker": "aiden",
+  "text": "Mr. Grimes had run all the way down the hill."
+ },
+ "n07": {
+  "key": "8ff993e2f2ec",
+  "voice": "kai",
+  "engine": "qwen3",
+  "speaker": "aiden",
+  "text": "Everything rolls downhill. Even grumpy old men."
+ }
+}

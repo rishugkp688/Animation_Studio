@@ -1,0 +1,69 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: VO,Fira Sans,86,&H00FFFFFF,&H00FFFFFF,&H00101010,&H64000000,-1,0,0,0,100,100,1,0,1,7,3,2,90,90,600,1
+Style: DLG,Fira Sans,82,&H00FFFFFF,&H00FFFFFF,&H00101010,&H64000000,-1,-1,0,0,100,100,1,0,1,7,3,2,90,90,600,1
+Style: WORD,Fira Sans,92,&H00FFFFFF,&H00FFFFFF,&H00141414,&H96000000,-1,-1,0,0,100,100,0,0,1,6,4,2,90,90,720,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.08,0:00:00.28,WORD,,0,0,0,,{\fscx78\fscy78\t(0,80,\fscx100\fscy100)}on
+Dialogue: 0,0:00:00.28,0:00:00.50,WORD,,0,0,0,,{\fscx78\fscy78\t(0,80,\fscx100\fscy100)}hill
+Dialogue: 0,0:00:00.50,0:00:00.98,WORD,,0,0,0,,{\fscx78\fscy78\t(0,80,\fscx100\fscy100)}street
+Dialogue: 0,0:00:01.28,0:00:01.56,WORD,,0,0,0,,{\fscx78\fscy78\t(0,80,\fscx100\fscy100)}everything
+Dialogue: 0,0:00:01.56,0:00:02.00,WORD,,0,0,0,,{\fscx78\fscy78\t(0,80,\fscx100\fscy100)}rolls
+Dialogue: 0,0:00:02.00,0:00:02.56,WORD,,0,0,0,,{\fscx78\fscy78\t(0,80,\fscx100\fscy100)}downhill
+Dialogue: 0,0:00:03.01,0:00:03.61,WORD,,0,0,0,,{\fscx78\fscy78\t(0,80,\fscx100\fscy100)}bikes
+Dialogue: 0,0:00:04.15,0:00:04.67,WORD,,0,0,0,,{\fscx78\fscy78\t(0,80,\fscx100\fscy100)}cans
+Dialogue: 0,0:00:05.21,0:00:05.57,WORD,,0,0,0,,{\fscx78\fscy78\t(0,80,\fscx100\fscy100)}today
+Dialogue: 0,0:00:06.07,0:00:06.23,WORD,,0,0,0,,{\fscx78\fscy78\t(0,80,\fscx100\fscy100)}my
+Dialogue: 0,0:00:06.23,0:00:06.67,WORD,,0,0,0,,{\fscx78\fscy78\t(0,80,\fscx100\fscy100)}brand-new
+Dialogue: 0,0:00:06.67,0:00:07.05,WORD,,0,0,0,,{\fscx78\fscy78\t(0,80,\fscx100\fscy100)}ball
+Dialogue: 0,0:00:07.30,0:00:07.88,WORD,,0,0,0,,{\fscx78\fscy78\t(0,80,\fscx100\fscy100)}no
+Dialogue: 0,0:00:07.96,0:00:08.26,WORD,,0,0,0,,{\fscx78\fscy78\t(0,80,\fscx100\fscy100)}no
+Dialogue: 0,0:00:08.30,0:00:08.60,WORD,,0,0,0,,{\fscx78\fscy78\t(0,80,\fscx100\fscy100)}no
+Dialogue: 0,0:00:08.60,0:00:09.16,WORD,,0,0,0,,{\fscx78\fscy78\t(0,80,\fscx100\fscy100)}no
+Dialogue: 0,0:00:12.73,0:00:13.03,WORD,,0,0,0,,{\fscx78\fscy78\t(0,80,\fscx100\fscy100)}past
+Dialogue: 0,0:00:13.03,0:00:13.41,WORD,,0,0,0,,{\fscx78\fscy78\t(0,80,\fscx100\fscy100)}mr
+Dialogue: 0,0:00:13.63,0:00:13.87,WORD,,0,0,0,,{\fscx78\fscy78\t(0,80,\fscx100\fscy100)}grimes
+Dialogue: 0,0:00:14.27,0:00:14.31,WORD,,0,0,0,,{\fscx78\fscy78\t(0,80,\fscx100\fscy100)}who
+Dialogue: 0,0:00:14.31,0:00:14.57,WORD,,0,0,0,,{\fscx78\fscy78\t(0,80,\fscx100\fscy100)}hates
+Dialogue: 0,0:00:14.57,0:00:15.07,WORD,,0,0,0,,{\fscx78\fscy78\t(0,80,\fscx100\fscy100)}noise
+Dialogue: 0,0:00:15.65,0:00:15.81,WORD,,0,0,0,,{\fscx78\fscy78\t(0,80,\fscx100\fscy100)}and
+Dialogue: 0,0:00:15.81,0:00:16.25,WORD,,0,0,0,,{\fscx78\fscy78\t(0,80,\fscx100\fscy100)}kids
+Dialogue: 0,0:00:16.72,0:00:16.94,WORD,,0,0,0,,{\fscx78\fscy78\t(0,80,\fscx100\fscy100)}through
+Dialogue: 0,0:00:16.94,0:00:17.02,WORD,,0,0,0,,{\fscx78\fscy78\t(0,80,\fscx100\fscy100)}the
+Dialogue: 0,0:00:17.02,0:00:17.34,WORD,,0,0,0,,{\fscx78\fscy78\t(0,80,\fscx100\fscy100)}park
+Dialogue: 0,0:00:17.60,0:00:17.78,WORD,,0,0,0,,{\fscx78\fscy78\t(0,80,\fscx100\fscy100)}faster
+Dialogue: 0,0:00:17.78,0:00:18.20,WORD,,0,0,0,,{\fscx78\fscy78\t(0,80,\fscx100\fscy100)}than
+Dialogue: 0,0:00:18.20,0:00:18.58,WORD,,0,0,0,,{\fscx78\fscy78\t(0,80,\fscx100\fscy100)}me
+Dialogue: 0,0:00:23.72,0:00:24.04,WORD,,0,0,0,,{\fscx78\fscy78\t(0,80,\fscx100\fscy100)}straight
+Dialogue: 0,0:00:24.04,0:00:24.24,WORD,,0,0,0,,{\fscx78\fscy78\t(0,80,\fscx100\fscy100)}for
+Dialogue: 0,0:00:24.24,0:00:24.38,WORD,,0,0,0,,{\fscx78\fscy78\t(0,80,\fscx100\fscy100)}the
+Dialogue: 0,0:00:24.38,0:00:24.62,WORD,,0,0,0,,{\fscx78\fscy78\t(0,80,\fscx100\fscy100)}busy
+Dialogue: 0,0:00:24.62,0:00:25.02,WORD,,0,0,0,,{\fscx78\fscy78\t(0,80,\fscx100\fscy100)}road
+Dialogue: 0,0:00:27.66,0:00:27.90,WORD,,0,0,0,,{\fscx78\fscy78\t(0,80,\fscx100\fscy100)}got
+Dialogue: 0,0:00:27.90,0:00:28.28,WORD,,0,0,0,,{\fscx78\fscy78\t(0,80,\fscx100\fscy100)}you
+Dialogue: 0,0:00:30.72,0:00:31.10,WORD,,0,0,0,,{\fscx78\fscy78\t(0,80,\fscx100\fscy100)}mr
+Dialogue: 0,0:00:31.28,0:00:31.50,WORD,,0,0,0,,{\fscx78\fscy78\t(0,80,\fscx100\fscy100)}grimes
+Dialogue: 0,0:00:31.50,0:00:31.78,WORD,,0,0,0,,{\fscx78\fscy78\t(0,80,\fscx100\fscy100)}had
+Dialogue: 0,0:00:31.78,0:00:32.08,WORD,,0,0,0,,{\fscx78\fscy78\t(0,80,\fscx100\fscy100)}run
+Dialogue: 0,0:00:32.08,0:00:32.50,WORD,,0,0,0,,{\fscx78\fscy78\t(0,80,\fscx100\fscy100)}all
+Dialogue: 0,0:00:32.50,0:00:32.66,WORD,,0,0,0,,{\fscx78\fscy78\t(0,80,\fscx100\fscy100)}the
+Dialogue: 0,0:00:32.66,0:00:32.84,WORD,,0,0,0,,{\fscx78\fscy78\t(0,80,\fscx100\fscy100)}way
+Dialogue: 0,0:00:32.84,0:00:33.14,WORD,,0,0,0,,{\fscx78\fscy78\t(0,80,\fscx100\fscy100)}down
+Dialogue: 0,0:00:33.14,0:00:33.32,WORD,,0,0,0,,{\fscx78\fscy78\t(0,80,\fscx100\fscy100)}the
+Dialogue: 0,0:00:33.32,0:00:33.62,WORD,,0,0,0,,{\fscx78\fscy78\t(0,80,\fscx100\fscy100)}hill
+Dialogue: 0,0:00:36.62,0:00:37.18,WORD,,0,0,0,,{\fscx78\fscy78\t(0,80,\fscx100\fscy100)}everything
+Dialogue: 0,0:00:37.18,0:00:37.68,WORD,,0,0,0,,{\fscx78\fscy78\t(0,80,\fscx100\fscy100)}rolls
+Dialogue: 0,0:00:37.68,0:00:38.56,WORD,,0,0,0,,{\fscx78\fscy78\t(0,80,\fscx100\fscy100)}downhill
+Dialogue: 0,0:00:39.16,0:00:39.38,WORD,,0,0,0,,{\fscx78\fscy78\t(0,80,\fscx100\fscy100)}even
+Dialogue: 0,0:00:39.38,0:00:39.80,WORD,,0,0,0,,{\fscx78\fscy78\t(0,80,\fscx100\fscy100)}grumpy
+Dialogue: 0,0:00:39.80,0:00:40.06,WORD,,0,0,0,,{\fscx78\fscy78\t(0,80,\fscx100\fscy100)}old
+Dialogue: 0,0:00:40.06,0:00:40.42,WORD,,0,0,0,,{\fscx78\fscy78\t(0,80,\fscx100\fscy100)}men

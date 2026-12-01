@@ -59,5 +59,52 @@
  ],
  "polys": 3432,
  "builder": "kitchen.teapot",
- "fingerprint": "bcb1eaaf759f"
+ "fingerprint": "bcb1eaaf759f",
+ "license": {
+  "source": "own",
+  "spdx": "own",
+  "author": "Blocky Studio procedural builder kitchen.teapot",
+  "url": null
+ },
+ "style": "blocky",
+ "placement": {
+  "on": "surface",
+  "clearance": 0.05,
+  "indoor": true,
+  "outdoor": false,
+  "zones": [
+   "kitchen",
+   "counter",
+   "table"
+  ],
+  "near": [],
+  "avoid": [],
+  "scale": [
+   0.9,
+   1.1
+  ]
+ },
+ "affordances": {
+  "hold": {
+   "grip": {
+    "one": [
+     0.15,
+     0,
+     0.11
+    ]
+   },
+   "hold": "upright",
+   "hands": "one"
+  },
+  "carry": {
+   "grip": {
+    "one": [
+     0.15,
+     0,
+     0.11
+    ]
+   },
+   "hands": "one"
+  }
+ }
 }

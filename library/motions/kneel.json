@@ -12,6 +12,7 @@
  "keys": [
   {
    "u": 0.0,
+   "plant": "r",
    "crouch": 0.0,
    "lean": [
     0,

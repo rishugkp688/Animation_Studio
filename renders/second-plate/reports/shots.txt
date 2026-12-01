@@ -1,0 +1,78 @@
+SHOT REPORT second-plate
+Measured from the plan at each shot's key moment (the storyboard frame).
+It cannot judge lighting, composition or emotion: look at the storyboard if you can.
+
+15 shots, 1 flagged.
+
+sh01  fs   on nana  [hook]  0.0-4.1s  side -16  track
+    says  nana: "Fifty years, I carried two plates down this hall."
+    nana       centre 0.50,0.68     fills 46% (height 59%), face front, calm
+    frame  49% sky/bare surface, 5 things; fg 0 mid 3 bg 2
+
+sh02  cu   on nana  [hook]  4.1-6.5s  side -15  track
+    says  nana: "And I always poured his tea first."
+    nana       centre 0.50,0.60     fills 86% (height 86%), face front, tender
+    frame  17% sky/bare surface, 3 things; fg 0 mid 2 bg 1
+
+sh03  ws   on nana  [setup]  6.5-12.1s  side -30  track
+    says  nana: "Walter said I worried too much. I said he was slow."
+    nana       centre 0.50,0.50     fills 17% (height 37%), face front, smirk
+    frame  54% sky/bare surface, 14 things; fg 1 mid 13 bg 0
+
+sh04  fs   on nana  [setup]  12.1-14.7s  side -40  drift
+    nana       centre 0.50,0.71     fills 49% (height 66%), face three-quarter, happy
+    frame  40% sky/bare surface, 11 things; fg 3 mid 4 bg 4
+
+sh05  insert on   [setup]  14.7-16.7s  side 0  static
+    nana       face off screen      fills 2% (height 62%), face three-quarter, happy
+    frame  65% sky/bare surface, 10 things; fg 1 mid 8 bg 1
+    !  mostly set: actors fill 1% of the frame
+
+sh06  mcu  on nana  [setup]  16.7-20.1s  side -15  push
+    says  nana: "“Sit down, Rosie. I’m right here.”"
+    nana       centre 0.50,0.66     fills 79% (height 79%), face front, hopeful
+    frame  1% sky/bare surface, 10 things; fg 5 mid 2 bg 3
+
+sh07  ews  on nana  [turn]  20.1-23.1s  side 0  static
+    says  nana: "Tonight he would have been eighty."
+    nana       centre 0.50,0.46     fills 5% (height 18%), face front, hopeful
+    frame  100% sky/bare surface, 0 things; fg 0 mid 0 bg 0
+    .  empty frame: 100% sky or bare surface, 0 things in view (dress the set, add a "frame" cheat, or find an angle with the world behind) (excused: hold: The empty chair is the answer; nothing should move but her breathing.)
+    .  flat frame: nothing in the foreground or the background (a "frame" cheat at fg_left/fg_right or bg_*) (excused: hold: The empty chair is the answer; nothing should move but her breathing.)
+
+sh08  cu   on nana  [turn]  23.1-25.3s  side -15  track
+    nana       centre 0.50,0.60     fills 96% (height 96%), face three-quarter, sad
+    frame  0% sky/bare surface, 6 things; fg 0 mid 3 bg 3
+
+sh09  ews  on nana  [reveal]  25.3-28.9s  side 180  static
+    says  nana: "Some habits outlive the people they were for."
+    nana       centre 0.50,0.47     fills 6% (height 21%), face back of head, sad
+    frame  100% sky/bare surface, 0 things; fg 0 mid 0 bg 0
+    .  empty frame: 100% sky or bare surface, 0 things in view (dress the set, add a "frame" cheat, or find an angle with the world behind) (excused: hold: Her back is the picture: a still, bowed figure at the night window.)
+    .  flat frame: nothing in the foreground or the background (a "frame" cheat at fg_left/fg_right or bg_*) (excused: hold: Her back is the picture: a still, bowed figure at the night window.)
+
+sh10  cu   on nana  [reveal]  28.9-31.1s  side 65  track
+    nana       centre 0.49,0.59     fills 83% (height 93%), face front, teary
+    frame  21% sky/bare surface, 3 things; fg 1 mid 2 bg 0
+
+sh11  fs   on nana  [choice]  31.1-33.7s  side -45  drift
+    nana       centre 0.50,0.71     fills 52% (height 67%), face three-quarter, sad
+    frame  36% sky/bare surface, 12 things; fg 3 mid 4 bg 5
+
+sh12  fs   on nana  [choice]  33.7-37.1s  side 80  track
+    nana       centre 0.51,0.79     fills 58% (height 83%), face profile, touched
+    frame  0% sky/bare surface, 1 things; fg 1 mid 0 bg 0
+
+sh13  mcu  on nana  [button]  37.1-42.7s  side -15  push
+    says  nana: "So tonight, for the first time, I poured mine first."
+    nana       centre 0.50,0.66     fills 79% (height 79%), face front, relieved
+    frame  32% sky/bare surface, 8 things; fg 4 mid 4 bg 0
+
+sh14  cu   on nana  [button]  42.7-45.5s  side -15  push
+    nana       centre 0.50,0.60     fills 78% (height 78%), face front, relieved
+    frame  34% sky/bare surface, 3 things; fg 0 mid 3 bg 0
+
+sh15  ws   on nana  [button]  45.5-48.5s  side 0  static
+    nana       centre 0.50,0.50     fills 16% (height 32%), face front, peaceful
+    frame  72% sky/bare surface, 6 things; fg 0 mid 6 bg 0
+    .  flat frame: nothing in the foreground or the background (a "frame" cheat at fg_left/fg_right or bg_*) (excused: hold: The last picture rests: one woman, one cup, the cake, a quiet kitchen.)

@@ -13,12 +13,30 @@
    "count": 1
   },
   {
+   "rule": "hook.motion",
+   "severity": "warn",
+   "shot": "sh01",
+   "msg": "nothing big moves on screen in the first 1.0 s (mom travels 0.0 of their height, spoon moves 0.09 m); a face change or a camera push on a still person reads as a still photo to a scrolling viewer. Start mid-action: someone runs, falls or is launched 0.5 of their height, a prop flies 0.7 m, or a big effect fires (quality bar scene.hook.big_fx)",
+   "t0": 0.0,
+   "t1": 0.0,
+   "count": 1
+  },
+  {
    "rule": "camera.solve",
    "severity": "warn",
    "shot": "sh02",
-   "msg": "camera adjusted by -12 deg, +0 deg up, distance x1.0 to clear the view",
+   "msg": "camera adjusted by +0 deg, +10 deg up, distance x1.0 to clear the view",
    "t0": 3.4,
    "t1": 3.4,
+   "count": 1
+  },
+  {
+   "rule": "camera.solve",
+   "severity": "warn",
+   "shot": "sh03",
+   "msg": "camera adjusted by +12 deg, +0 deg up, distance x0.72 to clear the view",
+   "t0": 6.4,
+   "t1": 6.4,
    "count": 1
   },
   {
@@ -74,16 +92,18 @@
   },
   "sh02": {
    "size": "ms",
-   "side": 13,
+   "side": 25,
    "report": [
-    "camera adjusted by -12 deg, +0 deg up, distance x1.0 to clear the view"
+    "camera adjusted by +0 deg, +10 deg up, distance x1.0 to clear the view"
    ],
    "hide": []
   },
   "sh03": {
    "size": "insert",
-   "side": 0.0,
-   "report": [],
+   "side": 12.0,
+   "report": [
+    "camera adjusted by +12 deg, +0 deg up, distance x0.72 to clear the view"
+   ],
    "hide": []
   },
   "sh04": {

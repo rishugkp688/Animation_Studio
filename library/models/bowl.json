@@ -72,5 +72,59 @@
  ],
  "polys": 480,
  "builder": "kitchen.bowl",
- "fingerprint": "89bc727a78cf"
+ "fingerprint": "89bc727a78cf",
+ "license": {
+  "source": "own",
+  "spdx": "own",
+  "author": "Blocky Studio procedural builder kitchen.bowl",
+  "url": null
+ },
+ "style": "blocky",
+ "placement": {
+  "on": "surface",
+  "clearance": 0.05,
+  "indoor": true,
+  "outdoor": false,
+  "zones": [
+   "kitchen",
+   "counter",
+   "table"
+  ],
+  "near": [],
+  "avoid": [],
+  "scale": [
+   0.9,
+   1.1
+  ]
+ },
+ "affordances": {
+  "hold": {
+   "grip": {
+    "two": [
+     [
+      -0.1,
+      0,
+      0.04
+     ],
+     [
+      0.1,
+      0,
+      0.04
+     ]
+    ]
+   },
+   "hold": "upright",
+   "hands": "two"
+  },
+  "contain": {
+   "inside": {
+    "r": 0.07,
+    "bottom": 0.02,
+    "rim": 0.078,
+    "fill": null,
+    "wall": 0.01
+   }
+  },
+  "eat": {}
+ }
 }

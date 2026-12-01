@@ -1,6 +1,8 @@
 {
  "errors": [],
- "warns": [],
+ "warns": [
+  "picture: line n01 names 'cake' but does not show it on purpose: The cake is the goal the hook names; it is revealed in the kitchen at sh09."
+ ],
  "facts": {
   "locations": 3,
   "scenes": 4,
@@ -31,6 +33,7 @@
   "duration": 61.58,
   "shots_per_minute": 24.4,
   "longest_shot": 5.21,
-  "words_per_minute": 65.3
+  "words_per_minute": 65.3,
+  "picture_waivers": 1
  }
 }
