@@ -1,0 +1,137 @@
+{
+ "id": "market_stall",
+ "category": "outdoor",
+ "desc": "Market stall: a cloth-covered table under a striped awning on four poles",
+ "tags": [
+  "stall",
+  "market",
+  "shop",
+  "vendor",
+  "antique",
+  "street"
+ ],
+ "hold": null,
+ "solid": true,
+ "surface": 0.92,
+ "attach": null,
+ "grip": null,
+ "points": {
+  "surface": [
+   0,
+   -0.1,
+   0.92
+  ],
+  "front": [
+   0,
+   -0.6,
+   0.92
+  ],
+  "awning": [
+   0,
+   0,
+   2.35
+  ]
+ },
+ "seats": [],
+ "collide": [
+  [
+   0,
+   0,
+   0.46,
+   2.0,
+   0.9,
+   0.92
+  ],
+  [
+   -0.98,
+   -0.55,
+   1.2,
+   0.08,
+   0.08,
+   2.4
+  ],
+  [
+   0.98,
+   -0.55,
+   1.2,
+   0.08,
+   0.08,
+   2.4
+  ],
+  [
+   -0.98,
+   0.5,
+   1.2,
+   0.08,
+   0.08,
+   2.4
+  ],
+  [
+   0.98,
+   0.5,
+   1.2,
+   0.08,
+   0.08,
+   2.4
+  ]
+ ],
+ "variants": {
+  "stripe": "#B3262E",
+  "cloth": "#5A2A6E"
+ },
+ "inside": null,
+ "handle": null,
+ "spin": null,
+ "rig": null,
+ "bbox": [
+  [
+   -1.0503,
+   -0.7356,
+   0.0
+  ],
+  [
+   1.3123,
+   0.6046,
+   2.5561
+  ]
+ ],
+ "size": [
+  2.3625,
+  1.3402,
+  2.5561
+ ],
+ "polys": 3870,
+ "builder": "outdoor.market_stall",
+ "fingerprint": "21766006147f",
+ "license": {
+  "source": "own",
+  "spdx": "own",
+  "author": "Blocky Studio procedural builder outdoor.market_stall",
+  "url": null
+ },
+ "style": "blocky",
+ "placement": {
+  "on": "floor",
+  "clearance": 0.3,
+  "indoor": false,
+  "outdoor": true,
+  "zones": [
+   "sidewalk",
+   "street_corner"
+  ],
+  "near": [],
+  "avoid": [
+   "door",
+   "doorstep"
+  ],
+  "scale": [
+   0.9,
+   1.1
+  ]
+ },
+ "affordances": {
+  "put_on": {
+   "z": 0.92
+  }
+ }
+}

@@ -303,3 +303,45 @@ def watering_can(m):
     m.tube([(-0.08, 0, 0.05), (-0.17, 0, 0.16), (-0.24, 0, 0.25)], 0.012, "metal:#3F8A5A", radii=[0.02, 0.014, 0.012])
     m.cyl(0.03, 0.03, "metal:#3F8A5A", loc=(-0.25, 0, 0.255), rot=(0, -55, 0), base=False, r2=0.035)
     m.tube([(0.09, 0, 0.18), (0.14, 0, 0.21), (0.14, 0, 0.12), (0.09, 0, 0.06)], 0.01, "metal:#3F8A5A")
+
+
+@model("pocket_watch", "home", "Gold pocket watch on a chain, its glass over a cream dial with black hands",
+       tags=["watch", "pocket watch", "clock", "time", "antique", "gold"], grip={"one": (0, -0.006, 0.006)}, hold="upright",
+       points={"face": (0, 0.03, 0.065), "crown": (0, 0, 0.142), "top": (0, 0, 0.15)},
+       variants={"cracks": 0},
+       spin={"hand_min": {"at": (0, 0.022, 0.065), "axis": "y", "rate": 150.0},
+             "hand_hr": {"at": (0, 0.021, 0.065), "axis": "y", "rate": 12.5}})
+def pocket_watch(m, cracks=0):
+    """1.3x real size so it reads on a phone. The dial faces +Y, towards whoever holds it up to
+    read it (on a table, turn it with "yaw": 180 to face the customer); the hand holds it from
+    below. Its hands run backwards: in world time, so a rewind spins them the other way."""
+    G = "metal:#D8A93B"
+    zc = 0.065
+    m.cyl(0.062, 0.03, G, loc=(0, -0.002, zc), rot=(90, 0, 0), base=False, bevel=0.012, segs=48)
+    m.torus(0.058, 0.006, "metal:#B8862A", loc=(0, 0.014, zc), rot=(90, 0, 0), segs=48)
+    m.cyl(0.054, 0.003, "ceramic:#F3E9D2", loc=(0, 0.016, zc), rot=(90, 0, 0), base=False, segs=48)
+    for k in range(12):
+        a = 2 * math.pi * k / 12
+        L = 0.012 if k % 3 == 0 else 0.006
+        r = 0.046
+        m.box((0.004 if k % 3 == 0 else 0.0025, 0.002, L), "paint:#2A2020", loc=(r * math.sin(a), 0.0185, zc + r * math.cos(a)),
+              rot=(0, math.degrees(a), 0), bevel=0)
+    with m.part("hand_min"):
+        m.box((0.004, 0.002, 0.042), "paint:#141010", loc=(0, 0.022, zc + 0.018), bevel=0)
+    with m.part("hand_hr"):
+        m.box((0.006, 0.002, 0.028), "paint:#141010", loc=(0, 0.021, zc + 0.011), bevel=0)
+    m.cyl(0.006, 0.006, "metal:#B8862A", loc=(0, 0.024, zc), rot=(90, 0, 0), base=False)
+    # the glass reads by its rim and a glint (a dome over the dial rendered it milky)
+    m.box((0.003, 0.002, 0.03), "emit:#FFFFFF:1.5", loc=(0.03, 0.0195, zc + 0.024), rot=(0, 40, 0), bevel=0)
+    for k in range(int(cracks)):
+        a = 0.7 + 1.9 * k
+        L = 0.05 - 0.008 * k
+        m.box((0.0022, 0.002, L), "emit:#FFFFFF:2", loc=(0.012 * math.cos(a * 1.7), 0.028, zc + 0.01 * math.sin(a)),
+              rot=(0, math.degrees(a), 0), bevel=0)
+        m.box((0.0016, 0.002, L * 0.55), "paint:#2A2A30", loc=(0.02 * math.cos(a), 0.028, zc - 0.012 * math.sin(a * 1.3)),
+              rot=(0, math.degrees(a + 0.8), 0), bevel=0)
+    # crown, bow and a short loop of chain
+    m.cyl(0.009, 0.014, G, loc=(0, 0, zc + 0.068), base=False, bevel=0.002)
+    m.torus(0.016, 0.004, G, loc=(0, 0, zc + 0.088), rot=(90, 0, 0))
+    for k in range(5):
+        m.torus(0.007, 0.0022, G, loc=(0.008 + 0.012 * k, -0.004, zc + 0.1 - 0.011 * k * k * 0.5), rot=(90 * (k % 2), 0, 30 * k))

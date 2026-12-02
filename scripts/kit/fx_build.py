@@ -806,3 +806,55 @@ def build(blender_build, plan, fx_items, cams_by_shot, coll, n_frames):
             TYPES[p["type"]](Ctx(plan, f, cams_by_shot, coll, n_frames, f"{i}_{j}"), p)
             n += 1
     return n
+
+
+def rewind(blender_build, plan, fx_items, coll):
+    """Rewinds (kit/layout._rewind) play effects backwards too: in each rewind window every effect
+    object shows what it showed at the matching earlier moment (the coffee flying back into the
+    cup, dust settling upwards). Effects of things outside time (the rewind's `unaffected`) are
+    left alone. Works on the baked curves, so it covers every effect type."""
+    import re
+    B_ = blender_build
+    rws = getattr(plan, "rewinds", [])
+    if not rws:
+        return 0
+    fps = plan.fps
+    n = 0
+    for o in list(coll.all_objects):
+        ad = o.animation_data
+        if not ad or not ad.action:
+            continue
+        m = re.match(r"FX (?:\w+ )?(\d+)", o.name)
+        item = fx_items[int(m.group(1))] if m and int(m.group(1)) < len(fx_items) else {}
+        owner = item.get("who")
+        curves = B_.fcurves(ad.action)
+        for rw in rws:
+            if owner in rw.get("unaffected", ()) or rw["t0"] - 1e-3 <= item.get("t", -1.0) < rw["t1"]:
+                continue        # outside time, or the rewind's own effect (a shockwave at the press)
+            a, b, s0 = rw["t0"], rw["t1"], rw["s0"]
+            k = (a - s0) / (b - a)
+            fa, fb = int(round(a * fps)) + 1, int(round(b * fps))
+            vals = []
+            for fc in curves:
+                if not len(fc.keyframe_points):
+                    continue
+                after = fc.evaluate(fb + 1)
+                row = []
+                for f in range(fa, fb + 1):
+                    t = (f - 1) / fps
+                    src = a - (t - a) * k
+                    row.append((f, fc.evaluate(src * fps + 1)))
+                vals.append((fc, row, after))
+            changed = False
+            for fc, row, after in vals:
+                if all(abs(v - fc.evaluate(f)) < 1e-6 for f, v in row):
+                    continue
+                const = fc.data_path.startswith("hide")
+                for f, v in row + [(fb + 1, after)]:
+                    kp = fc.keyframe_points.insert(f, v, options={"REPLACE"})
+                    if kp is not None:
+                        kp.interpolation = "CONSTANT" if const else "LINEAR"
+                fc.update()
+                changed = True
+            n += changed
+    return n

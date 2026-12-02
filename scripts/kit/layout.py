@@ -51,6 +51,9 @@ class Plan:
         self.dressed = {}       # zone dressing per set (kit/dressing.py): rules, items, what was taken out
         self.no_marks = []      # (who, t): changes of face that get no automatic mark ("mark": false)
         self.cues = choreo.Cues()   # named moments per scene + every moment of every action (kit/choreo.py)
+        self.rewinds = []       # selective time reversal ("do": "rewind"): {t0, t1, s0, who, free, except, set, shot}
+        self.replaying = {}     # id -> film time from which it re-runs its own past (no new actions in that scene)
+        self.scene_t0 = 0.0
         self.knocks = []        # props knocked by a moving body: {prop, by, t, speed, as} (QC sync.impact)
         self.catches = []       # throws: {prop, who, catcher, t_release, t, speed} (QC sync.impact)
         self.reactions = []     # {who, kind, t, cue_t}: reactions to a cue or a near miss (QC sync.impact)
@@ -101,7 +104,10 @@ class Plan:
         perf = self.stage.performers
         events = []
         for cid, p in perf.items():
-            for (t, kind, data) in p.events:
+            for (t_w, kind, data) in p.events:
+              # an event at world time t_w sounds whenever that moment is on screen running forward
+              # (once more for each replay after a rewind; a reversed window has its own sound)
+              for t in (p.clock.display_times(t_w) if p.clock else (t_w,)):
                 where = p.where(t)
                 if where is None:
                     continue
@@ -109,7 +115,9 @@ class Plan:
                 events.append(dict(t=round(t, 4), kind=kind, who=cid, surface=self.sets[where].surface if where in self.sets else "wood",
                                    set=where, shot=shot["id"] if shot else None, scale=p.body.k,
                                    **({"dur": round(data["dur"], 4)} if "dur" in data else {})))
-        for (t, kind, data) in self.prop_events:
+        for (t_w, kind, data) in self.prop_events:
+          tr = self.stage.props.get(data["prop"])
+          for t in (tr.clock.display_times(t_w) if tr is not None and tr.clock else (t_w,)):
             shot = self.shot_at(t)
             events.append(dict(t=round(t, 4), kind=kind, who=data["prop"], surface=self.sets[data["set"]].surface,
                                set=data["set"], shot=shot["id"] if shot else None, scale=1.0,
@@ -127,6 +135,7 @@ class Plan:
                         size=s["cam"].get("size"), ambience=s.get("ambience"), reverb=list(self.sets[s["set"]].reverb), subjects=s["camera"]["subjects"] if s.get("camera") else [])
                    for s in self.shots],
             lines=self.lines, events=events, fx=self.fx, music=self.music, notes=self.notes,
+            **({"rewinds": self.rewinds} if self.rewinds else {}),
         )
 
     def digest(self, step=4):
@@ -221,6 +230,8 @@ def compile_plan(sp, timing=None, solve_cameras=True):
                 raise CompileError(f"cast {cid}: {e}")
         if c.get("secondary") is False:
             p.secondary = False
+        if c.get("start_expr"):
+            p.face(0.0, c["start_expr"])     # a character's own face until a scene says otherwise (a faceless figure)
         p.place(0.0, (GREEN_ROOM[0] + i * 4, GREEN_ROOM[1]), 0.0, where=None)
 
     t = 0.0
@@ -229,6 +240,8 @@ def compile_plan(sp, timing=None, solve_cameras=True):
         set_ = plan.sets[sc["set"]]
         time_of_day = sc.get("time", set_.default_time)
         scene_t0 = t
+        plan.scene_t0 = t
+        plan.replaying = {}
         plan.cues.start_scene(sc["id"])
         scene_shots = []
         cast = sc.get("cast", {})
@@ -331,6 +344,11 @@ def compile_plan(sp, timing=None, solve_cameras=True):
             plan.shots.append(shot)
             scene_shots.append(shot)
             t += dur
+        if any(r["scene"] == sc["id"] for r in plan.rewinds):
+            for x in list(plan.stage.performers.values()) + list(plan.stage.props.values()):
+                if x.clock:
+                    x.clock.close(t)
+                    _forget(x)
         for shot in scene_shots:
             _cue_camera(plan, shot)     # shakes and focus pulls timed "@cue" (cues anywhere in the scene)
         plan.notes.append(f"scene {sc['id']} at {sc['set']} {time_of_day}: {scene_t0:.2f}-{t:.2f}s")
@@ -560,6 +578,7 @@ def _action(plan, set_, shot, a, line_times, last_end):
     for who in who_list:
         if who in plan.stage.props and who not in plan.stage.performers:
             t = _time(a.get("t"), shot, line_times, last_end, who, plan)
+            _check_replaying(plan, shot, who, t)
             snap = choreo.snapshot(plan)
             last_end[who] = _prop_move(plan, set_, shot, who, a, t)
             made = choreo.record(plan, set_, shot, a, who, t, last_end[who], snap)
@@ -571,6 +590,7 @@ def _action(plan, set_, shot, a, line_times, last_end):
         if p.state.get("where") != set_.id:
             raise CompileError(f"{shot['id']}: {who} acts but is not cast in this scene")
         t = _time(a.get("t"), shot, line_times, last_end, who, plan)
+        _check_replaying(plan, shot, who, t)
         snap = choreo.snapshot(plan)
         do = a.get("do")
         end = t
@@ -735,9 +755,29 @@ def _action(plan, set_, shot, a, line_times, last_end):
                     p.allow = [(a0, (t if (a0 == g0 and a1 == g1) else a1), m, o, d) for (a0, a1, m, o, d) in p.allow]
             end = t
         elif do == "sfx":
-            p.events.append((t, a["kind"], {}))
+            p.events.append((t, a["kind"], {"dur": a["dur"]} if "dur" in a else {}))
         elif do == "strike":
             end = _strike(plan, set_, shot, p, a, t)
+        elif do == "place":
+            # appear somewhere (or vanish: "off") between two frames, for a thing that does not
+            # walk there: the figure gone when the bus has passed. Use it while the move is unseen.
+            if a.get("off"):
+                i = list(plan.stage.performers).index(who)
+                p.place(t, (GREEN_ROOM[0] + i * 4, GREEN_ROOM[1]), 0.0, where=None)
+                p.state["where"] = set_.id      # still cast in this scene: it may appear again
+            else:
+                _place(plan, p, set_, {k: v for k, v in a.items() if k in ("at", "yaw", "mark")}, t)
+            end = t
+        elif do == "wear":
+            # a change of clothes mid-scene: an outfit from the cast's look (a coffee-stained jacket)
+            name = a.get("outfit")
+            outs = (plan.sp["cast"][who].get("look") or {}).get("outfits") or {}
+            if name not in outs:
+                raise CompileError(f"{shot['id']}: {who} has no outfit '{name}' (outfits: {sorted(outs)})")
+            p.outfits.append((t, name))
+            end = t
+        elif do == "rewind":
+            end = _rewind(plan, set_, shot, p, a, t)
         elif do == "react":
             end = _react(plan, set_, shot, p, a, t)
         elif do == "throw" and a.get("prop"):
@@ -1144,6 +1184,123 @@ def _prop_action(plan, set_, shot, p, a, t):
     return t + blend
 
 
+REWIND_SPAN = 10.0      # world seconds a rewind takes back
+REWIND_DUR = 1.6        # seconds of screen it takes to play them backwards
+
+
+def _forget(x):
+    """Drop what a performer or prop cached about where it is (its clock changed)."""
+    if hasattr(x, "_cache"):
+        x._cache.clear()
+        x._roll = None
+        if getattr(x, "creature", None) is not None:
+            x.creature.reset()
+    x.__dict__.pop("_anchor_cache", None)
+
+
+def _check_replaying(plan, shot, who, t):
+    t_r = plan.replaying.get(who)
+    if t_r is not None and t >= t_r - 1e-6:
+        raise CompileError(f"{shot['id']}: {who} re-runs its own past after the rewind at {t_r:.2f}s and cannot be given new "
+                           f"actions in this scene; list it in the rewind's \"free\" to direct it anew")
+
+
+def _rewind(plan, set_, shot, p, a, t):
+    """Selective time reversal (kit/choreo.py Clock). Everything on stage in this set plays the
+    last `span` seconds backwards over `dur` seconds of screen; then the world re-runs its own past
+    (extras, vehicles, anyone not `free`), while the free (the presser and anyone listed) start
+    again from where they stood, to be given new actions. `except`: things outside time (never
+    reversed, never reset). The click, the reversed town and the rewind sweep are sound events."""
+    span = float(a.get("span", REWIND_SPAN))
+    dur = float(a.get("dur", REWIND_DUR))
+    if span <= 0 or dur <= 0:
+        raise CompileError(f"{shot['id']}: rewind needs a positive \"span\" and \"dur\"")
+    s0 = max(plan.scene_t0, t - span)
+    if t - s0 < 0.2:
+        raise CompileError(f"{shot['id']}: rewind at {t - shot['t0']:.2f}s has nothing to take back (the scene starts at {plan.scene_t0:.2f}s)")
+    known = set(plan.stage.performers) | set(plan.stage.props)
+    exc = set(a.get("except", []))
+    free = set(a.get("free", [])) | {p.id}
+    bad = sorted((exc | free) - known)
+    if bad:
+        raise CompileError(f"{shot['id']}: rewind names unknown {bad}")
+    t1 = t + dur
+    perfs = [q for q in plan.stage.performers.values() if q.id not in exc and q.state.get("where") == set_.id]
+    props = [tr for tr in plan.stage.props.values() if tr.id not in exc and tr.xf(t) is not None]
+    # a prop goes with the free person holding it (at the press or at the point returned to)
+    for tr in props:
+        if tr.holder(t) in free or tr.holder(s0) in free:
+            free.add(tr.id)
+    # what the free come back to (as it was on screen at s0), read before any clock changes
+    back = {}
+    for q in perfs:
+        if q.id not in free:
+            continue
+        bs = q.base(s0)
+        w0 = q.clock(s0)
+        expr = next((e for (te, e) in reversed(q.faces) if te <= w0 + 1e-9), None)
+        look = next((g for (tl, g) in reversed(q.looks) if tl <= w0 + 1e-9), None)
+        # what is in their hands again at s0, plus what stays in them through the rewind (a prop
+        # outside time, like the watch that does it)
+        held = {tr.id for tr in props if tr.holder(s0) == q.id} | \
+               {pid for pid in exc if pid in plan.stage.props and plan.stage.props[pid].holder(t) == q.id}
+        back[q.id] = dict(root=bs["root"], yaw=bs["yaw"], expr=expr, look=look, held=held, outfit=q.outfit_at(s0))
+    pstate = {}
+    for tr in props:
+        if tr.id not in free:
+            continue
+        st = tr.state_at(s0)
+        if st is not None and st["kind"] == "held":
+            pstate[tr.id] = dict(st)
+        else:
+            x = tr.xf(s0)
+            pstate[tr.id] = None if x is None else {"kind": "world", "pos": tuple(x[1]), "set": set_.id,
+                                                    "yaw": math.degrees(math.atan2(x[0][1][0], x[0][0][0]))}
+    plan.stage._any_clock = True
+    for x in perfs + props:
+        x.clock.rewind(t, dur, s0, mode="free" if x.id in free else "replay")
+        _forget(x)
+        if x.id not in free:
+            plan.replaying[x.id] = t1
+    for q in perfs:
+        if q.id not in free:
+            continue
+        b = back[q.id]
+        # what was being done at the press is undone: gestures end there (holds of what they
+        # hold again at the point returned to go on)
+        keep = {("handle", pid) for pid in b["held"]}
+        for i, (g0, g1, gname, gp) in enumerate(q.gestures):
+            if g0 < t < g1 and (gname, gp.get("prop")) not in keep:
+                q.gestures[i] = (g0, t, gname, dict(gp, blend_out=0.0))
+            elif g0 >= t and (gname, gp.get("prop")) not in keep and g0 < t1:
+                q.gestures[i] = (g0, g0, gname, gp)
+        for pid in b["held"]:
+            if pid not in pstate and pid in exc:
+                pstate[pid] = plan.stage.props[pid].state_at(t) or {}
+            if not any(gname == "handle" and gp.get("prop") == pid and g0 <= t1 < g1 for (g0, g1, gname, gp) in q.gestures):
+                st = pstate.get(pid) or {}
+                q.gesture(t1, 1e9, "handle", prop=pid, hands=st.get("hands", "r"), blend_in=0.0)   # in hand again at once
+        root = b["root"]
+        q.outfits.append((t1, b["outfit"]))
+        q.place(t1, (root[0], root[1]), b["yaw"], floor=set_.offset[2], where=set_.id)
+        if b["expr"] is not None:
+            q.face(t1, b["expr"])
+        q.look(t1, b["look"])
+        _forget(q)
+    for tr in props:
+        if tr.id in free and pstate.get(tr.id) is not None:
+            tr.add(t1, pstate[tr.id])
+    rec = dict(t0=round(t, 4), t1=round(t1, 4), s0=round(s0, 4), world=round(t - s0, 4), span=span, who=p.id,
+               free=sorted(free), unaffected=sorted(exc), set=set_.id, shot=shot["id"], scene=shot["scene"],
+               world_back=round(span, 4))
+    plan.rewinds.append(rec)
+    p.events.append((t - 1e-3, "rewind_click", {}))     # just before the window (heard in film time)
+    if s0 > t - span + 1e-6:
+        plan.notes.append(f"{shot['id']}: rewind takes back {span:g} s of world time; the scene shows {t - s0:.2f} s of it "
+                          f"(before the scene's first frame everything stood where it starts)")
+    return t1
+
+
 def _contact(plan, shot, p, kind, prop, point, target, t0, t1, what, hint="", **extra):
     plan.contacts.append(dict(kind=kind, who=p.id, shot=shot["id"], t0=round(t0, 4), t1=round(t1, 4), prop=prop, point=point,
                               target=target, what=what, hint=hint, **extra))
@@ -1489,6 +1646,9 @@ def _touch(plan, set_, shot, p, params, t, dur):
              hand=side, tol=TOUCH_TOL)
     # touching means the hand meets the surface: the arm may press into it by about a fist's depth
     p.allow.append((t0 - 0.2, t1 + 0.3, "arm_" + side, "set", 0.45 * p.body.s))
+    # a hand on a person (on a shoulder): the rigid arm rests against their arm and side
+    if isinstance(tgt, str) and tgt.split(".")[0] in plan.stage.performers:
+        p.allow.append((t0 - 0.2, t1 + 0.3, "arm_" + side, tgt.split(".")[0] + ":*", 0.8 * p.body.s))
 
 
 def _pull(plan, set_, shot, p, a, t):

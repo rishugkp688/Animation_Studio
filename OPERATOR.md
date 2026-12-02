@@ -136,6 +136,31 @@ other, and can be undone with `repair SLUG --undo`.
   (seated people never stumble); `"as"` overrides. Or `"react": ["oldman", "vendor"]` on the
   action itself. Worked example: `tests/lab/chase.json` (`studio.py lab chase`).
 
+### Time: rewinds, costume changes, appearances (The Man Who Could Rewind Time)
+
+- `{"who": "ethan", "t": 0.9, "do": "rewind", "span": 10, "dur": 1.6, "except": ["shadow"], "cue": "rw1"}`:
+  everything on stage in the set plays the last `span` s backwards over `dur` s of screen (people,
+  props, vehicles, extras, effects, outfits, clockwork, the town's sound, the score), then the world
+  re-runs its own past. The presser (and what he holds, and anyone in `"free"`) starts again where he
+  stood: give him new actions from `"@rw1.end"`. `except`: beings outside time (never reversed, never
+  reset). A re-running extra given a new action is a compile error (list it in `free`). History before
+  the scene's first frame is the scene's start (the plan notes it). The picture drains to a cold grey
+  in the window by itself.
+- `{"who": "ethan", "do": "wear", "outfit": "stained"}`: change into another outfit from the cast's look
+  mid-scene (a rewind undoes it). `{"who": "shadow", "do": "place", "at": [x, y], "yaw": 90}` or
+  `"off": true`: appear or vanish between two frames (use it where the camera does not see the move).
+- Library: `pocket_watch` (its hands run backwards in world time; `"variant": {"cracks": 3}`),
+  `coffee_cup`, `city_bus`, `market_stall` (`stall.surface`), `wooden_crate`, `puddle`, `fountain`;
+  effect `splash` (set `color`); cast preset `shadow_tall` (faceless). A model's `spin` part with
+  `"rate"` (deg/s) turns in world time (clock hands, fans).
+- Sets: `town_square` (fountain plaza, road along the south), `town_alley` (narrow, lamps
+  `alley_lamp0..2`), and every town set now has `afternoon`, `sunset`, `dusk`, `night`.
+- Shot/scene `"grade": {"exposure": -0.2, "saturation": 0.5}` (`-12` exposure is a cut to black).
+  Light levels per shot may be timed `[[0.3, 0], [1.1, 1]]` or `"flicker"`.
+- Sound: sfx `tick`, `ticking`/`ticking_fast`/`heartbeat` (with `"dur"`), `whisper`, `rewind_click`,
+  `clang`, `lamp_off`, `sting`, `heavy_step`; ambiences `town_dread`, `alley`, `silence`; music moods
+  `playful`, `distort`, `dread`, `chase`.
+
 ### Intent, mood and dressing (engine roadmap phases 2, 3, 5)
 
 - Shot `"intent": {"purpose": "react", "attention": "rose", "feel": "intimate", "space": "dense"}`:

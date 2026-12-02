@@ -1800,6 +1800,26 @@ def rig_for(set_, time):
     return dict(RIG[base], **tod.get("rig", {}))
 
 
+def _light_keys(spec, f0, f1, fps, seed):
+    """(frame, level) keys for one light in one shot: a level (0 = off, 1 = as built), a list of
+    [seconds into the shot, level] (lamps going out one after another), or "flicker" (a failing
+    lamp: mostly on, dropping out for a few frames at a time)."""
+    if isinstance(spec, (int, float)):
+        return [(f0, float(spec))]
+    if spec == "flicker":
+        import random
+        rng = random.Random(seed * 7919 + f0)
+        out, f = [(f0, 1.0)], f0
+        while f < f1:
+            f += rng.randint(3, 14)
+            out.append((f, 0.08 if rng.random() < 0.45 else rng.uniform(0.6, 1.0)))
+        return out
+    if isinstance(spec, list):
+        return [(f0, float(spec[0][1]) if spec and spec[0][0] <= 0 else 1.0)] + \
+               [(f0 + int(round(float(tt) * fps)), float(lv)) for tt, lv in spec]
+    raise ValueError(f"light level {spec!r}: a number, [[seconds, level], ...] or \"flicker\"")
+
+
 def switch_lights(plan, sp):
     """Named set lights follow the scene's and then the shot's "lights": {name: level} (0 = off,
     1 = as built). Lets a story switch a lamp on, black out a room, or open a fridge. Elements
@@ -1818,14 +1838,14 @@ def switch_lights(plan, sp):
             sid, name = key
             if sid != shot["set"]:
                 continue
-            lvl = float(levels.get(name, 1.0))
-            if key in SET_LIGHTS:
-                ld, base = SET_LIGHTS[key]
-                ld.energy = base * lvl
-                ld.keyframe_insert("energy", frame=f0)
-            for sock, base in SET_GLOWS.get(key, []):
-                sock.default_value = base * lvl
-                sock.keyframe_insert("default_value", frame=f0)
+            for f, lvl in _light_keys(levels.get(name, 1.0), f0, plan.frame(shot["t1"]) - 1, plan.fps, hash(key) % 997):
+                if key in SET_LIGHTS:
+                    ld, base = SET_LIGHTS[key]
+                    ld.energy = base * lvl
+                    ld.keyframe_insert("energy", frame=f)
+                for sock, base in SET_GLOWS.get(key, []):
+                    sock.default_value = base * lvl
+                    sock.keyframe_insert("default_value", frame=f)
     owners = [ld for ld, _ in SET_LIGHTS.values()]
     owners += list({id(s.id_data): s.id_data for socks in SET_GLOWS.values() for s, _ in socks}.values())
     for idb in owners:
@@ -2047,6 +2067,7 @@ def cinematic(scene, plan, sp, cams_by_shot, world, bg, preset):
     scene.render.motion_blur_shutter = 0.5
     scene.view_settings.exposure = RIG["night"]["exposure"] if any(s["time"] == "night" for s in plan.shots) else 0.0
     film_grade(scene)
+    grade_keys(scene, plan)
 
 
 def _set_input(node, name, value, index=None):
@@ -2095,7 +2116,10 @@ def film_grade(scene):
     ln(rl.outputs["Image"], glare.inputs["Image"])
     ln(glare.outputs["Image"], bal.inputs["Image"])
     ln(bal.outputs["Image"], curve.inputs["Image"])
-    ln(curve.outputs["Image"], vign.inputs[6])
+    hs = n.new("CompositorNodeHueSat")       # per-shot "grade" and rewinds (grade_keys)
+    hs.name = "GRADE_HS"
+    ln(curve.outputs["Image"], hs.inputs["Image"])
+    ln(hs.outputs["Image"], vign.inputs[6])
     ln(rl.outputs["Alpha"], mask.inputs["Mask"])                     # full-frame value, so the mask has a size
     _set_input(mask, "Operation", "Multiply")
     ln(mask.outputs[0], blur.inputs["Image"])
@@ -2103,6 +2127,64 @@ def film_grade(scene):
     ln(vign.outputs[2], gout.inputs[0])
     scene.compositing_node_group = ng
     scene.render.use_compositing = True
+
+
+REWIND_GRADE = dict(saturation=0.3, exposure=0.1, hue=0.53)   # the colour of time running backwards
+
+
+def _grade_of(plan, shot):
+    """A shot's grade: {"exposure": stops, "saturation": 0..2} from the shot, else its scene."""
+    sc = next((x for x in plan.sp["scenes"] if x["id"] == shot["scene"]), {})
+    g = dict(sc.get("grade") or {})
+    g.update(shot["spec"].get("grade") or {})
+    return g
+
+
+def grade_keys(scene, plan):
+    """Per-shot exposure and saturation (a town that drains of colour scene by scene) and the
+    rewind look: in every rewind window the picture drains to near grey with a cold tint and a
+    lift, then snaps back as the world re-runs."""
+    ng = scene.compositing_node_group
+    hs = ng.nodes.get("GRADE_HS") if ng else None
+    base_exp = scene.view_settings.exposure
+    grades = [_grade_of(plan, s) for s in plan.shots]
+    rws = getattr(plan, "rewinds", [])
+    if not any(grades) and not rws:
+        return
+    sat_in = hs.inputs["Saturation"] if hs else None
+    hue_in = hs.inputs["Hue"] if hs else None
+    fps = plan.fps
+    keys = []       # (frame, exposure, saturation, hue)
+    for s, g in zip(plan.shots, grades):
+        f0, f1 = plan.frame(s["t0"]), plan.frame(s["t1"]) - 1
+        e, sat = base_exp + g.get("exposure", 0.0), g.get("saturation", 1.0)
+        keys += [(f0, e, sat, 0.5), (f1, e, sat, 0.5)]
+    for rw in rws:
+        fa, fb = plan.frame(rw["t0"]), plan.frame(rw["t1"])
+        s = plan.shot_at(rw["t0"])
+        g = _grade_of(plan, s) if s else {}
+        e = base_exp + g.get("exposure", 0.0)
+        mid = (fa + fb) // 2
+        keys = [k for k in keys if not (fa <= k[0] <= fb)]
+        keys += [(fa, e + REWIND_GRADE["exposure"], REWIND_GRADE["saturation"], REWIND_GRADE["hue"]),
+                 (mid, e + REWIND_GRADE["exposure"] * 0.5, REWIND_GRADE["saturation"], REWIND_GRADE["hue"]),
+                 (fb - 1, e + REWIND_GRADE["exposure"], REWIND_GRADE["saturation"] * 1.5, REWIND_GRADE["hue"])]
+    keys.sort()
+    for f, e, sat, hue in keys:
+        scene.view_settings.exposure = e
+        scene.view_settings.keyframe_insert("exposure", frame=f)
+        if sat_in is not None:
+            sat_in.default_value = sat
+            sat_in.keyframe_insert("default_value", frame=f)
+            hue_in.default_value = hue
+            hue_in.keyframe_insert("default_value", frame=f)
+    scene.view_settings.exposure = base_exp
+    for owner in (scene, ng):
+        ad = getattr(owner, "animation_data", None)
+        if ad and ad.action:
+            for fc in fcurves(ad.action):
+                for k in fc.keyframe_points:
+                    k.interpolation = "LINEAR"
 
 
 def render_contacts(scene, plan, cams_by_shot, out):
@@ -2328,10 +2410,10 @@ def main():
             for name in ch["outfits"]:
                 seq = []
                 last = None
-                for (t, nm) in p.outfits:
-                    vis = nm == name
+                for f in range(1, n_frames + 1):
+                    vis = p.outfit_at((f - 1) / fps) == name     # world time: a rewind undoes a change
                     if vis != last:
-                        seq.append((plan.frame(t), vis))
+                        seq.append((f, vis))
                         last = vis
                 for o in ch["outfits"][name]:
                     key_vis(o, seq, n_frames)
@@ -2538,6 +2620,9 @@ def main():
     n_fx = fx_build.build(sys.modules[__name__], plan, fx_items, cams_by_shot, fx_coll, n_frames)
     if n_fx:
         print(f"[build] {n_fx} library effects", flush=True)
+    n_rw = fx_build.rewind(sys.modules[__name__], plan, fx_items, fx_coll)
+    if n_rw:
+        print(f"[build] {n_rw} effect objects played backwards in rewinds", flush=True)
 
     # ---- props people hold: one library model each, baked from its track
     prop_coll = bpy.data.collections.new("PROPS")
@@ -2576,7 +2661,9 @@ def main():
         for ch in o.children:
             part = ch.get("spin_part")
             if part and part in (tr.meta.get("spin") or {}):
-                bake_channels(ch, "rotation_euler", bake_frames, [(tr.spin_angle(part, (f - 1) / fps), 0.0, 0.0) for f in bake_frames])
+                ax = "xyz".index((tr.meta["spin"][part].get("axis") or "x")[-1])
+                bake_channels(ch, "rotation_euler", bake_frames,
+                              [tuple(tr.spin_angle(part, (f - 1) / fps) if i == ax else 0.0 for i in range(3)) for f in bake_frames])
             elif part and tr.creature is not None:
                 # an animal's legs, head and tail (kit/creature.py), smoothed like a person's limbs
                 angs = [tr.part_euler(part, (f - 1) / fps) or (0.0, 0.0, 0.0) for f in bake_frames]

@@ -30,6 +30,7 @@ must achieve is recorded as a contact (kit/contact.py) and checked on every fram
 import math
 
 from . import mathx as mx
+from .choreo import Clock, warped
 
 FIST = 1.30          # studs from the shoulder pivot to the centre of the fist
 FIST_IN = 0.30       # studs from the arm's axis to the inner face of the fist (two-hand grips)
@@ -227,6 +228,7 @@ class PropTrack:
         self.stage = None
         self._cache = {}
         self._roll = None       # cumulative rolled distance for spinning parts (see spin_angle)
+        self.clock = Clock()    # world time per film time (kit/choreo.py: rewinds)
         # an animal (a model with a rig) walks, sits and looks about on top of where it goes
         from .creature import Creature
         self.creature = Creature(self, meta["rig"]) if meta.get("rig") else None
@@ -275,6 +277,7 @@ class PropTrack:
         g = self.grips[0][2]
         return (h[0] - g, h[1] - g)
 
+    @warped(0)
     def state_at(self, t):
         cur = None
         for (t0, _, st) in self.segs:
@@ -282,6 +285,7 @@ class PropTrack:
                 cur = st
         return cur
 
+    @warped(0)
     def holder(self, t):
         st = self.state_at(t)
         return st["who"] if st and st["kind"] == "held" else None
@@ -296,6 +300,7 @@ class PropTrack:
             val = val + (deg - val) * mx.smooth(u)
         return math.radians(val)
 
+    @warped(1)
     def _held(self, st, t):
         """(rotation, origin) of a held prop from the holder's base pose at t."""
         p = self.stage.performers[st["who"]]
@@ -557,6 +562,7 @@ class PropTrack:
         bs = self.stage.performers[st["who"]].base(t) if self.stage else None
         return bool(((bs or {}).get("seat") or {}).get("skid"))
 
+    @warped(0)
     def rolled(self, t, locked=False):
         """Metres the prop has rolled forward (its own +Y) by t; `locked`: not counting skids,
         when a braked wheel slides instead of turning. Jumps (a cut to a new scene) do not roll."""
@@ -582,11 +588,17 @@ class PropTrack:
         u = t * self.ROLL_HZ - n
         return arr[n] + (arr[n + 1] - arr[n]) * u
 
+    @warped(1)
     def spin_angle(self, part, t):
-        """Radians a spinning part (a wheel) has turned about its axis by t, from the distance rolled."""
+        """Radians a spinning part has turned about its axis by t: a wheel from the distance rolled;
+        clockwork (`"rate"`: degrees a second, a clock's or a watch's hands, a fan) from its world
+        time, so it runs backwards whenever time does (a rewind)."""
         sp = (self.meta.get("spin") or {})[part]
+        if "rate" in sp:
+            return math.radians(sp["rate"]) * t
         return -self.rolled(t, locked=bool(sp.get("lock"))) / max(1e-3, sp["r"] * self.scale)
 
+    @warped(1)
     def part_euler(self, part, t):
         """Euler angles (radians, model axes) of an animal's moving part (a leg, the head, the
         tail) at t, from kit/creature.py; None for a part that is not rigged."""
@@ -595,6 +607,7 @@ class PropTrack:
         st = self._creature_state(t)
         return None if st is None else st[3].get(part)
 
+    @warped(0)
     def _creature_state(self, t):
         key = ("creature", round(t, 4))
         if key not in self._cache:
@@ -602,6 +615,7 @@ class PropTrack:
             self._cache[key] = None if base is None else self.creature.state(t, base)
         return self._cache[key]
 
+    @warped(0)
     def xf(self, t):
         """(3x3 rotation, origin) in world space at t, or None when the prop is not on stage.
         An animal's body pose (sitting back on its haunches, lying down, the bob of a trot) is
@@ -620,6 +634,7 @@ class PropTrack:
         self._cache[key] = out
         return out
 
+    @warped(0)
     def _xf_base(self, t):
         """Where the prop is from its timeline alone (for an animal: before its body pose)."""
         key = round(t, 4)
@@ -659,6 +674,7 @@ class PropTrack:
         return [[r[0][0] * k, r[0][1] * k, r[0][2] * k, o[0]], [r[1][0] * k, r[1][1] * k, r[1][2] * k, o[1]],
                 [r[2][0] * k, r[2][1] * k, r[2][2] * k, o[2]], [0, 0, 0, 1.0]]
 
+    @warped(1)
     def point(self, name, t, xf=None):
         """World position of a named model point ("top", "steam", "spout"...) or the centre
         (at t, or for a given (rotation, origin) `xf`, as the solvers try candidate holds)."""
@@ -668,6 +684,7 @@ class PropTrack:
         r, o = x
         return mx.v_add(o, _m3vec(r, self.local_point(name)))
 
+    @warped(0)
     def grip_world(self, t, plain=False):
         """World grip points at t. `plain`: where the grips are in the holder's plain hold even while
         the prop rides in a throwing fist (what the hold reaching for it reads; no loop through the arm)."""
@@ -682,6 +699,7 @@ class PropTrack:
         r, o = x
         return [mx.v_add(o, _m3vec(r, tuple(c * self.scale for c in g))) for g in self.grips]
 
+    @warped(0)
     def obb(self, t, shrink=0.01, xf=None):
         from .rig import OBB
         x = xf or self.xf(t)
@@ -697,6 +715,7 @@ class PropTrack:
             ax = [(1.0, 0.0, 0.0), (0.0, 1.0, 0.0), (0.0, 0.0, 1.0)]
         return OBB(f"prop:{self.id}", mx.v_add(o, _m3vec(r, c_local)), ax, half)
 
+    @warped(0)
     def obbs(self, t, shrink=0.01):
         """Collision boxes at t: the model's own `collide` boxes when it has them (a dummy is a
         post and a padded body, not the box round its wide base), else its bounding box."""
@@ -714,6 +733,7 @@ class PropTrack:
         return [OBB(f"prop:{self.id}", mx.v_add(o, _m3vec(r, (cx * k, cy * k, cz * k))), ax,
                     tuple(max(0.002, v * k / 2 - shrink) for v in (w, d, h))) for (cx, cy, cz, w, d, h) in boxes]
 
+    @warped(0)
     def where(self, t):
         st = self.state_at(t)
         if st is None or st["kind"] == "off":
@@ -725,6 +745,7 @@ class PropTrack:
         p = self.stage.performers[st["who"]]
         return p.where(t)
 
+    @warped(0)
     def settled(self, t):
         """True when no blend is running (QC checks grips only on a settled hold)."""
         for (t0, blend, _) in self.segs:

@@ -155,6 +155,8 @@ def run(plan, step=1, window=None, shot_checks=True):
         shot = plan.shot_at(t)
         sid = shot["set"] if shot else None
         poses = {}
+        plan._rr = _reruns(plan, t)     # what is re-running already-checked history (rewinds)
+        rr = plan._rr
         for cid, p in perf.items():
             pose = p.pose(t)
             if pose is None or pose.get("where") is None:
@@ -165,6 +167,8 @@ def run(plan, step=1, window=None, shot_checks=True):
         for cid, (pose, boxes) in poses.items():
             where = pose["where"]
             p = perf[cid]
+            if cid in rr:
+                continue
             seat = None
             if pose["sit"] > 0:
                 seat = p.base(t).get("seat")
@@ -189,7 +193,7 @@ def run(plan, step=1, window=None, shot_checks=True):
                 a, b = cids[i], cids[j]
                 pa, ba = poses[a]
                 pb, bb_ = poses[b]
-                if pa["where"] != pb["where"]:
+                if pa["where"] != pb["where"] or _same_rerun(rr, a, b):
                     continue
                 if mx.v_len(mx.v_sub(pa["points"]["hips"], pb["points"]["hips"])) > 3.0:
                     continue
@@ -207,6 +211,8 @@ def run(plan, step=1, window=None, shot_checks=True):
         # ---- self collision (arms through own head/torso)
         for cid, (pose, boxes) in poses.items():
             p = perf[cid]
+            if cid in rr:
+                continue
             for arm in ("arm_r", "arm_l"):
                 for other in ("head", "torso"):
                     d = _depth(boxes[arm], arm, boxes[other], other)
@@ -223,12 +229,12 @@ def run(plan, step=1, window=None, shot_checks=True):
                 continue
             floor = perf[cid].base(t)["floor"]
             low = min(boxes["leg_r"].lowest(), boxes["leg_l"].lowest())
-            if low < floor - 0.03:
+            if low < floor - 0.03 and cid not in rr:
                 rep.add("feet.sink", "error", shot["id"] if shot else None, t, f"{cid} feet {floor - low:.2f} m under the floor")
             if low > floor + 0.04 and all(pose["feet_planted"].values()):
                 rep.add("feet.hover", "warn", shot["id"] if shot else None, t, f"{cid} hovering {low - floor:.2f} m")
             corners = {side: pose["points"]["foot_" + side] for side in ("r", "l")}
-            if cid in prev_feet and step == 1:
+            if cid in prev_feet and step == 1 and _steady(perf[cid], t, fps):
                 pf, pplant = prev_feet[cid]
                 for side in ("r", "l"):
                     if pose["feet_planted"].get(side) and pplant.get(side):
@@ -241,13 +247,16 @@ def run(plan, step=1, window=None, shot_checks=True):
         if step == 1:
             for cid, (pose, _) in poses.items():
                 m = pose["mats"]
+                # a rewound step (time running backwards, or jumping back) is never compared
+                sh_id = (shot["id"] if shot else None) if _steady(perf[cid], t, fps) else ("~rewind", f)
                 for part, axis in POP_PARTS:
-                    track.setdefault((cid, part), []).append((f, shot["id"] if shot else None, mx.rotate(m[part], axis)))
-                track.setdefault((cid, "root"), []).append((f, shot["id"] if shot else None, tuple(pose["root"])))
+                    track.setdefault((cid, part), []).append((f, sh_id, mx.rotate(m[part], axis)))
+                track.setdefault((cid, "root"), []).append((f, sh_id, tuple(pose["root"])))
             for pid, tr in plan.stage.props.items():
                 x = tr.xf(t)
                 if x is not None:
-                    track.setdefault((pid, "prop"), []).append((f, shot["id"] if shot else None, x[1]))
+                    sh_id = (shot["id"] if shot else None) if _steady(tr, t, fps) else ("~rewind", f)
+                    track.setdefault((pid, "prop"), []).append((f, sh_id, x[1]))
 
         # ---- props: hands on the grips, nothing through people or furniture
         _prop_checks(plan, rep, t, shot, poses, solids)
@@ -358,6 +367,14 @@ def _prop_checks(plan, rep, t, shot, poses, solids):
             continue
         st = tr.state_at(t)
         holder = st["who"] if st and st["kind"] == "held" else None
+        rr = getattr(plan, "_rr", {})
+        if pid in rr and (holder is None or _same_rerun(rr, pid, holder)):
+            # re-running history (a rewind): checked when it first happened, except against
+            # whoever is not re-running it (a being outside time, the one who remembers)
+            for box in tr.obbs(t):
+                _prop_box_checks(plan, rep, t, shot["id"] if shot else None, pid, tr, box, holder, where,
+                                 {c: v for c, v in poses.items() if not _same_rerun(rr, pid, c)}, {})
+            continue
         # hands on the grips once the hold has settled
         if holder and holder in poses and tr.hold != "tool" and tr.settled(t):
             pose, _ = poses[holder]
@@ -408,6 +425,9 @@ def _prop_box_checks(plan, rep, t, sid, pid, tr, box, holder, where, poses, soli
                 continue
             if _knocking(plan, pid, cid, t, d):
                 continue
+            if pname.startswith("arm_") and any(c["prop"] == pid and c.get("who") == cid and 0.0 <= t - c["t_release"] <= 0.2
+                                                for c in getattr(plan, "catches", ())):
+                continue        # leaving the thrower's hand: the fist opens round it for a few frames
             rep.add(rule, "error", sid, t, f"{what} {pid} inside {cid}.{pname}", depth=round(d, 3))
 
 
@@ -462,6 +482,8 @@ def _face_cover_checks(plan, rep, t, shot, poses):
         tgt = mx.v_lerp(eyes, loc, 0.06)
         for pid, tr in props:
             st = tr.state_at(t)
+            if pid in getattr(plan, "_rr", {}) and tr.holder(t) in getattr(plan, "_rr", {}):
+                continue        # re-running a hold already checked (a rewind)
             if st and st["kind"] == "path":
                 continue        # a thrown or darting prop crossing a face is action, not a hold
             if any(c["prop"] == pid and c["what"] in MOUTH_USES and c["t0"] - 1.0 <= t <= c["t1"] + 1.0
@@ -494,7 +516,7 @@ def _prop_pair_checks(plan, rep, t, shot):
         for j in range(i + 1, len(live)):
             a, ta, wa, ba = live[i]
             b, tb, wb, bb = live[j]
-            if wa != wb or _props_linked(plan, ta, tb, t):
+            if wa != wb or _props_linked(plan, ta, tb, t) or _same_rerun(getattr(plan, "_rr", {}), a, b):
                 continue
             d = 0.0
             for x in ba:
@@ -526,7 +548,7 @@ def _face_gap_checks(plan, rep, t, shot, poses):
         if not st or st["kind"] != "held" or tr.hold == "tool" or st.get("spot") in ("ear", "mouth") or st.get("dir"):
             continue
         who = st["who"]
-        if who not in poses or not tr.settled(t):
+        if who not in poses or not tr.settled(t) or who in getattr(plan, "_rr", {}):
             continue
         if any(c["prop"] == pid and c["what"] in MOUTH_USES and c["t0"] - 1.0 <= t <= c["t1"] + 1.0
                for c in getattr(plan, "contacts", ())):
@@ -592,8 +614,9 @@ def _riding(perf, pid, t):
 def _contact_checks(plan, rep, t, shot, poses):
     from . import contact as C
     sid = shot["id"] if shot else None
+    rr = getattr(plan, "_rr", {})
     for c in getattr(plan, "contacts", ()):
-        if not (c["t0"] <= t <= c["t1"]):
+        if not (c["t0"] <= t <= c["t1"]) or c["who"] in rr:
             continue
         miss = C.measure(plan, c, t, poses)
         if miss is None or miss <= C.TOL:
@@ -636,6 +659,32 @@ POP_PARTS = (("arm_r", (0.0, 0.0, -1.0)), ("arm_l", (0.0, 0.0, -1.0)), ("leg_r",
 POP_DEG = 25.0       # a limb turning more than this in one frame...
 POP_M = 0.12         # ...or a body or prop moving more than this in one frame...
 POP_RATIO = 3.0      # ...and more than 3x as far as on the frames either side, is a pop (not a fast move)
+
+
+def _reruns(plan, t):
+    """{id: world time} of every performer and prop whose world clock is not film time at t: it is
+    showing history again (a rewind playing backwards, or the world re-running its past)."""
+    out = {}
+    for x in list(plan.stage.performers.values()) + list(plan.stage.props.values()):
+        c = getattr(x, "clock", None)
+        if c:
+            w = c(t)
+            if abs(w - t) > 1e-6:
+                out[x.id] = w
+    return out
+
+
+def _same_rerun(rr, a, b):
+    """Both show the same moment of history again: they met then, and were checked then."""
+    return a in rr and b in rr and abs(rr[a] - rr[b]) < 1e-6
+
+
+def _steady(x, t, fps):
+    """Its world clock ran forward one frame from t - 1/fps to t (no rewind between: kit/choreo.Clock)."""
+    c = getattr(x, "clock", None)
+    if not c:
+        return True
+    return abs((c(t) - c(t - 1.0 / fps)) - 1.0 / fps) < 1e-4
 
 
 def _pop_checks(plan, rep, track):
@@ -682,6 +731,8 @@ def _pop_checks(plan, rep, track):
                 unit = "m" if part in ("root", "prop") else "deg"
                 t = st[0] / plan.fps
                 snap = _authored_snap(plan, who, t) if part != "prop" else None
+                if part != "prop" and _placed(plan, who, t):
+                    continue        # "do": "place": an authored appearance, not a glitch
                 if snap:
                     rep.add("motion.pop", "warn", st[1], t, f"{what} snaps {st[2]:.1f} {unit} in one frame on purpose ({snap}): "
                             f"say in the picture review that the snap is meant")
@@ -696,6 +747,11 @@ def _pop_checks(plan, rep, track):
                                 why = f": the walk is {v:.1f} m/s, too fast for walking legs; make it \"run\": true or give it a longer \"dur\""
                     rep.add("motion.pop", "error", st[1], t,
                             f"{what} jumps {st[2]:.2f} {unit} in one frame (neighbours {max(nb) if nb else 0:.2f}): a snap, not motion" + why)
+
+
+def _placed(plan, who, t):
+    perf = plan.stage.performers.get(who)
+    return perf is not None and any(sg.kind == "place" and abs(sg.t0 - t) <= 1.5 / plan.fps for sg in perf.segments)
 
 
 def _authored_snap(plan, who, t):
@@ -934,7 +990,7 @@ def _creature_checks(plan, rep, t, shot, prev, solids):
             elif low > ground + PAW_GROUND * k and all(down.values()):
                 rep.add("creature.feet", "error", sid, t, f"{pid} stands {low - ground:.2f} m above the ground", depth=round(low - ground, 3))
         last = prev.get(pid)
-        if last is not None and last[2] == (shot or {}).get("id"):
+        if last is not None and last[2] == (shot or {}).get("id") and _steady(tr, t, plan.fps):
             for n, p in P.items():
                 if down.get(n) and last[1].get(n):
                     d = math.hypot(p[0] - last[0][n][0], p[1] - last[0][n][1])

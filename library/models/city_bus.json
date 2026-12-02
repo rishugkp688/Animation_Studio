@@ -1,0 +1,136 @@
+{
+ "id": "city_bus",
+ "category": "vehicle",
+ "desc": "Yellow city bus with long windows, a door and big wheels",
+ "tags": [
+  "bus",
+  "city",
+  "street",
+  "road",
+  "drive",
+  "transport"
+ ],
+ "hold": null,
+ "solid": true,
+ "surface": null,
+ "attach": null,
+ "grip": null,
+ "points": {
+  "front": [
+   0,
+   -4.6,
+   1.5
+  ],
+  "rear": [
+   0,
+   4.6,
+   1.5
+  ],
+  "door": [
+   -1.3,
+   -3.0,
+   1.0
+  ]
+ },
+ "seats": [],
+ "collide": [
+  [
+   0,
+   0,
+   1.6,
+   2.6,
+   9.2,
+   3.2
+  ]
+ ],
+ "variants": {
+  "color": "#E8B43A"
+ },
+ "inside": null,
+ "handle": null,
+ "spin": {
+  "spin_0r": {
+   "at": [
+    -1.15,
+    -3.0,
+    0.55
+   ],
+   "axis": "x",
+   "r": 0.55
+  },
+  "spin_0l": {
+   "at": [
+    1.15,
+    -3.0,
+    0.55
+   ],
+   "axis": "x",
+   "r": 0.55
+  },
+  "spin_1r": {
+   "at": [
+    -1.15,
+    3.0,
+    0.55
+   ],
+   "axis": "x",
+   "r": 0.55
+  },
+  "spin_1l": {
+   "at": [
+    1.15,
+    3.0,
+    0.55
+   ],
+   "axis": "x",
+   "r": 0.55
+  }
+ },
+ "rig": null,
+ "bbox": [
+  [
+   -1.43,
+   -4.71,
+   0.0
+  ],
+  [
+   1.43,
+   4.668,
+   3.2
+  ]
+ ],
+ "size": [
+  2.86,
+  9.378,
+  3.2
+ ],
+ "polys": 6624,
+ "builder": "outdoor.city_bus",
+ "fingerprint": "a48921c7b372",
+ "license": {
+  "source": "own",
+  "spdx": "own",
+  "author": "Blocky Studio procedural builder outdoor.city_bus",
+  "url": null
+ },
+ "style": "blocky",
+ "placement": {
+  "on": "floor",
+  "clearance": 0.3,
+  "indoor": false,
+  "outdoor": true,
+  "zones": [
+   "road"
+  ],
+  "near": [],
+  "avoid": [
+   "door",
+   "doorstep"
+  ],
+  "scale": [
+   0.9,
+   1.1
+  ]
+ },
+ "affordances": {}
+}

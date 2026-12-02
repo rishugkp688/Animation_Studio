@@ -1,0 +1,133 @@
+{
+ "id": "coffee_cup",
+ "category": "kitchen",
+ "desc": "Takeaway coffee cup with a white lid and a brown sleeve",
+ "tags": [
+  "coffee",
+  "cup",
+  "takeaway",
+  "drink",
+  "cafe"
+ ],
+ "hold": "upright",
+ "solid": false,
+ "surface": null,
+ "attach": null,
+ "grip": {
+  "one": [
+   0.062,
+   0,
+   0.1
+  ]
+ },
+ "points": {
+  "top": [
+   0,
+   0,
+   0.2
+  ],
+  "lid": [
+   0,
+   -0.02,
+   0.2
+  ],
+  "steam": [
+   0,
+   -0.02,
+   0.21
+  ],
+  "lip": [
+   0,
+   -0.03,
+   0.2
+  ]
+ },
+ "seats": [],
+ "collide": null,
+ "variants": {
+  "color": "#F4F1EA",
+  "sleeve": "#9A6A42"
+ },
+ "inside": {
+  "r": 0.05,
+  "bottom": 0.01,
+  "rim": 0.19,
+  "fill": 0.17,
+  "wall": 0.004
+ },
+ "handle": null,
+ "spin": null,
+ "rig": null,
+ "bbox": [
+  [
+   -0.066,
+   -0.066,
+   0.0
+  ],
+  [
+   0.066,
+   0.066,
+   0.208
+  ]
+ ],
+ "size": [
+  0.132,
+  0.132,
+  0.208
+ ],
+ "polys": 440,
+ "builder": "kitchen.coffee_cup",
+ "fingerprint": "340c2fb06982",
+ "license": {
+  "source": "own",
+  "spdx": "own",
+  "author": "Blocky Studio procedural builder kitchen.coffee_cup",
+  "url": null
+ },
+ "style": "blocky",
+ "placement": {
+  "on": "surface",
+  "clearance": 0.05,
+  "indoor": true,
+  "outdoor": false,
+  "zones": [
+   "kitchen",
+   "counter",
+   "table"
+  ],
+  "near": [],
+  "avoid": [],
+  "scale": [
+   0.9,
+   1.1
+  ]
+ },
+ "affordances": {
+  "hold": {
+   "grip": {
+    "one": [
+     0.062,
+     0,
+     0.1
+    ]
+   },
+   "hold": "upright",
+   "hands": "one"
+  },
+  "contain": {
+   "inside": {
+    "r": 0.05,
+    "bottom": 0.01,
+    "rim": 0.19,
+    "fill": 0.17,
+    "wall": 0.004
+   }
+  },
+  "drink": {
+   "points": [
+    "top",
+    "lip"
+   ]
+  }
+ }
+}

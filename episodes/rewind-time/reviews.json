@@ -1,0 +1,55 @@
+[
+ {
+  "kind": "board",
+  "preset": null,
+  "verdict": "approve",
+  "reviewer": "director",
+  "at": "2026-12-02 00:48:05",
+  "saw": "Looked at the Workbench storyboard (54 panels) and the lit legibility stills. Market square with stall and merchant, CUs/ECUs of the merchant, the brown coffee stain and anger mark in sh12, rewinds mid-reversal (sh14 ws, sh31), watch inserts from above show the dial with hands and (sh47) cracks, the figure across the road (sh25 ots, sh26 ots in front of the pink house), the bus passing in pov (sh28), the alley chase with crates and the figure closer each click, the empty night street EWS, the hand on the shoulder two-shot (sh50/51), the dropped watch, the next customer and the black shape seen from above beside the stall. Boards have no faces (Workbench); faces checked on the legibility stills.",
+  "notes": {},
+  "required": [],
+  "artifacts": {
+   "storyboard.jpg": "d0e696c03d9a"
+  }
+ },
+ {
+  "kind": "board",
+  "preset": null,
+  "verdict": "approve",
+  "reviewer": "director",
+  "at": "2026-12-02 01:38:39",
+  "saw": "Second board pass after fixing the first preview: watch inserts from above show the dial and backwards hands, the walker no longer crosses Ethan in sh02 (direct walk past the tree), the chase press (sh37) starts with the watch already raised, dusk and night lit brighter, a lamp at the alley's end so the figure is a silhouette. Same 54 panels as approved before otherwise; faces judged on the lit stills and the first preview frames, not on the Workbench sheet.",
+  "notes": {},
+  "required": [],
+  "artifacts": {
+   "storyboard.jpg": "ee1cf513d4c7"
+  }
+ },
+ {
+  "kind": "board",
+  "preset": null,
+  "verdict": "approve",
+  "reviewer": "director",
+  "at": "2026-12-02 16:14:21",
+  "saw": "Re-looked after three changes: sh56 now an all-black figure lying flat on the paving at fs from above, reads as a shadow shape rather than a person in a navy hoodie (stall not in frame, a bench is; acceptable). sc7 night shots sh45-sh53 unchanged in staging, dust removed. All other shots match the approved board: caf\u00e9 rewind sh10-17, Shadow across the road sh25/sh26, bus sh28, alley chase sh34-44 with the Shadow closer each click, cracked watch sh47, Time's up two-shot sh51, button repeat sh54-55.",
+  "notes": {},
+  "required": [],
+  "artifacts": {
+   "storyboard.jpg": "4d9c2485f780"
+  }
+ },
+ {
+  "kind": "picture",
+  "preset": "preview",
+  "verdict": "approve",
+  "reviewer": "director",
+  "at": "2026-12-02 16:52:02",
+  "saw": "One frame per shot across all 54 plus strips of sh56 and sc7. Hook: VO over the sunny market, merchant ECU, watch insert. First rewind sh10-17 reads: stained brown hoodie turns blue as Ethan is pulled back to the caf\u00e9 door, cold grey drain. Shadow is readable at dusk across the road (sh25/26) and lit against the brick in the alley chase, closer each click (sh36-43). Night street sh45-53 dark but Ethan and the Shadow read; dust specks gone. Cracked watch insert, Time's up two-shot, declared 1 s cut to black at 88 s. Button: bright market, new customer, merchant smirk, and sh56 now an all-black Ethan-shaped figure writhing flat on the paving from above with passers' legs at frame top: reads as his shadow, though the stall itself is not in frame. Mix: d07 'burgers' heard as 'Burgess' (0.67), others 1.00; not listened to by ear.",
+  "notes": {},
+  "required": [],
+  "artifacts": {
+   "rewind-time-preview.mp4": "e0e5214414ea",
+   "frames.jpg": "2dd76ed26276"
+  }
+ }
+]

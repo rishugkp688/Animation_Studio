@@ -17,7 +17,7 @@ from .sets import LIBRARY
 QUALITY_BAR = Path(__file__).resolve().parents[2] / "studio/quality-bar.json"
 PICTURE_WORDS = Path(__file__).resolve().parents[2] / "studio/picture-words.json"
 MOVES = {"walk", "run", "approach", "turn", "sit", "stand", "crouch", "uncrouch", "stroll"}
-RIDE_AND_PROP_VERBS = {"mount", "ride", "dismount", "move", "stop", "react"}   # react: kit/choreo.py
+RIDE_AND_PROP_VERBS = {"mount", "ride", "dismount", "move", "stop", "react", "rewind", "wear", "place"}   # react: kit/choreo.py
 # what an animal (a rigged library model: the cat) does where it is (kit/creature.py)
 CREATURE_VERBS = {"sit", "lie", "stand", "groom", "crouch"}
 

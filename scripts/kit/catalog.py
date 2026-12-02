@@ -99,6 +99,12 @@ def actions_catalog():
                "react": "answer a cue or a near miss (to: \"@cue\" or a moving person/prop): look, flinch, startle, stumble "
                         "or cower, chosen by distance and force and posture (as to choose, dur). Or put \"react\": [names] | "
                         "\"all\" on any action and the others answer its strongest moment",
+               "rewind": "selective time reversal (kit/choreo.Clock): everything on stage in the set plays the last `span` s "
+                         "(default 10) backwards over `dur` s of screen (default 1.6; effects, the town's sound and the score too), "
+                         "then the world re-runs its own past; the presser and anyone in `free` start again where they stood and take "
+                         "new actions; `except`: beings outside time, never reversed (cues: start, end)",
+               "place": "appear at a point (at, yaw, or a mark) between two frames, or vanish (\"off\": true); for moves the camera does not see",
+               "wear": "change into another outfit from the cast's look (outfit); a rewind undoes it",
                "(cues)": "any action may say \"cue\": \"name\" (then @name, @name.start/end/arrive/brake/contact/release/"
                          "land/impact/catch/bounce) or {\"name\": \"moment\"}; any \"t\", a camera shake's \"at\" "
                          "(\"amp\": \"auto\" sizes it by force) or a move's sfx_at may be \"@name+0.2\". Same scene only"}
@@ -145,6 +151,7 @@ def camera_catalog():
                               "dolly_zoom: zoom (lens ratio, default 1.6)",
                               "whip: to (actor or point), whip_at (s into the shot), whip_dur (s, default 0.24)",
                               "pov: on = whose eyes, at = what they look at",
+                              "insert yaw: degrees, or \"point\": in front of the side the prop point is on (a watch's dial, however it is held)",
                               "shake: seconds into the shot, or {at, amp, dur} or a list of them (an impact)",
                               "rack: {to: actor or point, at: s, dur: s} (focus pull from the subject)"])
 

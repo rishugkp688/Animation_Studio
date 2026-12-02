@@ -1,0 +1,61 @@
+{
+ "worst": 0.667,
+ "lines": {
+  "n01": {
+   "match": 1.0,
+   "heard": "10 seconds. That's all it ever gave me back."
+  },
+  "d01": {
+   "match": 1.0,
+   "heard": "Does this thing even work?"
+  },
+  "d02": {
+   "match": 1.0,
+   "heard": "Press it and you'll get 10 seconds back."
+  },
+  "d03": {
+   "match": 1.0,
+   "heard": "Seriously?"
+  },
+  "d04": {
+   "match": 1.0,
+   "heard": "But time never gives anything away for free."
+  },
+  "d05": {
+   "match": 1.0,
+   "heard": "You've got to be kidding me!"
+  },
+  "d06": {
+   "match": 1.0,
+   "heard": "No way!"
+  },
+  "d07": {
+   "match": 0.667,
+   "heard": "Best Burgess ever!"
+  },
+  "d08": {
+   "match": 1.0,
+   "heard": "What the hell?"
+  },
+  "d09": {
+   "match": 1.0,
+   "heard": "Stop. Please. Stop."
+  },
+  "d10": {
+   "match": 1.0,
+   "heard": "Just one more time."
+  },
+  "d11": {
+   "match": 1.0,
+   "heard": "Time's up."
+  },
+  "d12": {
+   "match": 1.0,
+   "heard": "Does this thing even work?"
+  },
+  "d13": {
+   "match": 1.0,
+   "heard": "Press it and you'll get 10 seconds back."
+  }
+ }
+}

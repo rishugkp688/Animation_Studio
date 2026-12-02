@@ -1,0 +1,5344 @@
+[
+ {
+  "id": "sh01",
+  "beat": "hook",
+  "t0": 0.0,
+  "t1": 2.52,
+  "key_t": 1.26,
+  "size": "ws",
+  "subjects": [
+   "ethan"
+  ],
+  "side": 11,
+  "move": "crane_down",
+  "lines": [
+   {
+    "id": "n01",
+    "who": "ethan",
+    "text": "Ten seconds. That's all it ever gave me back."
+   }
+  ],
+  "actors": [
+   {
+    "id": "ethan",
+    "fill": 0.13,
+    "height": 0.31,
+    "eyes": [
+     0.5,
+     0.49
+    ],
+    "face_in_frame": true,
+    "facing": "front",
+    "facing_deg": 3,
+    "face_blocked_by": null,
+    "expr": "happy",
+    "subject": true
+   },
+   {
+    "id": "merchant",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": null,
+    "face_in_frame": false,
+    "facing": "front",
+    "facing_deg": 22,
+    "face_blocked_by": null,
+    "expr": "calm",
+    "subject": false
+   },
+   {
+    "id": "walker",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": null,
+    "face_in_frame": false,
+    "facing": "front",
+    "facing_deg": 25,
+    "face_blocked_by": null,
+    "expr": null,
+    "subject": false
+   },
+   {
+    "id": "life_town_square_0",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": null,
+    "face_in_frame": false,
+    "facing": "back of head",
+    "facing_deg": 178,
+    "face_blocked_by": null,
+    "expr": null,
+    "subject": false
+   },
+   {
+    "id": "life_town_square_1",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": null,
+    "face_in_frame": false,
+    "facing": "back of head",
+    "facing_deg": 150,
+    "face_blocked_by": null,
+    "expr": null,
+    "subject": false
+   }
+  ],
+  "flags": [
+   "empty frame: 69% sky or bare surface, 5 things in view (dress the set, add a \"frame\" cheat, or find an angle with the world behind)"
+  ],
+  "density": {
+   "sky": 0.347,
+   "surface": 0.347,
+   "things": 0.243,
+   "actors": 0.062,
+   "bare": 0.694,
+   "n_things": 5,
+   "layers": {
+    "fg": [
+     "tree0"
+    ],
+    "mid": [
+     "ethan",
+     "lamp0"
+    ],
+    "bg": [
+     "prop:car",
+     "road"
+    ]
+   }
+  },
+  "cheats": [],
+  "excused": []
+ },
+ {
+  "id": "sh02",
+  "beat": "hook",
+  "t0": 2.52,
+  "t1": 4.32,
+  "key_t": 3.6,
+  "size": "ms",
+  "subjects": [
+   "ethan"
+  ],
+  "side": -40,
+  "move": "track",
+  "lines": [],
+  "actors": [
+   {
+    "id": "ethan",
+    "fill": 0.702,
+    "height": 0.87,
+    "eyes": [
+     0.5,
+     0.72
+    ],
+    "face_in_frame": true,
+    "facing": "three-quarter",
+    "facing_deg": 63,
+    "face_blocked_by": null,
+    "expr": "surprise",
+    "subject": true
+   },
+   {
+    "id": "merchant",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": [
+     2.31,
+     0.72
+    ],
+    "face_in_frame": false,
+    "facing": "front",
+    "facing_deg": 30,
+    "face_blocked_by": null,
+    "expr": "calm",
+    "subject": false
+   },
+   {
+    "id": "walker",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": [
+     -2.1,
+     0.95
+    ],
+    "face_in_frame": false,
+    "facing": "back of head",
+    "facing_deg": 140,
+    "face_blocked_by": null,
+    "expr": null,
+    "subject": false
+   },
+   {
+    "id": "life_town_square_0",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": null,
+    "face_in_frame": false,
+    "facing": "back of head",
+    "facing_deg": 178,
+    "face_blocked_by": null,
+    "expr": null,
+    "subject": false
+   },
+   {
+    "id": "life_town_square_1",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": null,
+    "face_in_frame": false,
+    "facing": "back of head",
+    "facing_deg": 143,
+    "face_blocked_by": null,
+    "expr": null,
+    "subject": false
+   }
+  ],
+  "flags": [
+   "flat frame: nothing in the foreground or the background (a \"frame\" cheat at fg_left/fg_right or bg_*)"
+  ],
+  "density": {
+   "sky": 0.069,
+   "surface": 0.049,
+   "things": 0.361,
+   "actors": 0.521,
+   "bare": 0.118,
+   "n_things": 3,
+   "layers": {
+    "fg": [],
+    "mid": [
+     "ethan",
+     "stall",
+     "tree0"
+    ],
+    "bg": []
+   }
+  },
+  "cheats": [],
+  "excused": []
+ },
+ {
+  "id": "sh03",
+  "beat": "hook",
+  "t0": 4.32,
+  "t1": 6.6,
+  "key_t": 5.69,
+  "size": "mcu",
+  "subjects": [
+   "ethan"
+  ],
+  "side": 25,
+  "move": "push",
+  "lines": [
+   {
+    "id": "d01",
+    "who": "ethan",
+    "text": "Does this thing even work?"
+   }
+  ],
+  "actors": [
+   {
+    "id": "merchant",
+    "fill": 1.0,
+    "height": 1.0,
+    "eyes": [
+     -1.11,
+     0.6
+    ],
+    "face_in_frame": false,
+    "facing": "profile",
+    "facing_deg": 107,
+    "face_blocked_by": null,
+    "expr": "calm",
+    "subject": false
+   },
+   {
+    "id": "ethan",
+    "fill": 0.902,
+    "height": 0.9,
+    "eyes": [
+     0.5,
+     0.66
+    ],
+    "face_in_frame": true,
+    "facing": "front",
+    "facing_deg": 24,
+    "face_blocked_by": null,
+    "expr": "surprise",
+    "subject": true
+   },
+   {
+    "id": "walker",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": [
+     2.67,
+     0.73
+    ],
+    "face_in_frame": false,
+    "facing": "back of head",
+    "facing_deg": 155,
+    "face_blocked_by": "tree0.col0",
+    "expr": null,
+    "subject": false
+   },
+   {
+    "id": "life_town_square_0",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": [
+     -3.3,
+     0.73
+    ],
+    "face_in_frame": false,
+    "facing": "back of head",
+    "facing_deg": 154,
+    "face_blocked_by": "merchant's head",
+    "expr": null,
+    "subject": false
+   },
+   {
+    "id": "life_town_square_1",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": [
+     -33.51,
+     0.72
+    ],
+    "face_in_frame": false,
+    "facing": "back of head",
+    "facing_deg": 164,
+    "face_blocked_by": null,
+    "expr": null,
+    "subject": false
+   }
+  ],
+  "flags": [],
+  "density": {
+   "sky": 0.0,
+   "surface": 0.0,
+   "things": 1.0,
+   "actors": 0.0,
+   "bare": 0.0,
+   "n_things": 1,
+   "layers": {
+    "fg": [
+     "stall"
+    ],
+    "mid": [],
+    "bg": []
+   }
+  },
+  "cheats": [],
+  "excused": []
+ },
+ {
+  "id": "sh04",
+  "beat": "hook",
+  "t0": 6.6,
+  "t1": 8.22,
+  "key_t": 7.41,
+  "size": "insert",
+  "subjects": [],
+  "side": 0,
+  "move": "track",
+  "lines": [],
+  "actors": [
+   {
+    "id": "ethan",
+    "fill": 0.838,
+    "height": 0.84,
+    "eyes": [
+     2.53,
+     2.16
+    ],
+    "face_in_frame": false,
+    "facing": "front",
+    "facing_deg": 18,
+    "face_blocked_by": null,
+    "expr": "surprise",
+    "subject": false
+   },
+   {
+    "id": "merchant",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": null,
+    "face_in_frame": false,
+    "facing": "front",
+    "facing_deg": 31,
+    "face_blocked_by": null,
+    "expr": "calm",
+    "subject": false
+   },
+   {
+    "id": "walker",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": [
+     7.05,
+     3.21
+    ],
+    "face_in_frame": false,
+    "facing": "three-quarter",
+    "facing_deg": 46,
+    "face_blocked_by": null,
+    "expr": null,
+    "subject": false
+   },
+   {
+    "id": "life_town_square_0",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": [
+     -94.15,
+     2.44
+    ],
+    "face_in_frame": false,
+    "facing": "back of head",
+    "facing_deg": 169,
+    "face_blocked_by": null,
+    "expr": null,
+    "subject": false
+   },
+   {
+    "id": "life_town_square_1",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": null,
+    "face_in_frame": false,
+    "facing": "back of head",
+    "facing_deg": 157,
+    "face_blocked_by": null,
+    "expr": null,
+    "subject": false
+   }
+  ],
+  "flags": [],
+  "density": {
+   "sky": 0.0,
+   "surface": 0.0,
+   "things": 1.0,
+   "actors": 0.0,
+   "bare": 0.0,
+   "n_things": 1,
+   "layers": {
+    "fg": [
+     "stall"
+    ],
+    "mid": [],
+    "bg": []
+   }
+  },
+  "cheats": [],
+  "excused": []
+ },
+ {
+  "id": "sh05",
+  "beat": "hook",
+  "t0": 8.22,
+  "t1": 11.08,
+  "key_t": 9.94,
+  "size": "cu",
+  "subjects": [
+   "merchant"
+  ],
+  "side": -15,
+  "move": "push",
+  "lines": [
+   {
+    "id": "d02",
+    "who": "merchant",
+    "text": "Press it, and you'll get ten seconds back."
+   }
+  ],
+  "actors": [
+   {
+    "id": "merchant",
+    "fill": 0.788,
+    "height": 0.79,
+    "eyes": [
+     0.5,
+     0.6
+    ],
+    "face_in_frame": true,
+    "facing": "front",
+    "facing_deg": 21,
+    "face_blocked_by": null,
+    "expr": "calm+brows:skeptical",
+    "subject": true
+   },
+   {
+    "id": "ethan",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": [
+     10.04,
+     2.32
+    ],
+    "face_in_frame": false,
+    "facing": "back of head",
+    "facing_deg": 135,
+    "face_blocked_by": null,
+    "expr": "surprise",
+    "subject": false
+   },
+   {
+    "id": "walker",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": null,
+    "face_in_frame": false,
+    "facing": "three-quarter",
+    "facing_deg": 55,
+    "face_blocked_by": null,
+    "expr": null,
+    "subject": false
+   },
+   {
+    "id": "life_town_square_0",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": [
+     16.41,
+     0.45
+    ],
+    "face_in_frame": false,
+    "facing": "front",
+    "facing_deg": 15,
+    "face_blocked_by": "ethan's torso",
+    "expr": null,
+    "subject": false
+   },
+   {
+    "id": "life_town_square_1",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": [
+     4.48,
+     0.36
+    ],
+    "face_in_frame": false,
+    "facing": "back of head",
+    "facing_deg": 161,
+    "face_blocked_by": "fountain.col1",
+    "expr": null,
+    "subject": false
+   }
+  ],
+  "flags": [],
+  "density": {
+   "sky": 0.0,
+   "surface": 0.0,
+   "things": 1.0,
+   "actors": 0.0,
+   "bare": 0.0,
+   "n_things": 1,
+   "layers": {
+    "fg": [
+     "stall"
+    ],
+    "mid": [],
+    "bg": []
+   }
+  },
+  "cheats": [],
+  "excused": []
+ },
+ {
+  "id": "sh06",
+  "beat": "hook",
+  "t0": 11.08,
+  "t1": 12.59,
+  "key_t": 11.99,
+  "size": "ots",
+  "subjects": [
+   "merchant",
+   "ethan"
+  ],
+  "side": 0,
+  "move": "drift",
+  "lines": [
+   {
+    "id": "d03",
+    "who": "ethan",
+    "text": "Seriously?"
+   }
+  ],
+  "actors": [
+   {
+    "id": "merchant",
+    "fill": 0.702,
+    "height": 0.7,
+    "eyes": [
+     0.9,
+     0.47
+    ],
+    "face_in_frame": true,
+    "facing": "back of head",
+    "facing_deg": 157,
+    "face_blocked_by": null,
+    "expr": "calm+brows:skeptical",
+    "subject": true
+   },
+   {
+    "id": "ethan",
+    "fill": 0.564,
+    "height": 0.61,
+    "eyes": [
+     0.5,
+     0.53
+    ],
+    "face_in_frame": true,
+    "facing": "front",
+    "facing_deg": 9,
+    "face_blocked_by": null,
+    "expr": "excited",
+    "subject": true
+   },
+   {
+    "id": "walker",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": [
+     1.83,
+     0.52
+    ],
+    "face_in_frame": false,
+    "facing": "profile",
+    "facing_deg": 70,
+    "face_blocked_by": "tree0.col0",
+    "expr": null,
+    "subject": false
+   },
+   {
+    "id": "life_town_square_0",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": [
+     -7.63,
+     0.5
+    ],
+    "face_in_frame": false,
+    "facing": "front",
+    "facing_deg": 7,
+    "face_blocked_by": null,
+    "expr": null,
+    "subject": false
+   },
+   {
+    "id": "life_town_square_1",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": null,
+    "face_in_frame": false,
+    "facing": "back of head",
+    "facing_deg": 171,
+    "face_blocked_by": null,
+    "expr": null,
+    "subject": false
+   }
+  ],
+  "flags": [],
+  "density": {
+   "sky": 0.0,
+   "surface": 0.0,
+   "things": 0.556,
+   "actors": 0.444,
+   "bare": 0.0,
+   "n_things": 2,
+   "layers": {
+    "fg": [
+     "merchant",
+     "stall"
+    ],
+    "mid": [],
+    "bg": []
+   }
+  },
+  "cheats": [],
+  "excused": []
+ },
+ {
+  "id": "sh07",
+  "beat": "hook",
+  "t0": 12.59,
+  "t1": 16.48,
+  "key_t": 14.92,
+  "size": "ecu",
+  "subjects": [
+   "merchant"
+  ],
+  "side": 10,
+  "move": "push",
+  "lines": [
+   {
+    "id": "d04",
+    "who": "merchant",
+    "text": "But time never gives anything away for free."
+   }
+  ],
+  "actors": [
+   {
+    "id": "merchant",
+    "fill": 0.823,
+    "height": 0.82,
+    "eyes": [
+     0.5,
+     0.55
+    ],
+    "face_in_frame": true,
+    "facing": "front",
+    "facing_deg": 1,
+    "face_blocked_by": null,
+    "expr": "smirk",
+    "subject": true
+   },
+   {
+    "id": "ethan",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": null,
+    "face_in_frame": false,
+    "facing": "front",
+    "facing_deg": 11,
+    "face_blocked_by": null,
+    "expr": "excited",
+    "subject": false
+   },
+   {
+    "id": "walker",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": null,
+    "face_in_frame": false,
+    "facing": "three-quarter",
+    "facing_deg": 52,
+    "face_blocked_by": null,
+    "expr": null,
+    "subject": false
+   },
+   {
+    "id": "life_town_square_0",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": null,
+    "face_in_frame": false,
+    "facing": "front",
+    "facing_deg": 2,
+    "face_blocked_by": null,
+    "expr": null,
+    "subject": false
+   },
+   {
+    "id": "life_town_square_1",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": [
+     26.14,
+     0.42
+    ],
+    "face_in_frame": false,
+    "facing": "back of head",
+    "facing_deg": 169,
+    "face_blocked_by": "fountain.col1",
+    "expr": null,
+    "subject": false
+   }
+  ],
+  "flags": [],
+  "density": {
+   "sky": 0.0,
+   "surface": 0.0,
+   "things": 1.0,
+   "actors": 0.0,
+   "bare": 0.0,
+   "n_things": 1,
+   "layers": {
+    "fg": [
+     "stall"
+    ],
+    "mid": [],
+    "bg": []
+   }
+  },
+  "cheats": [],
+  "excused": []
+ },
+ {
+  "id": "sh08",
+  "beat": "hook",
+  "t0": 16.48,
+  "t1": 18.46,
+  "key_t": 17.67,
+  "size": "fs",
+  "subjects": [
+   "ethan"
+  ],
+  "side": -50,
+  "move": "track",
+  "lines": [],
+  "actors": [
+   {
+    "id": "ethan",
+    "fill": 0.503,
+    "height": 0.68,
+    "eyes": [
+     0.49,
+     0.71
+    ],
+    "face_in_frame": true,
+    "facing": "three-quarter",
+    "facing_deg": 36,
+    "face_blocked_by": null,
+    "expr": "smirk",
+    "subject": true
+   },
+   {
+    "id": "merchant",
+    "fill": 0.125,
+    "height": 0.31,
+    "eyes": [
+     0.67,
+     0.54
+    ],
+    "face_in_frame": true,
+    "facing": "front",
+    "facing_deg": 5,
+    "face_blocked_by": "ethan's arm_l",
+    "expr": "happy",
+    "subject": false
+   },
+   {
+    "id": "walker",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": [
+     -1.75,
+     0.61
+    ],
+    "face_in_frame": false,
+    "facing": "front",
+    "facing_deg": 20,
+    "face_blocked_by": null,
+    "expr": null,
+    "subject": false
+   },
+   {
+    "id": "life_town_square_0",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": null,
+    "face_in_frame": false,
+    "facing": "front",
+    "facing_deg": 13,
+    "face_blocked_by": null,
+    "expr": null,
+    "subject": false
+   },
+   {
+    "id": "life_town_square_1",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": null,
+    "face_in_frame": false,
+    "facing": "back of head",
+    "facing_deg": 153,
+    "face_blocked_by": null,
+    "expr": null,
+    "subject": false
+   }
+  ],
+  "flags": [],
+  "density": {
+   "sky": 0.097,
+   "surface": 0.174,
+   "things": 0.375,
+   "actors": 0.354,
+   "bare": 0.271,
+   "n_things": 4,
+   "layers": {
+    "fg": [],
+    "mid": [
+     "ethan",
+     "prop:watch",
+     "stall"
+    ],
+    "bg": [
+     "tree0"
+    ]
+   }
+  },
+  "cheats": [],
+  "excused": []
+ },
+ {
+  "id": "sh10",
+  "beat": "first",
+  "t0": 18.46,
+  "t1": 20.26,
+  "key_t": 19.54,
+  "size": "fs",
+  "subjects": [
+   "ethan"
+  ],
+  "side": 30,
+  "move": "track",
+  "lines": [],
+  "actors": [
+   {
+    "id": "ethan",
+    "fill": 0.592,
+    "height": 0.64,
+    "eyes": [
+     0.5,
+     0.71
+    ],
+    "face_in_frame": true,
+    "facing": "front",
+    "facing_deg": 28,
+    "face_blocked_by": null,
+    "expr": "happy",
+    "subject": true
+   },
+   {
+    "id": "walker",
+    "fill": 0.042,
+    "height": 0.2,
+    "eyes": [
+     0.06,
+     0.56
+    ],
+    "face_in_frame": true,
+    "facing": "back of head",
+    "facing_deg": 170,
+    "face_blocked_by": null,
+    "expr": null,
+    "subject": false
+   },
+   {
+    "id": "shadow",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": null,
+    "face_in_frame": false,
+    "facing": "front",
+    "facing_deg": 5,
+    "face_blocked_by": null,
+    "expr": "neutral+eyes:closed+brows:none+mouth:flat",
+    "subject": false
+   },
+   {
+    "id": "cyclist",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": [
+     -0.55,
+     0.63
+    ],
+    "face_in_frame": false,
+    "facing": "front",
+    "facing_deg": 4,
+    "face_blocked_by": null,
+    "expr": null,
+    "subject": false
+   },
+   {
+    "id": "life_town_street_0",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": null,
+    "face_in_frame": false,
+    "facing": "back of head",
+    "facing_deg": 169,
+    "face_blocked_by": null,
+    "expr": null,
+    "subject": false
+   },
+   {
+    "id": "life_town_street_1",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": [
+     -9.93,
+     0.82
+    ],
+    "face_in_frame": false,
+    "facing": "three-quarter",
+    "facing_deg": 53,
+    "face_blocked_by": null,
+    "expr": null,
+    "subject": false
+   }
+  ],
+  "flags": [],
+  "density": {
+   "sky": 0.021,
+   "surface": 0.486,
+   "things": 0.153,
+   "actors": 0.34,
+   "bare": 0.507,
+   "n_things": 15,
+   "layers": {
+    "fg": [],
+    "mid": [
+     "ethan",
+     "prop:watch",
+     "shop4.door_lamp",
+     "shop4.step"
+    ],
+    "bg": [
+     "shop3.awning1",
+     "shop3.awning4",
+     "shop3.door_frame",
+     "shop3.shutter11",
+     "shop3.winframe2",
+     "shop4.door",
+     "shop4.shutter1-1",
+     "shop4.sign",
+     "shop4.sill1",
+     "shop4.winframe1",
+     "walker"
+    ]
+   }
+  },
+  "cheats": [],
+  "excused": []
+ },
+ {
+  "id": "sh11",
+  "beat": "first",
+  "t0": 20.26,
+  "t1": 21.52,
+  "key_t": 21.02,
+  "size": "fs",
+  "subjects": [
+   "ethan"
+  ],
+  "side": 67,
+  "move": "static",
+  "lines": [],
+  "actors": [
+   {
+    "id": "cyclist",
+    "fill": 1.0,
+    "height": 1.0,
+    "eyes": [
+     -6.57,
+     13.96
+    ],
+    "face_in_frame": false,
+    "facing": "three-quarter",
+    "facing_deg": 53,
+    "face_blocked_by": null,
+    "expr": null,
+    "subject": false
+   },
+   {
+    "id": "ethan",
+    "fill": 0.664,
+    "height": 0.8,
+    "eyes": [
+     0.5,
+     0.77
+    ],
+    "face_in_frame": true,
+    "facing": "three-quarter",
+    "facing_deg": 44,
+    "face_blocked_by": null,
+    "expr": "shock",
+    "subject": true
+   },
+   {
+    "id": "walker",
+    "fill": 0.037,
+    "height": 0.16,
+    "eyes": [
+     0.23,
+     0.48
+    ],
+    "face_in_frame": true,
+    "facing": "back of head",
+    "facing_deg": 167,
+    "face_blocked_by": "ethan's arm_r",
+    "expr": null,
+    "subject": false
+   },
+   {
+    "id": "shadow",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": null,
+    "face_in_frame": false,
+    "facing": "front",
+    "facing_deg": 8,
+    "face_blocked_by": null,
+    "expr": "neutral+eyes:closed+brows:none+mouth:flat",
+    "subject": false
+   },
+   {
+    "id": "life_town_street_0",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": null,
+    "face_in_frame": false,
+    "facing": "back of head",
+    "facing_deg": 168,
+    "face_blocked_by": null,
+    "expr": null,
+    "subject": false
+   },
+   {
+    "id": "life_town_street_1",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": [
+     -6.43,
+     0.75
+    ],
+    "face_in_frame": false,
+    "facing": "three-quarter",
+    "facing_deg": 52,
+    "face_blocked_by": "cyclist's leg_r",
+    "expr": null,
+    "subject": false
+   }
+  ],
+  "flags": [],
+  "density": {
+   "sky": 0.104,
+   "surface": 0.424,
+   "things": 0.125,
+   "actors": 0.347,
+   "bare": 0.528,
+   "n_things": 12,
+   "layers": {
+    "fg": [],
+    "mid": [
+     "ethan",
+     "prop:watch"
+    ],
+    "bg": [
+     "hydrant",
+     "lamp_n3",
+     "shop3.door_frame",
+     "shop3.shutter11",
+     "shop4.door",
+     "shop4.shutter1-1",
+     "shop4.sill1",
+     "shop4.step",
+     "shop4.winbar_v1",
+     "walker"
+    ]
+   }
+  },
+  "cheats": [],
+  "excused": []
+ },
+ {
+  "id": "sh12",
+  "beat": "first",
+  "t0": 21.52,
+  "t1": 23.52,
+  "key_t": 22.72,
+  "size": "mcu",
+  "subjects": [
+   "ethan"
+  ],
+  "side": 20,
+  "move": "drift",
+  "lines": [
+   {
+    "id": "d05",
+    "who": "ethan",
+    "text": "You've got to be kidding me."
+   }
+  ],
+  "actors": [
+   {
+    "id": "ethan",
+    "fill": 0.839,
+    "height": 0.84,
+    "eyes": [
+     0.5,
+     0.66
+    ],
+    "face_in_frame": true,
+    "facing": "front",
+    "facing_deg": 30,
+    "face_blocked_by": null,
+    "expr": "furious",
+    "subject": true
+   },
+   {
+    "id": "shadow",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": null,
+    "face_in_frame": false,
+    "facing": "front",
+    "facing_deg": 12,
+    "face_blocked_by": null,
+    "expr": "neutral+eyes:closed+brows:none+mouth:flat",
+    "subject": false
+   },
+   {
+    "id": "cyclist",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": null,
+    "face_in_frame": false,
+    "facing": "back of head",
+    "facing_deg": 175,
+    "face_blocked_by": null,
+    "expr": null,
+    "subject": false
+   },
+   {
+    "id": "walker",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": [
+     -2.48,
+     0.57
+    ],
+    "face_in_frame": false,
+    "facing": "back of head",
+    "facing_deg": 165,
+    "face_blocked_by": null,
+    "expr": null,
+    "subject": false
+   },
+   {
+    "id": "life_town_street_0",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": null,
+    "face_in_frame": false,
+    "facing": "back of head",
+    "facing_deg": 160,
+    "face_blocked_by": null,
+    "expr": null,
+    "subject": false
+   },
+   {
+    "id": "life_town_street_1",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": null,
+    "face_in_frame": false,
+    "facing": "three-quarter",
+    "facing_deg": 67,
+    "face_blocked_by": null,
+    "expr": null,
+    "subject": false
+   }
+  ],
+  "flags": [],
+  "density": {
+   "sky": 0.0,
+   "surface": 0.194,
+   "things": 0.153,
+   "actors": 0.653,
+   "bare": 0.194,
+   "n_things": 6,
+   "layers": {
+    "fg": [],
+    "mid": [
+     "ethan"
+    ],
+    "bg": [
+     "shop4.door",
+     "shop4.door_frame",
+     "shop4.shutter0-1",
+     "shop4.sign",
+     "shop4.step"
+    ]
+   }
+  },
+  "cheats": [],
+  "excused": []
+ },
+ {
+  "id": "sh13",
+  "beat": "first",
+  "t0": 23.52,
+  "t1": 24.87,
+  "key_t": 24.2,
+  "size": "insert",
+  "subjects": [],
+  "side": 0,
+  "move": "track",
+  "lines": [],
+  "actors": [
+   {
+    "id": "ethan",
+    "fill": 0.73,
+    "height": 0.73,
+    "eyes": [
+     -1.19,
+     1.72
+    ],
+    "face_in_frame": false,
+    "facing": "front",
+    "facing_deg": 15,
+    "face_blocked_by": null,
+    "expr": "determined",
+    "subject": false
+   },
+   {
+    "id": "shadow",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": [
+     157.43,
+     9.24
+    ],
+    "face_in_frame": false,
+    "facing": "front",
+    "facing_deg": 6,
+    "face_blocked_by": null,
+    "expr": "neutral+eyes:closed+brows:none+mouth:flat",
+    "subject": false
+   },
+   {
+    "id": "cyclist",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": null,
+    "face_in_frame": false,
+    "facing": "back of head",
+    "facing_deg": 175,
+    "face_blocked_by": null,
+    "expr": null,
+    "subject": false
+   },
+   {
+    "id": "walker",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": [
+     -30.9,
+     3.07
+    ],
+    "face_in_frame": false,
+    "facing": "back of head",
+    "facing_deg": 169,
+    "face_blocked_by": null,
+    "expr": null,
+    "subject": false
+   },
+   {
+    "id": "life_town_street_0",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": [
+     42.55,
+     2.77
+    ],
+    "face_in_frame": false,
+    "facing": "back of head",
+    "facing_deg": 174,
+    "face_blocked_by": null,
+    "expr": null,
+    "subject": false
+   },
+   {
+    "id": "life_town_street_1",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": null,
+    "face_in_frame": false,
+    "facing": "profile",
+    "facing_deg": 76,
+    "face_blocked_by": null,
+    "expr": null,
+    "subject": false
+   }
+  ],
+  "flags": [],
+  "density": {
+   "sky": 0.0,
+   "surface": 0.0,
+   "things": 0.562,
+   "actors": 0.438,
+   "bare": 0.0,
+   "n_things": 2,
+   "layers": {
+    "fg": [],
+    "mid": [
+     "ethan",
+     "prop:watch"
+    ],
+    "bg": []
+   }
+  },
+  "cheats": [],
+  "excused": []
+ },
+ {
+  "id": "sh14",
+  "beat": "first",
+  "t0": 24.87,
+  "t1": 26.47,
+  "key_t": 25.67,
+  "size": "ws",
+  "subjects": [
+   "ethan"
+  ],
+  "side": -35,
+  "move": "orbit",
+  "lines": [],
+  "actors": [
+   {
+    "id": "ethan",
+    "fill": 0.222,
+    "height": 0.39,
+    "eyes": [
+     0.5,
+     0.5
+    ],
+    "face_in_frame": true,
+    "facing": "three-quarter",
+    "facing_deg": 37,
+    "face_blocked_by": null,
+    "expr": "determined",
+    "subject": true
+   },
+   {
+    "id": "shadow",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": [
+     3.15,
+     0.55
+    ],
+    "face_in_frame": false,
+    "facing": "front",
+    "facing_deg": 9,
+    "face_blocked_by": null,
+    "expr": "neutral+eyes:closed+brows:none+mouth:flat",
+    "subject": false
+   },
+   {
+    "id": "cyclist",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": [
+     -0.6,
+     0.59
+    ],
+    "face_in_frame": false,
+    "facing": "three-quarter",
+    "facing_deg": 57,
+    "face_blocked_by": null,
+    "expr": null,
+    "subject": false
+   },
+   {
+    "id": "walker",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": [
+     -2.33,
+     0.5
+    ],
+    "face_in_frame": false,
+    "facing": "back of head",
+    "facing_deg": 143,
+    "face_blocked_by": null,
+    "expr": null,
+    "subject": false
+   },
+   {
+    "id": "life_town_street_0",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": [
+     2.22,
+     0.49
+    ],
+    "face_in_frame": false,
+    "facing": "back of head",
+    "facing_deg": 162,
+    "face_blocked_by": null,
+    "expr": null,
+    "subject": false
+   },
+   {
+    "id": "life_town_street_1",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": null,
+    "face_in_frame": false,
+    "facing": "three-quarter",
+    "facing_deg": 53,
+    "face_blocked_by": null,
+    "expr": null,
+    "subject": false
+   }
+  ],
+  "flags": [],
+  "density": {
+   "sky": 0.0,
+   "surface": 0.736,
+   "things": 0.153,
+   "actors": 0.111,
+   "bare": 0.736,
+   "n_things": 11,
+   "layers": {
+    "fg": [],
+    "mid": [
+     "ethan"
+    ],
+    "bg": [
+     "shop4.awning1",
+     "shop4.awning4",
+     "shop4.door",
+     "shop4.shutter01",
+     "shop4.shutter11",
+     "shop4.shutter2-1",
+     "shop4.step",
+     "shop4.winframe0",
+     "shop4.winframe1",
+     "shop4.winframe2"
+    ]
+   }
+  },
+  "cheats": [],
+  "excused": []
+ },
+ {
+  "id": "sh15",
+  "beat": "first",
+  "t0": 26.47,
+  "t1": 28.63,
+  "key_t": 27.77,
+  "size": "fs",
+  "subjects": [
+   "ethan"
+  ],
+  "side": 35,
+  "move": "track",
+  "lines": [],
+  "actors": [
+   {
+    "id": "ethan",
+    "fill": 0.63,
+    "height": 0.69,
+    "eyes": [
+     0.5,
+     0.71
+    ],
+    "face_in_frame": true,
+    "facing": "profile",
+    "facing_deg": 74,
+    "face_blocked_by": null,
+    "expr": "excited",
+    "subject": true
+   },
+   {
+    "id": "shadow",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": null,
+    "face_in_frame": false,
+    "facing": "front",
+    "facing_deg": 5,
+    "face_blocked_by": null,
+    "expr": "neutral+eyes:closed+brows:none+mouth:flat",
+    "subject": false
+   },
+   {
+    "id": "cyclist",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": [
+     -1.72,
+     0.86
+    ],
+    "face_in_frame": false,
+    "facing": "front",
+    "facing_deg": 1,
+    "face_blocked_by": null,
+    "expr": null,
+    "subject": false
+   },
+   {
+    "id": "walker",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": [
+     -0.64,
+     0.58
+    ],
+    "face_in_frame": false,
+    "facing": "back of head",
+    "facing_deg": 161,
+    "face_blocked_by": null,
+    "expr": null,
+    "subject": false
+   },
+   {
+    "id": "life_town_street_0",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": null,
+    "face_in_frame": false,
+    "facing": "back of head",
+    "facing_deg": 171,
+    "face_blocked_by": null,
+    "expr": null,
+    "subject": false
+   },
+   {
+    "id": "life_town_street_1",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": null,
+    "face_in_frame": false,
+    "facing": "three-quarter",
+    "facing_deg": 52,
+    "face_blocked_by": null,
+    "expr": null,
+    "subject": false
+   }
+  ],
+  "flags": [],
+  "density": {
+   "sky": 0.0,
+   "surface": 0.521,
+   "things": 0.139,
+   "actors": 0.34,
+   "bare": 0.521,
+   "n_things": 10,
+   "layers": {
+    "fg": [],
+    "mid": [
+     "ethan",
+     "prop:watch",
+     "shop4.shutter0-1",
+     "shop4.step"
+    ],
+    "bg": [
+     "shop4.door",
+     "shop4.shutter1-1",
+     "shop4.shutter11",
+     "shop4.sign",
+     "shop4.sill1",
+     "shop4.winframe1"
+    ]
+   }
+  },
+  "cheats": [],
+  "excused": []
+ },
+ {
+  "id": "sh16",
+  "beat": "first",
+  "t0": 28.63,
+  "t1": 30.43,
+  "key_t": 29.71,
+  "size": "mcu",
+  "subjects": [
+   "ethan"
+  ],
+  "side": -20,
+  "move": "push",
+  "lines": [
+   {
+    "id": "d06",
+    "who": "ethan",
+    "text": "No way..."
+   }
+  ],
+  "actors": [
+   {
+    "id": "ethan",
+    "fill": 0.826,
+    "height": 0.83,
+    "eyes": [
+     0.5,
+     0.65
+    ],
+    "face_in_frame": true,
+    "facing": "three-quarter",
+    "facing_deg": 56,
+    "face_blocked_by": null,
+    "expr": "laugh",
+    "subject": true
+   },
+   {
+    "id": "shadow",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": [
+     5.21,
+     0.52
+    ],
+    "face_in_frame": false,
+    "facing": "front",
+    "facing_deg": 7,
+    "face_blocked_by": null,
+    "expr": "neutral+eyes:closed+brows:none+mouth:flat",
+    "subject": false
+   },
+   {
+    "id": "cyclist",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": [
+     7.07,
+     0.76
+    ],
+    "face_in_frame": false,
+    "facing": "back of head",
+    "facing_deg": 178,
+    "face_blocked_by": null,
+    "expr": null,
+    "subject": false
+   },
+   {
+    "id": "walker",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": null,
+    "face_in_frame": false,
+    "facing": "back of head",
+    "facing_deg": 164,
+    "face_blocked_by": null,
+    "expr": null,
+    "subject": false
+   },
+   {
+    "id": "life_town_street_0",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": [
+     4.69,
+     0.46
+    ],
+    "face_in_frame": false,
+    "facing": "back of head",
+    "facing_deg": 170,
+    "face_blocked_by": "postbox.col0",
+    "expr": null,
+    "subject": false
+   },
+   {
+    "id": "life_town_street_1",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": null,
+    "face_in_frame": false,
+    "facing": "profile",
+    "facing_deg": 71,
+    "face_blocked_by": null,
+    "expr": null,
+    "subject": false
+   }
+  ],
+  "flags": [],
+  "density": {
+   "sky": 0.0,
+   "surface": 0.174,
+   "things": 0.222,
+   "actors": 0.604,
+   "bare": 0.174,
+   "n_things": 9,
+   "layers": {
+    "fg": [],
+    "mid": [
+     "ethan",
+     "prop:watch",
+     "shop4.awning0",
+     "shop4.awning1",
+     "shop4.awning2",
+     "shop4.flowerbox0"
+    ],
+    "bg": [
+     "shop4.awning3",
+     "shop4.awning4",
+     "shop4.winframe0"
+    ]
+   }
+  },
+  "cheats": [],
+  "excused": []
+ },
+ {
+  "id": "sh17",
+  "beat": "first",
+  "t0": 30.43,
+  "t1": 31.87,
+  "key_t": 31.58,
+  "size": "ots",
+  "subjects": [
+   "ethan",
+   "shadow"
+  ],
+  "side": 0,
+  "move": "push",
+  "lines": [],
+  "actors": [
+   {
+    "id": "ethan",
+    "fill": 0.957,
+    "height": 1.0,
+    "eyes": [
+     2.47,
+     0.25
+    ],
+    "face_in_frame": false,
+    "facing": "back of head",
+    "facing_deg": 176,
+    "face_blocked_by": null,
+    "expr": "laugh",
+    "subject": true
+   },
+   {
+    "id": "life_town_street_0",
+    "fill": 0.038,
+    "height": 0.17,
+    "eyes": [
+     0.58,
+     0.46
+    ],
+    "face_in_frame": true,
+    "facing": "back of head",
+    "facing_deg": 179,
+    "face_blocked_by": "ethan's head",
+    "expr": null,
+    "subject": false
+   },
+   {
+    "id": "cyclist",
+    "fill": 0.036,
+    "height": 0.17,
+    "eyes": [
+     0.89,
+     0.49
+    ],
+    "face_in_frame": true,
+    "facing": "back of head",
+    "facing_deg": 167,
+    "face_blocked_by": "ethan's head",
+    "expr": null,
+    "subject": false
+   },
+   {
+    "id": "shadow",
+    "fill": 0.024,
+    "height": 0.15,
+    "eyes": [
+     0.5,
+     0.5
+    ],
+    "face_in_frame": true,
+    "facing": "front",
+    "facing_deg": 2,
+    "face_blocked_by": "ethan's head",
+    "expr": "neutral+eyes:closed+brows:none+mouth:flat",
+    "subject": true
+   },
+   {
+    "id": "walker",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": null,
+    "face_in_frame": false,
+    "facing": "back of head",
+    "facing_deg": 178,
+    "face_blocked_by": null,
+    "expr": null,
+    "subject": false
+   },
+   {
+    "id": "life_town_street_1",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": null,
+    "face_in_frame": false,
+    "facing": "profile",
+    "facing_deg": 87,
+    "face_blocked_by": null,
+    "expr": null,
+    "subject": false
+   }
+  ],
+  "flags": [
+   "subject ethan is not visible",
+   "subject shadow's face is behind ethan's head"
+  ],
+  "density": {
+   "sky": 0.083,
+   "surface": 0.167,
+   "things": 0.139,
+   "actors": 0.611,
+   "bare": 0.25,
+   "n_things": 13,
+   "layers": {
+    "fg": [
+     "ethan",
+     "shop4.awning5",
+     "shop5.awning0",
+     "shop5.awning3",
+     "shop5.door_frame",
+     "shop5.flowerbox0",
+     "shop5.knob",
+     "shop5.shutter1-1",
+     "shop5.shutter11",
+     "shop5.sign",
+     "shop5.sill1",
+     "shop5.step"
+    ],
+    "mid": [
+     "shop6.awning3"
+    ],
+    "bg": []
+   }
+  },
+  "cheats": [],
+  "excused": []
+ },
+ {
+  "id": "sh18",
+  "beat": "play",
+  "t0": 31.87,
+  "t1": 33.49,
+  "key_t": 32.84,
+  "size": "fs",
+  "subjects": [
+   "ethan"
+  ],
+  "side": -55,
+  "move": "track",
+  "lines": [],
+  "actors": [
+   {
+    "id": "ethan",
+    "fill": 0.553,
+    "height": 0.67,
+    "eyes": [
+     0.5,
+     0.71
+    ],
+    "face_in_frame": true,
+    "facing": "three-quarter",
+    "facing_deg": 54,
+    "face_blocked_by": null,
+    "expr": "happy",
+    "subject": true
+   },
+   {
+    "id": "life_town_square_1",
+    "fill": 0.011,
+    "height": 0.09,
+    "eyes": [
+     0.08,
+     0.53
+    ],
+    "face_in_frame": true,
+    "facing": "three-quarter",
+    "facing_deg": 45,
+    "face_blocked_by": "ethan's arm_r",
+    "expr": null,
+    "subject": false
+   },
+   {
+    "id": "walker",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": [
+     15.11,
+     1.3
+    ],
+    "face_in_frame": false,
+    "facing": "three-quarter",
+    "facing_deg": 44,
+    "face_blocked_by": null,
+    "expr": null,
+    "subject": false
+   },
+   {
+    "id": "life_town_square_0",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": null,
+    "face_in_frame": false,
+    "facing": "back of head",
+    "facing_deg": 147,
+    "face_blocked_by": null,
+    "expr": null,
+    "subject": false
+   }
+  ],
+  "flags": [
+   "empty frame: 65% sky or bare surface, 5 things in view (dress the set, add a \"frame\" cheat, or find an angle with the world behind)"
+  ],
+  "density": {
+   "sky": 0.222,
+   "surface": 0.431,
+   "things": 0.056,
+   "actors": 0.292,
+   "bare": 0.653,
+   "n_things": 5,
+   "layers": {
+    "fg": [],
+    "mid": [
+     "ethan"
+    ],
+    "bg": [
+     "fountain",
+     "shop1.shutter21",
+     "shop2.winframe1",
+     "stall"
+    ]
+   }
+  },
+  "cheats": [],
+  "excused": []
+ },
+ {
+  "id": "sh19",
+  "beat": "play",
+  "t0": 33.49,
+  "t1": 34.93,
+  "key_t": 34.35,
+  "size": "ws",
+  "subjects": [
+   "ethan"
+  ],
+  "side": -68,
+  "move": "static",
+  "lines": [],
+  "actors": [
+   {
+    "id": "ethan",
+    "fill": 0.2,
+    "height": 0.42,
+    "eyes": [
+     0.5,
+     0.5
+    ],
+    "face_in_frame": true,
+    "facing": "three-quarter",
+    "facing_deg": 63,
+    "face_blocked_by": null,
+    "expr": "happy",
+    "subject": true
+   },
+   {
+    "id": "walker",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": [
+     1.03,
+     0.49
+    ],
+    "face_in_frame": false,
+    "facing": "profile",
+    "facing_deg": 89,
+    "face_blocked_by": null,
+    "expr": null,
+    "subject": false
+   },
+   {
+    "id": "life_town_square_0",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": [
+     8.65,
+     0.54
+    ],
+    "face_in_frame": false,
+    "facing": "back of head",
+    "facing_deg": 160,
+    "face_blocked_by": "sign.col0",
+    "expr": null,
+    "subject": false
+   },
+   {
+    "id": "life_town_square_1",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": [
+     -0.15,
+     0.46
+    ],
+    "face_in_frame": false,
+    "facing": "three-quarter",
+    "facing_deg": 40,
+    "face_blocked_by": null,
+    "expr": null,
+    "subject": false
+   }
+  ],
+  "flags": [],
+  "density": {
+   "sky": 0.354,
+   "surface": 0.41,
+   "things": 0.118,
+   "actors": 0.118,
+   "bare": 0.764,
+   "n_things": 11,
+   "layers": {
+    "fg": [],
+    "mid": [
+     "bin",
+     "ethan",
+     "puddle"
+    ],
+    "bg": [
+     "bench0",
+     "fountain",
+     "shop1.door",
+     "shop1.winframe0",
+     "shop1.winframe1",
+     "shop1.winframe2",
+     "shop2.winframe2",
+     "shop3.door"
+    ]
+   }
+  },
+  "cheats": [],
+  "excused": []
+ },
+ {
+  "id": "sh20",
+  "beat": "play",
+  "t0": 34.93,
+  "t1": 36.55,
+  "key_t": 35.9,
+  "size": "mcu",
+  "subjects": [
+   "ethan"
+  ],
+  "side": 25,
+  "move": "push",
+  "lines": [],
+  "actors": [
+   {
+    "id": "ethan",
+    "fill": 0.852,
+    "height": 0.85,
+    "eyes": [
+     0.5,
+     0.66
+    ],
+    "face_in_frame": true,
+    "facing": "front",
+    "facing_deg": 10,
+    "face_blocked_by": null,
+    "expr": "smirk",
+    "subject": true
+   },
+   {
+    "id": "walker",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": [
+     2.68,
+     0.7
+    ],
+    "face_in_frame": false,
+    "facing": "back of head",
+    "facing_deg": 158,
+    "face_blocked_by": null,
+    "expr": null,
+    "subject": false
+   },
+   {
+    "id": "life_town_square_0",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": null,
+    "face_in_frame": false,
+    "facing": "back of head",
+    "facing_deg": 174,
+    "face_blocked_by": null,
+    "expr": null,
+    "subject": false
+   },
+   {
+    "id": "life_town_square_1",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": [
+     3.85,
+     0.55
+    ],
+    "face_in_frame": false,
+    "facing": "three-quarter",
+    "facing_deg": 36,
+    "face_blocked_by": "walker's arm_r",
+    "expr": null,
+    "subject": false
+   }
+  ],
+  "flags": [],
+  "density": {
+   "sky": 0.236,
+   "surface": 0.049,
+   "things": 0.083,
+   "actors": 0.632,
+   "bare": 0.285,
+   "n_things": 4,
+   "layers": {
+    "fg": [],
+    "mid": [
+     "bin",
+     "ethan",
+     "prop:watch"
+    ],
+    "bg": [
+     "lamp1"
+    ]
+   }
+  },
+  "cheats": [],
+  "excused": []
+ },
+ {
+  "id": "sh21",
+  "beat": "play",
+  "t0": 36.55,
+  "t1": 39.76,
+  "key_t": 38.48,
+  "size": "ws",
+  "subjects": [
+   "ethan"
+  ],
+  "side": -30,
+  "move": "track",
+  "lines": [
+   {
+    "id": "d07",
+    "who": "ethan",
+    "text": "Best purchase ever."
+   }
+  ],
+  "actors": [
+   {
+    "id": "ethan",
+    "fill": 0.334,
+    "height": 0.49,
+    "eyes": [
+     0.46,
+     0.5
+    ],
+    "face_in_frame": true,
+    "facing": "front",
+    "facing_deg": 33,
+    "face_blocked_by": null,
+    "expr": "proud",
+    "subject": true
+   },
+   {
+    "id": "walker",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": null,
+    "face_in_frame": false,
+    "facing": "three-quarter",
+    "facing_deg": 36,
+    "face_blocked_by": null,
+    "expr": null,
+    "subject": false
+   },
+   {
+    "id": "life_town_square_0",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": null,
+    "face_in_frame": false,
+    "facing": "back of head",
+    "facing_deg": 173,
+    "face_blocked_by": null,
+    "expr": null,
+    "subject": false
+   },
+   {
+    "id": "life_town_square_1",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": [
+     4.23,
+     0.5
+    ],
+    "face_in_frame": false,
+    "facing": "front",
+    "facing_deg": 34,
+    "face_blocked_by": null,
+    "expr": null,
+    "subject": false
+   }
+  ],
+  "flags": [
+   "empty frame: 76% sky or bare surface, 5 things in view (dress the set, add a \"frame\" cheat, or find an angle with the world behind)"
+  ],
+  "density": {
+   "sky": 0.479,
+   "surface": 0.278,
+   "things": 0.069,
+   "actors": 0.174,
+   "bare": 0.757,
+   "n_things": 5,
+   "layers": {
+    "fg": [],
+    "mid": [
+     "ethan",
+     "prop:watch"
+    ],
+    "bg": [
+     "busstop",
+     "lamp1",
+     "prop:car"
+    ]
+   }
+  },
+  "cheats": [],
+  "excused": []
+ },
+ {
+  "id": "sh22",
+  "beat": "play",
+  "t0": 39.76,
+  "t1": 41.38,
+  "key_t": 40.73,
+  "size": "fs",
+  "subjects": [
+   "ethan"
+  ],
+  "side": 60,
+  "move": "static",
+  "lines": [],
+  "actors": [
+   {
+    "id": "ethan",
+    "fill": 0.514,
+    "height": 0.7,
+    "eyes": [
+     0.5,
+     0.7
+    ],
+    "face_in_frame": true,
+    "facing": "profile",
+    "facing_deg": 81,
+    "face_blocked_by": null,
+    "expr": "excited",
+    "subject": true
+   },
+   {
+    "id": "shadow",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": [
+     -2.22,
+     0.7
+    ],
+    "face_in_frame": false,
+    "facing": "front",
+    "facing_deg": 2,
+    "face_blocked_by": null,
+    "expr": "neutral+eyes:closed+brows:none+mouth:flat",
+    "subject": false
+   },
+   {
+    "id": "walker",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": [
+     5.85,
+     0.66
+    ],
+    "face_in_frame": false,
+    "facing": "profile",
+    "facing_deg": 94,
+    "face_blocked_by": null,
+    "expr": null,
+    "subject": false
+   },
+   {
+    "id": "life_town_square_0",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": null,
+    "face_in_frame": false,
+    "facing": "back of head",
+    "facing_deg": 178,
+    "face_blocked_by": null,
+    "expr": null,
+    "subject": false
+   },
+   {
+    "id": "life_town_square_1",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": [
+     2.73,
+     0.55
+    ],
+    "face_in_frame": false,
+    "facing": "front",
+    "facing_deg": 25,
+    "face_blocked_by": null,
+    "expr": null,
+    "subject": false
+   }
+  ],
+  "flags": [
+   "empty frame: 65% sky or bare surface, 4 things in view (dress the set, add a \"frame\" cheat, or find an angle with the world behind)"
+  ],
+  "density": {
+   "sky": 0.347,
+   "surface": 0.306,
+   "things": 0.028,
+   "actors": 0.319,
+   "bare": 0.653,
+   "n_things": 4,
+   "layers": {
+    "fg": [],
+    "mid": [
+     "ethan",
+     "prop:watch"
+    ],
+    "bg": [
+     "busstop",
+     "lamp1"
+    ]
+   }
+  },
+  "cheats": [],
+  "excused": []
+ },
+ {
+  "id": "sh23",
+  "beat": "play",
+  "t0": 41.38,
+  "t1": 42.82,
+  "key_t": 42.1,
+  "size": "fs",
+  "subjects": [
+   "ethan"
+  ],
+  "side": 40,
+  "move": "push",
+  "lines": [],
+  "actors": [
+   {
+    "id": "ethan",
+    "fill": 0.492,
+    "height": 0.65,
+    "eyes": [
+     0.5,
+     0.69
+    ],
+    "face_in_frame": true,
+    "facing": "three-quarter",
+    "facing_deg": 61,
+    "face_blocked_by": null,
+    "expr": "annoyed",
+    "subject": true
+   },
+   {
+    "id": "shadow",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": [
+     -8.12,
+     1.11
+    ],
+    "face_in_frame": false,
+    "facing": "front",
+    "facing_deg": 1,
+    "face_blocked_by": null,
+    "expr": "neutral+eyes:closed+brows:none+mouth:flat",
+    "subject": false
+   },
+   {
+    "id": "walker",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": [
+     2.38,
+     0.56
+    ],
+    "face_in_frame": false,
+    "facing": "profile",
+    "facing_deg": 96,
+    "face_blocked_by": null,
+    "expr": null,
+    "subject": false
+   },
+   {
+    "id": "life_town_square_0",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": null,
+    "face_in_frame": false,
+    "facing": "back of head",
+    "facing_deg": 170,
+    "face_blocked_by": null,
+    "expr": null,
+    "subject": false
+   },
+   {
+    "id": "life_town_square_1",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": [
+     1.47,
+     0.53
+    ],
+    "face_in_frame": false,
+    "facing": "front",
+    "facing_deg": 28,
+    "face_blocked_by": null,
+    "expr": null,
+    "subject": false
+   }
+  ],
+  "flags": [
+   "empty frame: 68% sky or bare surface, 3 things in view (dress the set, add a \"frame\" cheat, or find an angle with the world behind)"
+  ],
+  "density": {
+   "sky": 0.354,
+   "surface": 0.326,
+   "things": 0.021,
+   "actors": 0.299,
+   "bare": 0.681,
+   "n_things": 3,
+   "layers": {
+    "fg": [],
+    "mid": [
+     "ethan",
+     "prop:watch"
+    ],
+    "bg": [
+     "lamp1"
+    ]
+   }
+  },
+  "cheats": [],
+  "excused": []
+ },
+ {
+  "id": "sh24",
+  "beat": "play",
+  "t0": 42.82,
+  "t1": 44.62,
+  "key_t": 43.9,
+  "size": "fs",
+  "subjects": [
+   "ethan"
+  ],
+  "side": 50,
+  "move": "static",
+  "lines": [],
+  "actors": [
+   {
+    "id": "ethan",
+    "fill": 0.526,
+    "height": 0.65,
+    "eyes": [
+     0.5,
+     0.7
+    ],
+    "face_in_frame": true,
+    "facing": "front",
+    "facing_deg": 13,
+    "face_blocked_by": null,
+    "expr": "excited",
+    "subject": true
+   },
+   {
+    "id": "shadow",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": [
+     -3.5,
+     0.74
+    ],
+    "face_in_frame": false,
+    "facing": "front",
+    "facing_deg": 0,
+    "face_blocked_by": null,
+    "expr": "neutral+eyes:closed+brows:none+mouth:flat",
+    "subject": false
+   },
+   {
+    "id": "walker",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": [
+     3.66,
+     0.54
+    ],
+    "face_in_frame": false,
+    "facing": "profile",
+    "facing_deg": 88,
+    "face_blocked_by": null,
+    "expr": null,
+    "subject": false
+   },
+   {
+    "id": "life_town_square_0",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": null,
+    "face_in_frame": false,
+    "facing": "back of head",
+    "facing_deg": 179,
+    "face_blocked_by": null,
+    "expr": null,
+    "subject": false
+   },
+   {
+    "id": "life_town_square_1",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": [
+     2.07,
+     0.46
+    ],
+    "face_in_frame": false,
+    "facing": "front",
+    "facing_deg": 26,
+    "face_blocked_by": null,
+    "expr": null,
+    "subject": false
+   }
+  ],
+  "flags": [
+   "empty frame: 68% sky or bare surface, 3 things in view (dress the set, add a \"frame\" cheat, or find an angle with the world behind)"
+  ],
+  "density": {
+   "sky": 0.41,
+   "surface": 0.271,
+   "things": 0.014,
+   "actors": 0.306,
+   "bare": 0.681,
+   "n_things": 3,
+   "layers": {
+    "fg": [],
+    "mid": [
+     "ethan",
+     "prop:watch"
+    ],
+    "bg": [
+     "lamp1"
+    ]
+   }
+  },
+  "cheats": [],
+  "excused": []
+ },
+ {
+  "id": "sh25",
+  "beat": "play",
+  "t0": 44.62,
+  "t1": 46.6,
+  "key_t": 46.2,
+  "size": "ots",
+  "subjects": [
+   "ethan",
+   "shadow"
+  ],
+  "side": 0,
+  "move": "push",
+  "lines": [],
+  "actors": [
+   {
+    "id": "ethan",
+    "fill": 0.696,
+    "height": 0.7,
+    "eyes": [
+     1.55,
+     0.33
+    ],
+    "face_in_frame": false,
+    "facing": "three-quarter",
+    "facing_deg": 56,
+    "face_blocked_by": null,
+    "expr": "excited",
+    "subject": true
+   },
+   {
+    "id": "shadow",
+    "fill": 0.075,
+    "height": 0.26,
+    "eyes": [
+     0.5,
+     0.51
+    ],
+    "face_in_frame": true,
+    "facing": "front",
+    "facing_deg": 10,
+    "face_blocked_by": null,
+    "expr": "neutral+eyes:closed+brows:none+mouth:flat",
+    "subject": true
+   },
+   {
+    "id": "walker",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": null,
+    "face_in_frame": false,
+    "facing": "profile",
+    "facing_deg": 73,
+    "face_blocked_by": null,
+    "expr": null,
+    "subject": false
+   },
+   {
+    "id": "life_town_square_0",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": [
+     -9.2,
+     0.37
+    ],
+    "face_in_frame": false,
+    "facing": "back of head",
+    "facing_deg": 176,
+    "face_blocked_by": null,
+    "expr": null,
+    "subject": false
+   },
+   {
+    "id": "life_town_square_1",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": null,
+    "face_in_frame": false,
+    "facing": "three-quarter",
+    "facing_deg": 36,
+    "face_blocked_by": null,
+    "expr": null,
+    "subject": false
+   }
+  ],
+  "flags": [
+   "subject ethan is not visible",
+   "empty frame: 94% sky or bare surface, 1 things in view (dress the set, add a \"frame\" cheat, or find an angle with the world behind)",
+   "flat frame: nothing in the foreground or the background (a \"frame\" cheat at fg_left/fg_right or bg_*)"
+  ],
+  "density": {
+   "sky": 0.632,
+   "surface": 0.312,
+   "things": 0.0,
+   "actors": 0.056,
+   "bare": 0.944,
+   "n_things": 1,
+   "layers": {
+    "fg": [],
+    "mid": [
+     "shadow"
+    ],
+    "bg": []
+   }
+  },
+  "cheats": [],
+  "excused": []
+ },
+ {
+  "id": "sh26",
+  "beat": "wrong",
+  "t0": 46.6,
+  "t1": 48.67,
+  "key_t": 48.26,
+  "size": "ots",
+  "subjects": [
+   "ethan",
+   "shadow"
+  ],
+  "side": 0,
+  "move": "push",
+  "lines": [
+   {
+    "id": "d08",
+    "who": "ethan",
+    "text": "What the hell?"
+   }
+  ],
+  "actors": [
+   {
+    "id": "ethan",
+    "fill": 0.801,
+    "height": 0.8,
+    "eyes": [
+     1.62,
+     0.32
+    ],
+    "face_in_frame": false,
+    "facing": "back of head",
+    "facing_deg": 138,
+    "face_blocked_by": null,
+    "expr": "suspicious",
+    "subject": true
+   },
+   {
+    "id": "shadow",
+    "fill": 0.092,
+    "height": 0.29,
+    "eyes": [
+     0.5,
+     0.51
+    ],
+    "face_in_frame": true,
+    "facing": "front",
+    "facing_deg": 1,
+    "face_blocked_by": null,
+    "expr": "neutral+eyes:closed+brows:none+mouth:flat",
+    "subject": true
+   },
+   {
+    "id": "walker",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": null,
+    "face_in_frame": false,
+    "facing": "back of head",
+    "facing_deg": 177,
+    "face_blocked_by": null,
+    "expr": null,
+    "subject": false
+   }
+  ],
+  "flags": [
+   "subject ethan is not visible",
+   "empty frame: 86% sky or bare surface, 3 things in view (dress the set, add a \"frame\" cheat, or find an angle with the world behind)"
+  ],
+  "density": {
+   "sky": 0.361,
+   "surface": 0.5,
+   "things": 0.076,
+   "actors": 0.062,
+   "bare": 0.861,
+   "n_things": 3,
+   "layers": {
+    "fg": [
+     "road"
+    ],
+    "mid": [
+     "house2",
+     "shadow"
+    ],
+    "bg": []
+   }
+  },
+  "cheats": [],
+  "excused": []
+ },
+ {
+  "id": "sh27",
+  "beat": "wrong",
+  "t0": 48.67,
+  "t1": 50.11,
+  "key_t": 49.17,
+  "size": "ws",
+  "subjects": [
+   "ethan"
+  ],
+  "side": 158,
+  "move": "static",
+  "lines": [],
+  "actors": [
+   {
+    "id": "ethan",
+    "fill": 0.534,
+    "height": 0.65,
+    "eyes": [
+     0.5,
+     0.63
+    ],
+    "face_in_frame": true,
+    "facing": "back of head",
+    "facing_deg": 158,
+    "face_blocked_by": null,
+    "expr": "nervous",
+    "subject": true
+   },
+   {
+    "id": "shadow",
+    "fill": 0.018,
+    "height": 0.18,
+    "eyes": [
+     -0.01,
+     0.51
+    ],
+    "face_in_frame": false,
+    "facing": "front",
+    "facing_deg": 3,
+    "face_blocked_by": null,
+    "expr": "neutral+eyes:closed+brows:none+mouth:flat",
+    "subject": false
+   },
+   {
+    "id": "walker",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": null,
+    "face_in_frame": false,
+    "facing": "back of head",
+    "facing_deg": 172,
+    "face_blocked_by": null,
+    "expr": null,
+    "subject": false
+   }
+  ],
+  "flags": [
+   "empty frame: 69% sky or bare surface, 2 things in view (dress the set, add a \"frame\" cheat, or find an angle with the world behind)"
+  ],
+  "density": {
+   "sky": 0.424,
+   "surface": 0.271,
+   "things": 0.007,
+   "actors": 0.299,
+   "bare": 0.694,
+   "n_things": 2,
+   "layers": {
+    "fg": [],
+    "mid": [
+     "ethan"
+    ],
+    "bg": [
+     "road"
+    ]
+   }
+  },
+  "cheats": [],
+  "excused": []
+ },
+ {
+  "id": "sh28",
+  "beat": "wrong",
+  "t0": 50.11,
+  "t1": 51.55,
+  "key_t": 51.26,
+  "size": "pov",
+  "subjects": [],
+  "side": 0,
+  "move": "pull",
+  "lines": [],
+  "actors": [
+   {
+    "id": "ethan",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": null,
+    "face_in_frame": false,
+    "facing": "front",
+    "facing_deg": 0,
+    "face_blocked_by": null,
+    "expr": "confused",
+    "subject": false
+   },
+   {
+    "id": "walker",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": null,
+    "face_in_frame": false,
+    "facing": "back of head",
+    "facing_deg": 168,
+    "face_blocked_by": null,
+    "expr": null,
+    "subject": false
+   }
+  ],
+  "flags": [
+   "mostly set: actors fill 0% of the frame"
+  ],
+  "density": {
+   "sky": 0.312,
+   "surface": 0.618,
+   "things": 0.069,
+   "actors": 0.0,
+   "bare": 0.931,
+   "n_things": 1,
+   "layers": {
+    "fg": [],
+    "mid": [
+     "house2"
+    ],
+    "bg": []
+   }
+  },
+  "cheats": [],
+  "excused": []
+ },
+ {
+  "id": "sh29",
+  "beat": "wrong",
+  "t0": 51.55,
+  "t1": 52.99,
+  "key_t": 52.41,
+  "size": "mcu",
+  "subjects": [
+   "ethan"
+  ],
+  "side": 30,
+  "move": "drift",
+  "lines": [],
+  "actors": [
+   {
+    "id": "ethan",
+    "fill": 0.81,
+    "height": 0.81,
+    "eyes": [
+     0.5,
+     0.66
+    ],
+    "face_in_frame": true,
+    "facing": "three-quarter",
+    "facing_deg": 38,
+    "face_blocked_by": null,
+    "expr": "nervous",
+    "subject": true
+   },
+   {
+    "id": "walker",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": null,
+    "face_in_frame": false,
+    "facing": "back of head",
+    "facing_deg": 157,
+    "face_blocked_by": null,
+    "expr": null,
+    "subject": false
+   }
+  ],
+  "flags": [],
+  "density": {
+   "sky": 0.194,
+   "surface": 0.118,
+   "things": 0.056,
+   "actors": 0.632,
+   "bare": 0.312,
+   "n_things": 4,
+   "layers": {
+    "fg": [],
+    "mid": [
+     "ethan",
+     "prop:watch"
+    ],
+    "bg": [
+     "shop2.shutter1-1",
+     "shop2.sign"
+    ]
+   }
+  },
+  "cheats": [],
+  "excused": []
+ },
+ {
+  "id": "sh30",
+  "beat": "wrong",
+  "t0": 52.99,
+  "t1": 54.29,
+  "key_t": 53.64,
+  "size": "insert",
+  "subjects": [],
+  "side": 0,
+  "move": "track",
+  "lines": [],
+  "actors": [
+   {
+    "id": "ethan",
+    "fill": 0.73,
+    "height": 0.73,
+    "eyes": [
+     -1.19,
+     1.74
+    ],
+    "face_in_frame": false,
+    "facing": "front",
+    "facing_deg": 16,
+    "face_blocked_by": null,
+    "expr": "worried",
+    "subject": false
+   },
+   {
+    "id": "walker",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": [
+     24.67,
+     3.1
+    ],
+    "face_in_frame": false,
+    "facing": "back of head",
+    "facing_deg": 165,
+    "face_blocked_by": null,
+    "expr": null,
+    "subject": false
+   }
+  ],
+  "flags": [],
+  "density": {
+   "sky": 0.0,
+   "surface": 0.0,
+   "things": 0.562,
+   "actors": 0.438,
+   "bare": 0.0,
+   "n_things": 2,
+   "layers": {
+    "fg": [],
+    "mid": [
+     "ethan",
+     "prop:watch"
+    ],
+    "bg": []
+   }
+  },
+  "cheats": [],
+  "excused": []
+ },
+ {
+  "id": "sh31",
+  "beat": "wrong",
+  "t0": 54.29,
+  "t1": 55.79,
+  "key_t": 55.04,
+  "size": "ws",
+  "subjects": [
+   "ethan"
+  ],
+  "side": -20,
+  "move": "static",
+  "lines": [],
+  "actors": [
+   {
+    "id": "ethan",
+    "fill": 0.222,
+    "height": 0.39,
+    "eyes": [
+     0.5,
+     0.5
+    ],
+    "face_in_frame": true,
+    "facing": "front",
+    "facing_deg": 0,
+    "face_blocked_by": null,
+    "expr": "worried",
+    "subject": true
+   },
+   {
+    "id": "shadow",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": [
+     -0.53,
+     0.61
+    ],
+    "face_in_frame": false,
+    "facing": "back of head",
+    "facing_deg": 117,
+    "face_blocked_by": null,
+    "expr": "neutral+eyes:closed+brows:none+mouth:flat",
+    "subject": false
+   },
+   {
+    "id": "walker",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": [
+     1.6,
+     0.5
+    ],
+    "face_in_frame": false,
+    "facing": "back of head",
+    "facing_deg": 157,
+    "face_blocked_by": null,
+    "expr": null,
+    "subject": false
+   }
+  ],
+  "flags": [],
+  "density": {
+   "sky": 0.028,
+   "surface": 0.667,
+   "things": 0.188,
+   "actors": 0.118,
+   "bare": 0.694,
+   "n_things": 13,
+   "layers": {
+    "fg": [],
+    "mid": [
+     "ethan"
+    ],
+    "bg": [
+     "shop2.awning1",
+     "shop2.awning4",
+     "shop2.door",
+     "shop2.shutter0-1",
+     "shop2.shutter01",
+     "shop2.shutter1-1",
+     "shop2.shutter2-1",
+     "shop2.shutter21",
+     "shop2.sign",
+     "shop2.winframe0",
+     "shop2.winframe1",
+     "shop2.winframe2"
+    ]
+   }
+  },
+  "cheats": [],
+  "excused": []
+ },
+ {
+  "id": "sh32",
+  "beat": "wrong",
+  "t0": 55.79,
+  "t1": 57.77,
+  "key_t": 57.37,
+  "size": "two",
+  "subjects": [
+   "ethan",
+   "shadow"
+  ],
+  "side": 12,
+  "move": "dolly_zoom",
+  "lines": [],
+  "actors": [
+   {
+    "id": "ethan",
+    "fill": 0.04,
+    "height": 0.21,
+    "eyes": [
+     0.82,
+     0.61
+    ],
+    "face_in_frame": true,
+    "facing": "profile",
+    "facing_deg": 91,
+    "face_blocked_by": null,
+    "expr": "horror",
+    "subject": true
+   },
+   {
+    "id": "shadow",
+    "fill": 0.033,
+    "height": 0.28,
+    "eyes": [
+     0.2,
+     0.67
+    ],
+    "face_in_frame": true,
+    "facing": "profile",
+    "facing_deg": 90,
+    "face_blocked_by": null,
+    "expr": "neutral+eyes:closed+brows:none+mouth:flat",
+    "subject": true
+   },
+   {
+    "id": "walker",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": [
+     1.82,
+     0.59
+    ],
+    "face_in_frame": false,
+    "facing": "back of head",
+    "facing_deg": 142,
+    "face_blocked_by": null,
+    "expr": null,
+    "subject": false
+   }
+  ],
+  "flags": [],
+  "density": {
+   "sky": 0.09,
+   "surface": 0.507,
+   "things": 0.354,
+   "actors": 0.049,
+   "bare": 0.597,
+   "n_things": 11,
+   "layers": {
+    "fg": [
+     "road"
+    ],
+    "mid": [
+     "ethan",
+     "shadow",
+     "shop2.awning0",
+     "shop2.door",
+     "shop2.sill0",
+     "shop2.sill2",
+     "shop2.winframe0",
+     "shop2.winframe1",
+     "shop2.winframe2",
+     "sign"
+    ],
+    "bg": []
+   }
+  },
+  "cheats": [],
+  "excused": []
+ },
+ {
+  "id": "sh33",
+  "beat": "wrong",
+  "t0": 57.77,
+  "t1": 59.39,
+  "key_t": 58.74,
+  "size": "cu",
+  "subjects": [
+   "ethan"
+  ],
+  "side": 15,
+  "move": "push",
+  "lines": [],
+  "actors": [
+   {
+    "id": "ethan",
+    "fill": 0.821,
+    "height": 0.82,
+    "eyes": [
+     0.5,
+     0.6
+    ],
+    "face_in_frame": true,
+    "facing": "front",
+    "facing_deg": 20,
+    "face_blocked_by": null,
+    "expr": "scared",
+    "subject": true
+   },
+   {
+    "id": "shadow",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": null,
+    "face_in_frame": false,
+    "facing": "back of head",
+    "facing_deg": 129,
+    "face_blocked_by": null,
+    "expr": "neutral+eyes:closed+brows:none+mouth:flat",
+    "subject": false
+   },
+   {
+    "id": "walker",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": [
+     -0.5,
+     0.37
+    ],
+    "face_in_frame": false,
+    "facing": "back of head",
+    "facing_deg": 172,
+    "face_blocked_by": "ethan's arm_r",
+    "expr": null,
+    "subject": false
+   }
+  ],
+  "flags": [],
+  "density": {
+   "sky": 0.257,
+   "surface": 0.021,
+   "things": 0.021,
+   "actors": 0.701,
+   "bare": 0.278,
+   "n_things": 2,
+   "layers": {
+    "fg": [],
+    "mid": [
+     "ethan",
+     "prop:watch"
+    ],
+    "bg": []
+   }
+  },
+  "cheats": [],
+  "excused": []
+ },
+ {
+  "id": "sh34",
+  "beat": "chase",
+  "t0": 59.39,
+  "t1": 60.74,
+  "key_t": 60.2,
+  "size": "fs",
+  "subjects": [
+   "ethan"
+  ],
+  "side": -70,
+  "move": "track",
+  "lines": [],
+  "actors": [
+   {
+    "id": "ethan",
+    "fill": 0.46,
+    "height": 0.66,
+    "eyes": [
+     0.5,
+     0.68
+    ],
+    "face_in_frame": true,
+    "facing": "three-quarter",
+    "facing_deg": 67,
+    "face_blocked_by": null,
+    "expr": "scared",
+    "subject": true
+   },
+   {
+    "id": "shadow",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": null,
+    "face_in_frame": false,
+    "facing": "front",
+    "facing_deg": 7,
+    "face_blocked_by": null,
+    "expr": "neutral+eyes:closed+brows:none+mouth:flat",
+    "subject": false
+   },
+   {
+    "id": "walker",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": null,
+    "face_in_frame": false,
+    "facing": "front",
+    "facing_deg": 3,
+    "face_blocked_by": null,
+    "expr": null,
+    "subject": false
+   }
+  ],
+  "flags": [
+   "empty frame: 62% sky or bare surface, 4 things in view (dress the set, add a \"frame\" cheat, or find an angle with the world behind)"
+  ],
+  "density": {
+   "sky": 0.0,
+   "surface": 0.625,
+   "things": 0.062,
+   "actors": 0.312,
+   "bare": 0.625,
+   "n_things": 4,
+   "layers": {
+    "fg": [],
+    "mid": [
+     "ethan",
+     "prop:watch",
+     "step_n0"
+    ],
+    "bg": [
+     "backdoor_n0"
+    ]
+   }
+  },
+  "cheats": [],
+  "excused": []
+ },
+ {
+  "id": "sh35",
+  "beat": "chase",
+  "t0": 60.74,
+  "t1": 61.94,
+  "key_t": 61.46,
+  "size": "ws",
+  "subjects": [
+   "ethan"
+  ],
+  "side": 20,
+  "move": "static",
+  "lines": [],
+  "actors": [
+   {
+    "id": "ethan",
+    "fill": 0.198,
+    "height": 0.39,
+    "eyes": [
+     0.5,
+     0.49
+    ],
+    "face_in_frame": true,
+    "facing": "front",
+    "facing_deg": 19,
+    "face_blocked_by": null,
+    "expr": "scared",
+    "subject": true
+   },
+   {
+    "id": "shadow",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": null,
+    "face_in_frame": false,
+    "facing": "front",
+    "facing_deg": 5,
+    "face_blocked_by": null,
+    "expr": "neutral+eyes:closed+brows:none+mouth:flat",
+    "subject": false
+   },
+   {
+    "id": "walker",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": [
+     -5.5,
+     0.91
+    ],
+    "face_in_frame": false,
+    "facing": "profile",
+    "facing_deg": 71,
+    "face_blocked_by": null,
+    "expr": "surprise",
+    "subject": false
+   }
+  ],
+  "flags": [
+   "empty frame: 80% sky or bare surface, 6 things in view (dress the set, add a \"frame\" cheat, or find an angle with the world behind)"
+  ],
+  "density": {
+   "sky": 0.306,
+   "surface": 0.493,
+   "things": 0.09,
+   "actors": 0.111,
+   "bare": 0.799,
+   "n_things": 6,
+   "layers": {
+    "fg": [],
+    "mid": [
+     "ethan",
+     "prop:crate_a",
+     "prop:crate_b"
+    ],
+    "bg": [
+     "backdoor_s0",
+     "step_s0",
+     "window_s0"
+    ]
+   }
+  },
+  "cheats": [],
+  "excused": []
+ },
+ {
+  "id": "sh36",
+  "beat": "chase",
+  "t0": 61.94,
+  "t1": 63.38,
+  "key_t": 63.09,
+  "size": "ots",
+  "subjects": [
+   "ethan",
+   "shadow"
+  ],
+  "side": 0,
+  "move": "static",
+  "lines": [],
+  "actors": [
+   {
+    "id": "ethan",
+    "fill": 0.662,
+    "height": 0.66,
+    "eyes": [
+     1.17,
+     0.39
+    ],
+    "face_in_frame": false,
+    "facing": "back of head",
+    "facing_deg": 152,
+    "face_blocked_by": null,
+    "expr": "scared",
+    "subject": true
+   },
+   {
+    "id": "shadow",
+    "fill": 0.062,
+    "height": 0.23,
+    "eyes": [
+     0.5,
+     0.51
+    ],
+    "face_in_frame": true,
+    "facing": "front",
+    "facing_deg": 3,
+    "face_blocked_by": null,
+    "expr": "neutral+eyes:closed+brows:none+mouth:flat",
+    "subject": true
+   },
+   {
+    "id": "walker",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": null,
+    "face_in_frame": false,
+    "facing": "profile",
+    "facing_deg": 99,
+    "face_blocked_by": null,
+    "expr": "surprise",
+    "subject": false
+   }
+  ],
+  "flags": [
+   "subject ethan is not visible"
+  ],
+  "density": {
+   "sky": 0.181,
+   "surface": 0.444,
+   "things": 0.056,
+   "actors": 0.319,
+   "bare": 0.625,
+   "n_things": 7,
+   "layers": {
+    "fg": [
+     "crate2",
+     "ethan"
+    ],
+    "mid": [
+     "alley_lamp2",
+     "alley_lamp3",
+     "backdoor_n3",
+     "shadow",
+     "window_s2"
+    ],
+    "bg": []
+   }
+  },
+  "cheats": [],
+  "excused": []
+ },
+ {
+  "id": "sh37",
+  "beat": "chase",
+  "t0": 63.38,
+  "t1": 64.38,
+  "key_t": 63.68,
+  "size": "insert",
+  "subjects": [],
+  "side": 65,
+  "move": "track",
+  "lines": [],
+  "actors": [
+   {
+    "id": "ethan",
+    "fill": 1.0,
+    "height": 1.0,
+    "eyes": [
+     -2.77,
+     14.24
+    ],
+    "face_in_frame": false,
+    "facing": "three-quarter",
+    "facing_deg": 53,
+    "face_blocked_by": null,
+    "expr": "scared",
+    "subject": false
+   },
+   {
+    "id": "shadow",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": null,
+    "face_in_frame": false,
+    "facing": "front",
+    "facing_deg": 6,
+    "face_blocked_by": null,
+    "expr": "neutral+eyes:closed+brows:none+mouth:flat",
+    "subject": false
+   },
+   {
+    "id": "walker",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": [
+     7.36,
+     3.85
+    ],
+    "face_in_frame": false,
+    "facing": "back of head",
+    "facing_deg": 119,
+    "face_blocked_by": "ethan's arm_l",
+    "expr": "surprise",
+    "subject": false
+   }
+  ],
+  "flags": [],
+  "density": {
+   "sky": 0.0,
+   "surface": 0.049,
+   "things": 0.257,
+   "actors": 0.694,
+   "bare": 0.049,
+   "n_things": 2,
+   "layers": {
+    "fg": [],
+    "mid": [
+     "ethan",
+     "prop:watch"
+    ],
+    "bg": []
+   }
+  },
+  "cheats": [],
+  "excused": []
+ },
+ {
+  "id": "sh38",
+  "beat": "chase",
+  "t0": 64.38,
+  "t1": 65.88,
+  "key_t": 65.13,
+  "size": "ws",
+  "subjects": [
+   "ethan"
+  ],
+  "side": -155,
+  "move": "static",
+  "lines": [],
+  "actors": [
+   {
+    "id": "ethan",
+    "fill": 0.265,
+    "height": 0.45,
+    "eyes": [
+     0.5,
+     0.49
+    ],
+    "face_in_frame": true,
+    "facing": "back of head",
+    "facing_deg": 152,
+    "face_blocked_by": null,
+    "expr": "horror",
+    "subject": true
+   },
+   {
+    "id": "shadow",
+    "fill": 0.006,
+    "height": 0.08,
+    "eyes": [
+     0.98,
+     0.52
+    ],
+    "face_in_frame": true,
+    "facing": "front",
+    "facing_deg": 3,
+    "face_blocked_by": null,
+    "expr": "neutral+eyes:closed+brows:none+mouth:flat",
+    "subject": false
+   },
+   {
+    "id": "walker",
+    "fill": 0.005,
+    "height": 0.15,
+    "eyes": [
+     1.08,
+     0.5
+    ],
+    "face_in_frame": false,
+    "facing": "front",
+    "facing_deg": 2,
+    "face_blocked_by": null,
+    "expr": "surprise",
+    "subject": false
+   }
+  ],
+  "flags": [],
+  "density": {
+   "sky": 0.139,
+   "surface": 0.625,
+   "things": 0.076,
+   "actors": 0.16,
+   "bare": 0.764,
+   "n_things": 5,
+   "layers": {
+    "fg": [],
+    "mid": [
+     "alley_lamp0",
+     "ethan",
+     "prop:crate_b",
+     "window_n0"
+    ],
+    "bg": [
+     "backdoor_n1"
+    ]
+   }
+  },
+  "cheats": [],
+  "excused": [
+   "empty frame: 76% sky or bare surface, 5 things in view (dress the set, add a \"frame\" cheat, or find an angle with the world behind) (excused: hold: the world itself moves backwards)"
+  ]
+ },
+ {
+  "id": "sh39",
+  "beat": "chase",
+  "t0": 65.88,
+  "t1": 67.32,
+  "key_t": 67.03,
+  "size": "fs",
+  "subjects": [
+   "shadow"
+  ],
+  "side": 10,
+  "move": "push",
+  "lines": [],
+  "actors": [
+   {
+    "id": "shadow",
+    "fill": 0.441,
+    "height": 0.64,
+    "eyes": [
+     0.5,
+     0.7
+    ],
+    "face_in_frame": true,
+    "facing": "front",
+    "facing_deg": 10,
+    "face_blocked_by": null,
+    "expr": "neutral+eyes:closed+brows:none+mouth:flat",
+    "subject": true
+   },
+   {
+    "id": "ethan",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": null,
+    "face_in_frame": false,
+    "facing": "front",
+    "facing_deg": 3,
+    "face_blocked_by": null,
+    "expr": "scared",
+    "subject": false
+   },
+   {
+    "id": "walker",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": null,
+    "face_in_frame": false,
+    "facing": "back of head",
+    "facing_deg": 178,
+    "face_blocked_by": null,
+    "expr": "surprise",
+    "subject": false
+   }
+  ],
+  "flags": [
+   "empty frame: 66% sky or bare surface, 2 things in view (dress the set, add a \"frame\" cheat, or find an angle with the world behind)"
+  ],
+  "density": {
+   "sky": 0.194,
+   "surface": 0.465,
+   "things": 0.021,
+   "actors": 0.319,
+   "bare": 0.66,
+   "n_things": 2,
+   "layers": {
+    "fg": [],
+    "mid": [
+     "shadow"
+    ],
+    "bg": [
+     "window_n3"
+    ]
+   }
+  },
+  "cheats": [],
+  "excused": []
+ },
+ {
+  "id": "sh40",
+  "beat": "chase",
+  "t0": 67.32,
+  "t1": 68.22,
+  "key_t": 67.77,
+  "size": "insert",
+  "subjects": [],
+  "side": 0,
+  "move": "track",
+  "lines": [],
+  "actors": [
+   {
+    "id": "ethan",
+    "fill": 0.73,
+    "height": 0.73,
+    "eyes": [
+     -3.69,
+     2.65
+    ],
+    "face_in_frame": false,
+    "facing": "front",
+    "facing_deg": 33,
+    "face_blocked_by": null,
+    "expr": "scared",
+    "subject": false
+   },
+   {
+    "id": "shadow",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": null,
+    "face_in_frame": false,
+    "facing": "front",
+    "facing_deg": 0,
+    "face_blocked_by": null,
+    "expr": "neutral+eyes:closed+brows:none+mouth:flat",
+    "subject": false
+   },
+   {
+    "id": "walker",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": null,
+    "face_in_frame": false,
+    "facing": "front",
+    "facing_deg": 10,
+    "face_blocked_by": null,
+    "expr": "surprise",
+    "subject": false
+   }
+  ],
+  "flags": [],
+  "density": {
+   "sky": 0.0,
+   "surface": 0.0,
+   "things": 0.562,
+   "actors": 0.438,
+   "bare": 0.0,
+   "n_things": 2,
+   "layers": {
+    "fg": [],
+    "mid": [
+     "ethan",
+     "prop:watch"
+    ],
+    "bg": []
+   }
+  },
+  "cheats": [],
+  "excused": []
+ },
+ {
+  "id": "sh41",
+  "beat": "chase",
+  "t0": 68.22,
+  "t1": 69.52,
+  "key_t": 69.26,
+  "size": "ms",
+  "subjects": [
+   "shadow"
+  ],
+  "side": -10,
+  "move": "push",
+  "lines": [],
+  "actors": [
+   {
+    "id": "shadow",
+    "fill": 0.752,
+    "height": 0.81,
+    "eyes": [
+     0.5,
+     0.71
+    ],
+    "face_in_frame": true,
+    "facing": "front",
+    "facing_deg": 11,
+    "face_blocked_by": null,
+    "expr": "neutral+eyes:closed+brows:none+mouth:flat",
+    "subject": true
+   },
+   {
+    "id": "ethan",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": null,
+    "face_in_frame": false,
+    "facing": "front",
+    "facing_deg": 1,
+    "face_blocked_by": null,
+    "expr": "scared",
+    "subject": false
+   },
+   {
+    "id": "walker",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": null,
+    "face_in_frame": false,
+    "facing": "back of head",
+    "facing_deg": 159,
+    "face_blocked_by": null,
+    "expr": "surprise",
+    "subject": false
+   }
+  ],
+  "flags": [],
+  "density": {
+   "sky": 0.215,
+   "surface": 0.229,
+   "things": 0.021,
+   "actors": 0.535,
+   "bare": 0.444,
+   "n_things": 2,
+   "layers": {
+    "fg": [],
+    "mid": [
+     "shadow"
+    ],
+    "bg": [
+     "window_s2"
+    ]
+   }
+  },
+  "cheats": [],
+  "excused": []
+ },
+ {
+  "id": "sh42",
+  "beat": "chase",
+  "t0": 69.52,
+  "t1": 70.42,
+  "key_t": 69.97,
+  "size": "insert",
+  "subjects": [],
+  "side": 0,
+  "move": "track",
+  "lines": [],
+  "actors": [
+   {
+    "id": "ethan",
+    "fill": 0.73,
+    "height": 0.73,
+    "eyes": [
+     -3.71,
+     2.61
+    ],
+    "face_in_frame": false,
+    "facing": "front",
+    "facing_deg": 34,
+    "face_blocked_by": null,
+    "expr": "scared",
+    "subject": false
+   },
+   {
+    "id": "shadow",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": null,
+    "face_in_frame": false,
+    "facing": "front",
+    "facing_deg": 3,
+    "face_blocked_by": null,
+    "expr": "neutral+eyes:closed+brows:none+mouth:flat",
+    "subject": false
+   },
+   {
+    "id": "walker",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": null,
+    "face_in_frame": false,
+    "facing": "front",
+    "facing_deg": 9,
+    "face_blocked_by": null,
+    "expr": "surprise",
+    "subject": false
+   }
+  ],
+  "flags": [],
+  "density": {
+   "sky": 0.0,
+   "surface": 0.0,
+   "things": 0.562,
+   "actors": 0.438,
+   "bare": 0.0,
+   "n_things": 2,
+   "layers": {
+    "fg": [],
+    "mid": [
+     "ethan",
+     "prop:watch"
+    ],
+    "bg": []
+   }
+  },
+  "cheats": [],
+  "excused": []
+ },
+ {
+  "id": "sh43",
+  "beat": "chase",
+  "t0": 70.42,
+  "t1": 71.62,
+  "key_t": 71.38,
+  "size": "cu",
+  "subjects": [
+   "shadow"
+  ],
+  "side": -20,
+  "move": "push",
+  "lines": [],
+  "actors": [
+   {
+    "id": "shadow",
+    "fill": 0.803,
+    "height": 0.8,
+    "eyes": [
+     0.5,
+     0.6
+    ],
+    "face_in_frame": true,
+    "facing": "front",
+    "facing_deg": 21,
+    "face_blocked_by": null,
+    "expr": "neutral+eyes:closed+brows:none+mouth:flat",
+    "subject": true
+   },
+   {
+    "id": "ethan",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": null,
+    "face_in_frame": false,
+    "facing": "front",
+    "facing_deg": 3,
+    "face_blocked_by": null,
+    "expr": "scared",
+    "subject": false
+   },
+   {
+    "id": "walker",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": null,
+    "face_in_frame": false,
+    "facing": "back of head",
+    "facing_deg": 116,
+    "face_blocked_by": null,
+    "expr": "surprise",
+    "subject": false
+   }
+  ],
+  "flags": [],
+  "density": {
+   "sky": 0.097,
+   "surface": 0.215,
+   "things": 0.0,
+   "actors": 0.688,
+   "bare": 0.312,
+   "n_things": 1,
+   "layers": {
+    "fg": [],
+    "mid": [
+     "shadow"
+    ],
+    "bg": []
+   }
+  },
+  "cheats": [],
+  "excused": []
+ },
+ {
+  "id": "sh44",
+  "beat": "chase",
+  "t0": 71.62,
+  "t1": 74.57,
+  "key_t": 73.39,
+  "size": "cu",
+  "subjects": [
+   "ethan"
+  ],
+  "side": 20,
+  "move": "push_fast",
+  "lines": [
+   {
+    "id": "d09",
+    "who": "ethan",
+    "text": "Stop! Please, stop!"
+   }
+  ],
+  "actors": [
+   {
+    "id": "ethan",
+    "fill": 0.767,
+    "height": 0.77,
+    "eyes": [
+     0.5,
+     0.59
+    ],
+    "face_in_frame": true,
+    "facing": "front",
+    "facing_deg": 13,
+    "face_blocked_by": null,
+    "expr": "ugly_cry",
+    "subject": true
+   },
+   {
+    "id": "shadow",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": null,
+    "face_in_frame": false,
+    "facing": "front",
+    "facing_deg": 5,
+    "face_blocked_by": null,
+    "expr": "neutral+eyes:closed+brows:none+mouth:flat",
+    "subject": false
+   },
+   {
+    "id": "walker",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": null,
+    "face_in_frame": false,
+    "facing": "front",
+    "facing_deg": 20,
+    "face_blocked_by": null,
+    "expr": "surprise",
+    "subject": false
+   }
+  ],
+  "flags": [],
+  "density": {
+   "sky": 0.285,
+   "surface": 0.062,
+   "things": 0.007,
+   "actors": 0.646,
+   "bare": 0.347,
+   "n_things": 2,
+   "layers": {
+    "fg": [],
+    "mid": [
+     "ethan",
+     "prop:watch"
+    ],
+    "bg": []
+   }
+  },
+  "cheats": [],
+  "excused": []
+ },
+ {
+  "id": "sh45",
+  "beat": "price",
+  "t0": 74.57,
+  "t1": 76.37,
+  "key_t": 75.65,
+  "size": "ews",
+  "subjects": [
+   "ethan"
+  ],
+  "side": 0,
+  "move": "crane_up",
+  "lines": [],
+  "actors": [
+   {
+    "id": "ethan",
+    "fill": 0.032,
+    "height": 0.14,
+    "eyes": [
+     0.5,
+     0.5
+    ],
+    "face_in_frame": true,
+    "facing": "front",
+    "facing_deg": 10,
+    "face_blocked_by": null,
+    "expr": "nervous",
+    "subject": true
+   },
+   {
+    "id": "life_town_street_0",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": [
+     -1.8,
+     0.67
+    ],
+    "face_in_frame": false,
+    "facing": "front",
+    "facing_deg": 29,
+    "face_blocked_by": null,
+    "expr": null,
+    "subject": false
+   },
+   {
+    "id": "life_town_street_1",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": [
+     -0.97,
+     -0.25
+    ],
+    "face_in_frame": false,
+    "facing": "front",
+    "facing_deg": 10,
+    "face_blocked_by": null,
+    "expr": null,
+    "subject": false
+   }
+  ],
+  "flags": [],
+  "density": {
+   "sky": 0.0,
+   "surface": 0.889,
+   "things": 0.083,
+   "actors": 0.028,
+   "bare": 0.889,
+   "n_things": 13,
+   "layers": {
+    "fg": [],
+    "mid": [
+     "ethan",
+     "hydrant"
+    ],
+    "bg": [
+     "shop3.door",
+     "shop3.door_frame",
+     "shop3.shutter01",
+     "shop3.shutter21",
+     "shop3.winframe0",
+     "shop3.winframe1",
+     "shop3.winframe2",
+     "shop4.door",
+     "shop4.door_frame",
+     "shop4.shutter0-1",
+     "shop4.winframe1"
+    ]
+   }
+  },
+  "cheats": [],
+  "excused": [
+   "empty frame: 89% sky or bare surface, 13 things in view (dress the set, add a \"frame\" cheat, or find an angle with the world behind) (excused: hold: nothing moves: the town is empty)"
+  ]
+ },
+ {
+  "id": "sh47",
+  "beat": "price",
+  "t0": 76.37,
+  "t1": 77.81,
+  "key_t": 77.09,
+  "size": "insert",
+  "subjects": [],
+  "side": 0,
+  "move": "track",
+  "lines": [],
+  "actors": [
+   {
+    "id": "ethan",
+    "fill": 0.767,
+    "height": 0.77,
+    "eyes": [
+     1.88,
+     1.73
+    ],
+    "face_in_frame": false,
+    "facing": "front",
+    "facing_deg": 29,
+    "face_blocked_by": null,
+    "expr": "nervous",
+    "subject": false
+   },
+   {
+    "id": "life_town_street_0",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": [
+     -19.51,
+     3.18
+    ],
+    "face_in_frame": false,
+    "facing": "front",
+    "facing_deg": 14,
+    "face_blocked_by": null,
+    "expr": null,
+    "subject": false
+   },
+   {
+    "id": "life_town_street_1",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": null,
+    "face_in_frame": false,
+    "facing": "three-quarter",
+    "facing_deg": 69,
+    "face_blocked_by": null,
+    "expr": null,
+    "subject": false
+   }
+  ],
+  "flags": [],
+  "density": {
+   "sky": 0.0,
+   "surface": 0.0,
+   "things": 0.5,
+   "actors": 0.5,
+   "bare": 0.0,
+   "n_things": 2,
+   "layers": {
+    "fg": [],
+    "mid": [
+     "ethan",
+     "prop:cracked"
+    ],
+    "bg": []
+   }
+  },
+  "cheats": [],
+  "excused": []
+ },
+ {
+  "id": "sh48",
+  "beat": "price",
+  "t0": 77.81,
+  "t1": 80.7,
+  "key_t": 79.54,
+  "size": "cu",
+  "subjects": [
+   "ethan"
+  ],
+  "side": 15,
+  "move": "push",
+  "lines": [
+   {
+    "id": "d10",
+    "who": "ethan",
+    "text": "Just one more time..."
+   }
+  ],
+  "actors": [
+   {
+    "id": "ethan",
+    "fill": 0.982,
+    "height": 0.98,
+    "eyes": [
+     0.5,
+     0.6
+    ],
+    "face_in_frame": true,
+    "facing": "profile",
+    "facing_deg": 71,
+    "face_blocked_by": null,
+    "expr": "teary",
+    "subject": true
+   },
+   {
+    "id": "life_town_street_0",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": [
+     -3.65,
+     0.53
+    ],
+    "face_in_frame": false,
+    "facing": "front",
+    "facing_deg": 19,
+    "face_blocked_by": null,
+    "expr": null,
+    "subject": false
+   },
+   {
+    "id": "life_town_street_1",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": null,
+    "face_in_frame": false,
+    "facing": "profile",
+    "facing_deg": 76,
+    "face_blocked_by": null,
+    "expr": null,
+    "subject": false
+   }
+  ],
+  "flags": [
+   "subject ethan seen profile in a cu"
+  ],
+  "density": {
+   "sky": 0.0,
+   "surface": 0.153,
+   "things": 0.167,
+   "actors": 0.681,
+   "bare": 0.153,
+   "n_things": 9,
+   "layers": {
+    "fg": [],
+    "mid": [
+     "ethan",
+     "prop:cracked"
+    ],
+    "bg": [
+     "shop3.door",
+     "shop3.door_frame",
+     "shop3.shutter11",
+     "shop3.shutter2-1",
+     "shop3.sign",
+     "shop3.winframe1",
+     "shop3.winframe2"
+    ]
+   }
+  },
+  "cheats": [],
+  "excused": []
+ },
+ {
+  "id": "sh49",
+  "beat": "price",
+  "t0": 80.7,
+  "t1": 83.04,
+  "key_t": 82.1,
+  "size": "ws",
+  "subjects": [
+   "ethan"
+  ],
+  "side": 0,
+  "move": "push",
+  "lines": [],
+  "actors": [
+   {
+    "id": "ethan",
+    "fill": 0.224,
+    "height": 0.41,
+    "eyes": [
+     0.5,
+     0.46
+    ],
+    "face_in_frame": true,
+    "facing": "three-quarter",
+    "facing_deg": 59,
+    "face_blocked_by": null,
+    "expr": "teary",
+    "subject": true
+   },
+   {
+    "id": "life_town_street_0",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": [
+     -1.9,
+     0.45
+    ],
+    "face_in_frame": false,
+    "facing": "front",
+    "facing_deg": 27,
+    "face_blocked_by": null,
+    "expr": null,
+    "subject": false
+   },
+   {
+    "id": "life_town_street_1",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": null,
+    "face_in_frame": false,
+    "facing": "back of head",
+    "facing_deg": 125,
+    "face_blocked_by": null,
+    "expr": null,
+    "subject": false
+   }
+  ],
+  "flags": [],
+  "density": {
+   "sky": 0.25,
+   "surface": 0.514,
+   "things": 0.09,
+   "actors": 0.146,
+   "bare": 0.764,
+   "n_things": 10,
+   "layers": {
+    "fg": [],
+    "mid": [
+     "ethan",
+     "prop:cracked"
+    ],
+    "bg": [
+     "shop3.door",
+     "shop3.shutter21",
+     "shop3.winframe0",
+     "shop3.winframe1",
+     "shop3.winframe2",
+     "shop4.door",
+     "shop4.shutter1-1",
+     "shop4.winframe1"
+    ]
+   }
+  },
+  "cheats": [],
+  "excused": []
+ },
+ {
+  "id": "sh50",
+  "beat": "price",
+  "t0": 83.04,
+  "t1": 85.02,
+  "key_t": 84.62,
+  "size": "two",
+  "subjects": [
+   "ethan",
+   "shadow"
+  ],
+  "side": 20,
+  "move": "push",
+  "lines": [],
+  "actors": [
+   {
+    "id": "shadow",
+    "fill": 0.344,
+    "height": 0.74,
+    "eyes": [
+     0.71,
+     0.76
+    ],
+    "face_in_frame": true,
+    "facing": "profile",
+    "facing_deg": 86,
+    "face_blocked_by": null,
+    "expr": "neutral+eyes:closed+brows:none+mouth:flat",
+    "subject": true
+   },
+   {
+    "id": "ethan",
+    "fill": 0.283,
+    "height": 0.44,
+    "eyes": [
+     0.31,
+     0.54
+    ],
+    "face_in_frame": true,
+    "facing": "profile",
+    "facing_deg": 71,
+    "face_blocked_by": null,
+    "expr": "horror",
+    "subject": true
+   },
+   {
+    "id": "life_town_street_0",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": [
+     -1.69,
+     0.54
+    ],
+    "face_in_frame": false,
+    "facing": "front",
+    "facing_deg": 26,
+    "face_blocked_by": null,
+    "expr": null,
+    "subject": false
+   },
+   {
+    "id": "life_town_street_1",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": null,
+    "face_in_frame": false,
+    "facing": "back of head",
+    "facing_deg": 154,
+    "face_blocked_by": null,
+    "expr": null,
+    "subject": false
+   }
+  ],
+  "flags": [],
+  "density": {
+   "sky": 0.062,
+   "surface": 0.465,
+   "things": 0.104,
+   "actors": 0.368,
+   "bare": 0.528,
+   "n_things": 10,
+   "layers": {
+    "fg": [],
+    "mid": [
+     "ethan",
+     "shadow"
+    ],
+    "bg": [
+     "shop3.door",
+     "shop3.shutter01",
+     "shop3.shutter2-1",
+     "shop3.shutter21",
+     "shop3.step",
+     "shop3.winframe0",
+     "shop3.winframe1",
+     "shop3.winframe2"
+    ]
+   }
+  },
+  "cheats": [],
+  "excused": []
+ },
+ {
+  "id": "sh51",
+  "beat": "price",
+  "t0": 85.02,
+  "t1": 86.91,
+  "key_t": 86.15,
+  "size": "two",
+  "subjects": [
+   "ethan",
+   "shadow"
+  ],
+  "side": -25,
+  "move": "push",
+  "lines": [
+   {
+    "id": "d11",
+    "who": "shadow",
+    "text": "Time's up."
+   }
+  ],
+  "actors": [
+   {
+    "id": "shadow",
+    "fill": 0.368,
+    "height": 0.66,
+    "eyes": [
+     0.66,
+     0.71
+    ],
+    "face_in_frame": true,
+    "facing": "three-quarter",
+    "facing_deg": 57,
+    "face_blocked_by": null,
+    "expr": "neutral+eyes:closed+brows:none+mouth:flat",
+    "subject": true
+   },
+   {
+    "id": "ethan",
+    "fill": 0.28,
+    "height": 0.47,
+    "eyes": [
+     0.32,
+     0.56
+    ],
+    "face_in_frame": true,
+    "facing": "front",
+    "facing_deg": 30,
+    "face_blocked_by": null,
+    "expr": "horror",
+    "subject": true
+   },
+   {
+    "id": "life_town_street_0",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": [
+     -41.76,
+     0.33
+    ],
+    "face_in_frame": false,
+    "facing": "three-quarter",
+    "facing_deg": 36,
+    "face_blocked_by": null,
+    "expr": null,
+    "subject": false
+   },
+   {
+    "id": "life_town_street_1",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": [
+     6.35,
+     0.58
+    ],
+    "face_in_frame": false,
+    "facing": "back of head",
+    "facing_deg": 158,
+    "face_blocked_by": null,
+    "expr": null,
+    "subject": false
+   }
+  ],
+  "flags": [],
+  "density": {
+   "sky": 0.007,
+   "surface": 0.535,
+   "things": 0.049,
+   "actors": 0.41,
+   "bare": 0.542,
+   "n_things": 6,
+   "layers": {
+    "fg": [],
+    "mid": [
+     "ethan",
+     "prop:cracked",
+     "shadow"
+    ],
+    "bg": [
+     "shop4.shutter11",
+     "shop4.sign",
+     "shop4.winframe1"
+    ]
+   }
+  },
+  "cheats": [],
+  "excused": []
+ },
+ {
+  "id": "sh52",
+  "beat": "price",
+  "t0": 86.91,
+  "t1": 88.11,
+  "key_t": 87.51,
+  "size": "insert",
+  "subjects": [],
+  "side": 0,
+  "move": "track",
+  "lines": [],
+  "actors": [
+   {
+    "id": "ethan",
+    "fill": 1.0,
+    "height": 1.0,
+    "eyes": [
+     0.48,
+     1.05
+    ],
+    "face_in_frame": false,
+    "facing": "three-quarter",
+    "facing_deg": 37,
+    "face_blocked_by": null,
+    "expr": "horror",
+    "subject": false
+   },
+   {
+    "id": "shadow",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": [
+     2.08,
+     1.87
+    ],
+    "face_in_frame": false,
+    "facing": "three-quarter",
+    "facing_deg": 40,
+    "face_blocked_by": null,
+    "expr": "neutral+eyes:closed+brows:none+mouth:flat",
+    "subject": false
+   },
+   {
+    "id": "life_town_street_0",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": [
+     -1115.92,
+     3.41
+    ],
+    "face_in_frame": false,
+    "facing": "three-quarter",
+    "facing_deg": 48,
+    "face_blocked_by": null,
+    "expr": null,
+    "subject": false
+   },
+   {
+    "id": "life_town_street_1",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": null,
+    "face_in_frame": false,
+    "facing": "back of head",
+    "facing_deg": 175,
+    "face_blocked_by": null,
+    "expr": null,
+    "subject": false
+   }
+  ],
+  "flags": [],
+  "density": {
+   "sky": 0.0,
+   "surface": 0.042,
+   "things": 0.181,
+   "actors": 0.778,
+   "bare": 0.042,
+   "n_things": 2,
+   "layers": {
+    "fg": [],
+    "mid": [
+     "ethan",
+     "prop:cracked"
+    ],
+    "bg": []
+   }
+  },
+  "cheats": [],
+  "excused": []
+ },
+ {
+  "id": "sh53",
+  "beat": "price",
+  "t0": 88.11,
+  "t1": 89.11,
+  "key_t": 88.61,
+  "size": "ms",
+  "subjects": [
+   "ethan"
+  ],
+  "side": 30,
+  "move": "static",
+  "lines": [],
+  "actors": [
+   {
+    "id": "ethan",
+    "fill": 0.742,
+    "height": 0.95,
+    "eyes": [
+     0.5,
+     0.72
+    ],
+    "face_in_frame": true,
+    "facing": "profile",
+    "facing_deg": 87,
+    "face_blocked_by": null,
+    "expr": "horror",
+    "subject": true
+   },
+   {
+    "id": "shadow",
+    "fill": 0.124,
+    "height": 1.0,
+    "eyes": [
+     1.19,
+     1.16
+    ],
+    "face_in_frame": false,
+    "facing": "profile",
+    "facing_deg": 100,
+    "face_blocked_by": null,
+    "expr": "neutral+eyes:closed+brows:none+mouth:flat",
+    "subject": false
+   },
+   {
+    "id": "life_town_street_0",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": [
+     -0.7,
+     0.55
+    ],
+    "face_in_frame": false,
+    "facing": "three-quarter",
+    "facing_deg": 55,
+    "face_blocked_by": null,
+    "expr": null,
+    "subject": false
+   },
+   {
+    "id": "life_town_street_1",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": null,
+    "face_in_frame": false,
+    "facing": "back of head",
+    "facing_deg": 162,
+    "face_blocked_by": null,
+    "expr": null,
+    "subject": false
+   }
+  ],
+  "flags": [],
+  "density": {
+   "sky": 0.0,
+   "surface": 0.396,
+   "things": 0.076,
+   "actors": 0.528,
+   "bare": 0.396,
+   "n_things": 7,
+   "layers": {
+    "fg": [],
+    "mid": [
+     "ethan"
+    ],
+    "bg": [
+     "bin",
+     "shop2.awning5",
+     "shop2.shutter01",
+     "shop2.shutter21",
+     "shop2.winbar_v0",
+     "shop2.winbar_v2"
+    ]
+   }
+  },
+  "cheats": [],
+  "excused": []
+ },
+ {
+  "id": "sh54",
+  "beat": "button",
+  "t0": 89.11,
+  "t1": 91.73,
+  "key_t": 90.42,
+  "size": "ws",
+  "subjects": [
+   "customer"
+  ],
+  "side": -30,
+  "move": "push",
+  "lines": [
+   {
+    "id": "d12",
+    "who": "customer",
+    "text": "Does this thing even work?"
+   }
+  ],
+  "actors": [
+   {
+    "id": "customer",
+    "fill": 0.164,
+    "height": 0.34,
+    "eyes": [
+     0.5,
+     0.5
+    ],
+    "face_in_frame": true,
+    "facing": "front",
+    "facing_deg": 32,
+    "face_blocked_by": null,
+    "expr": "happy",
+    "subject": true
+   },
+   {
+    "id": "merchant",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": [
+     1.22,
+     0.48
+    ],
+    "face_in_frame": false,
+    "facing": "three-quarter",
+    "facing_deg": 65,
+    "face_blocked_by": null,
+    "expr": "calm",
+    "subject": false
+   },
+   {
+    "id": "walker",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": [
+     -106.21,
+     -11.75
+    ],
+    "face_in_frame": false,
+    "facing": "profile",
+    "facing_deg": 71,
+    "face_blocked_by": null,
+    "expr": "surprise",
+    "subject": false
+   },
+   {
+    "id": "ghost",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": [
+     2.42,
+     0.17
+    ],
+    "face_in_frame": false,
+    "facing": "profile",
+    "facing_deg": 101,
+    "face_blocked_by": null,
+    "expr": "neutral+eyes:closed+brows:none+mouth:flat",
+    "subject": false
+   },
+   {
+    "id": "life_town_square_0",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": null,
+    "face_in_frame": false,
+    "facing": "back of head",
+    "facing_deg": 170,
+    "face_blocked_by": null,
+    "expr": null,
+    "subject": false
+   },
+   {
+    "id": "life_town_square_1",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": [
+     2.1,
+     0.54
+    ],
+    "face_in_frame": false,
+    "facing": "three-quarter",
+    "facing_deg": 46,
+    "face_blocked_by": null,
+    "expr": null,
+    "subject": false
+   }
+  ],
+  "flags": [],
+  "density": {
+   "sky": 0.292,
+   "surface": 0.25,
+   "things": 0.354,
+   "actors": 0.104,
+   "bare": 0.542,
+   "n_things": 4,
+   "layers": {
+    "fg": [],
+    "mid": [
+     "customer",
+     "stall",
+     "tree0"
+    ],
+    "bg": [
+     "prop:car"
+    ]
+   }
+  },
+  "cheats": [],
+  "excused": []
+ },
+ {
+  "id": "sh55",
+  "beat": "button",
+  "t0": 91.73,
+  "t1": 94.49,
+  "key_t": 93.39,
+  "size": "cu",
+  "subjects": [
+   "merchant"
+  ],
+  "side": -15,
+  "move": "push",
+  "lines": [
+   {
+    "id": "d13",
+    "who": "merchant",
+    "text": "Press it, and you'll get ten seconds back."
+   }
+  ],
+  "actors": [
+   {
+    "id": "merchant",
+    "fill": 0.786,
+    "height": 0.79,
+    "eyes": [
+     0.5,
+     0.6
+    ],
+    "face_in_frame": true,
+    "facing": "front",
+    "facing_deg": 21,
+    "face_blocked_by": null,
+    "expr": "smirk",
+    "subject": true
+   },
+   {
+    "id": "customer",
+    "fill": 0.295,
+    "height": 1.0,
+    "eyes": [
+     7.31,
+     2.59
+    ],
+    "face_in_frame": false,
+    "facing": "profile",
+    "facing_deg": 80,
+    "face_blocked_by": null,
+    "expr": "happy",
+    "subject": false
+   },
+   {
+    "id": "ghost",
+    "fill": 0.01,
+    "height": 0.01,
+    "eyes": [
+     0.34,
+     -0.01
+    ],
+    "face_in_frame": false,
+    "facing": "back of head",
+    "facing_deg": 135,
+    "face_blocked_by": "merchant's torso",
+    "expr": "neutral+eyes:closed+brows:none+mouth:flat",
+    "subject": false
+   },
+   {
+    "id": "walker",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": null,
+    "face_in_frame": false,
+    "facing": "back of head",
+    "facing_deg": 149,
+    "face_blocked_by": null,
+    "expr": "surprise",
+    "subject": false
+   },
+   {
+    "id": "life_town_square_0",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": [
+     15.58,
+     0.45
+    ],
+    "face_in_frame": false,
+    "facing": "back of head",
+    "facing_deg": 174,
+    "face_blocked_by": "customer's torso",
+    "expr": null,
+    "subject": false
+   },
+   {
+    "id": "life_town_square_1",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": [
+     -0.39,
+     0.4
+    ],
+    "face_in_frame": false,
+    "facing": "profile",
+    "facing_deg": 89,
+    "face_blocked_by": null,
+    "expr": null,
+    "subject": false
+   }
+  ],
+  "flags": [],
+  "density": {
+   "sky": 0.0,
+   "surface": 0.0,
+   "things": 1.0,
+   "actors": 0.0,
+   "bare": 0.0,
+   "n_things": 1,
+   "layers": {
+    "fg": [
+     "stall"
+    ],
+    "mid": [],
+    "bg": []
+   }
+  },
+  "cheats": [],
+  "excused": []
+ },
+ {
+  "id": "sh56",
+  "beat": "button",
+  "t0": 94.49,
+  "t1": 97.37,
+  "key_t": 96.79,
+  "size": "fs",
+  "subjects": [
+   "ghost"
+  ],
+  "side": -20,
+  "move": "push",
+  "lines": [],
+  "actors": [
+   {
+    "id": "ghost",
+    "fill": 0.41,
+    "height": 0.5,
+    "eyes": [
+     0.5,
+     0.43
+    ],
+    "face_in_frame": true,
+    "facing": "three-quarter",
+    "facing_deg": 52,
+    "face_blocked_by": null,
+    "expr": "neutral+eyes:closed+brows:none+mouth:flat",
+    "subject": true
+   },
+   {
+    "id": "life_town_square_1",
+    "fill": 0.07,
+    "height": 0.2,
+    "eyes": [
+     0.45,
+     1.24
+    ],
+    "face_in_frame": false,
+    "facing": "back of head",
+    "facing_deg": 158,
+    "face_blocked_by": null,
+    "expr": null,
+    "subject": false
+   },
+   {
+    "id": "merchant",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": [
+     1.24,
+     -1.43
+    ],
+    "face_in_frame": false,
+    "facing": "back of head",
+    "facing_deg": 167,
+    "face_blocked_by": null,
+    "expr": "smirk",
+    "subject": false
+   },
+   {
+    "id": "walker",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": null,
+    "face_in_frame": false,
+    "facing": "three-quarter",
+    "facing_deg": 43,
+    "face_blocked_by": null,
+    "expr": "surprise",
+    "subject": false
+   },
+   {
+    "id": "customer",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": null,
+    "face_in_frame": false,
+    "facing": "front",
+    "facing_deg": 8,
+    "face_blocked_by": null,
+    "expr": "happy",
+    "subject": false
+   },
+   {
+    "id": "life_town_square_0",
+    "fill": 0.0,
+    "height": 0,
+    "eyes": [
+     12.45,
+     0.93
+    ],
+    "face_in_frame": false,
+    "facing": "back of head",
+    "facing_deg": 165,
+    "face_blocked_by": "dz00_plaza_e_street_sign.col0",
+    "expr": null,
+    "subject": false
+   }
+  ],
+  "flags": [
+   "flat frame: nothing in the foreground or the background (a \"frame\" cheat at fg_left/fg_right or bg_*)"
+  ],
+  "density": {
+   "sky": 0.0,
+   "surface": 0.569,
+   "things": 0.118,
+   "actors": 0.312,
+   "bare": 0.569,
+   "n_things": 3,
+   "layers": {
+    "fg": [],
+    "mid": [
+     "bench0",
+     "ghost",
+     "life_town_square_1"
+    ],
+    "bg": []
+   }
+  },
+  "cheats": [],
+  "excused": []
+ }
+]

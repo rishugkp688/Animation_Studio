@@ -1,0 +1,189 @@
+{
+ "story": {
+  "ok": true,
+  "at": "2026-12-02 16:11:00",
+  "t": 1796208060.9,
+  "seconds": 25.3,
+  "inputs": {
+   "screenplay": "4c328880c1e2",
+   "voice.timing": "8fae08f4c102",
+   "config.quality_bar": "c179fe99d3ac",
+   "config.picture_words": "564244f254d7",
+   "engine.kit": "05ba4821bd74",
+   "engine.studio": "cfbddcb40aa5",
+   "assets.library": "4cc638456fb2"
+  },
+  "facts": {
+   "locations": 4,
+   "scenes": 8,
+   "shots": 54,
+   "beats": 7,
+   "shot_sizes": [
+    "cu",
+    "ecu",
+    "ews",
+    "fs",
+    "insert",
+    "mcu",
+    "ms",
+    "ots",
+    "pov",
+    "two",
+    "ws"
+   ],
+   "lead_expressions": [
+    "annoyed",
+    "confused",
+    "determined",
+    "excited",
+    "furious",
+    "happy",
+    "horror",
+    "laugh",
+    "nervous",
+    "proud",
+    "realise",
+    "scared",
+    "shock",
+    "smirk",
+    "surprise",
+    "suspicious",
+    "teary",
+    "ugly_cry",
+    "worried"
+   ],
+   "duration": 97.37,
+   "shots_per_minute": 33.3,
+   "longest_shot": 3.89,
+   "words_per_minute": 41.3,
+   "picture_waivers": 1
+  },
+  "n_errors": 0,
+  "n_warns": 3
+ },
+ "voice": {
+  "ok": true,
+  "at": "2026-12-01 23:57:07",
+  "t": 1796149627.8,
+  "seconds": 42.3,
+  "inputs": {
+   "screenplay.lines_and_voices": "3f44232da36e",
+   "tools.tts": "dddde31a800c",
+   "engine.kit": "652321c3e70c"
+  },
+  "lines": 14,
+  "unclear": []
+ },
+ "layout": {
+  "ok": true,
+  "at": "2026-12-02 16:12:13",
+  "t": 1796208133.4,
+  "seconds": 72.3,
+  "inputs": {
+   "screenplay": "e51cfd5e1699",
+   "voice.timing": "8fae08f4c102",
+   "config.hook": "39dc74ab2434",
+   "engine.kit": "9ff43b75df2a",
+   "engine.studio": "cfbddcb40aa5",
+   "assets.library": "4cc638456fb2"
+  },
+  "errors": 0,
+  "error_rules": [],
+  "warns": 45
+ },
+ "board": {
+  "ok": true,
+  "at": "2026-12-02 16:14:12",
+  "t": 1796208252.8,
+  "seconds": 113.0,
+  "inputs": {
+   "screenplay": "e51cfd5e1699",
+   "voice.timing": "8fae08f4c102",
+   "assets.fonts": "04a01412a140",
+   "tools.blender": "2002a4b8ca13",
+   "engine.kit": "a37cd2209463",
+   "engine.studio": "cfbddcb40aa5",
+   "assets.library": "f7a7e2ca647f"
+  },
+  "sheet": "/home/rishabh/D/Codes/Roblox/renders/rewind-time/board/storyboard.jpg",
+  "layout_current": true
+ },
+ "review.board": {
+  "ok": true,
+  "at": "2026-12-02 16:14:21",
+  "t": 1796208261.4,
+  "seconds": 0.1,
+  "inputs": {
+   "board.sheet": "4d9c2485f780"
+  },
+  "verdict": "approve"
+ },
+ "render.preview": {
+  "ok": true,
+  "at": "2026-12-02 16:49:41",
+  "t": 1796210381.0,
+  "seconds": 2119.5,
+  "inputs": {
+   "screenplay": "e51cfd5e1699",
+   "voice.timing": "8fae08f4c102",
+   "assets.fonts": "04a01412a140",
+   "tools.blender": "2002a4b8ca13",
+   "engine.kit": "a37cd2209463",
+   "assets.library": "f7a7e2ca647f"
+  },
+  "frames": 2337,
+  "expected": 2337,
+  "partial": null,
+  "render_seconds": 2077.8,
+  "unreviewed": null,
+  "problems": []
+ },
+ "sound.preview": {
+  "ok": true,
+  "at": "2026-12-02 16:51:05",
+  "t": 1796210466.0,
+  "seconds": 80.9,
+  "inputs": {
+   "screenplay": "e51cfd5e1699",
+   "render.plan": "02e0ffc16fa3",
+   "assets.voice_takes": "40eef7b2e8e0",
+   "tools.audio": "dddde31a800c",
+   "tools.asr": "172ed25f3205",
+   "engine.kit": "b8df4d3754ca"
+  },
+  "worst_line_match": 0.667
+ },
+ "deliver.preview": {
+  "ok": true,
+  "at": "2026-12-02 16:51:46",
+  "t": 1796210506.9,
+  "seconds": 40.8,
+  "inputs": {
+   "screenplay": "e51cfd5e1699",
+   "render.plan": "02e0ffc16fa3",
+   "render.frames": "9a8f5d1ecec6",
+   "sound.mix": "23f2c7d8cca1",
+   "config.quality_bar": "c179fe99d3ac",
+   "engine.audit": "4a5a77b94aad",
+   "assets.fonts": "04a01412a140",
+   "tools.ffmpeg": "426f2e3a3843",
+   "engine.kit": "7565918f7400",
+   "engine.studio": "cfbddcb40aa5"
+  },
+  "movie": "/home/rishabh/D/Codes/Roblox/renders/rewind-time/preview/rewind-time-preview.mp4",
+  "failed": [],
+  "hard": [],
+  "artistic": []
+ },
+ "review.picture.preview": {
+  "ok": true,
+  "at": "2026-12-02 16:52:02",
+  "t": 1796210522.2,
+  "seconds": 0.0,
+  "inputs": {
+   "deliver.movie": "e0e5214414ea",
+   "deliver.sheet": "2dd76ed26276"
+  },
+  "verdict": "approve"
+ }
+}

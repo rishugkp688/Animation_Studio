@@ -163,7 +163,12 @@ class Solver:
                 target = cam["at"]
                 p = self.plan.point(target, set_, t)
                 fwd_side = math.radians(side)
-                yaw0 = math.radians(cam.get("yaw", 0.0))
+                if cam.get("yaw") == "point" and isinstance(target, str) and target.split(".")[0] in self.plan.stage.props:
+                    # in front of the prop point's own side (a watch's dial, whichever way it is held)
+                    org = self.plan.stage.props[target.split(".")[0]].xf(t)[1]
+                    yaw0 = math.atan2(p[0] - org[0], -(p[1] - org[1]))
+                else:
+                    yaw0 = math.radians(cam.get("yaw", 0.0))
                 d = cam.get("dist", 0.6) * dscale
                 el = math.radians(HEIGHTS.get(cam.get("height", "high"), 20))
                 dirv = (math.sin(yaw0 + fwd_side) * math.cos(el), -math.cos(yaw0 + fwd_side) * math.cos(el), math.sin(el))
@@ -251,7 +256,7 @@ class Solver:
                 d = mx.v_norm(mx.v_sub(aim, pts["eyes"]))
                 keys.append((t, mx.v_add(pts["eyes"], mx.v_scale(d, 0.28 * perf[who].body.s)), aim, lens))
             frames = keys
-            return dict(frames=frames, size=size, subjects=[], pov=who, focus=tgt if tgt in perf else None, fstop=cam.get("fstop", 2.8),
+            return dict(frames=frames, size=size, subjects=[], pov=who, focus=tgt if isinstance(tgt, str) and tgt in perf else None, fstop=cam.get("fstop", 2.8),
                         side=side_deg, handheld=cam.get("handheld", 0.7), move=mv, **self._extras(cam, shot, set_))
         if mv == "track":
             n = max(2, int((t1 - t0) * 24) + 1)

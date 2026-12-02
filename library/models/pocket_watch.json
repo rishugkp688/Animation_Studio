@@ -1,0 +1,126 @@
+{
+ "id": "pocket_watch",
+ "category": "home",
+ "desc": "Gold pocket watch on a chain, its glass over a cream dial with black hands",
+ "tags": [
+  "watch",
+  "pocket watch",
+  "clock",
+  "time",
+  "antique",
+  "gold"
+ ],
+ "hold": "upright",
+ "solid": false,
+ "surface": null,
+ "attach": null,
+ "grip": {
+  "one": [
+   0,
+   -0.006,
+   0.006
+  ]
+ },
+ "points": {
+  "face": [
+   0,
+   0.03,
+   0.065
+  ],
+  "crown": [
+   0,
+   0,
+   0.142
+  ],
+  "top": [
+   0,
+   0,
+   0.15
+  ]
+ },
+ "seats": [],
+ "collide": null,
+ "variants": {
+  "cracks": 0
+ },
+ "inside": null,
+ "handle": null,
+ "spin": {
+  "hand_min": {
+   "at": [
+    0,
+    0.022,
+    0.065
+   ],
+   "axis": "y",
+   "rate": 150.0
+  },
+  "hand_hr": {
+   "at": [
+    0,
+    0.021,
+    0.065
+   ],
+   "axis": "y",
+   "rate": 12.5
+  }
+ },
+ "rig": null,
+ "bbox": [
+  [
+   -0.064,
+   -0.017,
+   0.001
+  ],
+  [
+   0.0652,
+   0.027,
+   0.173
+  ]
+ ],
+ "size": [
+  0.1292,
+  0.044,
+  0.172
+ ],
+ "polys": 13562,
+ "builder": "home.pocket_watch",
+ "fingerprint": "f12ea19eaa30",
+ "license": {
+  "source": "own",
+  "spdx": "own",
+  "author": "Blocky Studio procedural builder home.pocket_watch",
+  "url": null
+ },
+ "style": "blocky",
+ "placement": {
+  "on": "surface",
+  "clearance": 0.05,
+  "indoor": true,
+  "outdoor": false,
+  "zones": [
+   "table",
+   "counter",
+   "room"
+  ],
+  "near": [],
+  "avoid": [],
+  "scale": [
+   0.9,
+   1.1
+  ]
+ },
+ "affordances": {
+  "hold": {
+   "grip": {
+    "one": [
+     0,
+     -0.006,
+     0.006
+    ]
+   },
+   "hold": "upright",
+   "hands": "one"
+  }
+ }
+}

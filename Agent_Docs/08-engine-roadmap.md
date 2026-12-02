@@ -393,6 +393,35 @@ New `choreo.py`, extend `layout._time`, `vfx.py`, `sound.py`, `camera.py`:
     the camera solver may swap an mcu to the side that puts the other actor in the foreground
     (hill-street sh11/sh13, pinned by hand); `cut.axis` counts background walkers.
 
+### The 50-100 s film: The Man Who Could Rewind Time (2026-12-02, creator's brief)
+
+Made with engine changes on purpose: the brief asked for **selective time reversal as a reusable
+timeline capability**. What was added (each with a test in `test_kit.TimeReversal` or the lab):
+
+- *World clocks* (`choreo.Clock`, `choreo.warped`): every performer and prop evaluates its timeline
+  at w(t), piecewise linear in film time. `"do": "rewind"` (`layout._rewind`) adds a reversed window
+  and then a replay (the world re-runs its past) or a free restart (the presser, what he holds,
+  `free`); `except` keeps things outside time. Rewinds compose (a second reverses what the first
+  put on screen). Nested evaluation maps each thing to its own world time for the same frame, so a
+  watch outside time stays in the hand of a man whose body runs backwards. Lab: `tests/lab/rewind.json`.
+- Everything downstream reads the clocks: Blender bakes poses through them; effects are played
+  backwards in the window from their baked curves (`fx_build.rewind`); outfits (`"do": "wear"`,
+  `Performer.outfit_at`) and clockwork (`spin` with `"rate"`) follow world time; foley events are
+  re-spotted at every forward showing (`Clock.display_times`); `sound.py` reverses and squeezes the
+  town's sound into the window and pulls the score backwards; the picture drains to a cold grey in
+  the window (`blender_build.grade_keys`). QC treats re-run history as already checked
+  (`qc._reruns`) and checks only new interactions (the Shadow against the reversed world, Ethan
+  against a replaying cyclist); reversed steps are not called pops or slides.
+- Also general: `"do": "place"` (appear/vanish unseen), per-shot/scene `"grade"`, timed and
+  flickering light levels, a cast `start_expr`, insert `"yaw": "point"`, a hand that touches a
+  person declares the contact, a thrower's arm is excused for the frames after release, pov with
+  a point target no longer crashes the solver, town sets at afternoon/dusk/night, `town_square`
+  and `town_alley`, 7 library models, a `splash` effect, the `shadow_tall` preset, 10 sound effects,
+  3 ambiences, 4 music moods.
+- *Found, not fixed.* `life` walkers can be given the same lane (two collided; the film uses 2);
+  a rigid R6 fist is bigger than a hand prop (the watch is scaled 1.9 to read); the 10-second rule
+  is clamped to the scene's first frame (the history before it is the start pose).
+
 ## 4. Probe stories (not TLD)
 
 | Probe | Stresses | Must prove |

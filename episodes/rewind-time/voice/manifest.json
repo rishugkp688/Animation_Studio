@@ -1,0 +1,100 @@
+{
+ "n01": {
+  "key": "f3bc0ca57f8b",
+  "voice": "ethan",
+  "engine": "qwen3",
+  "speaker": "aiden",
+  "text": "Ten seconds. That's all it ever gave me back."
+ },
+ "d01": {
+  "key": "bf132e4f6412",
+  "voice": "ethan",
+  "engine": "qwen3",
+  "speaker": "aiden",
+  "text": "Does this thing even work?"
+ },
+ "d02": {
+  "key": "f2f0f1984f6f",
+  "voice": "merchant",
+  "engine": "qwen3",
+  "speaker": "ryan",
+  "text": "Press it, and you'll get ten seconds back."
+ },
+ "d03": {
+  "key": "81cb44e571c1",
+  "voice": "ethan",
+  "engine": "qwen3",
+  "speaker": "aiden",
+  "text": "Seriously?"
+ },
+ "d04": {
+  "key": "70f4c393c858",
+  "voice": "merchant",
+  "engine": "qwen3",
+  "speaker": "ryan",
+  "text": "But time never gives anything away for free."
+ },
+ "d05": {
+  "key": "fdf82070213f",
+  "voice": "ethan",
+  "engine": "qwen3",
+  "speaker": "aiden",
+  "text": "You've got to be kidding me."
+ },
+ "d06": {
+  "key": "09ca39229c76",
+  "voice": "ethan",
+  "engine": "qwen3",
+  "speaker": "aiden",
+  "text": "No way..."
+ },
+ "d07": {
+  "key": "607b56121f88",
+  "voice": "ethan",
+  "engine": "qwen3",
+  "speaker": "aiden",
+  "text": "Best purchase ever."
+ },
+ "d08": {
+  "key": "3913d01651b4",
+  "voice": "ethan",
+  "engine": "qwen3",
+  "speaker": "aiden",
+  "text": "What the hell?"
+ },
+ "d09": {
+  "key": "f1a10b730f68",
+  "voice": "ethan_scared",
+  "engine": "qwen3",
+  "speaker": "aiden",
+  "text": "Stop! Please, stop!"
+ },
+ "d10": {
+  "key": "a586875d7332",
+  "voice": "ethan_scared",
+  "engine": "qwen3",
+  "speaker": "aiden",
+  "text": "Just one more time..."
+ },
+ "d11": {
+  "key": "198b63e835c7",
+  "voice": "shadow",
+  "engine": "qwen3",
+  "speaker": "ryan",
+  "text": "Time's up."
+ },
+ "d12": {
+  "key": "e0b23558393a",
+  "voice": "customer",
+  "engine": "qwen3",
+  "speaker": "aiden",
+  "text": "Does this thing even work?"
+ },
+ "d13": {
+  "key": "f2f0f1984f6f",
+  "voice": "merchant",
+  "engine": "qwen3",
+  "speaker": "ryan",
+  "text": "Press it, and you'll get ten seconds back."
+ }
+}

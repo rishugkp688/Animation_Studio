@@ -1,0 +1,126 @@
+{
+ "id": "wooden_crate",
+ "category": "outdoor",
+ "desc": "Wooden slatted crate",
+ "tags": [
+  "crate",
+  "box",
+  "market",
+  "alley",
+  "stack"
+ ],
+ "hold": "upright",
+ "solid": false,
+ "surface": null,
+ "attach": null,
+ "grip": {
+  "two": [
+   [
+    -0.26,
+    0,
+    0.3
+   ],
+   [
+    0.26,
+    0,
+    0.3
+   ]
+  ]
+ },
+ "points": {
+  "top": [
+   0,
+   0,
+   0.5
+  ]
+ },
+ "seats": [],
+ "collide": null,
+ "variants": {},
+ "inside": null,
+ "handle": null,
+ "spin": null,
+ "rig": null,
+ "bbox": [
+  [
+   -0.25,
+   -0.25,
+   0.0
+  ],
+  [
+   0.25,
+   0.25,
+   0.5
+  ]
+ ],
+ "size": [
+  0.5,
+  0.5,
+  0.5
+ ],
+ "polys": 870,
+ "builder": "outdoor.wooden_crate",
+ "fingerprint": "8a23fb8d0524",
+ "license": {
+  "source": "own",
+  "spdx": "own",
+  "author": "Blocky Studio procedural builder outdoor.wooden_crate",
+  "url": null
+ },
+ "style": "blocky",
+ "placement": {
+  "on": "surface",
+  "clearance": 0.05,
+  "indoor": false,
+  "outdoor": true,
+  "zones": [
+   "sidewalk",
+   "street_corner",
+   "yard",
+   "dock"
+  ],
+  "near": [],
+  "avoid": [],
+  "scale": [
+   0.9,
+   1.1
+  ]
+ },
+ "affordances": {
+  "hold": {
+   "grip": {
+    "two": [
+     [
+      -0.26,
+      0,
+      0.3
+     ],
+     [
+      0.26,
+      0,
+      0.3
+     ]
+    ]
+   },
+   "hold": "upright",
+   "hands": "two"
+  },
+  "carry": {
+   "grip": {
+    "two": [
+     [
+      -0.26,
+      0,
+      0.3
+     ],
+     [
+      0.26,
+      0,
+      0.3
+     ]
+    ]
+   },
+   "hands": "two"
+  }
+ }
+}

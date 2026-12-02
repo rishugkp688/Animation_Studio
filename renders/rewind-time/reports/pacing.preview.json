@@ -1,0 +1,315 @@
+{
+ "movie": "/home/rishabh/D/Codes/Roblox/renders/rewind-time/preview/rewind-time-preview-clean.mp4",
+ "width": 540,
+ "height": 960,
+ "fps": 24.0,
+ "duration": 97.375,
+ "has_audio": true,
+ "shots": 53,
+ "cuts_per_minute": 32.0,
+ "median_shot_s": 1.67,
+ "longest_shot_s": 3.92,
+ "mean_motion": 5.029,
+ "static_shot_ratio": 0.02,
+ "frozen_spans": [
+  [
+   88.12,
+   0.96
+  ]
+ ],
+ "frozen_seconds": 1.0,
+ "first_second_motion": 4.352,
+ "flash_frames": [],
+ "black_frames_s": [
+  88.12,
+  88.17,
+  88.21,
+  88.25,
+  88.29,
+  88.33,
+  88.38,
+  88.42
+ ],
+ "shot_list": [
+  {
+   "start": 0.0,
+   "length": 2.46,
+   "motion": 5.724
+  },
+  {
+   "start": 2.46,
+   "length": 1.83,
+   "motion": 8.099
+  },
+  {
+   "start": 4.29,
+   "length": 2.25,
+   "motion": 3.331
+  },
+  {
+   "start": 6.54,
+   "length": 1.62,
+   "motion": 10.819
+  },
+  {
+   "start": 8.17,
+   "length": 2.88,
+   "motion": 1.156
+  },
+  {
+   "start": 11.04,
+   "length": 1.5,
+   "motion": 1.585
+  },
+  {
+   "start": 12.54,
+   "length": 3.92,
+   "motion": 1.138
+  },
+  {
+   "start": 16.46,
+   "length": 1.96,
+   "motion": 14.862
+  },
+  {
+   "start": 18.42,
+   "length": 1.79,
+   "motion": 9.109
+  },
+  {
+   "start": 20.21,
+   "length": 1.25,
+   "motion": 6.429
+  },
+  {
+   "start": 21.46,
+   "length": 2.0,
+   "motion": 2.598
+  },
+  {
+   "start": 23.46,
+   "length": 1.38,
+   "motion": 6.121
+  },
+  {
+   "start": 24.83,
+   "length": 0.71,
+   "motion": 3.295
+  },
+  {
+   "start": 25.54,
+   "length": 0.88,
+   "motion": 5.554
+  },
+  {
+   "start": 26.42,
+   "length": 2.12,
+   "motion": 4.054
+  },
+  {
+   "start": 28.54,
+   "length": 1.83,
+   "motion": 2.472
+  },
+  {
+   "start": 30.38,
+   "length": 1.46,
+   "motion": 10.226
+  },
+  {
+   "start": 31.83,
+   "length": 1.63,
+   "motion": 4.49
+  },
+  {
+   "start": 33.46,
+   "length": 1.38,
+   "motion": 5.632
+  },
+  {
+   "start": 34.83,
+   "length": 1.67,
+   "motion": 3.947
+  },
+  {
+   "start": 36.5,
+   "length": 3.21,
+   "motion": 5.629
+  },
+  {
+   "start": 39.71,
+   "length": 1.62,
+   "motion": 1.826
+  },
+  {
+   "start": 41.33,
+   "length": 1.46,
+   "motion": 2.442
+  },
+  {
+   "start": 42.79,
+   "length": 1.79,
+   "motion": 1.869
+  },
+  {
+   "start": 44.58,
+   "length": 1.96,
+   "motion": 1.661
+  },
+  {
+   "start": 46.54,
+   "length": 2.08,
+   "motion": 2.23
+  },
+  {
+   "start": 48.62,
+   "length": 1.46,
+   "motion": 1.591
+  },
+  {
+   "start": 50.08,
+   "length": 1.42,
+   "motion": 6.894
+  },
+  {
+   "start": 51.5,
+   "length": 1.46,
+   "motion": 1.477
+  },
+  {
+   "start": 52.96,
+   "length": 1.29,
+   "motion": 6.037
+  },
+  {
+   "start": 54.25,
+   "length": 1.5,
+   "motion": 0.465
+  },
+  {
+   "start": 55.75,
+   "length": 1.96,
+   "motion": 1.721
+  },
+  {
+   "start": 57.71,
+   "length": 1.62,
+   "motion": 3.263
+  },
+  {
+   "start": 59.33,
+   "length": 2.58,
+   "motion": 5.761
+  },
+  {
+   "start": 61.92,
+   "length": 2.42,
+   "motion": 12.528
+  },
+  {
+   "start": 64.33,
+   "length": 1.5,
+   "motion": 2.488
+  },
+  {
+   "start": 65.83,
+   "length": 1.46,
+   "motion": 2.146
+  },
+  {
+   "start": 67.29,
+   "length": 0.88,
+   "motion": 1.714
+  },
+  {
+   "start": 68.17,
+   "length": 1.29,
+   "motion": 2.151
+  },
+  {
+   "start": 69.46,
+   "length": 0.88,
+   "motion": 6.559
+  },
+  {
+   "start": 70.33,
+   "length": 1.25,
+   "motion": 1.464
+  },
+  {
+   "start": 71.58,
+   "length": 2.96,
+   "motion": 3.069
+  },
+  {
+   "start": 74.54,
+   "length": 1.79,
+   "motion": 0.481
+  },
+  {
+   "start": 76.33,
+   "length": 1.42,
+   "motion": 15.129
+  },
+  {
+   "start": 77.75,
+   "length": 2.92,
+   "motion": 1.153
+  },
+  {
+   "start": 80.67,
+   "length": 2.33,
+   "motion": 0.306
+  },
+  {
+   "start": 83.0,
+   "length": 1.96,
+   "motion": 0.445
+  },
+  {
+   "start": 84.96,
+   "length": 1.92,
+   "motion": 0.601
+  },
+  {
+   "start": 86.88,
+   "length": 1.21,
+   "motion": 19.117
+  },
+  {
+   "start": 88.08,
+   "length": 1.0,
+   "motion": 0.0
+  },
+  {
+   "start": 89.08,
+   "length": 2.62,
+   "motion": 2.172
+  },
+  {
+   "start": 91.71,
+   "length": 2.75,
+   "motion": 0.977
+  },
+  {
+   "start": 94.46,
+   "length": 2.92,
+   "motion": 1.677
+  }
+ ],
+ "silent_gaps": [],
+ "lufs": -14.1,
+ "peak_dbfs": -1.3,
+ "hard": [],
+ "artistic": [],
+ "excused": [
+  {
+   "code": "static_shots",
+   "msg": "still shot at 88.08s (1.0s) is a declared hold"
+  },
+  {
+   "code": "frozen_picture",
+   "msg": "held still 0.96s at 88.12s (declared hold)"
+  }
+ ]
+}

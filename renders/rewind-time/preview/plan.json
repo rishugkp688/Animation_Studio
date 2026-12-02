@@ -1,0 +1,6672 @@
+{
+ "title": "The Man Who Could Rewind Time",
+ "narrator": "ethan",
+ "fps": 24,
+ "duration": 97.37,
+ "screenplay": "6a16e6cc21ee",
+ "frames": 2337,
+ "scratch_timing": false,
+ "shots": [
+  {
+   "id": "sh01",
+   "scene": "sc1",
+   "set": "town_square",
+   "time": "afternoon",
+   "beat": "hook",
+   "t0": 0.0,
+   "t1": 2.52,
+   "f0": 1,
+   "f1": 60,
+   "size": "ws",
+   "ambience": "town",
+   "reverb": [
+    0.5,
+    0.05
+   ],
+   "subjects": [
+    "ethan"
+   ]
+  },
+  {
+   "id": "sh02",
+   "scene": "sc1",
+   "set": "town_square",
+   "time": "afternoon",
+   "beat": "hook",
+   "t0": 2.52,
+   "t1": 4.32,
+   "f0": 61,
+   "f1": 104,
+   "size": "ms",
+   "ambience": "town",
+   "reverb": [
+    0.5,
+    0.05
+   ],
+   "subjects": [
+    "ethan"
+   ]
+  },
+  {
+   "id": "sh03",
+   "scene": "sc1",
+   "set": "town_square",
+   "time": "afternoon",
+   "beat": "hook",
+   "t0": 4.32,
+   "t1": 6.6,
+   "f0": 105,
+   "f1": 158,
+   "size": "mcu",
+   "ambience": "town",
+   "reverb": [
+    0.5,
+    0.05
+   ],
+   "subjects": [
+    "ethan"
+   ]
+  },
+  {
+   "id": "sh04",
+   "scene": "sc1",
+   "set": "town_square",
+   "time": "afternoon",
+   "beat": "hook",
+   "t0": 6.6,
+   "t1": 8.22,
+   "f0": 159,
+   "f1": 197,
+   "size": "insert",
+   "ambience": "town",
+   "reverb": [
+    0.5,
+    0.05
+   ],
+   "subjects": []
+  },
+  {
+   "id": "sh05",
+   "scene": "sc1",
+   "set": "town_square",
+   "time": "afternoon",
+   "beat": "hook",
+   "t0": 8.22,
+   "t1": 11.08,
+   "f0": 198,
+   "f1": 266,
+   "size": "cu",
+   "ambience": "town",
+   "reverb": [
+    0.5,
+    0.05
+   ],
+   "subjects": [
+    "merchant"
+   ]
+  },
+  {
+   "id": "sh06",
+   "scene": "sc1",
+   "set": "town_square",
+   "time": "afternoon",
+   "beat": "hook",
+   "t0": 11.08,
+   "t1": 12.59,
+   "f0": 267,
+   "f1": 302,
+   "size": "ots",
+   "ambience": "town",
+   "reverb": [
+    0.5,
+    0.05
+   ],
+   "subjects": [
+    "merchant",
+    "ethan"
+   ]
+  },
+  {
+   "id": "sh07",
+   "scene": "sc1",
+   "set": "town_square",
+   "time": "afternoon",
+   "beat": "hook",
+   "t0": 12.59,
+   "t1": 16.48,
+   "f0": 303,
+   "f1": 396,
+   "size": "ecu",
+   "ambience": "town",
+   "reverb": [
+    0.5,
+    0.05
+   ],
+   "subjects": [
+    "merchant"
+   ]
+  },
+  {
+   "id": "sh08",
+   "scene": "sc1",
+   "set": "town_square",
+   "time": "afternoon",
+   "beat": "hook",
+   "t0": 16.48,
+   "t1": 18.46,
+   "f0": 397,
+   "f1": 443,
+   "size": "fs",
+   "ambience": "town",
+   "reverb": [
+    0.5,
+    0.05
+   ],
+   "subjects": [
+    "ethan"
+   ]
+  },
+  {
+   "id": "sh10",
+   "scene": "sc2",
+   "set": "town_street",
+   "time": "afternoon",
+   "beat": "first",
+   "t0": 18.46,
+   "t1": 20.26,
+   "f0": 444,
+   "f1": 486,
+   "size": "fs",
+   "ambience": "town",
+   "reverb": [
+    0.5,
+    0.05
+   ],
+   "subjects": [
+    "ethan"
+   ]
+  },
+  {
+   "id": "sh11",
+   "scene": "sc2",
+   "set": "town_street",
+   "time": "afternoon",
+   "beat": "first",
+   "t0": 20.26,
+   "t1": 21.52,
+   "f0": 487,
+   "f1": 516,
+   "size": "fs",
+   "ambience": "town",
+   "reverb": [
+    0.5,
+    0.05
+   ],
+   "subjects": [
+    "ethan"
+   ]
+  },
+  {
+   "id": "sh12",
+   "scene": "sc2",
+   "set": "town_street",
+   "time": "afternoon",
+   "beat": "first",
+   "t0": 21.52,
+   "t1": 23.52,
+   "f0": 517,
+   "f1": 564,
+   "size": "mcu",
+   "ambience": "town",
+   "reverb": [
+    0.5,
+    0.05
+   ],
+   "subjects": [
+    "ethan"
+   ]
+  },
+  {
+   "id": "sh13",
+   "scene": "sc2",
+   "set": "town_street",
+   "time": "afternoon",
+   "beat": "first",
+   "t0": 23.52,
+   "t1": 24.87,
+   "f0": 565,
+   "f1": 597,
+   "size": "insert",
+   "ambience": "town",
+   "reverb": [
+    0.5,
+    0.05
+   ],
+   "subjects": []
+  },
+  {
+   "id": "sh14",
+   "scene": "sc2",
+   "set": "town_street",
+   "time": "afternoon",
+   "beat": "first",
+   "t0": 24.87,
+   "t1": 26.47,
+   "f0": 598,
+   "f1": 635,
+   "size": "ws",
+   "ambience": "town",
+   "reverb": [
+    0.5,
+    0.05
+   ],
+   "subjects": [
+    "ethan"
+   ]
+  },
+  {
+   "id": "sh15",
+   "scene": "sc2",
+   "set": "town_street",
+   "time": "afternoon",
+   "beat": "first",
+   "t0": 26.47,
+   "t1": 28.63,
+   "f0": 636,
+   "f1": 687,
+   "size": "fs",
+   "ambience": "town",
+   "reverb": [
+    0.5,
+    0.05
+   ],
+   "subjects": [
+    "ethan"
+   ]
+  },
+  {
+   "id": "sh16",
+   "scene": "sc2",
+   "set": "town_street",
+   "time": "afternoon",
+   "beat": "first",
+   "t0": 28.63,
+   "t1": 30.43,
+   "f0": 688,
+   "f1": 730,
+   "size": "mcu",
+   "ambience": "town",
+   "reverb": [
+    0.5,
+    0.05
+   ],
+   "subjects": [
+    "ethan"
+   ]
+  },
+  {
+   "id": "sh17",
+   "scene": "sc2",
+   "set": "town_street",
+   "time": "afternoon",
+   "beat": "first",
+   "t0": 30.43,
+   "t1": 31.87,
+   "f0": 731,
+   "f1": 765,
+   "size": "ots",
+   "ambience": "town",
+   "reverb": [
+    0.5,
+    0.05
+   ],
+   "subjects": [
+    "ethan",
+    "shadow"
+   ]
+  },
+  {
+   "id": "sh18",
+   "scene": "sc3",
+   "set": "town_square",
+   "time": "afternoon",
+   "beat": "play",
+   "t0": 31.87,
+   "t1": 33.49,
+   "f0": 766,
+   "f1": 804,
+   "size": "fs",
+   "ambience": "town",
+   "reverb": [
+    0.5,
+    0.05
+   ],
+   "subjects": [
+    "ethan"
+   ]
+  },
+  {
+   "id": "sh19",
+   "scene": "sc3",
+   "set": "town_square",
+   "time": "afternoon",
+   "beat": "play",
+   "t0": 33.49,
+   "t1": 34.93,
+   "f0": 805,
+   "f1": 838,
+   "size": "ws",
+   "ambience": "town",
+   "reverb": [
+    0.5,
+    0.05
+   ],
+   "subjects": [
+    "ethan"
+   ]
+  },
+  {
+   "id": "sh20",
+   "scene": "sc3",
+   "set": "town_square",
+   "time": "afternoon",
+   "beat": "play",
+   "t0": 34.93,
+   "t1": 36.55,
+   "f0": 839,
+   "f1": 877,
+   "size": "mcu",
+   "ambience": "town",
+   "reverb": [
+    0.5,
+    0.05
+   ],
+   "subjects": [
+    "ethan"
+   ]
+  },
+  {
+   "id": "sh21",
+   "scene": "sc3",
+   "set": "town_square",
+   "time": "afternoon",
+   "beat": "play",
+   "t0": 36.55,
+   "t1": 39.76,
+   "f0": 878,
+   "f1": 954,
+   "size": "ws",
+   "ambience": "town",
+   "reverb": [
+    0.5,
+    0.05
+   ],
+   "subjects": [
+    "ethan"
+   ]
+  },
+  {
+   "id": "sh22",
+   "scene": "sc4",
+   "set": "town_square",
+   "time": "afternoon",
+   "beat": "play",
+   "t0": 39.76,
+   "t1": 41.38,
+   "f0": 955,
+   "f1": 993,
+   "size": "fs",
+   "ambience": "town",
+   "reverb": [
+    0.5,
+    0.05
+   ],
+   "subjects": [
+    "ethan"
+   ]
+  },
+  {
+   "id": "sh23",
+   "scene": "sc4",
+   "set": "town_square",
+   "time": "afternoon",
+   "beat": "play",
+   "t0": 41.38,
+   "t1": 42.82,
+   "f0": 994,
+   "f1": 1028,
+   "size": "fs",
+   "ambience": "town",
+   "reverb": [
+    0.5,
+    0.05
+   ],
+   "subjects": [
+    "ethan"
+   ]
+  },
+  {
+   "id": "sh24",
+   "scene": "sc4",
+   "set": "town_square",
+   "time": "afternoon",
+   "beat": "play",
+   "t0": 42.82,
+   "t1": 44.62,
+   "f0": 1029,
+   "f1": 1071,
+   "size": "fs",
+   "ambience": "town",
+   "reverb": [
+    0.5,
+    0.05
+   ],
+   "subjects": [
+    "ethan"
+   ]
+  },
+  {
+   "id": "sh25",
+   "scene": "sc4",
+   "set": "town_square",
+   "time": "afternoon",
+   "beat": "play",
+   "t0": 44.62,
+   "t1": 46.6,
+   "f0": 1072,
+   "f1": 1118,
+   "size": "ots",
+   "ambience": "town",
+   "reverb": [
+    0.5,
+    0.05
+   ],
+   "subjects": [
+    "ethan",
+    "shadow"
+   ]
+  },
+  {
+   "id": "sh26",
+   "scene": "sc5",
+   "set": "town_crossing",
+   "time": "dusk",
+   "beat": "wrong",
+   "t0": 46.6,
+   "t1": 48.67,
+   "f0": 1119,
+   "f1": 1168,
+   "size": "ots",
+   "ambience": "town_dread",
+   "reverb": [
+    0.5,
+    0.05
+   ],
+   "subjects": [
+    "ethan",
+    "shadow"
+   ]
+  },
+  {
+   "id": "sh27",
+   "scene": "sc5",
+   "set": "town_crossing",
+   "time": "dusk",
+   "beat": "wrong",
+   "t0": 48.67,
+   "t1": 50.11,
+   "f0": 1169,
+   "f1": 1203,
+   "size": "ws",
+   "ambience": "town_dread",
+   "reverb": [
+    0.5,
+    0.05
+   ],
+   "subjects": [
+    "ethan"
+   ]
+  },
+  {
+   "id": "sh28",
+   "scene": "sc5",
+   "set": "town_crossing",
+   "time": "dusk",
+   "beat": "wrong",
+   "t0": 50.11,
+   "t1": 51.55,
+   "f0": 1204,
+   "f1": 1237,
+   "size": "pov",
+   "ambience": "town_dread",
+   "reverb": [
+    0.5,
+    0.05
+   ],
+   "subjects": []
+  },
+  {
+   "id": "sh29",
+   "scene": "sc5",
+   "set": "town_crossing",
+   "time": "dusk",
+   "beat": "wrong",
+   "t0": 51.55,
+   "t1": 52.99,
+   "f0": 1238,
+   "f1": 1272,
+   "size": "mcu",
+   "ambience": "town_dread",
+   "reverb": [
+    0.5,
+    0.05
+   ],
+   "subjects": [
+    "ethan"
+   ]
+  },
+  {
+   "id": "sh30",
+   "scene": "sc5",
+   "set": "town_crossing",
+   "time": "dusk",
+   "beat": "wrong",
+   "t0": 52.99,
+   "t1": 54.29,
+   "f0": 1273,
+   "f1": 1303,
+   "size": "insert",
+   "ambience": "town_dread",
+   "reverb": [
+    0.5,
+    0.05
+   ],
+   "subjects": []
+  },
+  {
+   "id": "sh31",
+   "scene": "sc5",
+   "set": "town_crossing",
+   "time": "dusk",
+   "beat": "wrong",
+   "t0": 54.29,
+   "t1": 55.79,
+   "f0": 1304,
+   "f1": 1339,
+   "size": "ws",
+   "ambience": "town_dread",
+   "reverb": [
+    0.5,
+    0.05
+   ],
+   "subjects": [
+    "ethan"
+   ]
+  },
+  {
+   "id": "sh32",
+   "scene": "sc5",
+   "set": "town_crossing",
+   "time": "dusk",
+   "beat": "wrong",
+   "t0": 55.79,
+   "t1": 57.77,
+   "f0": 1340,
+   "f1": 1386,
+   "size": "two",
+   "ambience": "town_dread",
+   "reverb": [
+    0.5,
+    0.05
+   ],
+   "subjects": [
+    "ethan",
+    "shadow"
+   ]
+  },
+  {
+   "id": "sh33",
+   "scene": "sc5",
+   "set": "town_crossing",
+   "time": "dusk",
+   "beat": "wrong",
+   "t0": 57.77,
+   "t1": 59.39,
+   "f0": 1387,
+   "f1": 1425,
+   "size": "cu",
+   "ambience": "town_dread",
+   "reverb": [
+    0.5,
+    0.05
+   ],
+   "subjects": [
+    "ethan"
+   ]
+  },
+  {
+   "id": "sh34",
+   "scene": "sc6",
+   "set": "town_alley",
+   "time": "dusk",
+   "beat": "chase",
+   "t0": 59.39,
+   "t1": 60.74,
+   "f0": 1426,
+   "f1": 1458,
+   "size": "fs",
+   "ambience": "alley",
+   "reverb": [
+    0.9,
+    0.12
+   ],
+   "subjects": [
+    "ethan"
+   ]
+  },
+  {
+   "id": "sh35",
+   "scene": "sc6",
+   "set": "town_alley",
+   "time": "dusk",
+   "beat": "chase",
+   "t0": 60.74,
+   "t1": 61.94,
+   "f0": 1459,
+   "f1": 1487,
+   "size": "ws",
+   "ambience": "alley",
+   "reverb": [
+    0.9,
+    0.12
+   ],
+   "subjects": [
+    "ethan"
+   ]
+  },
+  {
+   "id": "sh36",
+   "scene": "sc6",
+   "set": "town_alley",
+   "time": "dusk",
+   "beat": "chase",
+   "t0": 61.94,
+   "t1": 63.38,
+   "f0": 1488,
+   "f1": 1521,
+   "size": "ots",
+   "ambience": "alley",
+   "reverb": [
+    0.9,
+    0.12
+   ],
+   "subjects": [
+    "ethan",
+    "shadow"
+   ]
+  },
+  {
+   "id": "sh37",
+   "scene": "sc6",
+   "set": "town_alley",
+   "time": "dusk",
+   "beat": "chase",
+   "t0": 63.38,
+   "t1": 64.38,
+   "f0": 1522,
+   "f1": 1545,
+   "size": "insert",
+   "ambience": "alley",
+   "reverb": [
+    0.9,
+    0.12
+   ],
+   "subjects": []
+  },
+  {
+   "id": "sh38",
+   "scene": "sc6",
+   "set": "town_alley",
+   "time": "dusk",
+   "beat": "chase",
+   "t0": 64.38,
+   "t1": 65.88,
+   "f0": 1546,
+   "f1": 1581,
+   "size": "ws",
+   "ambience": "alley",
+   "reverb": [
+    0.9,
+    0.12
+   ],
+   "subjects": [
+    "ethan"
+   ]
+  },
+  {
+   "id": "sh39",
+   "scene": "sc6",
+   "set": "town_alley",
+   "time": "dusk",
+   "beat": "chase",
+   "t0": 65.88,
+   "t1": 67.32,
+   "f0": 1582,
+   "f1": 1616,
+   "size": "fs",
+   "ambience": "alley",
+   "reverb": [
+    0.9,
+    0.12
+   ],
+   "subjects": [
+    "shadow"
+   ]
+  },
+  {
+   "id": "sh40",
+   "scene": "sc6",
+   "set": "town_alley",
+   "time": "dusk",
+   "beat": "chase",
+   "t0": 67.32,
+   "t1": 68.22,
+   "f0": 1617,
+   "f1": 1637,
+   "size": "insert",
+   "ambience": "alley",
+   "reverb": [
+    0.9,
+    0.12
+   ],
+   "subjects": []
+  },
+  {
+   "id": "sh41",
+   "scene": "sc6",
+   "set": "town_alley",
+   "time": "dusk",
+   "beat": "chase",
+   "t0": 68.22,
+   "t1": 69.52,
+   "f0": 1638,
+   "f1": 1668,
+   "size": "ms",
+   "ambience": "alley",
+   "reverb": [
+    0.9,
+    0.12
+   ],
+   "subjects": [
+    "shadow"
+   ]
+  },
+  {
+   "id": "sh42",
+   "scene": "sc6",
+   "set": "town_alley",
+   "time": "dusk",
+   "beat": "chase",
+   "t0": 69.52,
+   "t1": 70.42,
+   "f0": 1669,
+   "f1": 1690,
+   "size": "insert",
+   "ambience": "alley",
+   "reverb": [
+    0.9,
+    0.12
+   ],
+   "subjects": []
+  },
+  {
+   "id": "sh43",
+   "scene": "sc6",
+   "set": "town_alley",
+   "time": "dusk",
+   "beat": "chase",
+   "t0": 70.42,
+   "t1": 71.62,
+   "f0": 1691,
+   "f1": 1719,
+   "size": "cu",
+   "ambience": "alley",
+   "reverb": [
+    0.9,
+    0.12
+   ],
+   "subjects": [
+    "shadow"
+   ]
+  },
+  {
+   "id": "sh44",
+   "scene": "sc6",
+   "set": "town_alley",
+   "time": "dusk",
+   "beat": "chase",
+   "t0": 71.62,
+   "t1": 74.57,
+   "f0": 1720,
+   "f1": 1790,
+   "size": "cu",
+   "ambience": "alley",
+   "reverb": [
+    0.9,
+    0.12
+   ],
+   "subjects": [
+    "ethan"
+   ]
+  },
+  {
+   "id": "sh45",
+   "scene": "sc7",
+   "set": "town_street",
+   "time": "night",
+   "beat": "price",
+   "t0": 74.57,
+   "t1": 76.37,
+   "f0": 1791,
+   "f1": 1833,
+   "size": "ews",
+   "ambience": "silence",
+   "reverb": [
+    0.5,
+    0.05
+   ],
+   "subjects": [
+    "ethan"
+   ]
+  },
+  {
+   "id": "sh47",
+   "scene": "sc7",
+   "set": "town_street",
+   "time": "night",
+   "beat": "price",
+   "t0": 76.37,
+   "t1": 77.81,
+   "f0": 1834,
+   "f1": 1867,
+   "size": "insert",
+   "ambience": "silence",
+   "reverb": [
+    0.5,
+    0.05
+   ],
+   "subjects": []
+  },
+  {
+   "id": "sh48",
+   "scene": "sc7",
+   "set": "town_street",
+   "time": "night",
+   "beat": "price",
+   "t0": 77.81,
+   "t1": 80.7,
+   "f0": 1868,
+   "f1": 1937,
+   "size": "cu",
+   "ambience": "silence",
+   "reverb": [
+    0.5,
+    0.05
+   ],
+   "subjects": [
+    "ethan"
+   ]
+  },
+  {
+   "id": "sh49",
+   "scene": "sc7",
+   "set": "town_street",
+   "time": "night",
+   "beat": "price",
+   "t0": 80.7,
+   "t1": 83.04,
+   "f0": 1938,
+   "f1": 1993,
+   "size": "ws",
+   "ambience": "silence",
+   "reverb": [
+    0.5,
+    0.05
+   ],
+   "subjects": [
+    "ethan"
+   ]
+  },
+  {
+   "id": "sh50",
+   "scene": "sc7",
+   "set": "town_street",
+   "time": "night",
+   "beat": "price",
+   "t0": 83.04,
+   "t1": 85.02,
+   "f0": 1994,
+   "f1": 2040,
+   "size": "two",
+   "ambience": "silence",
+   "reverb": [
+    0.5,
+    0.05
+   ],
+   "subjects": [
+    "ethan",
+    "shadow"
+   ]
+  },
+  {
+   "id": "sh51",
+   "scene": "sc7",
+   "set": "town_street",
+   "time": "night",
+   "beat": "price",
+   "t0": 85.02,
+   "t1": 86.91,
+   "f0": 2041,
+   "f1": 2086,
+   "size": "two",
+   "ambience": "silence",
+   "reverb": [
+    0.5,
+    0.05
+   ],
+   "subjects": [
+    "ethan",
+    "shadow"
+   ]
+  },
+  {
+   "id": "sh52",
+   "scene": "sc7",
+   "set": "town_street",
+   "time": "night",
+   "beat": "price",
+   "t0": 86.91,
+   "t1": 88.11,
+   "f0": 2087,
+   "f1": 2115,
+   "size": "insert",
+   "ambience": "silence",
+   "reverb": [
+    0.5,
+    0.05
+   ],
+   "subjects": []
+  },
+  {
+   "id": "sh53",
+   "scene": "sc7",
+   "set": "town_street",
+   "time": "night",
+   "beat": "price",
+   "t0": 88.11,
+   "t1": 89.11,
+   "f0": 2116,
+   "f1": 2139,
+   "size": "ms",
+   "ambience": "silence",
+   "reverb": [
+    0.5,
+    0.05
+   ],
+   "subjects": [
+    "ethan"
+   ]
+  },
+  {
+   "id": "sh54",
+   "scene": "sc8",
+   "set": "town_square",
+   "time": "afternoon",
+   "beat": "button",
+   "t0": 89.11,
+   "t1": 91.73,
+   "f0": 2140,
+   "f1": 2202,
+   "size": "ws",
+   "ambience": "town",
+   "reverb": [
+    0.5,
+    0.05
+   ],
+   "subjects": [
+    "customer"
+   ]
+  },
+  {
+   "id": "sh55",
+   "scene": "sc8",
+   "set": "town_square",
+   "time": "afternoon",
+   "beat": "button",
+   "t0": 91.73,
+   "t1": 94.49,
+   "f0": 2203,
+   "f1": 2268,
+   "size": "cu",
+   "ambience": "town",
+   "reverb": [
+    0.5,
+    0.05
+   ],
+   "subjects": [
+    "merchant"
+   ]
+  },
+  {
+   "id": "sh56",
+   "scene": "sc8",
+   "set": "town_square",
+   "time": "afternoon",
+   "beat": "button",
+   "t0": 94.49,
+   "t1": 97.37,
+   "f0": 2269,
+   "f1": 2337,
+   "size": "fs",
+   "ambience": "town",
+   "reverb": [
+    0.5,
+    0.05
+   ],
+   "subjects": [
+    "ghost"
+   ]
+  }
+ ],
+ "lines": [
+  {
+   "id": "n01",
+   "who": "ethan",
+   "kind": "vo",
+   "text": "Ten seconds. That's all it ever gave me back.",
+   "t0": 0.1,
+   "t1": 2.95,
+   "shot": "sh01",
+   "file": "voice/takes/n01.wav",
+   "words": [
+    {
+     "w": "Ten",
+     "s": 0.1,
+     "e": 0.34
+    },
+    {
+     "w": "seconds.",
+     "s": 0.34,
+     "e": 0.66
+    },
+    {
+     "w": "That's",
+     "s": 1.34,
+     "e": 1.6
+    },
+    {
+     "w": "all",
+     "s": 1.6,
+     "e": 1.8
+    },
+    {
+     "w": "it",
+     "s": 1.8,
+     "e": 1.96
+    },
+    {
+     "w": "ever",
+     "s": 1.96,
+     "e": 2.16
+    },
+    {
+     "w": "gave",
+     "s": 2.16,
+     "e": 2.38
+    },
+    {
+     "w": "me",
+     "s": 2.38,
+     "e": 2.62
+    },
+    {
+     "w": "back.",
+     "s": 2.62,
+     "e": 2.88
+    }
+   ],
+   "gain": 0.0
+  },
+  {
+   "id": "d01",
+   "who": "ethan",
+   "kind": "dialogue",
+   "text": "Does this thing even work?",
+   "t0": 5.22,
+   "t1": 6.3,
+   "shot": "sh03",
+   "file": "voice/takes/d01.wav",
+   "words": [
+    {
+     "w": "Does",
+     "s": 5.22,
+     "e": 5.38
+    },
+    {
+     "w": "this",
+     "s": 5.38,
+     "e": 5.56
+    },
+    {
+     "w": "thing",
+     "s": 5.56,
+     "e": 5.72
+    },
+    {
+     "w": "even",
+     "s": 5.72,
+     "e": 5.94
+    },
+    {
+     "w": "work?",
+     "s": 5.94,
+     "e": 6.2
+    }
+   ],
+   "gain": 0.0
+  },
+  {
+   "id": "d02",
+   "who": "merchant",
+   "kind": "dialogue",
+   "text": "Press it, and you'll get ten seconds back.",
+   "t0": 8.82,
+   "t1": 10.78,
+   "shot": "sh05",
+   "file": "voice/takes/d02.wav",
+   "words": [
+    {
+     "w": "Press",
+     "s": 8.82,
+     "e": 9.04
+    },
+    {
+     "w": "it,",
+     "s": 9.04,
+     "e": 9.28
+    },
+    {
+     "w": "and",
+     "s": 9.28,
+     "e": 9.52
+    },
+    {
+     "w": "you'll",
+     "s": 9.52,
+     "e": 9.7
+    },
+    {
+     "w": "get",
+     "s": 9.7,
+     "e": 9.78
+    },
+    {
+     "w": "ten",
+     "s": 9.78,
+     "e": 10.02
+    },
+    {
+     "w": "seconds",
+     "s": 10.02,
+     "e": 10.32
+    },
+    {
+     "w": "back.",
+     "s": 10.32,
+     "e": 10.6
+    }
+   ],
+   "gain": 0.0
+  },
+  {
+   "id": "d03",
+   "who": "ethan",
+   "kind": "dialogue",
+   "text": "Seriously?",
+   "t0": 11.28,
+   "t1": 12.29,
+   "shot": "sh06",
+   "file": "voice/takes/d03.wav",
+   "words": [
+    {
+     "w": "Seriously?",
+     "s": 11.28,
+     "e": 11.84
+    }
+   ],
+   "gain": 0.0
+  },
+  {
+   "id": "d04",
+   "who": "merchant",
+   "kind": "dialogue",
+   "text": "But time never gives anything away for free.",
+   "t0": 12.79,
+   "t1": 16.18,
+   "shot": "sh07",
+   "file": "voice/takes/d04.wav",
+   "words": [
+    {
+     "w": "But",
+     "s": 12.79,
+     "e": 12.99
+    },
+    {
+     "w": "time",
+     "s": 12.99,
+     "e": 13.39
+    },
+    {
+     "w": "never",
+     "s": 13.39,
+     "e": 13.79
+    },
+    {
+     "w": "gives",
+     "s": 13.79,
+     "e": 14.13
+    },
+    {
+     "w": "anything",
+     "s": 14.13,
+     "e": 14.65
+    },
+    {
+     "w": "away",
+     "s": 14.65,
+     "e": 15.07
+    },
+    {
+     "w": "for",
+     "s": 15.07,
+     "e": 15.47
+    },
+    {
+     "w": "free.",
+     "s": 15.47,
+     "e": 15.93
+    }
+   ],
+   "gain": 0.0
+  },
+  {
+   "id": "d05",
+   "who": "ethan",
+   "kind": "dialogue",
+   "text": "You've got to be kidding me.",
+   "t0": 21.82,
+   "t1": 23.22,
+   "shot": "sh12",
+   "file": "voice/takes/d05.wav",
+   "words": [
+    {
+     "w": "You've",
+     "s": 21.82,
+     "e": 22.1
+    },
+    {
+     "w": "got",
+     "s": 22.1,
+     "e": 22.22
+    },
+    {
+     "w": "to",
+     "s": 22.22,
+     "e": 22.36
+    },
+    {
+     "w": "be",
+     "s": 22.36,
+     "e": 22.5
+    },
+    {
+     "w": "kidding",
+     "s": 22.5,
+     "e": 22.72
+    },
+    {
+     "w": "me.",
+     "s": 22.72,
+     "e": 23.06
+    }
+   ],
+   "gain": 0.0
+  },
+  {
+   "id": "d06",
+   "who": "ethan",
+   "kind": "dialogue",
+   "text": "No way...",
+   "t0": 28.88,
+   "t1": 30.13,
+   "shot": "sh16",
+   "file": "voice/takes/d06.wav",
+   "words": [
+    {
+     "w": "No",
+     "s": 28.88,
+     "e": 29.24
+    },
+    {
+     "w": "way...",
+     "s": 29.24,
+     "e": 29.68
+    }
+   ],
+   "gain": 0.0
+  },
+  {
+   "id": "d07",
+   "who": "ethan",
+   "kind": "dialogue",
+   "text": "Best purchase ever.",
+   "t0": 38.45,
+   "t1": 39.46,
+   "shot": "sh21",
+   "file": "voice/takes/d07.wav",
+   "words": [
+    {
+     "w": "Best",
+     "s": 38.45,
+     "e": 38.69
+    },
+    {
+     "w": "purchase",
+     "s": 38.69,
+     "e": 38.95
+    },
+    {
+     "w": "ever.",
+     "s": 38.95,
+     "e": 39.27
+    }
+   ],
+   "gain": 0.0
+  },
+  {
+   "id": "d08",
+   "who": "ethan",
+   "kind": "dialogue",
+   "text": "What the hell?",
+   "t0": 47.6,
+   "t1": 48.37,
+   "shot": "sh26",
+   "file": "voice/takes/d08.wav",
+   "words": [
+    {
+     "w": "What",
+     "s": 47.6,
+     "e": 47.74
+    },
+    {
+     "w": "the",
+     "s": 47.74,
+     "e": 47.88
+    },
+    {
+     "w": "hell?",
+     "s": 47.88,
+     "e": 48.18
+    }
+   ],
+   "gain": 0.0
+  },
+  {
+   "id": "d09",
+   "who": "ethan",
+   "kind": "dialogue",
+   "text": "Stop! Please, stop!",
+   "t0": 71.82,
+   "t1": 74.27,
+   "shot": "sh44",
+   "file": "voice/takes/d09.wav",
+   "words": [
+    {
+     "w": "Stop!",
+     "s": 71.82,
+     "e": 72.16
+    },
+    {
+     "w": "Please,",
+     "s": 72.84,
+     "e": 73.1
+    },
+    {
+     "w": "stop!",
+     "s": 73.88,
+     "e": 74.04
+    }
+   ],
+   "gain": 0.0
+  },
+  {
+   "id": "d10",
+   "who": "ethan",
+   "kind": "dialogue",
+   "text": "Just one more time...",
+   "t0": 78.11,
+   "t1": 80.4,
+   "shot": "sh48",
+   "file": "voice/takes/d10.wav",
+   "words": [
+    {
+     "w": "Just",
+     "s": 78.11,
+     "e": 78.35
+    },
+    {
+     "w": "one",
+     "s": 78.35,
+     "e": 79.23
+    },
+    {
+     "w": "more",
+     "s": 79.23,
+     "e": 79.69
+    },
+    {
+     "w": "time...",
+     "s": 79.69,
+     "e": 80.15
+    }
+   ],
+   "gain": 0.0
+  },
+  {
+   "id": "d11",
+   "who": "shadow",
+   "kind": "dialogue",
+   "text": "Time's up.",
+   "t0": 85.62,
+   "t1": 86.61,
+   "shot": "sh51",
+   "file": "voice/takes/d11.wav",
+   "words": [
+    {
+     "w": "Time's",
+     "s": 85.62,
+     "e": 86.18
+    },
+    {
+     "w": "up.",
+     "s": 86.18,
+     "e": 86.42
+    }
+   ],
+   "gain": 0.0
+  },
+  {
+   "id": "d12",
+   "who": "customer",
+   "kind": "dialogue",
+   "text": "Does this thing even work?",
+   "t0": 90.11,
+   "t1": 91.43,
+   "shot": "sh54",
+   "file": "voice/takes/d12.wav",
+   "words": [
+    {
+     "w": "Does",
+     "s": 90.11,
+     "e": 90.27
+    },
+    {
+     "w": "this",
+     "s": 90.27,
+     "e": 90.47
+    },
+    {
+     "w": "thing",
+     "s": 90.47,
+     "e": 90.63
+    },
+    {
+     "w": "even",
+     "s": 90.63,
+     "e": 90.85
+    },
+    {
+     "w": "work?",
+     "s": 90.85,
+     "e": 91.17
+    }
+   ],
+   "gain": 0.0
+  },
+  {
+   "id": "d13",
+   "who": "merchant",
+   "kind": "dialogue",
+   "text": "Press it, and you'll get ten seconds back.",
+   "t0": 92.23,
+   "t1": 94.19,
+   "shot": "sh55",
+   "file": "voice/takes/d13.wav",
+   "words": [
+    {
+     "w": "Press",
+     "s": 92.23,
+     "e": 92.45
+    },
+    {
+     "w": "it,",
+     "s": 92.45,
+     "e": 92.69
+    },
+    {
+     "w": "and",
+     "s": 92.69,
+     "e": 92.93
+    },
+    {
+     "w": "you'll",
+     "s": 92.93,
+     "e": 93.11
+    },
+    {
+     "w": "get",
+     "s": 93.11,
+     "e": 93.19
+    },
+    {
+     "w": "ten",
+     "s": 93.19,
+     "e": 93.43
+    },
+    {
+     "w": "seconds",
+     "s": 93.43,
+     "e": 93.73
+    },
+    {
+     "w": "back.",
+     "s": 93.73,
+     "e": 94.01
+    }
+   ],
+   "gain": 0.0
+  }
+ ],
+ "events": [
+  {
+   "t": 0.0,
+   "kind": "truck",
+   "who": "car",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh01",
+   "scale": 1.0,
+   "dur": 9.0
+  },
+  {
+   "t": 0.3251,
+   "kind": "step",
+   "who": "walker",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh01",
+   "scale": 1.0
+  },
+  {
+   "t": 0.3656,
+   "kind": "step",
+   "who": "ethan",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh01",
+   "scale": 1.0
+  },
+  {
+   "t": 0.4735,
+   "kind": "step",
+   "who": "life_town_square_0",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh01",
+   "scale": 0.97
+  },
+  {
+   "t": 0.486,
+   "kind": "step",
+   "who": "life_town_square_1",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh01",
+   "scale": 1.0
+  },
+  {
+   "t": 0.6071,
+   "kind": "step",
+   "who": "walker",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh01",
+   "scale": 1.0
+  },
+  {
+   "t": 0.7175,
+   "kind": "step",
+   "who": "ethan",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh01",
+   "scale": 1.0
+  },
+  {
+   "t": 0.8852,
+   "kind": "step",
+   "who": "walker",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh01",
+   "scale": 1.0
+  },
+  {
+   "t": 1.0406,
+   "kind": "step",
+   "who": "life_town_square_0",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh01",
+   "scale": 0.97
+  },
+  {
+   "t": 1.0692,
+   "kind": "step",
+   "who": "ethan",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh01",
+   "scale": 1.0
+  },
+  {
+   "t": 1.0781,
+   "kind": "step",
+   "who": "life_town_square_1",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh01",
+   "scale": 1.0
+  },
+  {
+   "t": 1.1632,
+   "kind": "step",
+   "who": "walker",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh01",
+   "scale": 1.0
+  },
+  {
+   "t": 1.4208,
+   "kind": "step",
+   "who": "ethan",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh01",
+   "scale": 1.0
+  },
+  {
+   "t": 1.4413,
+   "kind": "step",
+   "who": "walker",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh01",
+   "scale": 1.0
+  },
+  {
+   "t": 1.6076,
+   "kind": "step",
+   "who": "life_town_square_0",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh01",
+   "scale": 0.97
+  },
+  {
+   "t": 1.6701,
+   "kind": "step",
+   "who": "life_town_square_1",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh01",
+   "scale": 1.0
+  },
+  {
+   "t": 1.7194,
+   "kind": "step",
+   "who": "walker",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh01",
+   "scale": 1.0
+  },
+  {
+   "t": 1.7725,
+   "kind": "step",
+   "who": "ethan",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh01",
+   "scale": 1.0
+  },
+  {
+   "t": 1.9974,
+   "kind": "step",
+   "who": "walker",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh01",
+   "scale": 1.0
+  },
+  {
+   "t": 2.1242,
+   "kind": "step",
+   "who": "ethan",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh01",
+   "scale": 1.0
+  },
+  {
+   "t": 2.1747,
+   "kind": "step",
+   "who": "life_town_square_0",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh01",
+   "scale": 0.97
+  },
+  {
+   "t": 2.2622,
+   "kind": "step",
+   "who": "life_town_square_1",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh01",
+   "scale": 1.0
+  },
+  {
+   "t": 2.2755,
+   "kind": "step",
+   "who": "walker",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh01",
+   "scale": 1.0
+  },
+  {
+   "t": 2.4758,
+   "kind": "step",
+   "who": "ethan",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh01",
+   "scale": 1.0
+  },
+  {
+   "t": 2.5535,
+   "kind": "step",
+   "who": "walker",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh02",
+   "scale": 1.0
+  },
+  {
+   "t": 2.7418,
+   "kind": "step",
+   "who": "life_town_square_0",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh02",
+   "scale": 0.97
+  },
+  {
+   "t": 2.8275,
+   "kind": "step",
+   "who": "ethan",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh02",
+   "scale": 1.0
+  },
+  {
+   "t": 2.8316,
+   "kind": "step",
+   "who": "walker",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh02",
+   "scale": 1.0
+  },
+  {
+   "t": 2.8542,
+   "kind": "step",
+   "who": "life_town_square_1",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh02",
+   "scale": 1.0
+  },
+  {
+   "t": 3.1097,
+   "kind": "step",
+   "who": "walker",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh02",
+   "scale": 1.0
+  },
+  {
+   "t": 3.1792,
+   "kind": "step",
+   "who": "ethan",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh02",
+   "scale": 1.0
+  },
+  {
+   "t": 3.3088,
+   "kind": "step",
+   "who": "life_town_square_0",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh02",
+   "scale": 0.97
+  },
+  {
+   "t": 3.3877,
+   "kind": "step",
+   "who": "walker",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh02",
+   "scale": 1.0
+  },
+  {
+   "t": 3.4463,
+   "kind": "step",
+   "who": "life_town_square_1",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh02",
+   "scale": 1.0
+  },
+  {
+   "t": 3.5308,
+   "kind": "step",
+   "who": "ethan",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh02",
+   "scale": 1.0
+  },
+  {
+   "t": 3.6658,
+   "kind": "step",
+   "who": "walker",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh02",
+   "scale": 1.0
+  },
+  {
+   "t": 3.8759,
+   "kind": "step",
+   "who": "life_town_square_0",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh02",
+   "scale": 0.97
+  },
+  {
+   "t": 3.8825,
+   "kind": "step",
+   "who": "ethan",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh02",
+   "scale": 1.0
+  },
+  {
+   "t": 3.9439,
+   "kind": "step",
+   "who": "walker",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh02",
+   "scale": 1.0
+  },
+  {
+   "t": 4.0383,
+   "kind": "step",
+   "who": "life_town_square_1",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh02",
+   "scale": 1.0
+  },
+  {
+   "t": 4.2219,
+   "kind": "step",
+   "who": "walker",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh02",
+   "scale": 1.0
+  },
+  {
+   "t": 4.2344,
+   "kind": "step",
+   "who": "ethan",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh02",
+   "scale": 1.0
+  },
+  {
+   "t": 4.4429,
+   "kind": "step",
+   "who": "life_town_square_0",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh03",
+   "scale": 0.97
+  },
+  {
+   "t": 4.5,
+   "kind": "step",
+   "who": "walker",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh03",
+   "scale": 1.0
+  },
+  {
+   "t": 4.6,
+   "kind": "step",
+   "who": "ethan",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh03",
+   "scale": 1.0
+  },
+  {
+   "t": 4.6303,
+   "kind": "step",
+   "who": "life_town_square_1",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh03",
+   "scale": 1.0
+  },
+  {
+   "t": 4.77,
+   "kind": "pickup",
+   "who": "ethan",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh03",
+   "scale": 1.0
+  },
+  {
+   "t": 4.7781,
+   "kind": "step",
+   "who": "walker",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh03",
+   "scale": 1.0
+  },
+  {
+   "t": 5.01,
+   "kind": "step",
+   "who": "life_town_square_0",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh03",
+   "scale": 0.97
+  },
+  {
+   "t": 5.0561,
+   "kind": "step",
+   "who": "walker",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh03",
+   "scale": 1.0
+  },
+  {
+   "t": 5.2224,
+   "kind": "step",
+   "who": "life_town_square_1",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh03",
+   "scale": 1.0
+  },
+  {
+   "t": 5.3342,
+   "kind": "step",
+   "who": "walker",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh03",
+   "scale": 1.0
+  },
+  {
+   "t": 5.5771,
+   "kind": "step",
+   "who": "life_town_square_0",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh03",
+   "scale": 0.97
+  },
+  {
+   "t": 5.6123,
+   "kind": "step",
+   "who": "walker",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh03",
+   "scale": 1.0
+  },
+  {
+   "t": 5.8144,
+   "kind": "step",
+   "who": "life_town_square_1",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh03",
+   "scale": 1.0
+  },
+  {
+   "t": 5.8903,
+   "kind": "step",
+   "who": "walker",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh03",
+   "scale": 1.0
+  },
+  {
+   "t": 6.1441,
+   "kind": "step",
+   "who": "life_town_square_0",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh03",
+   "scale": 0.97
+  },
+  {
+   "t": 6.1684,
+   "kind": "step",
+   "who": "walker",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh03",
+   "scale": 1.0
+  },
+  {
+   "t": 6.4065,
+   "kind": "step",
+   "who": "life_town_square_1",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh03",
+   "scale": 1.0
+  },
+  {
+   "t": 6.4465,
+   "kind": "step",
+   "who": "walker",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh03",
+   "scale": 1.0
+  },
+  {
+   "t": 6.7,
+   "kind": "ticking",
+   "who": "ethan",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh04",
+   "scale": 1.0,
+   "dur": 1.7
+  },
+  {
+   "t": 6.7112,
+   "kind": "step",
+   "who": "life_town_square_0",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh04",
+   "scale": 0.97
+  },
+  {
+   "t": 6.7245,
+   "kind": "step",
+   "who": "walker",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh04",
+   "scale": 1.0
+  },
+  {
+   "t": 6.9985,
+   "kind": "step",
+   "who": "life_town_square_1",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh04",
+   "scale": 1.0
+  },
+  {
+   "t": 7.0026,
+   "kind": "step",
+   "who": "walker",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh04",
+   "scale": 1.0
+  },
+  {
+   "t": 7.1847,
+   "kind": "step",
+   "who": "life_town_square_0",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh04",
+   "scale": 0.97
+  },
+  {
+   "t": 7.2806,
+   "kind": "step",
+   "who": "walker",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh04",
+   "scale": 1.0
+  },
+  {
+   "t": 7.5587,
+   "kind": "step",
+   "who": "walker",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh04",
+   "scale": 1.0
+  },
+  {
+   "t": 7.5906,
+   "kind": "step",
+   "who": "life_town_square_1",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh04",
+   "scale": 1.0
+  },
+  {
+   "t": 7.8368,
+   "kind": "step",
+   "who": "walker",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh04",
+   "scale": 1.0
+  },
+  {
+   "t": 8.1148,
+   "kind": "step",
+   "who": "walker",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh04",
+   "scale": 1.0
+  },
+  {
+   "t": 8.1826,
+   "kind": "step",
+   "who": "life_town_square_1",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh04",
+   "scale": 1.0
+  },
+  {
+   "t": 8.3929,
+   "kind": "step",
+   "who": "walker",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh05",
+   "scale": 1.0
+  },
+  {
+   "t": 8.6749,
+   "kind": "step",
+   "who": "walker",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh05",
+   "scale": 1.0
+  },
+  {
+   "t": 8.7747,
+   "kind": "step",
+   "who": "life_town_square_1",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh05",
+   "scale": 1.0
+  },
+  {
+   "t": 8.8576,
+   "kind": "step",
+   "who": "life_town_square_0",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh05",
+   "scale": 0.97
+  },
+  {
+   "t": 9.0,
+   "kind": "step",
+   "who": "walker",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh05",
+   "scale": 1.0
+  },
+  {
+   "t": 9.3667,
+   "kind": "step",
+   "who": "life_town_square_1",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh05",
+   "scale": 1.0
+  },
+  {
+   "t": 9.4235,
+   "kind": "step",
+   "who": "life_town_square_0",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh05",
+   "scale": 0.97
+  },
+  {
+   "t": 9.9588,
+   "kind": "step",
+   "who": "life_town_square_1",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh05",
+   "scale": 1.0
+  },
+  {
+   "t": 9.9893,
+   "kind": "step",
+   "who": "life_town_square_0",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh05",
+   "scale": 0.97
+  },
+  {
+   "t": 10.5508,
+   "kind": "step",
+   "who": "life_town_square_1",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh05",
+   "scale": 1.0
+  },
+  {
+   "t": 10.5552,
+   "kind": "step",
+   "who": "life_town_square_0",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh05",
+   "scale": 0.97
+  },
+  {
+   "t": 11.121,
+   "kind": "step",
+   "who": "life_town_square_0",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh06",
+   "scale": 0.97
+  },
+  {
+   "t": 11.1428,
+   "kind": "step",
+   "who": "life_town_square_1",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh06",
+   "scale": 1.0
+  },
+  {
+   "t": 11.6869,
+   "kind": "step",
+   "who": "life_town_square_0",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh06",
+   "scale": 0.97
+  },
+  {
+   "t": 11.7349,
+   "kind": "step",
+   "who": "life_town_square_1",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh06",
+   "scale": 1.0
+  },
+  {
+   "t": 12.2527,
+   "kind": "step",
+   "who": "life_town_square_0",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh06",
+   "scale": 0.97
+  },
+  {
+   "t": 12.3269,
+   "kind": "step",
+   "who": "life_town_square_1",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh06",
+   "scale": 1.0
+  },
+  {
+   "t": 12.8185,
+   "kind": "step",
+   "who": "life_town_square_0",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh07",
+   "scale": 0.97
+  },
+  {
+   "t": 12.919,
+   "kind": "step",
+   "who": "life_town_square_1",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh07",
+   "scale": 1.0
+  },
+  {
+   "t": 13.3844,
+   "kind": "step",
+   "who": "life_town_square_0",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh07",
+   "scale": 0.97
+  },
+  {
+   "t": 13.405,
+   "kind": "step",
+   "who": "life_town_square_1",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh07",
+   "scale": 1.0
+  },
+  {
+   "t": 13.9502,
+   "kind": "step",
+   "who": "life_town_square_0",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh07",
+   "scale": 0.97
+  },
+  {
+   "t": 14.5161,
+   "kind": "step",
+   "who": "life_town_square_0",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh07",
+   "scale": 0.97
+  },
+  {
+   "t": 15.0819,
+   "kind": "step",
+   "who": "life_town_square_0",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh07",
+   "scale": 0.97
+  },
+  {
+   "t": 15.5548,
+   "kind": "step",
+   "who": "life_town_square_0",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh07",
+   "scale": 0.97
+  },
+  {
+   "t": 17.3569,
+   "kind": "step",
+   "who": "ethan",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh08",
+   "scale": 1.0
+  },
+  {
+   "t": 17.38,
+   "kind": "ticking",
+   "who": "ethan",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh08",
+   "scale": 1.0,
+   "dur": 1.3
+  },
+  {
+   "t": 17.5727,
+   "kind": "step",
+   "who": "ethan",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh08",
+   "scale": 1.0
+  },
+  {
+   "t": 17.58,
+   "kind": "whisper",
+   "who": "ethan",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh08",
+   "scale": 1.0
+  },
+  {
+   "t": 17.7745,
+   "kind": "step",
+   "who": "ethan",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh08",
+   "scale": 1.0
+  },
+  {
+   "t": 17.9764,
+   "kind": "step",
+   "who": "ethan",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh08",
+   "scale": 1.0
+  },
+  {
+   "t": 18.1782,
+   "kind": "step",
+   "who": "ethan",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh08",
+   "scale": 1.0
+  },
+  {
+   "t": 18.38,
+   "kind": "step",
+   "who": "ethan",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh08",
+   "scale": 1.0
+  },
+  {
+   "t": 18.46,
+   "kind": "ride",
+   "who": "cyclist",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh10",
+   "scale": 0.93,
+   "dur": 4.6
+  },
+  {
+   "t": 18.5818,
+   "kind": "step",
+   "who": "ethan",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh10",
+   "scale": 1.0
+  },
+  {
+   "t": 18.7836,
+   "kind": "step",
+   "who": "ethan",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh10",
+   "scale": 1.0
+  },
+  {
+   "t": 18.8525,
+   "kind": "step",
+   "who": "ethan",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh10",
+   "scale": 1.0
+  },
+  {
+   "t": 18.8842,
+   "kind": "step",
+   "who": "walker",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh10",
+   "scale": 1.0
+  },
+  {
+   "t": 18.9395,
+   "kind": "step",
+   "who": "life_town_street_0",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh10",
+   "scale": 0.97
+  },
+  {
+   "t": 18.9524,
+   "kind": "step",
+   "who": "life_town_street_1",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh10",
+   "scale": 1.0
+  },
+  {
+   "t": 18.9855,
+   "kind": "step",
+   "who": "ethan",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh10",
+   "scale": 1.0
+  },
+  {
+   "t": 19.1873,
+   "kind": "step",
+   "who": "ethan",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh10",
+   "scale": 1.0
+  },
+  {
+   "t": 19.2575,
+   "kind": "step",
+   "who": "ethan",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh10",
+   "scale": 1.0
+  },
+  {
+   "t": 19.3525,
+   "kind": "step",
+   "who": "walker",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh10",
+   "scale": 1.0
+  },
+  {
+   "t": 19.4031,
+   "kind": "step",
+   "who": "ethan",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh10",
+   "scale": 1.0
+  },
+  {
+   "t": 19.5184,
+   "kind": "step",
+   "who": "life_town_street_0",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh10",
+   "scale": 0.97
+  },
+  {
+   "t": 19.5573,
+   "kind": "step",
+   "who": "life_town_street_1",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh10",
+   "scale": 1.0
+  },
+  {
+   "t": 19.66,
+   "kind": "bell",
+   "who": "cyclist",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh10",
+   "scale": 0.93
+  },
+  {
+   "t": 19.6625,
+   "kind": "step",
+   "who": "ethan",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh10",
+   "scale": 1.0
+  },
+  {
+   "t": 19.68,
+   "kind": "step",
+   "who": "ethan",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh10",
+   "scale": 1.0
+  },
+  {
+   "t": 19.8208,
+   "kind": "step",
+   "who": "walker",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh10",
+   "scale": 1.0
+  },
+  {
+   "t": 20.0675,
+   "kind": "step",
+   "who": "ethan",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh10",
+   "scale": 1.0
+  },
+  {
+   "t": 20.0973,
+   "kind": "step",
+   "who": "life_town_street_0",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh10",
+   "scale": 0.97
+  },
+  {
+   "t": 20.1622,
+   "kind": "step",
+   "who": "life_town_street_1",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh10",
+   "scale": 1.0
+  },
+  {
+   "t": 20.2892,
+   "kind": "step",
+   "who": "walker",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh11",
+   "scale": 1.0
+  },
+  {
+   "t": 20.46,
+   "kind": "step",
+   "who": "ethan",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh11",
+   "scale": 1.0
+  },
+  {
+   "t": 20.6763,
+   "kind": "step",
+   "who": "life_town_street_0",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh11",
+   "scale": 0.97
+  },
+  {
+   "t": 20.7575,
+   "kind": "step",
+   "who": "walker",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh11",
+   "scale": 1.0
+  },
+  {
+   "t": 20.767,
+   "kind": "step",
+   "who": "life_town_street_1",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh11",
+   "scale": 1.0
+  },
+  {
+   "t": 20.835,
+   "kind": "react",
+   "who": "ethan",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh11",
+   "scale": 1.0
+  },
+  {
+   "t": 21.2258,
+   "kind": "step",
+   "who": "walker",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh11",
+   "scale": 1.0
+  },
+  {
+   "t": 21.2552,
+   "kind": "step",
+   "who": "life_town_street_0",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh11",
+   "scale": 0.97
+  },
+  {
+   "t": 21.3719,
+   "kind": "step",
+   "who": "life_town_street_1",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh11",
+   "scale": 1.0
+  },
+  {
+   "t": 21.6942,
+   "kind": "step",
+   "who": "walker",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh12",
+   "scale": 1.0
+  },
+  {
+   "t": 21.8341,
+   "kind": "step",
+   "who": "life_town_street_0",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh12",
+   "scale": 0.97
+  },
+  {
+   "t": 21.9767,
+   "kind": "step",
+   "who": "life_town_street_1",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh12",
+   "scale": 1.0
+  },
+  {
+   "t": 22.1625,
+   "kind": "step",
+   "who": "walker",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh12",
+   "scale": 1.0
+  },
+  {
+   "t": 22.4131,
+   "kind": "step",
+   "who": "life_town_street_0",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh12",
+   "scale": 0.97
+  },
+  {
+   "t": 22.5816,
+   "kind": "step",
+   "who": "life_town_street_1",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh12",
+   "scale": 1.0
+  },
+  {
+   "t": 22.6308,
+   "kind": "step",
+   "who": "walker",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh12",
+   "scale": 1.0
+  },
+  {
+   "t": 22.992,
+   "kind": "step",
+   "who": "life_town_street_0",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh12",
+   "scale": 0.97
+  },
+  {
+   "t": 23.0992,
+   "kind": "step",
+   "who": "walker",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh12",
+   "scale": 1.0
+  },
+  {
+   "t": 23.1865,
+   "kind": "step",
+   "who": "life_town_street_1",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh12",
+   "scale": 1.0
+  },
+  {
+   "t": 23.5675,
+   "kind": "step",
+   "who": "walker",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh13",
+   "scale": 1.0
+  },
+  {
+   "t": 23.5709,
+   "kind": "step",
+   "who": "life_town_street_0",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh13",
+   "scale": 0.97
+  },
+  {
+   "t": 23.7913,
+   "kind": "step",
+   "who": "life_town_street_1",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh13",
+   "scale": 1.0
+  },
+  {
+   "t": 24.0358,
+   "kind": "step",
+   "who": "walker",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh13",
+   "scale": 1.0
+  },
+  {
+   "t": 24.1499,
+   "kind": "step",
+   "who": "life_town_street_0",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh13",
+   "scale": 0.97
+  },
+  {
+   "t": 24.3962,
+   "kind": "step",
+   "who": "life_town_street_1",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh13",
+   "scale": 1.0
+  },
+  {
+   "t": 24.46,
+   "kind": "step",
+   "who": "walker",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh13",
+   "scale": 1.0
+  },
+  {
+   "t": 24.469,
+   "kind": "rewind_click",
+   "who": "ethan",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh13",
+   "scale": 1.0
+  },
+  {
+   "t": 26.17,
+   "kind": "ride",
+   "who": "cyclist",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh14",
+   "scale": 0.93,
+   "dur": 4.6
+  },
+  {
+   "t": 26.5942,
+   "kind": "step",
+   "who": "walker",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh15",
+   "scale": 1.0
+  },
+  {
+   "t": 26.6033,
+   "kind": "step",
+   "who": "ethan",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh15",
+   "scale": 1.0
+  },
+  {
+   "t": 26.6495,
+   "kind": "step",
+   "who": "life_town_street_0",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh15",
+   "scale": 0.97
+  },
+  {
+   "t": 26.6624,
+   "kind": "step",
+   "who": "life_town_street_1",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh15",
+   "scale": 1.0
+  },
+  {
+   "t": 26.9367,
+   "kind": "step",
+   "who": "ethan",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh15",
+   "scale": 1.0
+  },
+  {
+   "t": 27.0625,
+   "kind": "step",
+   "who": "walker",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh15",
+   "scale": 1.0
+  },
+  {
+   "t": 27.2284,
+   "kind": "step",
+   "who": "life_town_street_0",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh15",
+   "scale": 0.97
+  },
+  {
+   "t": 27.2673,
+   "kind": "step",
+   "who": "life_town_street_1",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh15",
+   "scale": 1.0
+  },
+  {
+   "t": 27.27,
+   "kind": "step",
+   "who": "ethan",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh15",
+   "scale": 1.0
+  },
+  {
+   "t": 27.37,
+   "kind": "bell",
+   "who": "cyclist",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh15",
+   "scale": 0.93
+  },
+  {
+   "t": 27.5308,
+   "kind": "step",
+   "who": "walker",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh15",
+   "scale": 1.0
+  },
+  {
+   "t": 27.8073,
+   "kind": "step",
+   "who": "life_town_street_0",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh15",
+   "scale": 0.97
+  },
+  {
+   "t": 27.8722,
+   "kind": "step",
+   "who": "life_town_street_1",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh15",
+   "scale": 1.0
+  },
+  {
+   "t": 27.9992,
+   "kind": "step",
+   "who": "walker",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh15",
+   "scale": 1.0
+  },
+  {
+   "t": 28.3863,
+   "kind": "step",
+   "who": "life_town_street_0",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh15",
+   "scale": 0.97
+  },
+  {
+   "t": 28.4675,
+   "kind": "step",
+   "who": "walker",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh15",
+   "scale": 1.0
+  },
+  {
+   "t": 28.477,
+   "kind": "step",
+   "who": "life_town_street_1",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh15",
+   "scale": 1.0
+  },
+  {
+   "t": 28.9358,
+   "kind": "step",
+   "who": "walker",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh16",
+   "scale": 1.0
+  },
+  {
+   "t": 28.9652,
+   "kind": "step",
+   "who": "life_town_street_0",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh16",
+   "scale": 0.97
+  },
+  {
+   "t": 29.0819,
+   "kind": "step",
+   "who": "life_town_street_1",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh16",
+   "scale": 1.0
+  },
+  {
+   "t": 29.4042,
+   "kind": "step",
+   "who": "walker",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh16",
+   "scale": 1.0
+  },
+  {
+   "t": 29.5441,
+   "kind": "step",
+   "who": "life_town_street_0",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh16",
+   "scale": 0.97
+  },
+  {
+   "t": 29.6867,
+   "kind": "step",
+   "who": "life_town_street_1",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh16",
+   "scale": 1.0
+  },
+  {
+   "t": 29.8725,
+   "kind": "step",
+   "who": "walker",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh16",
+   "scale": 1.0
+  },
+  {
+   "t": 30.1231,
+   "kind": "step",
+   "who": "life_town_street_0",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh16",
+   "scale": 0.97
+  },
+  {
+   "t": 30.2916,
+   "kind": "step",
+   "who": "life_town_street_1",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh16",
+   "scale": 1.0
+  },
+  {
+   "t": 30.3408,
+   "kind": "step",
+   "who": "walker",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh16",
+   "scale": 1.0
+  },
+  {
+   "t": 30.43,
+   "kind": "tick",
+   "who": "ethan",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh17",
+   "scale": 1.0
+  },
+  {
+   "t": 30.702,
+   "kind": "step",
+   "who": "life_town_street_0",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh17",
+   "scale": 0.97
+  },
+  {
+   "t": 30.8092,
+   "kind": "step",
+   "who": "walker",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh17",
+   "scale": 1.0
+  },
+  {
+   "t": 30.8965,
+   "kind": "step",
+   "who": "life_town_street_1",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh17",
+   "scale": 1.0
+  },
+  {
+   "t": 31.2775,
+   "kind": "step",
+   "who": "walker",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh17",
+   "scale": 1.0
+  },
+  {
+   "t": 31.2809,
+   "kind": "step",
+   "who": "life_town_street_0",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh17",
+   "scale": 0.97
+  },
+  {
+   "t": 31.5013,
+   "kind": "step",
+   "who": "life_town_street_1",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh17",
+   "scale": 1.0
+  },
+  {
+   "t": 31.7458,
+   "kind": "step",
+   "who": "walker",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh17",
+   "scale": 1.0
+  },
+  {
+   "t": 31.8599,
+   "kind": "step",
+   "who": "life_town_street_0",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh17",
+   "scale": 0.97
+  },
+  {
+   "t": 31.87,
+   "kind": "truck",
+   "who": "car",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh18",
+   "scale": 1.0,
+   "dur": 6.5
+  },
+  {
+   "t": 32.209,
+   "kind": "step",
+   "who": "ethan",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh18",
+   "scale": 1.0
+  },
+  {
+   "t": 32.2183,
+   "kind": "step",
+   "who": "walker",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh18",
+   "scale": 1.0
+  },
+  {
+   "t": 32.3357,
+   "kind": "step",
+   "who": "life_town_square_0",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh18",
+   "scale": 0.97
+  },
+  {
+   "t": 32.3669,
+   "kind": "step",
+   "who": "life_town_square_1",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh18",
+   "scale": 1.0
+  },
+  {
+   "t": 32.5138,
+   "kind": "step",
+   "who": "ethan",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh18",
+   "scale": 1.0
+  },
+  {
+   "t": 32.5389,
+   "kind": "step",
+   "who": "walker",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh18",
+   "scale": 1.0
+  },
+  {
+   "t": 32.8163,
+   "kind": "step",
+   "who": "ethan",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh18",
+   "scale": 1.0
+  },
+  {
+   "t": 32.8581,
+   "kind": "step",
+   "who": "walker",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh18",
+   "scale": 1.0
+  },
+  {
+   "t": 32.887,
+   "kind": "step",
+   "who": "life_town_square_0",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh18",
+   "scale": 0.97
+  },
+  {
+   "t": 32.9806,
+   "kind": "step",
+   "who": "life_town_square_1",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh18",
+   "scale": 1.0
+  },
+  {
+   "t": 33.1188,
+   "kind": "step",
+   "who": "ethan",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh18",
+   "scale": 1.0
+  },
+  {
+   "t": 33.1774,
+   "kind": "step",
+   "who": "walker",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh18",
+   "scale": 1.0
+  },
+  {
+   "t": 33.4213,
+   "kind": "step",
+   "who": "ethan",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh18",
+   "scale": 1.0
+  },
+  {
+   "t": 33.4384,
+   "kind": "step",
+   "who": "life_town_square_0",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh18",
+   "scale": 0.97
+  },
+  {
+   "t": 33.4967,
+   "kind": "step",
+   "who": "walker",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh19",
+   "scale": 1.0
+  },
+  {
+   "t": 33.5944,
+   "kind": "step",
+   "who": "life_town_square_1",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh19",
+   "scale": 1.0
+  },
+  {
+   "t": 33.7238,
+   "kind": "step",
+   "who": "ethan",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh19",
+   "scale": 1.0
+  },
+  {
+   "t": 33.8159,
+   "kind": "step",
+   "who": "walker",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh19",
+   "scale": 1.0
+  },
+  {
+   "t": 33.9897,
+   "kind": "step",
+   "who": "life_town_square_0",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh19",
+   "scale": 0.97
+  },
+  {
+   "t": 34.0263,
+   "kind": "step",
+   "who": "ethan",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh19",
+   "scale": 1.0
+  },
+  {
+   "t": 34.1352,
+   "kind": "step",
+   "who": "walker",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh19",
+   "scale": 1.0
+  },
+  {
+   "t": 34.2081,
+   "kind": "step",
+   "who": "life_town_square_1",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh19",
+   "scale": 1.0
+  },
+  {
+   "t": 34.331,
+   "kind": "step",
+   "who": "ethan",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh19",
+   "scale": 1.0
+  },
+  {
+   "t": 34.4544,
+   "kind": "step",
+   "who": "walker",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh19",
+   "scale": 1.0
+  },
+  {
+   "t": 34.5411,
+   "kind": "step",
+   "who": "life_town_square_0",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh19",
+   "scale": 0.97
+  },
+  {
+   "t": 34.67,
+   "kind": "step",
+   "who": "ethan",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh19",
+   "scale": 1.0
+  },
+  {
+   "t": 34.7737,
+   "kind": "step",
+   "who": "walker",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh19",
+   "scale": 1.0
+  },
+  {
+   "t": 34.8219,
+   "kind": "step",
+   "who": "life_town_square_1",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh19",
+   "scale": 1.0
+  },
+  {
+   "t": 35.065,
+   "kind": "react",
+   "who": "ethan",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh20",
+   "scale": 1.0
+  },
+  {
+   "t": 35.0925,
+   "kind": "step",
+   "who": "life_town_square_0",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh20",
+   "scale": 0.97
+  },
+  {
+   "t": 35.093,
+   "kind": "step",
+   "who": "walker",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh20",
+   "scale": 1.0
+  },
+  {
+   "t": 35.4122,
+   "kind": "step",
+   "who": "walker",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh20",
+   "scale": 1.0
+  },
+  {
+   "t": 35.4356,
+   "kind": "step",
+   "who": "life_town_square_1",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh20",
+   "scale": 1.0
+  },
+  {
+   "t": 35.6438,
+   "kind": "step",
+   "who": "life_town_square_0",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh20",
+   "scale": 0.97
+  },
+  {
+   "t": 35.7315,
+   "kind": "step",
+   "who": "walker",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh20",
+   "scale": 1.0
+  },
+  {
+   "t": 36.0494,
+   "kind": "step",
+   "who": "life_town_square_1",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh20",
+   "scale": 1.0
+  },
+  {
+   "t": 36.0507,
+   "kind": "step",
+   "who": "walker",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh20",
+   "scale": 1.0
+  },
+  {
+   "t": 36.1952,
+   "kind": "step",
+   "who": "life_town_square_0",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh20",
+   "scale": 0.97
+  },
+  {
+   "t": 36.329,
+   "kind": "rewind_click",
+   "who": "ethan",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh20",
+   "scale": 1.0
+  },
+  {
+   "t": 37.73,
+   "kind": "truck",
+   "who": "car",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh21",
+   "scale": 1.0,
+   "dur": 6.5
+  },
+  {
+   "t": 38.0783,
+   "kind": "step",
+   "who": "walker",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh21",
+   "scale": 1.0
+  },
+  {
+   "t": 38.1957,
+   "kind": "step",
+   "who": "life_town_square_0",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh21",
+   "scale": 0.97
+  },
+  {
+   "t": 38.2269,
+   "kind": "step",
+   "who": "life_town_square_1",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh21",
+   "scale": 1.0
+  },
+  {
+   "t": 38.3989,
+   "kind": "step",
+   "who": "walker",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh21",
+   "scale": 1.0
+  },
+  {
+   "t": 38.4022,
+   "kind": "step",
+   "who": "ethan",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh21",
+   "scale": 1.0
+  },
+  {
+   "t": 38.63,
+   "kind": "step",
+   "who": "ethan",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh21",
+   "scale": 1.0
+  },
+  {
+   "t": 38.7181,
+   "kind": "step",
+   "who": "walker",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh21",
+   "scale": 1.0
+  },
+  {
+   "t": 38.747,
+   "kind": "step",
+   "who": "life_town_square_0",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh21",
+   "scale": 0.97
+  },
+  {
+   "t": 38.8406,
+   "kind": "step",
+   "who": "life_town_square_1",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh21",
+   "scale": 1.0
+  },
+  {
+   "t": 38.8578,
+   "kind": "step",
+   "who": "ethan",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh21",
+   "scale": 1.0
+  },
+  {
+   "t": 39.0374,
+   "kind": "step",
+   "who": "walker",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh21",
+   "scale": 1.0
+  },
+  {
+   "t": 39.13,
+   "kind": "step",
+   "who": "ethan",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh21",
+   "scale": 1.0
+  },
+  {
+   "t": 39.2984,
+   "kind": "step",
+   "who": "life_town_square_0",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh21",
+   "scale": 0.97
+  },
+  {
+   "t": 39.3567,
+   "kind": "step",
+   "who": "walker",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh21",
+   "scale": 1.0
+  },
+  {
+   "t": 39.4544,
+   "kind": "step",
+   "who": "life_town_square_1",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh21",
+   "scale": 1.0
+  },
+  {
+   "t": 39.6759,
+   "kind": "step",
+   "who": "walker",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh21",
+   "scale": 1.0
+  },
+  {
+   "t": 39.8819,
+   "kind": "step",
+   "who": "walker",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh22",
+   "scale": 1.0
+  },
+  {
+   "t": 40.0816,
+   "kind": "step",
+   "who": "walker",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh22",
+   "scale": 1.0
+  },
+  {
+   "t": 40.2011,
+   "kind": "step",
+   "who": "walker",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh22",
+   "scale": 1.0
+  },
+  {
+   "t": 40.2438,
+   "kind": "step",
+   "who": "life_town_square_1",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh22",
+   "scale": 1.0
+  },
+  {
+   "t": 40.2471,
+   "kind": "step",
+   "who": "life_town_square_0",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh22",
+   "scale": 0.97
+  },
+  {
+   "t": 40.3383,
+   "kind": "whoosh",
+   "who": "ethan",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh22",
+   "scale": 1.0
+  },
+  {
+   "t": 40.3582,
+   "kind": "step",
+   "who": "walker",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh22",
+   "scale": 1.0
+  },
+  {
+   "t": 40.4583,
+   "kind": "release",
+   "who": "ethan",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh22",
+   "scale": 1.0
+  },
+  {
+   "t": 40.5217,
+   "kind": "step",
+   "who": "walker",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh22",
+   "scale": 1.0
+  },
+  {
+   "t": 40.6304,
+   "kind": "step",
+   "who": "walker",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh22",
+   "scale": 1.0
+  },
+  {
+   "t": 40.8313,
+   "kind": "step",
+   "who": "life_town_square_1",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh22",
+   "scale": 1.0
+  },
+  {
+   "t": 40.8414,
+   "kind": "step",
+   "who": "life_town_square_0",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh22",
+   "scale": 0.97
+  },
+  {
+   "t": 40.87,
+   "kind": "step",
+   "who": "walker",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh22",
+   "scale": 1.0
+  },
+  {
+   "t": 40.9025,
+   "kind": "step",
+   "who": "walker",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh22",
+   "scale": 1.0
+  },
+  {
+   "t": 41.0833,
+   "kind": "thump",
+   "who": "cup",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh22",
+   "scale": 1.0
+  },
+  {
+   "t": 41.1746,
+   "kind": "step",
+   "who": "walker",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh22",
+   "scale": 1.0
+  },
+  {
+   "t": 41.4188,
+   "kind": "step",
+   "who": "life_town_square_1",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh23",
+   "scale": 1.0
+  },
+  {
+   "t": 41.4357,
+   "kind": "step",
+   "who": "life_town_square_0",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh23",
+   "scale": 0.97
+  },
+  {
+   "t": 41.4468,
+   "kind": "step",
+   "who": "walker",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh23",
+   "scale": 1.0
+  },
+  {
+   "t": 41.529,
+   "kind": "rewind_click",
+   "who": "ethan",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh23",
+   "scale": 1.0
+  },
+  {
+   "t": 42.9519,
+   "kind": "step",
+   "who": "walker",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh24",
+   "scale": 1.0
+  },
+  {
+   "t": 43.1516,
+   "kind": "step",
+   "who": "walker",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh24",
+   "scale": 1.0
+  },
+  {
+   "t": 43.2711,
+   "kind": "step",
+   "who": "walker",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh24",
+   "scale": 1.0
+  },
+  {
+   "t": 43.2967,
+   "kind": "whoosh",
+   "who": "ethan",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh24",
+   "scale": 1.0
+  },
+  {
+   "t": 43.3138,
+   "kind": "step",
+   "who": "life_town_square_1",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh24",
+   "scale": 1.0
+  },
+  {
+   "t": 43.3171,
+   "kind": "step",
+   "who": "life_town_square_0",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh24",
+   "scale": 0.97
+  },
+  {
+   "t": 43.4167,
+   "kind": "release",
+   "who": "ethan",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh24",
+   "scale": 1.0
+  },
+  {
+   "t": 43.4282,
+   "kind": "step",
+   "who": "walker",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh24",
+   "scale": 1.0
+  },
+  {
+   "t": 43.5917,
+   "kind": "step",
+   "who": "walker",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh24",
+   "scale": 1.0
+  },
+  {
+   "t": 43.7004,
+   "kind": "step",
+   "who": "walker",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh24",
+   "scale": 1.0
+  },
+  {
+   "t": 43.875,
+   "kind": "thump",
+   "who": "cup",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh24",
+   "scale": 1.0
+  },
+  {
+   "t": 43.9013,
+   "kind": "step",
+   "who": "life_town_square_1",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh24",
+   "scale": 1.0
+  },
+  {
+   "t": 43.9114,
+   "kind": "step",
+   "who": "life_town_square_0",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh24",
+   "scale": 0.97
+  },
+  {
+   "t": 43.94,
+   "kind": "step",
+   "who": "walker",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh24",
+   "scale": 1.0
+  },
+  {
+   "t": 43.9725,
+   "kind": "step",
+   "who": "walker",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh24",
+   "scale": 1.0
+  },
+  {
+   "t": 44.2446,
+   "kind": "step",
+   "who": "walker",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh24",
+   "scale": 1.0
+  },
+  {
+   "t": 44.4888,
+   "kind": "step",
+   "who": "life_town_square_1",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh24",
+   "scale": 1.0
+  },
+  {
+   "t": 44.5057,
+   "kind": "step",
+   "who": "life_town_square_0",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh24",
+   "scale": 0.97
+  },
+  {
+   "t": 44.5168,
+   "kind": "step",
+   "who": "walker",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh24",
+   "scale": 1.0
+  },
+  {
+   "t": 44.7889,
+   "kind": "step",
+   "who": "walker",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh25",
+   "scale": 1.0
+  },
+  {
+   "t": 45.0611,
+   "kind": "step",
+   "who": "walker",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh25",
+   "scale": 1.0
+  },
+  {
+   "t": 45.0763,
+   "kind": "step",
+   "who": "life_town_square_1",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh25",
+   "scale": 1.0
+  },
+  {
+   "t": 45.1,
+   "kind": "step",
+   "who": "life_town_square_0",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh25",
+   "scale": 0.97
+  },
+  {
+   "t": 45.3332,
+   "kind": "step",
+   "who": "walker",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh25",
+   "scale": 1.0
+  },
+  {
+   "t": 45.6054,
+   "kind": "step",
+   "who": "walker",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh25",
+   "scale": 1.0
+  },
+  {
+   "t": 45.6638,
+   "kind": "step",
+   "who": "life_town_square_1",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh25",
+   "scale": 1.0
+  },
+  {
+   "t": 45.6943,
+   "kind": "step",
+   "who": "life_town_square_0",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh25",
+   "scale": 0.97
+  },
+  {
+   "t": 45.8775,
+   "kind": "step",
+   "who": "walker",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh25",
+   "scale": 1.0
+  },
+  {
+   "t": 46.1496,
+   "kind": "step",
+   "who": "walker",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh25",
+   "scale": 1.0
+  },
+  {
+   "t": 46.2513,
+   "kind": "step",
+   "who": "life_town_square_1",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh25",
+   "scale": 1.0
+  },
+  {
+   "t": 46.2885,
+   "kind": "step",
+   "who": "life_town_square_0",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh25",
+   "scale": 0.97
+  },
+  {
+   "t": 46.4218,
+   "kind": "step",
+   "who": "walker",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh25",
+   "scale": 1.0
+  },
+  {
+   "t": 46.6,
+   "kind": "truck",
+   "who": "bus",
+   "surface": "concrete",
+   "set": "town_crossing",
+   "shot": "sh26",
+   "scale": 1.0,
+   "dur": 7.0
+  },
+  {
+   "t": 46.6175,
+   "kind": "step",
+   "who": "walker",
+   "surface": "concrete",
+   "set": "town_crossing",
+   "shot": "sh26",
+   "scale": 1.0
+  },
+  {
+   "t": 46.8896,
+   "kind": "step",
+   "who": "walker",
+   "surface": "concrete",
+   "set": "town_crossing",
+   "shot": "sh26",
+   "scale": 1.0
+  },
+  {
+   "t": 47.1618,
+   "kind": "step",
+   "who": "walker",
+   "surface": "concrete",
+   "set": "town_crossing",
+   "shot": "sh26",
+   "scale": 1.0
+  },
+  {
+   "t": 47.175,
+   "kind": "step",
+   "who": "walker",
+   "surface": "concrete",
+   "set": "town_crossing",
+   "shot": "sh26",
+   "scale": 1.0
+  },
+  {
+   "t": 47.4384,
+   "kind": "step",
+   "who": "walker",
+   "surface": "concrete",
+   "set": "town_crossing",
+   "shot": "sh26",
+   "scale": 1.0
+  },
+  {
+   "t": 47.76,
+   "kind": "step",
+   "who": "walker",
+   "surface": "concrete",
+   "set": "town_crossing",
+   "shot": "sh26",
+   "scale": 1.0
+  },
+  {
+   "t": 47.945,
+   "kind": "step",
+   "who": "walker",
+   "surface": "concrete",
+   "set": "town_crossing",
+   "shot": "sh26",
+   "scale": 1.0
+  },
+  {
+   "t": 48.715,
+   "kind": "step",
+   "who": "walker",
+   "surface": "concrete",
+   "set": "town_crossing",
+   "shot": "sh27",
+   "scale": 1.0
+  },
+  {
+   "t": 49.485,
+   "kind": "step",
+   "who": "walker",
+   "surface": "concrete",
+   "set": "town_crossing",
+   "shot": "sh27",
+   "scale": 1.0
+  },
+  {
+   "t": 50.255,
+   "kind": "step",
+   "who": "walker",
+   "surface": "concrete",
+   "set": "town_crossing",
+   "shot": "sh28",
+   "scale": 1.0
+  },
+  {
+   "t": 51.025,
+   "kind": "step",
+   "who": "walker",
+   "surface": "concrete",
+   "set": "town_crossing",
+   "shot": "sh28",
+   "scale": 1.0
+  },
+  {
+   "t": 51.6,
+   "kind": "step",
+   "who": "walker",
+   "surface": "concrete",
+   "set": "town_crossing",
+   "shot": "sh29",
+   "scale": 1.0
+  },
+  {
+   "t": 53.839,
+   "kind": "rewind_click",
+   "who": "ethan",
+   "surface": "concrete",
+   "set": "town_crossing",
+   "shot": "sh30",
+   "scale": 1.0
+  },
+  {
+   "t": 55.44,
+   "kind": "truck",
+   "who": "bus",
+   "surface": "concrete",
+   "set": "town_crossing",
+   "shot": "sh31",
+   "scale": 1.0,
+   "dur": 7.0
+  },
+  {
+   "t": 55.4575,
+   "kind": "step",
+   "who": "walker",
+   "surface": "concrete",
+   "set": "town_crossing",
+   "shot": "sh31",
+   "scale": 1.0
+  },
+  {
+   "t": 55.7296,
+   "kind": "step",
+   "who": "walker",
+   "surface": "concrete",
+   "set": "town_crossing",
+   "shot": "sh31",
+   "scale": 1.0
+  },
+  {
+   "t": 56.0018,
+   "kind": "step",
+   "who": "walker",
+   "surface": "concrete",
+   "set": "town_crossing",
+   "shot": "sh32",
+   "scale": 1.0
+  },
+  {
+   "t": 56.015,
+   "kind": "step",
+   "who": "walker",
+   "surface": "concrete",
+   "set": "town_crossing",
+   "shot": "sh32",
+   "scale": 1.0
+  },
+  {
+   "t": 56.2784,
+   "kind": "step",
+   "who": "walker",
+   "surface": "concrete",
+   "set": "town_crossing",
+   "shot": "sh32",
+   "scale": 1.0
+  },
+  {
+   "t": 56.39,
+   "kind": "heartbeat",
+   "who": "ethan",
+   "surface": "concrete",
+   "set": "town_crossing",
+   "shot": "sh32",
+   "scale": 1.0,
+   "dur": 3.6
+  },
+  {
+   "t": 56.39,
+   "kind": "sting",
+   "who": "ethan",
+   "surface": "concrete",
+   "set": "town_crossing",
+   "shot": "sh32",
+   "scale": 1.0
+  },
+  {
+   "t": 56.6,
+   "kind": "step",
+   "who": "walker",
+   "surface": "concrete",
+   "set": "town_crossing",
+   "shot": "sh32",
+   "scale": 1.0
+  },
+  {
+   "t": 56.615,
+   "kind": "shuffle",
+   "who": "ethan",
+   "surface": "concrete",
+   "set": "town_crossing",
+   "shot": "sh32",
+   "scale": 1.0
+  },
+  {
+   "t": 56.785,
+   "kind": "step",
+   "who": "walker",
+   "surface": "concrete",
+   "set": "town_crossing",
+   "shot": "sh32",
+   "scale": 1.0
+  },
+  {
+   "t": 57.555,
+   "kind": "step",
+   "who": "walker",
+   "surface": "concrete",
+   "set": "town_crossing",
+   "shot": "sh32",
+   "scale": 1.0
+  },
+  {
+   "t": 58.325,
+   "kind": "step",
+   "who": "walker",
+   "surface": "concrete",
+   "set": "town_crossing",
+   "shot": "sh33",
+   "scale": 1.0
+  },
+  {
+   "t": 59.095,
+   "kind": "step",
+   "who": "walker",
+   "surface": "concrete",
+   "set": "town_crossing",
+   "shot": "sh33",
+   "scale": 1.0
+  },
+  {
+   "t": 59.6253,
+   "kind": "run_step",
+   "who": "ethan",
+   "surface": "concrete",
+   "set": "town_alley",
+   "shot": "sh34",
+   "scale": 1.0
+  },
+  {
+   "t": 59.8266,
+   "kind": "run_step",
+   "who": "ethan",
+   "surface": "concrete",
+   "set": "town_alley",
+   "shot": "sh34",
+   "scale": 1.0
+  },
+  {
+   "t": 60.0244,
+   "kind": "run_step",
+   "who": "ethan",
+   "surface": "concrete",
+   "set": "town_alley",
+   "shot": "sh34",
+   "scale": 1.0
+  },
+  {
+   "t": 60.0483,
+   "kind": "step",
+   "who": "walker",
+   "surface": "concrete",
+   "set": "town_alley",
+   "shot": "sh34",
+   "scale": 1.0
+  },
+  {
+   "t": 60.2222,
+   "kind": "run_step",
+   "who": "ethan",
+   "surface": "concrete",
+   "set": "town_alley",
+   "shot": "sh34",
+   "scale": 1.0
+  },
+  {
+   "t": 60.4199,
+   "kind": "run_step",
+   "who": "ethan",
+   "surface": "concrete",
+   "set": "town_alley",
+   "shot": "sh34",
+   "scale": 1.0
+  },
+  {
+   "t": 60.6177,
+   "kind": "run_step",
+   "who": "ethan",
+   "surface": "concrete",
+   "set": "town_alley",
+   "shot": "sh34",
+   "scale": 1.0
+  },
+  {
+   "t": 60.8154,
+   "kind": "run_step",
+   "who": "ethan",
+   "surface": "concrete",
+   "set": "town_alley",
+   "shot": "sh35",
+   "scale": 1.0
+  },
+  {
+   "t": 60.985,
+   "kind": "step",
+   "who": "walker",
+   "surface": "concrete",
+   "set": "town_alley",
+   "shot": "sh35",
+   "scale": 1.0
+  },
+  {
+   "t": 61.0132,
+   "kind": "run_step",
+   "who": "ethan",
+   "surface": "concrete",
+   "set": "town_alley",
+   "shot": "sh35",
+   "scale": 1.0
+  },
+  {
+   "t": 61.2083,
+   "kind": "hit_thud",
+   "who": "crate_b",
+   "surface": "concrete",
+   "set": "town_alley",
+   "shot": "sh35",
+   "scale": 1.0
+  },
+  {
+   "t": 61.211,
+   "kind": "run_step",
+   "who": "ethan",
+   "surface": "concrete",
+   "set": "town_alley",
+   "shot": "sh35",
+   "scale": 1.0
+  },
+  {
+   "t": 61.2917,
+   "kind": "hit_thud",
+   "who": "crate_a",
+   "surface": "concrete",
+   "set": "town_alley",
+   "shot": "sh35",
+   "scale": 1.0
+  },
+  {
+   "t": 61.3717,
+   "kind": "react",
+   "who": "walker",
+   "surface": "concrete",
+   "set": "town_alley",
+   "shot": "sh35",
+   "scale": 1.0
+  },
+  {
+   "t": 61.4087,
+   "kind": "run_step",
+   "who": "ethan",
+   "surface": "concrete",
+   "set": "town_alley",
+   "shot": "sh35",
+   "scale": 1.0
+  },
+  {
+   "t": 61.6065,
+   "kind": "run_step",
+   "who": "ethan",
+   "surface": "concrete",
+   "set": "town_alley",
+   "shot": "sh35",
+   "scale": 1.0
+  },
+  {
+   "t": 61.8042,
+   "kind": "run_step",
+   "who": "ethan",
+   "surface": "concrete",
+   "set": "town_alley",
+   "shot": "sh35",
+   "scale": 1.0
+  },
+  {
+   "t": 61.9217,
+   "kind": "step",
+   "who": "walker",
+   "surface": "concrete",
+   "set": "town_alley",
+   "shot": "sh35",
+   "scale": 1.0
+  },
+  {
+   "t": 62.002,
+   "kind": "run_step",
+   "who": "ethan",
+   "surface": "concrete",
+   "set": "town_alley",
+   "shot": "sh36",
+   "scale": 1.0
+  },
+  {
+   "t": 62.1998,
+   "kind": "run_step",
+   "who": "ethan",
+   "surface": "concrete",
+   "set": "town_alley",
+   "shot": "sh36",
+   "scale": 1.0
+  },
+  {
+   "t": 62.3975,
+   "kind": "run_step",
+   "who": "ethan",
+   "surface": "concrete",
+   "set": "town_alley",
+   "shot": "sh36",
+   "scale": 1.0
+  },
+  {
+   "t": 62.5953,
+   "kind": "run_step",
+   "who": "ethan",
+   "surface": "concrete",
+   "set": "town_alley",
+   "shot": "sh36",
+   "scale": 1.0
+  },
+  {
+   "t": 62.7931,
+   "kind": "run_step",
+   "who": "ethan",
+   "surface": "concrete",
+   "set": "town_alley",
+   "shot": "sh36",
+   "scale": 1.0
+  },
+  {
+   "t": 62.8583,
+   "kind": "step",
+   "who": "walker",
+   "surface": "concrete",
+   "set": "town_alley",
+   "shot": "sh36",
+   "scale": 1.0
+  },
+  {
+   "t": 62.9908,
+   "kind": "run_step",
+   "who": "ethan",
+   "surface": "concrete",
+   "set": "town_alley",
+   "shot": "sh36",
+   "scale": 1.0
+  },
+  {
+   "t": 63.1886,
+   "kind": "run_step",
+   "who": "ethan",
+   "surface": "concrete",
+   "set": "town_alley",
+   "shot": "sh36",
+   "scale": 1.0
+  },
+  {
+   "t": 63.3863,
+   "kind": "run_step",
+   "who": "ethan",
+   "surface": "concrete",
+   "set": "town_alley",
+   "shot": "sh37",
+   "scale": 1.0
+  },
+  {
+   "t": 63.5841,
+   "kind": "run_step",
+   "who": "ethan",
+   "surface": "concrete",
+   "set": "town_alley",
+   "shot": "sh37",
+   "scale": 1.0
+  },
+  {
+   "t": 63.7819,
+   "kind": "run_step",
+   "who": "ethan",
+   "surface": "concrete",
+   "set": "town_alley",
+   "shot": "sh37",
+   "scale": 1.0
+  },
+  {
+   "t": 63.795,
+   "kind": "step",
+   "who": "walker",
+   "surface": "concrete",
+   "set": "town_alley",
+   "shot": "sh37",
+   "scale": 1.0
+  },
+  {
+   "t": 63.9796,
+   "kind": "run_step",
+   "who": "ethan",
+   "surface": "concrete",
+   "set": "town_alley",
+   "shot": "sh37",
+   "scale": 1.0
+  },
+  {
+   "t": 64.129,
+   "kind": "rewind_click",
+   "who": "ethan",
+   "surface": "concrete",
+   "set": "town_alley",
+   "shot": "sh37",
+   "scale": 1.0
+  },
+  {
+   "t": 66.1883,
+   "kind": "step",
+   "who": "walker",
+   "surface": "concrete",
+   "set": "town_alley",
+   "shot": "sh39",
+   "scale": 1.0
+  },
+  {
+   "t": 66.425,
+   "kind": "step",
+   "who": "shadow",
+   "surface": "concrete",
+   "set": "town_alley",
+   "shot": "sh39",
+   "scale": 1.42
+  },
+  {
+   "t": 66.68,
+   "kind": "heavy_step",
+   "who": "shadow",
+   "surface": "concrete",
+   "set": "town_alley",
+   "shot": "sh39",
+   "scale": 1.42
+  },
+  {
+   "t": 66.935,
+   "kind": "step",
+   "who": "shadow",
+   "surface": "concrete",
+   "set": "town_alley",
+   "shot": "sh39",
+   "scale": 1.42
+  },
+  {
+   "t": 67.125,
+   "kind": "step",
+   "who": "walker",
+   "surface": "concrete",
+   "set": "town_alley",
+   "shot": "sh39",
+   "scale": 1.0
+  },
+  {
+   "t": 67.3483,
+   "kind": "hit_thud",
+   "who": "crate_b",
+   "surface": "concrete",
+   "set": "town_alley",
+   "shot": "sh40",
+   "scale": 1.0
+  },
+  {
+   "t": 67.38,
+   "kind": "step",
+   "who": "shadow",
+   "surface": "concrete",
+   "set": "town_alley",
+   "shot": "sh40",
+   "scale": 1.42
+  },
+  {
+   "t": 67.419,
+   "kind": "rewind_click",
+   "who": "ethan",
+   "surface": "concrete",
+   "set": "town_alley",
+   "shot": "sh40",
+   "scale": 1.0
+  },
+  {
+   "t": 68.4883,
+   "kind": "step",
+   "who": "walker",
+   "surface": "concrete",
+   "set": "town_alley",
+   "shot": "sh41",
+   "scale": 1.0
+  },
+  {
+   "t": 68.6867,
+   "kind": "step",
+   "who": "shadow",
+   "surface": "concrete",
+   "set": "town_alley",
+   "shot": "sh41",
+   "scale": 1.42
+  },
+  {
+   "t": 68.92,
+   "kind": "heavy_step",
+   "who": "shadow",
+   "surface": "concrete",
+   "set": "town_alley",
+   "shot": "sh41",
+   "scale": 1.42
+  },
+  {
+   "t": 69.0533,
+   "kind": "step",
+   "who": "shadow",
+   "surface": "concrete",
+   "set": "town_alley",
+   "shot": "sh41",
+   "scale": 1.42
+  },
+  {
+   "t": 69.42,
+   "kind": "step",
+   "who": "shadow",
+   "surface": "concrete",
+   "set": "town_alley",
+   "shot": "sh41",
+   "scale": 1.42
+  },
+  {
+   "t": 69.425,
+   "kind": "step",
+   "who": "walker",
+   "surface": "concrete",
+   "set": "town_alley",
+   "shot": "sh41",
+   "scale": 1.0
+  },
+  {
+   "t": 69.619,
+   "kind": "rewind_click",
+   "who": "ethan",
+   "surface": "concrete",
+   "set": "town_alley",
+   "shot": "sh42",
+   "scale": 1.0
+  },
+  {
+   "t": 70.5008,
+   "kind": "step",
+   "who": "walker",
+   "surface": "concrete",
+   "set": "town_alley",
+   "shot": "sh43",
+   "scale": 1.0
+  },
+  {
+   "t": 70.8533,
+   "kind": "step",
+   "who": "shadow",
+   "surface": "concrete",
+   "set": "town_alley",
+   "shot": "sh43",
+   "scale": 1.42
+  },
+  {
+   "t": 71.02,
+   "kind": "heavy_step",
+   "who": "shadow",
+   "surface": "concrete",
+   "set": "town_alley",
+   "shot": "sh43",
+   "scale": 1.42
+  },
+  {
+   "t": 71.1867,
+   "kind": "step",
+   "who": "shadow",
+   "surface": "concrete",
+   "set": "town_alley",
+   "shot": "sh43",
+   "scale": 1.42
+  },
+  {
+   "t": 71.4375,
+   "kind": "step",
+   "who": "walker",
+   "surface": "concrete",
+   "set": "town_alley",
+   "shot": "sh43",
+   "scale": 1.0
+  },
+  {
+   "t": 71.52,
+   "kind": "step",
+   "who": "shadow",
+   "surface": "concrete",
+   "set": "town_alley",
+   "shot": "sh43",
+   "scale": 1.42
+  },
+  {
+   "t": 71.6608,
+   "kind": "hit_thud",
+   "who": "crate_b",
+   "surface": "concrete",
+   "set": "town_alley",
+   "shot": "sh44",
+   "scale": 1.0
+  },
+  {
+   "t": 71.7442,
+   "kind": "hit_thud",
+   "who": "crate_a",
+   "surface": "concrete",
+   "set": "town_alley",
+   "shot": "sh44",
+   "scale": 1.0
+  },
+  {
+   "t": 71.8242,
+   "kind": "react",
+   "who": "walker",
+   "surface": "concrete",
+   "set": "town_alley",
+   "shot": "sh44",
+   "scale": 1.0
+  },
+  {
+   "t": 72.3742,
+   "kind": "step",
+   "who": "walker",
+   "surface": "concrete",
+   "set": "town_alley",
+   "shot": "sh44",
+   "scale": 1.0
+  },
+  {
+   "t": 73.3108,
+   "kind": "step",
+   "who": "walker",
+   "surface": "concrete",
+   "set": "town_alley",
+   "shot": "sh44",
+   "scale": 1.0
+  },
+  {
+   "t": 74.2475,
+   "kind": "step",
+   "who": "walker",
+   "surface": "concrete",
+   "set": "town_alley",
+   "shot": "sh44",
+   "scale": 1.0
+  },
+  {
+   "t": 75.0508,
+   "kind": "step",
+   "who": "life_town_street_1",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh45",
+   "scale": 1.0
+  },
+  {
+   "t": 75.0521,
+   "kind": "step",
+   "who": "life_town_street_0",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh45",
+   "scale": 0.97
+  },
+  {
+   "t": 75.6323,
+   "kind": "step",
+   "who": "life_town_street_1",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh45",
+   "scale": 1.0
+  },
+  {
+   "t": 75.6362,
+   "kind": "step",
+   "who": "life_town_street_0",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh45",
+   "scale": 0.97
+  },
+  {
+   "t": 76.2139,
+   "kind": "step",
+   "who": "life_town_street_1",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh45",
+   "scale": 1.0
+  },
+  {
+   "t": 76.2203,
+   "kind": "step",
+   "who": "life_town_street_0",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh45",
+   "scale": 0.97
+  },
+  {
+   "t": 76.37,
+   "kind": "ticking_fast",
+   "who": "ethan",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh47",
+   "scale": 1.0,
+   "dur": 1.6
+  },
+  {
+   "t": 76.7954,
+   "kind": "step",
+   "who": "life_town_street_1",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh47",
+   "scale": 1.0
+  },
+  {
+   "t": 76.8044,
+   "kind": "step",
+   "who": "life_town_street_0",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh47",
+   "scale": 0.97
+  },
+  {
+   "t": 77.377,
+   "kind": "step",
+   "who": "life_town_street_1",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh47",
+   "scale": 1.0
+  },
+  {
+   "t": 77.3885,
+   "kind": "step",
+   "who": "life_town_street_0",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh47",
+   "scale": 0.97
+  },
+  {
+   "t": 77.9585,
+   "kind": "step",
+   "who": "life_town_street_1",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh48",
+   "scale": 1.0
+  },
+  {
+   "t": 77.9726,
+   "kind": "step",
+   "who": "life_town_street_0",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh48",
+   "scale": 0.97
+  },
+  {
+   "t": 78.5401,
+   "kind": "step",
+   "who": "life_town_street_1",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh48",
+   "scale": 1.0
+  },
+  {
+   "t": 78.5567,
+   "kind": "step",
+   "who": "life_town_street_0",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh48",
+   "scale": 0.97
+  },
+  {
+   "t": 79.1216,
+   "kind": "step",
+   "who": "life_town_street_1",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh48",
+   "scale": 1.0
+  },
+  {
+   "t": 79.1408,
+   "kind": "step",
+   "who": "life_town_street_0",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh48",
+   "scale": 0.97
+  },
+  {
+   "t": 79.7032,
+   "kind": "step",
+   "who": "life_town_street_1",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh48",
+   "scale": 1.0
+  },
+  {
+   "t": 79.7249,
+   "kind": "step",
+   "who": "life_town_street_0",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh48",
+   "scale": 0.97
+  },
+  {
+   "t": 80.2847,
+   "kind": "step",
+   "who": "life_town_street_1",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh48",
+   "scale": 1.0
+  },
+  {
+   "t": 80.309,
+   "kind": "step",
+   "who": "life_town_street_0",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh48",
+   "scale": 0.97
+  },
+  {
+   "t": 80.6,
+   "kind": "rewind_click",
+   "who": "ethan",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh48",
+   "scale": 1.0
+  },
+  {
+   "t": 80.8,
+   "kind": "lamp_off",
+   "who": "ethan",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh49",
+   "scale": 1.0
+  },
+  {
+   "t": 80.8662,
+   "kind": "step",
+   "who": "life_town_street_1",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh49",
+   "scale": 1.0
+  },
+  {
+   "t": 80.8931,
+   "kind": "step",
+   "who": "life_town_street_0",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh49",
+   "scale": 0.97
+  },
+  {
+   "t": 81.05,
+   "kind": "lamp_off",
+   "who": "ethan",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh49",
+   "scale": 1.0
+  },
+  {
+   "t": 81.3,
+   "kind": "lamp_off",
+   "who": "ethan",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh49",
+   "scale": 1.0
+  },
+  {
+   "t": 81.4478,
+   "kind": "step",
+   "who": "life_town_street_1",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh49",
+   "scale": 1.0
+  },
+  {
+   "t": 81.4772,
+   "kind": "step",
+   "who": "life_town_street_0",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh49",
+   "scale": 0.97
+  },
+  {
+   "t": 81.55,
+   "kind": "lamp_off",
+   "who": "ethan",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh49",
+   "scale": 1.0
+  },
+  {
+   "t": 81.8,
+   "kind": "lamp_off",
+   "who": "ethan",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh49",
+   "scale": 1.0
+  },
+  {
+   "t": 82.0293,
+   "kind": "step",
+   "who": "life_town_street_1",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh49",
+   "scale": 1.0
+  },
+  {
+   "t": 82.05,
+   "kind": "lamp_off",
+   "who": "ethan",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh49",
+   "scale": 1.0
+  },
+  {
+   "t": 82.0613,
+   "kind": "step",
+   "who": "life_town_street_0",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh49",
+   "scale": 0.97
+  },
+  {
+   "t": 82.6109,
+   "kind": "step",
+   "who": "life_town_street_1",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh49",
+   "scale": 1.0
+  },
+  {
+   "t": 82.6454,
+   "kind": "step",
+   "who": "life_town_street_0",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh49",
+   "scale": 0.97
+  },
+  {
+   "t": 83.1924,
+   "kind": "step",
+   "who": "life_town_street_1",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh50",
+   "scale": 1.0
+  },
+  {
+   "t": 83.2295,
+   "kind": "step",
+   "who": "life_town_street_0",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh50",
+   "scale": 0.97
+  },
+  {
+   "t": 83.774,
+   "kind": "step",
+   "who": "life_town_street_1",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh50",
+   "scale": 1.0
+  },
+  {
+   "t": 83.8137,
+   "kind": "step",
+   "who": "life_town_street_0",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh50",
+   "scale": 0.97
+  },
+  {
+   "t": 84.3555,
+   "kind": "step",
+   "who": "life_town_street_1",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh50",
+   "scale": 1.0
+  },
+  {
+   "t": 84.3978,
+   "kind": "step",
+   "who": "life_town_street_0",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh50",
+   "scale": 0.97
+  },
+  {
+   "t": 84.9371,
+   "kind": "step",
+   "who": "life_town_street_1",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh50",
+   "scale": 1.0
+  },
+  {
+   "t": 84.9819,
+   "kind": "step",
+   "who": "life_town_street_0",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh50",
+   "scale": 0.97
+  },
+  {
+   "t": 85.5186,
+   "kind": "step",
+   "who": "life_town_street_1",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh51",
+   "scale": 1.0
+  },
+  {
+   "t": 85.566,
+   "kind": "step",
+   "who": "life_town_street_0",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh51",
+   "scale": 0.97
+  },
+  {
+   "t": 86.1002,
+   "kind": "step",
+   "who": "life_town_street_1",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh51",
+   "scale": 1.0
+  },
+  {
+   "t": 86.1501,
+   "kind": "step",
+   "who": "life_town_street_0",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh51",
+   "scale": 0.97
+  },
+  {
+   "t": 86.6817,
+   "kind": "step",
+   "who": "life_town_street_1",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh51",
+   "scale": 1.0
+  },
+  {
+   "t": 86.7342,
+   "kind": "step",
+   "who": "life_town_street_0",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh51",
+   "scale": 0.97
+  },
+  {
+   "t": 87.1625,
+   "kind": "step",
+   "who": "life_town_street_1",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh52",
+   "scale": 1.0
+  },
+  {
+   "t": 87.2162,
+   "kind": "step",
+   "who": "life_town_street_0",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh52",
+   "scale": 0.97
+  },
+  {
+   "t": 87.38,
+   "kind": "whoosh",
+   "who": "ethan",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh52",
+   "scale": 1.0
+  },
+  {
+   "t": 87.5,
+   "kind": "release",
+   "who": "ethan",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh52",
+   "scale": 1.0
+  },
+  {
+   "t": 88.25,
+   "kind": "clang",
+   "who": "ethan",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh53",
+   "scale": 1.0
+  },
+  {
+   "t": 88.25,
+   "kind": "thump",
+   "who": "cracked",
+   "surface": "concrete",
+   "set": "town_street",
+   "shot": "sh53",
+   "scale": 1.0
+  },
+  {
+   "t": 89.11,
+   "kind": "truck",
+   "who": "car",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh54",
+   "scale": 1.0,
+   "dur": 9.0
+  },
+  {
+   "t": 89.388,
+   "kind": "step",
+   "who": "customer",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh54",
+   "scale": 1.0
+  },
+  {
+   "t": 89.4351,
+   "kind": "step",
+   "who": "walker",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh54",
+   "scale": 1.0
+  },
+  {
+   "t": 89.5953,
+   "kind": "step",
+   "who": "life_town_square_0",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh54",
+   "scale": 0.97
+  },
+  {
+   "t": 89.6045,
+   "kind": "step",
+   "who": "life_town_square_1",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh54",
+   "scale": 1.0
+  },
+  {
+   "t": 89.605,
+   "kind": "step",
+   "who": "customer",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh54",
+   "scale": 1.0
+  },
+  {
+   "t": 89.7171,
+   "kind": "step",
+   "who": "walker",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh54",
+   "scale": 1.0
+  },
+  {
+   "t": 89.8083,
+   "kind": "step",
+   "who": "customer",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh54",
+   "scale": 1.0
+  },
+  {
+   "t": 89.9952,
+   "kind": "step",
+   "who": "walker",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh54",
+   "scale": 1.0
+  },
+  {
+   "t": 90.0117,
+   "kind": "step",
+   "who": "customer",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh54",
+   "scale": 1.0
+  },
+  {
+   "t": 90.186,
+   "kind": "step",
+   "who": "life_town_square_0",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh54",
+   "scale": 0.97
+  },
+  {
+   "t": 90.2136,
+   "kind": "step",
+   "who": "life_town_square_1",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh54",
+   "scale": 1.0
+  },
+  {
+   "t": 90.215,
+   "kind": "step",
+   "who": "customer",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh54",
+   "scale": 1.0
+  },
+  {
+   "t": 90.2732,
+   "kind": "step",
+   "who": "walker",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh54",
+   "scale": 1.0
+  },
+  {
+   "t": 90.432,
+   "kind": "step",
+   "who": "customer",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh54",
+   "scale": 1.0
+  },
+  {
+   "t": 90.5513,
+   "kind": "step",
+   "who": "walker",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh54",
+   "scale": 1.0
+  },
+  {
+   "t": 90.71,
+   "kind": "step",
+   "who": "customer",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh54",
+   "scale": 1.0
+  },
+  {
+   "t": 90.7767,
+   "kind": "step",
+   "who": "life_town_square_0",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh54",
+   "scale": 0.97
+  },
+  {
+   "t": 90.8227,
+   "kind": "step",
+   "who": "life_town_square_1",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh54",
+   "scale": 1.0
+  },
+  {
+   "t": 90.8294,
+   "kind": "step",
+   "who": "walker",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh54",
+   "scale": 1.0
+  },
+  {
+   "t": 91.1074,
+   "kind": "step",
+   "who": "walker",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh54",
+   "scale": 1.0
+  },
+  {
+   "t": 91.26,
+   "kind": "pickup",
+   "who": "customer",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh54",
+   "scale": 1.0
+  },
+  {
+   "t": 91.3674,
+   "kind": "step",
+   "who": "life_town_square_0",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh54",
+   "scale": 0.97
+  },
+  {
+   "t": 91.3855,
+   "kind": "step",
+   "who": "walker",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh54",
+   "scale": 1.0
+  },
+  {
+   "t": 91.4318,
+   "kind": "step",
+   "who": "life_town_square_1",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh54",
+   "scale": 1.0
+  },
+  {
+   "t": 91.6635,
+   "kind": "step",
+   "who": "walker",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh54",
+   "scale": 1.0
+  },
+  {
+   "t": 91.9416,
+   "kind": "step",
+   "who": "walker",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh55",
+   "scale": 1.0
+  },
+  {
+   "t": 91.9581,
+   "kind": "step",
+   "who": "life_town_square_0",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh55",
+   "scale": 0.97
+  },
+  {
+   "t": 92.0409,
+   "kind": "step",
+   "who": "life_town_square_1",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh55",
+   "scale": 1.0
+  },
+  {
+   "t": 92.2197,
+   "kind": "step",
+   "who": "walker",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh55",
+   "scale": 1.0
+  },
+  {
+   "t": 92.4977,
+   "kind": "step",
+   "who": "walker",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh55",
+   "scale": 1.0
+  },
+  {
+   "t": 92.5488,
+   "kind": "step",
+   "who": "life_town_square_0",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh55",
+   "scale": 0.97
+  },
+  {
+   "t": 92.65,
+   "kind": "step",
+   "who": "life_town_square_1",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh55",
+   "scale": 1.0
+  },
+  {
+   "t": 92.7758,
+   "kind": "step",
+   "who": "walker",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh55",
+   "scale": 1.0
+  },
+  {
+   "t": 93.0539,
+   "kind": "step",
+   "who": "walker",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh55",
+   "scale": 1.0
+  },
+  {
+   "t": 93.1395,
+   "kind": "step",
+   "who": "life_town_square_0",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh55",
+   "scale": 0.97
+  },
+  {
+   "t": 93.2591,
+   "kind": "step",
+   "who": "life_town_square_1",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh55",
+   "scale": 1.0
+  },
+  {
+   "t": 93.3319,
+   "kind": "step",
+   "who": "walker",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh55",
+   "scale": 1.0
+  },
+  {
+   "t": 93.61,
+   "kind": "step",
+   "who": "walker",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh55",
+   "scale": 1.0
+  },
+  {
+   "t": 93.6248,
+   "kind": "step",
+   "who": "life_town_square_0",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh55",
+   "scale": 0.97
+  },
+  {
+   "t": 93.8682,
+   "kind": "step",
+   "who": "life_town_square_1",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh55",
+   "scale": 1.0
+  },
+  {
+   "t": 93.8881,
+   "kind": "step",
+   "who": "walker",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh55",
+   "scale": 1.0
+  },
+  {
+   "t": 94.1661,
+   "kind": "step",
+   "who": "walker",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh55",
+   "scale": 1.0
+  },
+  {
+   "t": 94.4442,
+   "kind": "step",
+   "who": "walker",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh55",
+   "scale": 1.0
+  },
+  {
+   "t": 94.4773,
+   "kind": "step",
+   "who": "life_town_square_1",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh55",
+   "scale": 1.0
+  },
+  {
+   "t": 94.49,
+   "kind": "ticking",
+   "who": "ghost",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh56",
+   "scale": 1.0,
+   "dur": 3.0
+  },
+  {
+   "t": 94.7223,
+   "kind": "step",
+   "who": "walker",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh56",
+   "scale": 1.0
+  },
+  {
+   "t": 95.0003,
+   "kind": "step",
+   "who": "walker",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh56",
+   "scale": 1.0
+  },
+  {
+   "t": 95.0864,
+   "kind": "step",
+   "who": "life_town_square_1",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh56",
+   "scale": 1.0
+  },
+  {
+   "t": 95.2784,
+   "kind": "step",
+   "who": "walker",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh56",
+   "scale": 1.0
+  },
+  {
+   "t": 95.5565,
+   "kind": "step",
+   "who": "walker",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh56",
+   "scale": 1.0
+  },
+  {
+   "t": 95.6955,
+   "kind": "step",
+   "who": "life_town_square_1",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh56",
+   "scale": 1.0
+  },
+  {
+   "t": 95.8345,
+   "kind": "step",
+   "who": "walker",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh56",
+   "scale": 1.0
+  },
+  {
+   "t": 96.1126,
+   "kind": "step",
+   "who": "walker",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh56",
+   "scale": 1.0
+  },
+  {
+   "t": 96.19,
+   "kind": "step",
+   "who": "life_town_square_1",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh56",
+   "scale": 1.0
+  },
+  {
+   "t": 96.3906,
+   "kind": "step",
+   "who": "walker",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh56",
+   "scale": 1.0
+  },
+  {
+   "t": 96.6687,
+   "kind": "step",
+   "who": "walker",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh56",
+   "scale": 1.0
+  },
+  {
+   "t": 96.9468,
+   "kind": "step",
+   "who": "walker",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh56",
+   "scale": 1.0
+  },
+  {
+   "t": 97.2248,
+   "kind": "step",
+   "who": "walker",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh56",
+   "scale": 1.0
+  },
+  {
+   "t": 97.5029,
+   "kind": "step",
+   "who": "walker",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh56",
+   "scale": 1.0
+  },
+  {
+   "t": 97.7849,
+   "kind": "step",
+   "who": "walker",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh56",
+   "scale": 1.0
+  },
+  {
+   "t": 98.11,
+   "kind": "step",
+   "who": "walker",
+   "surface": "concrete",
+   "set": "town_square",
+   "shot": "sh56",
+   "scale": 1.0
+  }
+ ],
+ "fx": [
+  {
+   "kind": "magic_sparkle",
+   "t": 2.92,
+   "dur": 1.4,
+   "at": "watch.face",
+   "who": "ethan",
+   "set": "town_square",
+   "color": null,
+   "to": null,
+   "scale": 1.0,
+   "shot": "sh02"
+  },
+  {
+   "kind": "splash",
+   "t": 20.56,
+   "dur": 0.7,
+   "at": "cup.top",
+   "who": "ethan",
+   "set": "town_street",
+   "color": "#5A3A22",
+   "to": null,
+   "scale": 1.0,
+   "shot": "sh11"
+  },
+  {
+   "kind": "shockwave",
+   "t": 24.47,
+   "dur": 0.6,
+   "at": "watch.face",
+   "who": "ethan",
+   "set": "town_street",
+   "color": null,
+   "to": null,
+   "scale": 1.0,
+   "shot": "sh13"
+  },
+  {
+   "kind": "splash",
+   "t": 33.94,
+   "dur": 0.7,
+   "at": [
+    2.0,
+    -4.6,
+    0.1
+   ],
+   "who": "ethan",
+   "set": "town_square",
+   "color": "#5E4B36",
+   "to": null,
+   "scale": 2.0,
+   "shot": "sh19"
+  },
+  {
+   "kind": "splash",
+   "t": 39.73,
+   "dur": 0.7,
+   "at": [
+    2.0,
+    -4.6,
+    0.1
+   ],
+   "who": "ethan",
+   "set": "town_square",
+   "color": "#5E4B36",
+   "to": null,
+   "scale": 2.0,
+   "shot": "sh21"
+  },
+  {
+   "kind": "shockwave",
+   "t": 53.84,
+   "dur": 0.6,
+   "at": "watch.face",
+   "who": "ethan",
+   "set": "town_crossing",
+   "color": null,
+   "to": null,
+   "scale": 1.0,
+   "shot": "sh30"
+  },
+  {
+   "kind": "exclaim",
+   "t": 20.6,
+   "dur": 0.9,
+   "at": "ethan.top",
+   "who": "ethan",
+   "set": "town_street",
+   "color": null,
+   "to": null,
+   "scale": 1.0,
+   "shot": "sh11",
+   "auto": true
+  },
+  {
+   "kind": "anger_mark",
+   "t": 21.56,
+   "dur": 1.3,
+   "at": "ethan.top",
+   "who": "ethan",
+   "set": "town_street",
+   "color": null,
+   "to": null,
+   "scale": 1.0,
+   "shot": "sh12",
+   "auto": true
+  },
+  {
+   "kind": "exclaim",
+   "t": 28.67,
+   "dur": 0.9,
+   "at": "ethan.top",
+   "who": "ethan",
+   "set": "town_street",
+   "color": null,
+   "to": null,
+   "scale": 1.0,
+   "shot": "sh16",
+   "auto": true
+  },
+  {
+   "kind": "anger_mark",
+   "t": 41.2233,
+   "dur": 1.3,
+   "at": "ethan.top",
+   "who": "ethan",
+   "set": "town_square",
+   "color": null,
+   "to": null,
+   "scale": 1.0,
+   "shot": "sh22",
+   "auto": true
+  },
+  {
+   "kind": "question",
+   "t": 46.84,
+   "dur": 1.2,
+   "at": "ethan.top",
+   "who": "ethan",
+   "set": "town_crossing",
+   "color": null,
+   "to": null,
+   "scale": 1.0,
+   "shot": "sh26",
+   "auto": true
+  },
+  {
+   "kind": "sweat_drop",
+   "t": 48.91,
+   "dur": 1.4,
+   "at": "ethan.top",
+   "who": "ethan",
+   "set": "town_crossing",
+   "color": null,
+   "to": null,
+   "scale": 1.0,
+   "shot": "sh27",
+   "auto": true
+  },
+  {
+   "kind": "question",
+   "t": 50.15,
+   "dur": 1.2,
+   "at": "ethan.top",
+   "who": "ethan",
+   "set": "town_crossing",
+   "color": null,
+   "to": null,
+   "scale": 1.0,
+   "shot": "sh28",
+   "auto": true
+  },
+  {
+   "kind": "sweat_drop",
+   "t": 51.59,
+   "dur": 1.4,
+   "at": "ethan.top",
+   "who": "ethan",
+   "set": "town_crossing",
+   "color": null,
+   "to": null,
+   "scale": 1.0,
+   "shot": "sh29",
+   "auto": true
+  },
+  {
+   "kind": "sweat_drop",
+   "t": 53.03,
+   "dur": 1.4,
+   "at": "ethan.top",
+   "who": "ethan",
+   "set": "town_crossing",
+   "color": null,
+   "to": null,
+   "scale": 1.0,
+   "shot": "sh30",
+   "auto": true
+  },
+  {
+   "kind": "exclaim",
+   "t": 56.43,
+   "dur": 0.9,
+   "at": "ethan.top",
+   "who": "ethan",
+   "set": "town_crossing",
+   "color": null,
+   "to": null,
+   "scale": 1.0,
+   "shot": "sh32",
+   "auto": true
+  },
+  {
+   "kind": "exclaim",
+   "t": 57.81,
+   "dur": 0.9,
+   "at": "ethan.top",
+   "who": "ethan",
+   "set": "town_crossing",
+   "color": null,
+   "to": null,
+   "scale": 1.0,
+   "shot": "sh33",
+   "auto": true
+  },
+  {
+   "kind": "exclaim",
+   "t": 64.654,
+   "dur": 0.9,
+   "at": "ethan.top",
+   "who": "ethan",
+   "set": "town_alley",
+   "color": null,
+   "to": null,
+   "scale": 1.0,
+   "shot": "sh38",
+   "auto": true
+  },
+  {
+   "kind": "sweat_drop",
+   "t": 74.81,
+   "dur": 1.4,
+   "at": "ethan.top",
+   "who": "ethan",
+   "set": "town_street",
+   "color": null,
+   "to": null,
+   "scale": 1.0,
+   "shot": "sh45",
+   "auto": true
+  },
+  {
+   "kind": "exclaim",
+   "t": 84.48,
+   "dur": 0.9,
+   "at": "ethan.top",
+   "who": "ethan",
+   "set": "town_street",
+   "color": null,
+   "to": null,
+   "scale": 1.0,
+   "shot": "sh50",
+   "auto": true
+  },
+  {
+   "kind": "exclaim",
+   "t": 61.4117,
+   "dur": 0.9,
+   "at": "walker.top",
+   "who": "walker",
+   "set": "town_alley",
+   "color": null,
+   "to": null,
+   "scale": 1.0,
+   "shot": "sh35",
+   "auto": true
+  },
+  {
+   "kind": "whoosh_trail",
+   "t": 40.4583,
+   "dur": 0.925,
+   "at": "cup",
+   "who": null,
+   "set": "town_square",
+   "color": null,
+   "to": null,
+   "scale": 1.0,
+   "shot": "sh22",
+   "auto": true
+  },
+  {
+   "kind": "whoosh_trail",
+   "t": 43.4167,
+   "dur": 0.7583,
+   "at": "cup",
+   "who": null,
+   "set": "town_square",
+   "color": null,
+   "to": null,
+   "scale": 1.0,
+   "shot": "sh24",
+   "auto": true
+  },
+  {
+   "kind": "speed_lines",
+   "t": 59.39,
+   "dur": 5.224,
+   "at": "ethan.chest",
+   "who": "ethan",
+   "set": "town_alley",
+   "color": null,
+   "to": null,
+   "scale": 1.0,
+   "shot": "sh34",
+   "auto": true
+  },
+  {
+   "kind": "speed_lines",
+   "t": 18.46,
+   "dur": 4.6,
+   "at": "cyclist.chest",
+   "who": "cyclist",
+   "set": "town_street",
+   "color": null,
+   "to": null,
+   "scale": 0.93,
+   "shot": "sh10",
+   "auto": true
+  }
+ ],
+ "music": [
+  {
+   "at": "sh01",
+   "mood": "warm",
+   "t": 0.0
+  },
+  {
+   "at": "sh10",
+   "mood": "playful",
+   "t": 18.46
+  },
+  {
+   "at": "sh25",
+   "mood": "distort",
+   "t": 44.62
+  },
+  {
+   "at": "sh26",
+   "mood": "dread",
+   "t": 46.6
+  },
+  {
+   "at": "sh30",
+   "mood": "chase",
+   "t": 52.99
+  },
+  {
+   "at": "sh38",
+   "mood": "hush",
+   "t": 64.38
+  },
+  {
+   "at": "sh44",
+   "mood": "dread",
+   "t": 71.62
+  }
+ ],
+ "notes": [
+  "scene sc1 at town_square afternoon: 0.00-18.46s",
+  "sh13: rewind takes back 10 s of world time; the scene shows 6.01 s of it (before the scene's first frame everything stood where it starts)",
+  "scene sc2 at town_street afternoon: 18.46-31.87s",
+  "sh20: rewind takes back 10 s of world time; the scene shows 4.46 s of it (before the scene's first frame everything stood where it starts)",
+  "scene sc3 at town_square afternoon: 31.87-39.76s",
+  "sh23: rewind takes back 10 s of world time; the scene shows 1.77 s of it (before the scene's first frame everything stood where it starts)",
+  "scene sc4 at town_square afternoon: 39.76-46.60s",
+  "sh30: rewind takes back 10 s of world time; the scene shows 7.24 s of it (before the scene's first frame everything stood where it starts)",
+  "scene sc5 at town_crossing dusk: 46.60-59.39s",
+  "sh37: rewind takes back 10 s of world time; the scene shows 4.74 s of it (before the scene's first frame everything stood where it starts)",
+  "scene sc6 at town_alley dusk: 59.39-74.57s",
+  "scene sc7 at town_street night: 74.57-89.11s",
+  "scene sc8 at town_square afternoon: 89.11-97.37s",
+  "dress town_square: took out dz20_plaza_w_park_bench (ethan passes there at 0.9s)",
+  "vfx: 19 automatic effects (marks, trails, landings, speed lines)"
+ ],
+ "rewinds": [
+  {
+   "t0": 24.47,
+   "t1": 26.17,
+   "s0": 18.46,
+   "world": 6.01,
+   "span": 10.0,
+   "who": "ethan",
+   "free": [
+    "cup",
+    "ethan"
+   ],
+   "unaffected": [
+    "shadow",
+    "watch"
+   ],
+   "set": "town_street",
+   "shot": "sh13",
+   "scene": "sc2",
+   "world_back": 10.0
+  },
+  {
+   "t0": 36.33,
+   "t1": 37.73,
+   "s0": 31.87,
+   "world": 4.46,
+   "span": 10.0,
+   "who": "ethan",
+   "free": [
+    "cup",
+    "ethan"
+   ],
+   "unaffected": [
+    "shadow",
+    "watch"
+   ],
+   "set": "town_square",
+   "shot": "sh20",
+   "scene": "sc3",
+   "world_back": 10.0
+  },
+  {
+   "t0": 41.53,
+   "t1": 42.83,
+   "s0": 39.76,
+   "world": 1.77,
+   "span": 10.0,
+   "who": "ethan",
+   "free": [
+    "cup",
+    "ethan"
+   ],
+   "unaffected": [
+    "shadow",
+    "watch"
+   ],
+   "set": "town_square",
+   "shot": "sh23",
+   "scene": "sc4",
+   "world_back": 10.0
+  },
+  {
+   "t0": 53.84,
+   "t1": 55.44,
+   "s0": 46.6,
+   "world": 7.24,
+   "span": 10.0,
+   "who": "ethan",
+   "free": [
+    "ethan"
+   ],
+   "unaffected": [
+    "shadow",
+    "watch"
+   ],
+   "set": "town_crossing",
+   "shot": "sh30",
+   "scene": "sc5",
+   "world_back": 10.0
+  },
+  {
+   "t0": 64.13,
+   "t1": 65.53,
+   "s0": 59.39,
+   "world": 4.74,
+   "span": 10.0,
+   "who": "ethan",
+   "free": [
+    "ethan"
+   ],
+   "unaffected": [
+    "shadow",
+    "watch"
+   ],
+   "set": "town_alley",
+   "shot": "sh37",
+   "scene": "sc6",
+   "world_back": 10.0
+  },
+  {
+   "t0": 67.42,
+   "t1": 68.22,
+   "s0": 65.92,
+   "world": 1.5,
+   "span": 1.5,
+   "who": "ethan",
+   "free": [
+    "ethan"
+   ],
+   "unaffected": [
+    "shadow",
+    "watch"
+   ],
+   "set": "town_alley",
+   "shot": "sh40",
+   "scene": "sc6",
+   "world_back": 1.5
+  },
+  {
+   "t0": 69.62,
+   "t1": 70.42,
+   "s0": 68.12,
+   "world": 1.5,
+   "span": 1.5,
+   "who": "ethan",
+   "free": [
+    "ethan"
+   ],
+   "unaffected": [
+    "shadow",
+    "watch"
+   ],
+   "set": "town_alley",
+   "shot": "sh42",
+   "scene": "sc6",
+   "world_back": 1.5
+  }
+ ]
+}

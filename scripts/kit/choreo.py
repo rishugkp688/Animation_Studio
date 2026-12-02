@@ -330,3 +330,122 @@ def closest_pass(plan, ref, perf, t0, t1, step=1 / 48):
     if best is None:
         return None
     return best[0], best[1], speed_of(plan, ref, best[0])
+
+
+# ---------------------------------------------------------------------------------------------
+# World clocks: selective time reversal ("do": "rewind").
+#
+# Every performer and prop evaluates its own timeline at its *world time* w(t), a piecewise-linear
+# function of film time t. Without a rewind w(t) = t. A rewind pressed at film time a, lasting d
+# seconds on screen and taking back `span` seconds of world time, adds to every affected clock:
+#   - the reverse window [a, a + d): w runs backwards from w(a) to w(a - span) (what was on screen
+#     between a - span and a, played backwards, compressed into d);
+#   - after it, either a *replay* (the deterministic world runs its own past again from w(a - span):
+#     extras, vehicles, the cyclist) or a *free* restart (w(t) = t: the person who remembers, given
+#     new actions by the screenplay from a + d on, starting where they stood at a - span).
+# Things excepted (a being outside time) keep w(t) = t. Rewinds compose: a second rewind reverses
+# what the first one put on screen. Clocks end at the scene's end (w(t) = t after it).
+
+class Clock:
+    """w(t) as sorted pieces (t0, t1, w0, slope); identity outside every piece."""
+
+    def __init__(self):
+        self.pieces = []
+
+    def __bool__(self):
+        return bool(self.pieces)
+
+    def __call__(self, t):
+        for (t0, t1, w0, k) in self.pieces:
+            if t0 <= t < t1:
+                return w0 + k * (t - t0)
+        return t
+
+    def rewind(self, a, d, s0, mode="replay", end=None):
+        """Reverse [s0, a] into [a, a + d), then replay from w(s0) (or run free) until `end`."""
+        if d <= 0 or a <= s0:
+            raise ValueError("a rewind needs a positive duration and something to take back")
+        b = a + d
+        end = b + 1e6 if end is None else end
+        k = (a - s0) / d                       # world seconds taken back per screen second
+        old = list(self.pieces)
+        old_w = self.__call__
+        w_s0 = old_w(s0)
+        # the old clock over [s0, a] as pieces (identity gaps included), mapped into [a, b)
+        cuts = sorted({s0, a} | {p[0] for p in old if s0 < p[0] < a} | {p[1] for p in old if s0 < p[1] < a})
+        rev = []
+        for u0, u1 in zip(cuts, cuts[1:]):
+            if u1 - u0 < 1e-9:
+                continue
+            um = 0.5 * (u0 + u1)
+            piece = next((p for p in old if p[0] <= um < p[1]), None)
+            slope = piece[3] if piece else 1.0
+            w_u1 = (piece[2] + piece[3] * (u1 - piece[0])) if piece else u1
+            # display time where src = u1 is a + (a - u1) / k; w there is w_old(u1); slope -k * old
+            rev.append((a + (a - u1) / k, a + (a - u0) / k, w_u1, -k * slope))
+        rev.sort()
+        keep = [(t0, min(t1, a), w0, s) for (t0, t1, w0, s) in old if t0 < a]
+        after = [(b, end, w_s0, 1.0)] if mode == "replay" else []
+        self.pieces = [p for p in keep if p[1] - p[0] > 1e-9] + rev + after
+
+    def close(self, end):
+        """Nothing a rewind did lasts past `end` (the scene's end)."""
+        self.pieces = [(t0, min(t1, end), w0, k) for (t0, t1, w0, k) in self.pieces if t0 < end]
+
+    def reversed_at(self, t):
+        return any(t0 <= t < t1 and k < 0 for (t0, t1, _, k) in self.pieces)
+
+    def display_times(self, w):
+        """Film times at which world time `w` is shown running forward (sound events)."""
+        out = []
+        cover = []
+        for (t0, t1, w0, k) in self.pieces:
+            cover.append((t0, t1))
+            if k > 0 and w0 - 1e-9 <= w <= w0 + k * (t1 - t0) + 1e-9:
+                t = t0 + (w - w0) / k
+                if t0 <= t < t1:
+                    out.append(t)
+        if not any(t0 <= w < t1 for (t0, t1) in cover):
+            out.append(w)               # identity there
+        return sorted(out)
+
+
+def warped(arg=0):
+    """Decorator for a timeline method `f(self, ..., t, ...)`: a public call takes film time and is
+    evaluated at the owner's world time. Inside that evaluation, a call on another performer or
+    prop at the same moment (another actor's anchor, a held prop's holder) is evaluated at *that*
+    thing's own world time for the same film frame: a watch outside time stays in the hand of a
+    man whose body runs backwards, and the hand follows the watch."""
+    def deco(fn):
+        def wrapper(self, *args, **kw):
+            clock = getattr(self, "clock", None)
+            stage = getattr(self, "stage", None)
+            if stage is None:
+                return fn(self, *args, **kw)
+            args = list(args)
+            frame = getattr(stage, "_world", None)
+            if frame is not None:
+                film_t, seen = frame
+                t = args[arg]
+                if any(abs(t - w) < 1e-9 for w in seen):
+                    t2 = clock(film_t) if clock else film_t
+                    if abs(t2 - t) > 1e-9:
+                        seen.add(t2)
+                        args[arg] = t2
+                return fn(self, *args, **kw)
+            if not getattr(stage, "_any_clock", False):
+                return fn(self, *args, **kw)       # no rewind in this film: film time is world time
+            film_t = args[arg]
+            w = clock(film_t) if clock else film_t
+            args[arg] = w
+            stage._world = (film_t, {w, film_t})
+            try:
+                return fn(self, *args, **kw)
+            finally:
+                stage._world = None
+        wrapper.__name__ = fn.__name__
+        wrapper.__doc__ = fn.__doc__
+        wrapper.raw = fn
+        return wrapper
+    return deco
+

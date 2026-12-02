@@ -14,6 +14,7 @@ import bisect
 import math
 
 from . import mathx as mx
+from .choreo import Clock, warped
 from .rig import Body, joint_matrices, points, aim_euler, limb_dir
 
 FPS = 24
@@ -401,6 +402,7 @@ class Performer:
         self.secondary = True   # overlap and settle after stops and turns (SECONDARY_*)
         self._walks = {}
         self.state = None       # running end state while compiling
+        self.clock = Clock()    # world time per film time (kit/choreo.py: rewinds)
 
     # ------------------------------------------------------------ compile API
     def place(self, t, pos, yaw, floor=0.0, posture="stand", seat=None, where=None):
@@ -548,6 +550,16 @@ class Performer:
         self.moods.append((t, spec))
         self.moods.sort(key=lambda x: x[0])
 
+    @warped(0)
+    def outfit_at(self, t):
+        """The outfit worn at t (scene wardrobe, then any "wear" action; a rewind undoes a change)."""
+        cur = "default"
+        for (t0, nm) in sorted(self.outfits, key=lambda x: x[0]):
+            if t0 <= t + 1e-9:
+                cur = nm
+        return cur
+
+    @warped(0)
     def mood_at(self, t):
         """The mood spec in force at t (None: neutral)."""
         cur = None
@@ -578,6 +590,7 @@ class Performer:
         """End state of everything before `seg`; reconstructed by replaying."""
         return seg.data.get("a")
 
+    @warped(0)
     def where(self, t):
         st = None
         for seg in self.segments:
@@ -585,6 +598,7 @@ class Performer:
                 st = seg.data["state"].get("where")
         return st
 
+    @warped(0)
     def base(self, t):
         """Locomotion/posture layer: root, pelvis and leg targets. No gestures."""
         b = self.body
@@ -731,6 +745,7 @@ class Performer:
             st["posture"] = "stand"
         return st
 
+    @warped(0)
     def base_pose(self, t):
         """The pose of the base layer only (no gestures or gaze), cached: what other actors and
         held props are allowed to depend on without recursion."""
@@ -743,6 +758,7 @@ class Performer:
             cache[key] = None if p is None else {"points": p["points"], "mats": p["mats"], "yaw": p["yaw"]}
         return cache[key]
 
+    @warped(1)
     def anchor(self, name, t):
         """A world point from the base layer only (no gestures or gaze), safe for other actors to target."""
         bp = self.base_pose(t)
@@ -855,6 +871,7 @@ class Performer:
             return None
         return (SECONDARY_ARM * yf, SECONDARY_ARM_SIDE * yl, -SECONDARY_NOD * yf, -SECONDARY_HEAD_YAW * yy)
 
+    @warped(0)
     def pose(self, t, gestures=True, look=True):
         bs = self.base(t)
         if bs is None:

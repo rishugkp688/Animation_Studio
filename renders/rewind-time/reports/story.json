@@ -1,0 +1,53 @@
+{
+ "errors": [],
+ "warns": [
+  "the emotional line flips fewer than twice; consider a reversal before the climax",
+  "fewer than 2.5 locations per minute; consider another place to move the story",
+  "picture: line n01 names 'gave' but does not show it on purpose: The watch giving time back is shown by the rewinds that follow, not by a hand-over."
+ ],
+ "facts": {
+  "locations": 4,
+  "scenes": 8,
+  "shots": 54,
+  "beats": 7,
+  "shot_sizes": [
+   "cu",
+   "ecu",
+   "ews",
+   "fs",
+   "insert",
+   "mcu",
+   "ms",
+   "ots",
+   "pov",
+   "two",
+   "ws"
+  ],
+  "lead_expressions": [
+   "annoyed",
+   "confused",
+   "determined",
+   "excited",
+   "furious",
+   "happy",
+   "horror",
+   "laugh",
+   "nervous",
+   "proud",
+   "realise",
+   "scared",
+   "shock",
+   "smirk",
+   "surprise",
+   "suspicious",
+   "teary",
+   "ugly_cry",
+   "worried"
+  ],
+  "duration": 97.37,
+  "shots_per_minute": 33.3,
+  "longest_shot": 3.89,
+  "words_per_minute": 41.3,
+  "picture_waivers": 1
+ }
+}

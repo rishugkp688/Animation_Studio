@@ -14,6 +14,27 @@ from .sets import Set
 SUNSET = dict(sky=("#6A78B8", "#FFB27A"), strength=1.1, sun=dict(elev=15, azim=200, color="#FFA860", power=5.5),
               rig=dict(key="#FFC08A", rim="#FFB070", fill="#8A96C8", key_w=85, rim_w=200, fill_w=14, haze=0.005, world=0.85, exposure=0.3))
 
+# The same town at other hours (a film that drains its town of warmth scene by scene): a warm
+# afternoon with the lamps off, a cold dusk, and night with only the lamps.
+AFTERNOON = dict(sky=("#78ACE2", "#FFE0AE"), strength=1.25, sun=dict(elev=34, azim=215, color="#FFD69A", power=5.0),
+                 rig=dict(key="#FFE0B0", rim="#FFE9C8", fill="#9FB4D8", key_w=60, rim_w=150, fill_w=14, haze=0.003, world=0.95, exposure=0.15))
+DUSK = dict(sky=("#3C4878", "#C9877A"), strength=0.85, sun=dict(elev=4, azim=200, color="#FF7E5A", power=2.0),
+            rig=dict(key="#A9B8E0", rim="#FF9C70", fill="#4A5A8E", key_w=85, rim_w=190, fill_w=14, haze=0.01, world=0.7, exposure=0.4))
+NIGHT = dict(sky=("#141E3A", "#2A3860"), strength=0.6, sun=dict(elev=40, azim=120, color="#8FA6E0", power=0.35),
+             rig=dict(key="#9FB2E8", rim="#FFB57A", fill="#38466E", key_w=90, rim_w=210, fill_w=16, haze=0.015, world=0.65, exposure=0.55))
+LAMP_PREFIXES = ("lamp",)
+
+
+def _hours(s):
+    """Give a finished town set its other times: the street lamps are off in the afternoon."""
+    lamps = {lt["name"]: 0 for lt in s.lights if lt.get("name", "").startswith(LAMP_PREFIXES)}
+    base = s.times["sunset"].get("lights", {})
+    s.times["afternoon"] = dict(AFTERNOON, lights=dict(base, **lamps))
+    s.times["dusk"] = dict(DUSK, lights=dict(base))
+    s.times["night"] = dict(NIGHT, lights=dict(base))
+    return s
+
+
 SHOP_COLOURS = ["#E9C9A0", "#C9DCE6", "#EED1C4", "#D6E3C3", "#F2E2B0", "#D9C4E0"]
 
 
@@ -250,4 +271,91 @@ def granny_house():
     return s
 
 
-LIBRARY = {"town_street": town_street, "town_park": town_park, "town_crossing": town_crossing, "granny_house": granny_house}
+def town_alley():
+    """A narrow alley between the backs of the shops: brick walls 4 m apart, closed back doors,
+    bins and crates, two lamps on brackets (`alley_lamp0`, `alley_lamp1`, `alley_lamp2`: switch or "flicker"
+    them per shot). It runs along X from the market end (x = -12, mark `alley_in`) to a corner
+    (x = 12, mark `alley_end`). The same town, behind the street."""
+    s = _town_set("town_alley", "Alley behind the shops (sunset)")
+    s.surface, s.reverb = "concrete", (0.9, 0.12)
+    s.bounds = (-14, -1.6, 14, 1.6)
+    s.box("ground", -45, -6, -0.05, 45, 6, 0.0, "cobble:#77736C", solid=False, nav=False)
+    s.box("gutter", -45, -0.08, 0.0, 45, 0.08, 0.004, "concrete:#5E5B55", solid=False, nav=False)
+    for side, y in (("n", 2.1), ("s", -2.1)):
+        sg = 1 if y > 0 else -1
+        s.box(f"wall_{side}", -16, y, 0.0, 16, y + sg * 0.4, 6.0, "brick:#8A4A3A", cut=(0, -sg))
+        for i, x in enumerate((-9.0, -2.0, 5.0, 11.0)):
+            xx = x + (1.5 if side == "s" else 0.0)
+            s.add(f"backdoor_{side}{i}", "box", (xx, y - sg * 0.03, 1.05), (1.0, 0.06, 2.1), "paint:#3A4A5A" if i % 2 else "paint:#5A3A2E",
+                  solid=False, bevel=0.01)
+            s.add(f"step_{side}{i}", "box", (xx, y - sg * 0.18, 0.06), (1.2, 0.3, 0.12), "concrete:#9A968E", solid=False)
+            s.add(f"window_{side}{i}", "box", (xx + 1.6, y - sg * 0.02, 3.4), (0.9, 0.05, 1.1), "glass:#1E2630", solid=False)
+        for i, x in enumerate((-12.5, -5.5, 1.5, 8.5)):
+            s.add(f"pipe_{side}{i}", "cyl", (x, y - sg * 0.08, 3.0), (0.05, 0, 6.0), "metal:#5A5E62", solid=False)
+    s.add("end_wall", "box", (16.2, 0, 3.0), (0.4, 4.6, 6.0), "brick:#7A4234")
+    # a lamp over the far end lights the end wall: whoever stands at the end is a silhouette
+    s.add("alley_lamp3.glass", "box", (14.0, 1.55, 3.4), (0.22, 0.22, 0.3), "emit:#FFE2B8:8", solid=False, glow="alley_lamp3")
+    s.light(name="alley_lamp3", type="point", at=(14.6, 0.6, 3.2), color="#FFE2B8", power=1600, radius=0.12)
+    for i, x in enumerate((-7.0, 0.5, 8.0)):
+        name = f"alley_lamp{i}"
+        s.add(name + ".arm", "box", (x, 1.75, 3.25), (0.08, 0.6, 0.06), "iron:#1F2226", solid=False)
+        s.add(name + ".glass", "box", (x, 1.5, 3.05), (0.22, 0.22, 0.3), "emit:#FFD9A0:8", solid=False, glow=name)
+        s.add(name + ".cap", "cone", (x, 1.5, 3.25), (0.18, 0.03, 0.12), "iron:#1F2226", solid=False)
+        s.light(name=name, type="point", at=(x, 1.4, 2.95), color="#FFD9A0", power=1400, radius=0.12)
+    # moonlight spilling down between the roofs (named: "moon" can be switched off)
+    s.light(name="moon", type="area", at=(0, 0, 7.0), rot=(0, 0, 0), size=8.0, color="#7F96D8", power=900)
+    place_model(s, "bin0", "trash_can", -3.6, 1.55)
+    place_model(s, "bin1", "trash_can", 9.5, -1.55)
+    for i, (x, y, z, yaw) in enumerate(((2.6, 1.55, 0.0, 10), (3.15, 1.55, 0.0, -6), (2.85, 1.55, 0.5, 4), (-9.8, -1.5, 0.0, 20))):
+        place_model(s, f"crate{i}", "wooden_crate", x, y, z=z, yaw=yaw)
+    s.mark("alley_in", -11.0, 0.0, -90)
+    s.mark("alley_mid", 0.0, 0.0, -90)
+    s.mark("alley_end", 11.0, 0.0, 90)
+    s.zone("alley", "path", (-13.0, -1.2, 13.0, 1.2))
+    s.points["alley_far"] = (12.0, 0.0, 1.4)
+    return s
+
+
+def town_square():
+    """The town square: a stone fountain in the middle of a paved plaza, shops on the north side,
+    the main road along the south edge (near lane y = -6.0, traffic heading +X) with a bus stop.
+    Marks: `fountain_s` (south of the fountain), `kerb_w`, `kerb_e`, `bus_stop`."""
+    s = _town_set("town_square", "Town square with the fountain (sunset)")
+    s.bounds = (-16, -9.5, 16, 7.0)
+    s.box("plaza", -45, -4.2, -0.05, 45, 30, PAVING, "pavers:#D2C8B6", solid=False, nav=False)
+    road_x(s, "road", -11.4, -4.4, zebra=(-9.0,))
+    s.box("kerb", -45, -4.4, 0.0, 45, -4.25, KERB, "concrete:#B9B6AE", solid=False, nav=False)
+    sidewalk_x(s, "walk_s", -11.4, -14.0)
+    for i, (x, sign) in enumerate(((-14.0, "CAFE"), (-8.0, "BAKERY"), (-2.0, "BOOKS"), (4.0, "CLOCKS"), (10.0, "FLOWERS"), (16.0, "TOYS"))):
+        shop(s, f"shop{i}", x, 10.0, sign, SHOP_COLOURS[(i + 1) % len(SHOP_COLOURS)], awning=["#2F7A5D", "#C9553F", "#2F5D8C"][i % 3])
+    place_model(s, "fountain", "fountain", 0.0, 2.5)
+    for i, x in enumerate((-6.0, 6.0)):
+        place_model(s, f"bench{i}", "park_bench", x, 4.8, yaw=180)
+    for i, (x, y) in enumerate(((-11.0, 1.0), (11.0, 1.0))):
+        place_model(s, f"tree{i}", "tree_oak", x, y, yaw=40 * i, scale=0.9)
+    lamps_x(s, "lamp", -4.0, (-12.0, -3.0, 6.0, 14.0))
+    place_model(s, "bin", "trash_can", 3.0, -3.7)
+    place_model(s, "busstop", "signpost", -5.5, -3.8, yaw=0)
+    place_model(s, "sign", "street_sign", 9.0, -3.8, yaw=0)
+    s.zone("plaza_n", "sidewalk", (-15.0, 5.5, 15.0, 7.0), facing=180)
+    s.zone("plaza_w", "sidewalk", (-15.0, -3.6, -4.0, 0.0), facing=0)
+    s.zone("plaza_e", "sidewalk", (4.0, -3.6, 15.0, 0.0), facing=0)
+    s.keep_clear += [(-45, -11.5, 45, -4.3), (-2.0, -4.3, 2.0, 0.6)]
+    s.mark("fountain_s", 0.0, -0.4, 0)
+    s.mark("kerb_w", -6.0, -3.4, 90)
+    s.mark("kerb_e", 6.0, -3.4, -90)
+    s.mark("bus_stop", -5.0, -3.2, 180)
+    s.points["fountain_top"] = (0.0, 2.5, 1.9)
+    return s
+
+
+def _with_hours(fn):
+    def build():
+        return _hours(fn())
+    build.__doc__ = fn.__doc__
+    build.__name__ = fn.__name__
+    return build
+
+
+LIBRARY = {k: _with_hours(f) for k, f in {"town_street": town_street, "town_park": town_park, "town_crossing": town_crossing,
+                                           "granny_house": granny_house, "town_alley": town_alley, "town_square": town_square}.items()}

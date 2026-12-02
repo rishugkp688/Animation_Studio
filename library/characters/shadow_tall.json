@@ -1,0 +1,21 @@
+{
+ "desc": "An unnaturally tall, thin, faceless figure: black from head to foot, no hair, no features",
+ "tags": ["shadow", "horror", "monster", "faceless", "tall", "slender", "figure"],
+ "name": "The Shadow",
+ "role": "A being outside time: never speaks above a whisper, never hurries",
+ "voice_hint": "a dry, close whisper",
+ "scale": 1.42,
+ "build": 0.78,
+ "walk_style": "heavy",
+ "look": {
+  "skin": "#09090B",
+  "outfits": {
+   "default": {
+    "top": {"style": "tee", "color": "#0B0B0D", "trim": "#0B0B0D"},
+    "pants": "#0B0B0D",
+    "shoes": "#0B0B0D"
+   }
+  }
+ },
+ "start_expr": {"base": "neutral", "eyes": "closed", "brows": "none", "mouth": "flat"}
+}

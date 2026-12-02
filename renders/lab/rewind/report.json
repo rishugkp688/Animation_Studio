@@ -1,0 +1,63 @@
+{
+ "plan": {
+  "duration": 9.5,
+  "frames": 228,
+  "shots": [
+   "sh01",
+   "sh02"
+  ],
+  "beats": [],
+  "shot_beats": {
+   "sh01": null,
+   "sh02": null
+  },
+  "scratch_timing": true,
+  "digest": "846903c0775c4bfc"
+ },
+ "effort": {
+  "shots": 2,
+  "coords": 10,
+  "coords_per_shot": 5.0,
+  "abs_times": 5,
+  "abs_times_per_shot": 2.5,
+  "hand_placed": 0,
+  "fields": 43,
+  "fields_per_shot": 21.5
+ },
+ "qc": {
+  "errors": 0,
+  "warns": 2,
+  "error_rules": {},
+  "warn_rules": {
+   "camera.solve": 2
+  },
+  "issues": [
+   {
+    "rule": "camera.solve",
+    "severity": "warn",
+    "shot": "sh02",
+    "t0": 5.0,
+    "t1": 5.0,
+    "msg": "kid face out of frame at t=5.02"
+   },
+   {
+    "rule": "camera.solve",
+    "severity": "warn",
+    "shot": "sh02",
+    "t0": 5.0,
+    "t1": 5.0,
+    "msg": "kid face out of frame at t=5.75"
+   }
+  ]
+ },
+ "seconds": {
+  "compile": 6.03,
+  "qc": 1.36,
+  "total": 7.51
+ },
+ "expect": {
+  "rules": [],
+  "missing": []
+ },
+ "ok": true
+}

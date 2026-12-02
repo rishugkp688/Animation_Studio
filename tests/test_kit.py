@@ -1421,7 +1421,8 @@ class Library(unittest.TestCase):
         from kit import hair
         for cid, c in lib.characters().items():
             look = c["look"]
-            self.assertIn(look["hair"]["style"], hair.STYLES, cid)
+            if "hair" in look:      # a faceless figure (shadow_tall) is bald
+                self.assertIn(look["hair"]["style"], hair.STYLES, cid)
             for acc in look.get("accessories", []):
                 mid = acc if isinstance(acc, str) else acc["model"]
                 self.assertTrue(lib.model(mid).get("attach"), f"{cid}: {mid} is not wearable")
@@ -2451,6 +2452,97 @@ class ProbeFindings(unittest.TestCase):
         inside = [m for m in qc.run(plan, step=2, window=(sh["t0"], sh["t1"]), shot_checks=False).merged()
                   if m["rule"] == "camera.inside"]
         self.assertTrue(inside)
+
+
+class TimeReversal(unittest.TestCase):
+    """Selective time reversal ("do": "rewind", kit/choreo.Clock): the world plays backwards, then
+    re-runs its own past; the presser starts again where he stood; a thing outside time never moves back."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.plan = compile_plan(json.loads((ROOT / "tests/lab/rewind.json").read_text()))
+        cls.rw = cls.plan.rewinds[0]
+
+    def test_clock_reverses_then_replays_and_composes(self):
+        from kit.choreo import Clock
+        c = Clock()
+        c.rewind(10.0, 2.0, 4.0, mode="replay")
+        self.assertAlmostEqual(c(9.0), 9.0)
+        self.assertAlmostEqual(c(10.0), 10.0)
+        self.assertAlmostEqual(c(11.0), 7.0)        # halfway back: 6 s taken back over 2 s
+        self.assertAlmostEqual(c(12.0), 4.0)        # the world re-runs from where it was
+        self.assertAlmostEqual(c(13.5), 5.5)
+        self.assertEqual(c.display_times(5.5), [5.5, 13.5])
+        c.rewind(14.0, 1.0, 11.0, mode="replay")    # a second rewind reverses what the first put on screen
+        self.assertAlmostEqual(c(14.0), 6.0)
+        self.assertAlmostEqual(c(15.0), c(11.0))
+        f = Clock()
+        f.rewind(10.0, 2.0, 4.0, mode="free")
+        self.assertAlmostEqual(f(12.5), 12.5)       # the one who remembers runs on in film time
+        f.close(11.0)
+        self.assertAlmostEqual(f(11.5), 11.5)
+
+    def test_everyone_is_back_where_they_were_and_the_figure_is_not(self):
+        P, R, rw = self.plan.stage.performers, self.plan.stage.props, self.rw
+        t0, t1, s0 = rw["t0"], rw["t1"], rw["s0"]
+        for who in ("kid", "passer"):
+            a, b = P[who].pose(s0)["root"], P[who].pose(t1 + 1e-3)["root"]
+            self.assertLess(math.dist(a[:2], b[:2]), 0.05, who)
+        self.assertLess(math.dist(R["car"].xf(s0)[1], R["car"].xf(t1 + 1e-3)[1]), 0.05)
+        # halfway through the window things are where they were halfway back in time
+        mid = (t0 + t1) / 2
+        self.assertLess(math.dist(P["passer"].pose(mid)["root"], P["passer"].pose((t0 + s0) / 2)["root"]), 0.05)
+        # the figure keeps its own time: it never goes back to where it stood earlier
+        f = P["figure"]
+        self.assertFalse(f.clock)
+        self.assertLess(f.pose(t1)["root"][0], f.pose(s0)["root"][0] - 1.0)
+        # the world replays (the passer walks the same walk again), the kid is free and stands still here
+        self.assertLess(math.dist(P["passer"].pose(t1 + 2.0)["root"], P["passer"].pose(s0 + 2.0)["root"]), 0.05)
+        self.assertIn("kid", rw["free"])
+        self.assertIn("cup", rw["free"])            # what he holds goes with him
+
+    def test_qc_does_not_call_the_reversal_a_snap_or_a_slide(self):
+        rep = qc.run(self.plan, step=1, window=(self.rw["t0"] - 0.5, self.rw["t1"] + 0.5), shot_checks=False).merged()
+        bad = [m for m in rep if m["rule"] in ("motion.pop", "feet.slide") and m["severity"] == "error"]
+        self.assertEqual(bad, [])
+
+    def test_a_rewind_undoes_a_costume_change_and_runs_clockwork_backwards(self):
+        sp = json.loads((ROOT / "tests/lab/rewind.json").read_text())
+        sp["cast"]["kid"]["look"] = {"outfits": {"default": {"top": {"style": "hoodie", "color": "#2F6FB5"}},
+                                                 "stained": {"top": {"style": "hoodie", "color": "#6E5A44"}}}}
+        sp["props"]["watch"] = {"model": "pocket_watch"}
+        sp["scenes"][0]["props"]["watch"] = {"held_by": "kid", "hands": "l"}
+        sp["scenes"][0]["shots"][0]["act"].append({"who": "kid", "t": 3.0, "do": "wear", "outfit": "stained"})
+        plan = compile_plan(sp)
+        kid, w, rw = plan.stage.performers["kid"], plan.stage.props["watch"], plan.rewinds[0]
+        self.assertEqual(kid.outfit_at(4.0), "stained")
+        self.assertEqual(kid.outfit_at(rw["t1"] + 0.5), "default")       # the stain is undone
+        a0 = w.spin_angle("hand_min", rw["t0"] - 0.1)
+        a1 = w.spin_angle("hand_min", (rw["t0"] + rw["t1"]) / 2)
+        self.assertGreater(w.spin_angle("hand_min", rw["t0"] - 0.1), w.spin_angle("hand_min", rw["t0"] - 1.0))
+        self.assertLess(a1, a0)             # clockwork turns in world time: a rewind turns it back
+
+    def test_place_makes_a_figure_vanish_and_appear_without_a_pop(self):
+        sp = json.loads((ROOT / "tests/lab/rewind.json").read_text())
+        sp["scenes"][0]["shots"][0]["act"] += [{"who": "figure", "t": 4.0, "do": "place", "off": True}]
+        sp["scenes"][0]["shots"][1]["act"] = [a for a in sp["scenes"][0]["shots"][1]["act"] if a["who"] != "figure"]
+        sp["scenes"][0]["shots"][1]["act"].append({"who": "figure", "t": 2.5, "do": "place", "at": [0.0, 4.6], "yaw": 180})
+        plan = compile_plan(sp)
+        f = plan.stage.performers["figure"]
+        self.assertIsNone(f.pose(4.5)["where"])
+        self.assertLess(math.dist(f.pose(8.0)["root"][:2], plan.sets["town_street"].world((0.0, 4.6))), 0.05)
+        rep = qc.run(plan, step=1, window=(3.5, 8.5), shot_checks=False).merged()
+        self.assertEqual([m for m in rep if m["rule"] == "motion.pop" and m["severity"] == "error"], [])
+
+    def test_directing_a_replaying_extra_is_an_error(self):
+        from kit.layout import CompileError
+        sp = json.loads((ROOT / "tests/lab/rewind.json").read_text())
+        sp["scenes"][0]["shots"][1]["act"].append({"who": "passer", "t": "@rw.end+0.5", "do": "walk", "to": [0.0, 1.5]})
+        with self.assertRaises(CompileError) as e:
+            compile_plan(sp)
+        self.assertIn("free", str(e.exception))
+        sp["scenes"][0]["shots"][1]["act"][0]["free"] = ["passer"]
+        compile_plan(sp)
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

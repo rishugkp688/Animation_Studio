@@ -317,3 +317,105 @@ def flower_bed(m):
         h = 0.18 + 0.1 * ((k * 13) % 5) / 5
         m.tube([(x, y, 0.13), (x, y, 0.13 + h)], 0.004, "leaf:#4E8B3A", smooth=0)
         m.sphere(0.03, f"plastic:{cols[(k * 3) % 5]}", loc=(x, y, 0.13 + h), scale=(1, 1, 0.6))
+
+
+@model("city_bus", "vehicle", "Yellow city bus with long windows, a door and big wheels",
+       tags=["bus", "city", "street", "road", "drive", "transport"], solid=True,
+       points={"front": (0, -4.6, 1.5), "rear": (0, 4.6, 1.5), "door": (-1.3, -3.0, 1.0)},
+       collide=[(0, 0, 1.6, 2.6, 9.2, 3.2)],
+       variants={"color": "#E8B43A"},
+       spin={f"spin_{i}{'rl'[j]}": {"at": (sx * 1.15, y, 0.55), "axis": "x", "r": 0.55}
+             for i, y in enumerate((-3.0, 3.0)) for j, sx in enumerate((-1, 1))})
+def city_bus(m, color="#E8B43A"):
+    C = f"carpaint:{color}"
+    for i, y in enumerate((-3.0, 3.0)):
+        for j, sx in enumerate((-1, 1)):
+            with m.part(f"spin_{i}{'rl'[j]}"):
+                m.cyl(0.55, 0.38, "rubber:#1C1917", loc=(sx * 1.15, y, 0.55), rot=(0, 90, 0), base=False, bevel=0.06)
+                m.cyl(0.28, 0.39, "metal:#B9BEC4", loc=(sx * 1.16, y, 0.55), rot=(0, 90, 0), base=False, bevel=0.03)
+                for k in range(6):
+                    a = 2 * math.pi * k / 6
+                    m.cyl(0.035, 0.03, "metal:#5A5E62", loc=(sx * 1.35, y + 0.15 * math.cos(a), 0.55 + 0.15 * math.sin(a)), rot=(0, 90, 0), base=False)
+    m.box((2.6, 9.2, 2.75), C, loc=(0, 0, 0.45), base=True, bevel=0.22, segs=3)
+    m.box((2.62, 9.22, 0.35), "carpaint:#2E3236", loc=(0, 0, 0.45), base=True, bevel=0.12, segs=2)
+    m.box((2.62, 9.22, 0.12), "carpaint:#FFFFFF", loc=(0, 0, 1.38), base=True, bevel=0.03)
+    # windows down both sides, a windscreen, a rear window, a door on the kerb side (-X)
+    for sx in (-1, 1):
+        for k in range(6):
+            y = -3.1 + k * 1.32
+            if sx < 0 and k == 0:
+                continue
+            m.box((0.06, 1.12, 1.05), "glass:#2A3A4A", loc=(sx * 1.3, y, 1.62), base=True, bevel=0.04)
+    m.box((0.06, 1.3, 2.2), "glass:#33475A", loc=(-1.3, -3.6, 0.6), base=True, bevel=0.04)
+    m.box((0.07, 0.04, 2.2), "metal:#2A2A2A", loc=(-1.31, -3.6, 0.6), base=True, bevel=0)
+    m.box((2.3, 0.06, 1.4), "glass:#2A3A4A", loc=(0, -4.61, 1.45), base=True, bevel=0.05)
+    m.box((2.0, 0.06, 0.8), "glass:#2A3A4A", loc=(0, 4.61, 1.75), base=True, bevel=0.05)
+    m.box((1.6, 0.08, 0.32), "emit:#FFB347:3", loc=(0, -4.62, 2.82), base=True, bevel=0.03)
+    for sx in (-1, 1):
+        m.sphere(0.15, "emit:#FFF2D0:4", loc=(sx * 0.95, -4.62, 0.95), scale=(1, 0.4, 0.8))
+        m.sphere(0.12, "emit:#FF3030:2", loc=(sx * 0.95, 4.62, 0.95), scale=(1, 0.4, 0.8))
+        m.box((0.06, 0.3, 0.22), "metal:#2A2A2A", loc=(sx * 1.4, -4.4, 2.2), bevel=0.02)
+    m.box((2.4, 0.12, 0.3), "metal:#2A2A2A", loc=(0, -4.65, 0.5), bevel=0.04)
+
+
+@model("market_stall", "outdoor", "Market stall: a cloth-covered table under a striped awning on four poles",
+       tags=["stall", "market", "shop", "vendor", "antique", "street"], solid=True, surface=0.92,
+       points={"surface": (0, -0.1, 0.92), "front": (0, -0.6, 0.92), "awning": (0, 0, 2.35)},
+       variants={"stripe": "#B3262E", "cloth": "#5A2A6E"},
+       collide=[(0, 0, 0.46, 2.0, 0.9, 0.92), (-0.98, -0.55, 1.2, 0.08, 0.08, 2.4), (0.98, -0.55, 1.2, 0.08, 0.08, 2.4),
+                (-0.98, 0.5, 1.2, 0.08, 0.08, 2.4), (0.98, 0.5, 1.2, 0.08, 0.08, 2.4)])
+def market_stall(m, stripe="#B3262E", cloth="#5A2A6E"):
+    m.box((2.0, 0.9, 0.06), "wood:#8A5B3C", loc=(0, 0, 0.86), base=True, bevel=0.01)
+    m.box((2.04, 0.94, 0.62), f"fabric:{cloth}", loc=(0, 0, 0.3), base=True, bevel=0.02)
+    m.box((2.06, 0.02, 0.1), "fabric:#D9B45A", loc=(0, -0.47, 0.82), base=True, bevel=0.005)
+    for sx in (-0.98, 0.98):
+        for y in (-0.55, 0.5):
+            m.cyl(0.035, 2.4, "wood:#6E4730", loc=(sx, y, 0.0), segs=10)
+    # the awning: sloping stripes, front edge scalloped
+    for k in range(9):
+        x = -1.05 + k * 0.2625
+        col = f"fabric:{stripe}" if k % 2 == 0 else "fabric:#F4F0E8"
+        m.box((0.2625, 1.4, 0.03), col, loc=(x + 0.131, -0.05, 2.28), rot=(-22, 0, 0), bevel=0.0)
+        m.sphere(0.13, col, loc=(x + 0.131, -0.72, 2.12), scale=(1, 0.12, 0.6))
+    # antiques: a brass lamp, books, a vase, a little clock, a box
+    m.lathe([(0, 0), (0.08, 0), (0.03, 0.04), (0.02, 0.22), (0.1, 0.3), (0.0, 0.34)], "metal:#C9A24A", loc=(-0.75, 0.15, 0.92), segs=16)
+    for k, c in enumerate(("#7A2E2E", "#2E4A7A", "#3E6A3A")):
+        m.box((0.28, 0.2, 0.05), f"paint:{c}", loc=(-0.35, 0.2, 0.92 + 0.05 * k), rot=(0, 0, 8 * k), base=True, bevel=0.005)
+    m.lathe([(0, 0), (0.06, 0), (0.09, 0.08), (0.05, 0.2), (0.06, 0.24), (0, 0.24)], "ceramic:#3D6E9E", loc=(0.75, 0.15, 0.92), segs=20)
+    m.box((0.22, 0.14, 0.12), "wood:#5A3B28", loc=(0.4, 0.22, 0.92), base=True, bevel=0.01)
+    m.box((0.18, 0.1, 0.02), "metal:#C9A24A", loc=(0.4, 0.22, 1.04), base=True, bevel=0.004)
+    # a hanging sign
+    m.box((0.7, 0.03, 0.22), "wood:#D9C9A8", loc=(0, -0.66, 1.88), base=True, bevel=0.01)
+    m.box((0.5, 0.032, 0.03), "paint:#5A3B28", loc=(0, -0.66, 1.98), base=True, bevel=0)
+
+
+@model("wooden_crate", "outdoor", "Wooden slatted crate", tags=["crate", "box", "market", "alley", "stack"],
+       grip={"two": [(-0.26, 0, 0.3), (0.26, 0, 0.3)]}, hold="upright", points={"top": (0, 0, 0.5)})
+def wooden_crate(m):
+    W = "wood:#A7774A"
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            m.box((0.05, 0.05, 0.5), "wood:#7A5232", loc=(sx * 0.225, sy * 0.225, 0), base=True, bevel=0.005)
+    for z in (0.04, 0.2, 0.36):
+        for sy in (-1, 1):
+            m.box((0.5, 0.025, 0.11), W, loc=(0, sy * 0.237, z), base=True, bevel=0.004)
+            m.box((0.025, 0.5, 0.11), W, loc=(sy * 0.237, 0, z), base=True, bevel=0.004)
+    m.box((0.48, 0.48, 0.02), "wood:#8A5B3C", loc=(0, 0, 0.0), base=True, bevel=0.0)
+
+
+@model("puddle", "outdoor", "A dark muddy puddle on the ground", tags=["puddle", "mud", "water", "rain", "road"])
+def puddle(m):
+    m.blob(0.7, "water:#4A4436", loc=(0, 0, 0.0), scale=(1.3, 0.8, 0.012), noise=0.25, seed=5, subdiv=3, freq=1.6)
+    m.blob(0.5, "water:#3A362C", loc=(0.2, -0.05, 0.002), scale=(1.1, 0.7, 0.012), noise=0.3, seed=9, subdiv=3, freq=2.0)
+
+
+@model("fountain", "outdoor", "Round stone fountain with a basin of water and a tiered spout",
+       tags=["fountain", "square", "plaza", "water", "town"], solid=True, points={"top": (0, 0, 1.9), "water": (0, 0, 0.5)},
+       collide=[(0, 0, 0.3, 2.6, 2.6, 0.6), (0, 0, 1.0, 0.5, 0.5, 2.0)])
+def fountain(m):
+    m.lathe([(0, 0), (1.3, 0), (1.3, 0.55), (1.18, 0.6), (1.12, 0.12), (0, 0.12)], "stone:#9A968E", segs=40)
+    m.cyl(1.12, 0.02, "water:#4F7F99", loc=(0, 0, 0.46), segs=40)
+    m.lathe([(0, 0), (0.22, 0), (0.16, 0.2), (0.12, 1.2), (0.0, 1.2)], "stone:#8C8A86", loc=(0, 0, 0.1), segs=20)
+    m.lathe([(0, 0), (0.55, 0.0), (0.6, 0.12), (0.5, 0.16), (0, 0.06)], "stone:#9A968E", loc=(0, 0, 1.2), segs=28)
+    m.cyl(0.48, 0.02, "water:#5A8AA6", loc=(0, 0, 1.3), segs=28)
+    m.lathe([(0, 0), (0.08, 0), (0.05, 0.3), (0.12, 0.42), (0, 0.5)], "stone:#8C8A86", loc=(0, 0, 1.3), segs=16)

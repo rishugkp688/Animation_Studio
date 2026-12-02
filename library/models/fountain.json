@@ -1,0 +1,100 @@
+{
+ "id": "fountain",
+ "category": "outdoor",
+ "desc": "Round stone fountain with a basin of water and a tiered spout",
+ "tags": [
+  "fountain",
+  "square",
+  "plaza",
+  "water",
+  "town"
+ ],
+ "hold": null,
+ "solid": true,
+ "surface": null,
+ "attach": null,
+ "grip": null,
+ "points": {
+  "top": [
+   0,
+   0,
+   1.9
+  ],
+  "water": [
+   0,
+   0,
+   0.5
+  ]
+ },
+ "seats": [],
+ "collide": [
+  [
+   0,
+   0,
+   0.3,
+   2.6,
+   2.6,
+   0.6
+  ],
+  [
+   0,
+   0,
+   1.0,
+   0.5,
+   0.5,
+   2.0
+  ]
+ ],
+ "variants": {},
+ "inside": null,
+ "handle": null,
+ "spin": null,
+ "rig": null,
+ "bbox": [
+  [
+   -1.3,
+   -1.3,
+   0.0
+  ],
+  [
+   1.3,
+   1.3,
+   1.8
+  ]
+ ],
+ "size": [
+  2.6,
+  2.6,
+  1.8
+ ],
+ "polys": 660,
+ "builder": "outdoor.fountain",
+ "fingerprint": "a98523ae86a4",
+ "license": {
+  "source": "own",
+  "spdx": "own",
+  "author": "Blocky Studio procedural builder outdoor.fountain",
+  "url": null
+ },
+ "style": "blocky",
+ "placement": {
+  "on": "floor",
+  "clearance": 0.3,
+  "indoor": false,
+  "outdoor": true,
+  "zones": [
+   "sidewalk",
+   "lawn"
+  ],
+  "near": [],
+  "avoid": [
+   "door",
+   "doorstep"
+  ],
+  "scale": [
+   0.9,
+   1.1
+  ]
+ },
+ "affordances": {}
+}

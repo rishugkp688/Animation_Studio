@@ -1,0 +1,3211 @@
+{
+ "title": "The Man Who Could Rewind Time",
+ "logline": "A reckless young man buys a pocket watch that takes back ten seconds, uses it for spilt coffee and a missed bin, and learns that the faceless thing watching him is the only part of the world that never goes back.",
+ "theme": "Every second you take back comes at a price.",
+ "audience": "Instagram Reels / TikTok, phone in hand.",
+ "style": "roblox-r6",
+ "look": "cinematic",
+ "fps": 24,
+ "narrator": "ethan",
+ "vfx": "auto",
+ "_brief": "Creator's brief (2026-12-01), not a world-rule story: selective time reversal as a reusable engine capability (\"do\": \"rewind\"), a being outside time, a town that empties.",
+ "cast": {
+  "ethan": {
+   "name": "Ethan",
+   "scale": 1.0,
+   "build": 1.0,
+   "look": {
+    "skin": "#E2B48C",
+    "hair": {
+     "style": "messy",
+     "color": "#4A2E1E"
+    },
+    "outfits": {
+     "default": {
+      "top": {
+       "style": "hoodie",
+       "color": "#2F6FB5",
+       "trim": "#E8E2D6"
+      },
+      "pants": "#2C2F38",
+      "shoes": "#F1F1F1"
+     },
+     "stained": {
+      "top": {
+       "style": "hoodie",
+       "color": "#6E5A44",
+       "trim": "#E8E2D6"
+      },
+      "pants": "#2C2F38",
+      "shoes": "#F1F1F1"
+     },
+     "muddy": {
+      "top": {
+       "style": "hoodie",
+       "color": "#2F6FB5",
+       "trim": "#E8E2D6"
+      },
+      "pants": "#5E4B36",
+      "shoes": "#5E4B36"
+     }
+    }
+   }
+  },
+  "merchant": {
+   "preset": "grandpa_kind",
+   "name": "The Merchant",
+   "look": {
+    "outfits": {
+     "default": {
+      "top": {
+       "style": "cardigan",
+       "color": "#6E4A2E",
+       "trim": "#3E2A1A"
+      },
+      "pants": "#3A3228",
+      "shoes": "#2A2018"
+     }
+    }
+   }
+  },
+  "shadow": {
+   "preset": "shadow_tall",
+   "name": "The Shadow"
+  },
+  "cyclist": {
+   "preset": "teen_maya",
+   "name": "Cyclist"
+  },
+  "walker": {
+   "preset": "dad_tired",
+   "name": "Pedestrian"
+  },
+  "customer": {
+   "name": "Customer",
+   "scale": 1.0,
+   "look": {
+    "skin": "#C98E68",
+    "hair": {
+     "style": "short",
+     "color": "#1F1A18"
+    },
+    "outfits": {
+     "default": {
+      "top": {
+       "style": "hoodie",
+       "color": "#3E8A4F",
+       "trim": "#E8E2D6"
+      },
+      "pants": "#3A3F4A",
+      "shoes": "#E0E0E0"
+     }
+    }
+   }
+  },
+  "ghost": {
+   "name": "Ethan's shadow",
+   "scale": 1.0,
+   "look": {
+    "skin": "#0A0A0D",
+    "hair": {
+     "style": "messy",
+     "color": "#0A0A0D"
+    },
+    "outfits": {
+     "default": {
+      "top": {
+       "style": "hoodie",
+       "color": "#0A0A0D",
+       "trim": "#0A0A0D"
+      },
+      "pants": "#0A0A0D",
+      "shoes": "#0A0A0D"
+     }
+    }
+   },
+   "start_expr": {
+    "base": "neutral",
+    "eyes": "closed",
+    "brows": "none",
+    "mouth": "flat"
+   }
+  }
+ },
+ "voices": {
+  "ethan": {
+   "engine": "qwen3",
+   "speaker": "aiden",
+   "seed": 2201,
+   "instruct": "A curious, slightly cocky young man in his early twenties, natural and quick, every word clear."
+  },
+  "ethan_scared": {
+   "engine": "qwen3",
+   "speaker": "aiden",
+   "seed": 2207,
+   "instruct": "A young man terrified and breathless, pleading, voice cracking, every word clear."
+  },
+  "merchant": {
+   "engine": "qwen3",
+   "speaker": "ryan",
+   "seed": 2213,
+   "instruct": "An old antique seller, low and knowing, a little amused. Natural pace, no long pauses, every word clear."
+  },
+  "shadow": {
+   "engine": "qwen3",
+   "speaker": "ryan",
+   "seed": 2221,
+   "instruct": "A dry, close, cold whisper right into someone's ear. Two words, slow."
+  },
+  "customer": {
+   "engine": "qwen3",
+   "speaker": "aiden",
+   "seed": 2231,
+   "instruct": "A different young man, casual and curious, every word clear."
+  }
+ },
+ "props": {
+  "watch": {
+   "model": "pocket_watch",
+   "scale": 1.9
+  },
+  "cracked": {
+   "model": "pocket_watch",
+   "variant": {
+    "cracks": 3
+   },
+   "scale": 1.9
+  },
+  "cup": {
+   "model": "coffee_cup"
+  },
+  "bike": {
+   "model": "bicycle"
+  },
+  "car": {
+   "model": "car",
+   "variant": {
+    "color": "#C23B30"
+   }
+  },
+  "bus": {
+   "model": "city_bus"
+  },
+  "crate_a": {
+   "model": "wooden_crate"
+  },
+  "crate_b": {
+   "model": "wooden_crate"
+  }
+ },
+ "dress": {
+  "town_square": {
+   "items": [
+    {
+     "name": "stall",
+     "model": "market_stall",
+     "at": [
+      -8.0,
+      0.6
+     ],
+     "yaw": 0
+    },
+    {
+     "name": "puddle",
+     "model": "puddle",
+     "at": [
+      2.0,
+      -5.0
+     ],
+     "yaw": 0
+    },
+    {
+     "model": "wooden_crate",
+     "at": [
+      -9.6,
+      0.9
+     ],
+     "yaw": 12
+    },
+    {
+     "model": "wooden_crate",
+     "at": [
+      -6.4,
+      0.9
+     ],
+     "yaw": -8
+    },
+    {
+     "model": "flower_bed",
+     "at": [
+      -12.5,
+      5.6
+     ],
+     "yaw": 0
+    }
+   ],
+   "life": {
+    "walkers": 2,
+    "seed": 4
+   },
+   "foreground": "off"
+  },
+  "town_street": {
+   "life": {
+    "walkers": 2,
+    "seed": 2
+   },
+   "foreground": "off"
+  }
+ },
+ "lines": [
+  {
+   "id": "n01",
+   "who": "ethan",
+   "kind": "vo",
+   "text": "Ten seconds. That's all it ever gave me back.",
+   "not_shown": {
+    "gave": "The watch giving time back is shown by the rewinds that follow, not by a hand-over."
+   }
+  },
+  {
+   "id": "d01",
+   "who": "ethan",
+   "kind": "dialogue",
+   "text": "Does this thing even work?"
+  },
+  {
+   "id": "d02",
+   "who": "merchant",
+   "kind": "dialogue",
+   "text": "Press it, and you'll get ten seconds back."
+  },
+  {
+   "id": "d03",
+   "who": "ethan",
+   "kind": "dialogue",
+   "text": "Seriously?"
+  },
+  {
+   "id": "d04",
+   "who": "merchant",
+   "kind": "dialogue",
+   "text": "But time never gives anything away for free."
+  },
+  {
+   "id": "d05",
+   "who": "ethan",
+   "kind": "dialogue",
+   "text": "You've got to be kidding me."
+  },
+  {
+   "id": "d06",
+   "who": "ethan",
+   "kind": "dialogue",
+   "text": "No way..."
+  },
+  {
+   "id": "d07",
+   "who": "ethan",
+   "kind": "dialogue",
+   "text": "Best purchase ever."
+  },
+  {
+   "id": "d08",
+   "who": "ethan",
+   "kind": "dialogue",
+   "text": "What the hell?"
+  },
+  {
+   "id": "d09",
+   "who": "ethan",
+   "voice": "ethan_scared",
+   "kind": "dialogue",
+   "text": "Stop! Please, stop!"
+  },
+  {
+   "id": "d10",
+   "who": "ethan",
+   "voice": "ethan_scared",
+   "kind": "dialogue",
+   "text": "Just one more time..."
+  },
+  {
+   "id": "d11",
+   "who": "shadow",
+   "kind": "dialogue",
+   "text": "Time's up."
+  },
+  {
+   "id": "d12",
+   "who": "customer",
+   "kind": "dialogue",
+   "text": "Does this thing even work?"
+  },
+  {
+   "id": "d13",
+   "who": "merchant",
+   "kind": "dialogue",
+   "text": "Press it, and you'll get ten seconds back."
+  }
+ ],
+ "beats": [
+  {
+   "id": "hook",
+   "purpose": "A busy square; a watch whose hands run backwards; a merchant's warning.",
+   "emotion": 1
+  },
+  {
+   "id": "first",
+   "purpose": "Spilt coffee taken back: the world runs backwards and he steps aside.",
+   "emotion": 3
+  },
+  {
+   "id": "play",
+   "purpose": "He plays with time: a puddle dodged, a bin shot made. Something is watching.",
+   "emotion": 4
+  },
+  {
+   "id": "wrong",
+   "purpose": "The figure vanishes behind a bus; he rewinds and it is on his side of the road.",
+   "emotion": -2
+  },
+  {
+   "id": "chase",
+   "purpose": "Every rewind brings it one step closer.",
+   "emotion": -4
+  },
+  {
+   "id": "price",
+   "purpose": "One more time: the lights die, a hand on his shoulder.",
+   "emotion": -5
+  },
+  {
+   "id": "button",
+   "purpose": "The next customer; Ethan is a shadow under the stall.",
+   "emotion": -3
+  }
+ ],
+ "setups": [
+  {
+   "id": "line",
+   "setup": "sh03",
+   "payoff": "sh44",
+   "note": "'Does this thing even work?' asked again by the next customer."
+  },
+  {
+   "id": "price",
+   "setup": "sh07",
+   "payoff": "sh41",
+   "note": "'Time never gives anything away for free' -> 'Time's up.'"
+  },
+  {
+   "id": "figure",
+   "setup": "sh17",
+   "payoff": "sh27",
+   "note": "A black figure far down the street; later it never goes back with the world."
+  }
+ ],
+ "music": [
+  {
+   "at": "sh01",
+   "mood": "warm"
+  },
+  {
+   "at": "sh10",
+   "mood": "playful"
+  },
+  {
+   "at": "sh25",
+   "mood": "distort"
+  },
+  {
+   "at": "sh26",
+   "mood": "dread"
+  },
+  {
+   "at": "sh30",
+   "mood": "chase"
+  },
+  {
+   "at": "sh38",
+   "mood": "hush"
+  },
+  {
+   "at": "sh44",
+   "mood": "dread"
+  }
+ ],
+ "scenes": [
+  {
+   "id": "sc1",
+   "set": "town_square",
+   "time": "afternoon",
+   "beat": "hook",
+   "ambience": "town",
+   "weather": [
+    "leaves",
+    "shafts"
+   ],
+   "grade": {
+    "saturation": 1.15
+   },
+   "cast": {
+    "ethan": {
+     "at": [
+      -13.0,
+      -2.9
+     ],
+     "yaw": 70
+    },
+    "merchant": {
+     "at": [
+      -8.0,
+      1.5
+     ],
+     "yaw": 0
+    },
+    "walker": {
+     "at": [
+      -2.0,
+      -3.0
+     ],
+     "yaw": -90
+    }
+   },
+   "props": {
+    "watch": {
+     "on": "stall.surface",
+     "at": [
+      0.3,
+      -0.2
+     ],
+     "yaw": 180
+    },
+    "car": {
+     "at": [
+      -24.0,
+      -6.2
+     ],
+     "yaw": 90
+    }
+   },
+   "start_expr": {
+    "ethan": "happy",
+    "merchant": "calm"
+   },
+   "shots": [
+    {
+     "id": "sh01",
+     "dur": 2.52,
+     "lines": [
+      {
+       "id": "n01",
+       "at": 0.1,
+       "spill": true
+      }
+     ],
+     "show": "A sunny market square: people, a car on the road, a young man in a blue jacket strolling past the stalls.",
+     "intent": {
+      "purpose": "establish",
+      "attention": "ethan",
+      "feel": "joyful",
+      "space": "dense",
+      "with": [
+       "car",
+       "walker"
+      ]
+     },
+     "cam": {
+      "size": "ws",
+      "on": "ethan",
+      "move": "crane_down",
+      "side": 35,
+      "lens": 24
+     },
+     "act": [
+      {
+       "who": "ethan",
+       "t": 0.0,
+       "do": "walk",
+       "to": [
+        -7.75,
+        -0.55
+       ],
+       "dur": 4.6,
+       "direct": true,
+       "face": [
+        -7.7,
+        0.4
+       ],
+       "look": "stall.surface"
+      },
+      {
+       "who": "car",
+       "t": 0.0,
+       "do": "move",
+       "to": [
+        40.0,
+        -6.2
+       ],
+       "dur": 9.0,
+       "ease": "none",
+       "sfx": "truck"
+      },
+      {
+       "who": "walker",
+       "t": 0.0,
+       "do": "walk",
+       "to": [
+        -12.0,
+        -3.2
+       ],
+       "dur": 9.0
+      }
+     ]
+    },
+    {
+     "id": "sh02",
+     "dur": 1.8,
+     "show": "He stops at an antique stall: a gold pocket watch glints on the table.",
+     "intent": {
+      "purpose": "follow",
+      "attention": "ethan",
+      "with": [
+       "watch"
+      ]
+     },
+     "cam": {
+      "size": "ms",
+      "on": "ethan",
+      "side": -40,
+      "move": "track"
+     },
+     "act": [
+      {
+       "who": "ethan",
+       "t": 0.6,
+       "expr": "surprise",
+       "look": "watch"
+      },
+      {
+       "who": "ethan",
+       "t": 0.4,
+       "do": "fx",
+       "kind": "magic_sparkle",
+       "at": "watch.face",
+       "dur": 1.4
+      }
+     ]
+    },
+    {
+     "id": "sh03",
+     "beat": "hook",
+     "lines": [
+      {
+       "id": "d01",
+       "at": 0.9
+      }
+     ],
+     "show": "He picks the watch up: 'Does this thing even work?'",
+     "intent": {
+      "purpose": "react",
+      "attention": "ethan"
+     },
+     "cam": {
+      "size": "mcu",
+      "on": "ethan",
+      "side": 25,
+      "move": "push"
+     },
+     "act": [
+      {
+       "who": "ethan",
+       "t": 0.0,
+       "do": "pick_up",
+       "prop": "watch",
+       "spot": "out",
+       "hands": "r"
+      }
+     ]
+    },
+    {
+     "id": "sh04",
+     "dur": 1.62,
+     "show": "Close on the watch in his palm: its hands are running backwards.",
+     "intent": {
+      "purpose": "insert",
+      "attention": "watch"
+     },
+     "cam": {
+      "size": "insert",
+      "at": "watch.face",
+      "yaw": "point",
+      "dist": 0.42,
+      "height": "top",
+      "move": "track"
+     },
+     "act": [
+      {
+       "who": "ethan",
+       "t": 0.0,
+       "do": "hold",
+       "prop": "watch",
+       "spot": "out",
+       "tilt": 90,
+       "blend": 0.3,
+       "look": "watch"
+      },
+      {
+       "who": "ethan",
+       "t": 0.1,
+       "do": "sfx",
+       "kind": "ticking",
+       "dur": 1.7
+      }
+     ]
+    },
+    {
+     "id": "sh05",
+     "lines": [
+      {
+       "id": "d02",
+       "at": 0.6
+      }
+     ],
+     "show": "The old merchant slowly looks up from under his brows.",
+     "intent": {
+      "purpose": "react",
+      "attention": "merchant",
+      "feel": "tense"
+     },
+     "cam": {
+      "size": "cu",
+      "on": "merchant",
+      "side": -15,
+      "height": "slight_low",
+      "move": "push"
+     },
+     "act": [
+      {
+       "who": "merchant",
+       "t": 0.0,
+       "look": "watch"
+      },
+      {
+       "who": "merchant",
+       "t": 0.4,
+       "look": "ethan",
+       "expr": {
+        "base": "calm",
+        "brows": "skeptical"
+       }
+      }
+     ]
+    },
+    {
+     "id": "sh06",
+     "lines": [
+      {
+       "id": "d03",
+       "at": 0.2
+      }
+     ],
+     "show": "Ethan grins, not believing a word.",
+     "intent": {
+      "purpose": "react",
+      "attention": "ethan"
+     },
+     "cam": {
+      "size": "ots",
+      "on": [
+       "merchant",
+       "ethan"
+      ],
+      "move": "drift"
+     },
+     "act": [
+      {
+       "who": "ethan",
+       "t": 0.0,
+       "expr": "excited",
+       "look": "merchant",
+       "do": "laugh",
+       "dur": 1.0,
+       "mask": "upper"
+      }
+     ]
+    },
+    {
+     "id": "sh07",
+     "lines": [
+      {
+       "id": "d04",
+       "at": 0.2
+      }
+     ],
+     "show": "The merchant, quietly: time never gives anything away for free.",
+     "intent": {
+      "purpose": "react",
+      "attention": "merchant",
+      "feel": "tense"
+     },
+     "cam": {
+      "size": "ecu",
+      "on": "merchant",
+      "side": 10,
+      "move": "push"
+     },
+     "act": [
+      {
+       "who": "merchant",
+       "t": 0.2,
+       "expr": "smirk"
+      }
+     ]
+    },
+    {
+     "id": "sh08",
+     "dur": 1.98,
+     "show": "Ethan pays with a smirk and walks off with the watch.",
+     "intent": {
+      "purpose": "follow",
+      "attention": "ethan",
+      "feel": "joyful"
+     },
+     "cam": {
+      "size": "fs",
+      "on": "ethan",
+      "side": -50,
+      "move": "track"
+     },
+     "act": [
+      {
+       "who": "ethan",
+       "t": 0.0,
+       "expr": "smirk",
+       "do": "nod",
+       "dur": 0.6
+      },
+      {
+       "who": "ethan",
+       "t": 0.0,
+       "do": "hold",
+       "prop": "watch",
+       "spot": "carry"
+      },
+      {
+       "who": "ethan",
+       "t": 0.6,
+       "do": "walk",
+       "to": [
+        -3.0,
+        -1.6
+       ],
+       "dur": 2.6,
+       "look": "ahead"
+      },
+      {
+       "who": "merchant",
+       "t": 0.8,
+       "expr": "happy",
+       "look": "ethan"
+      },
+      {
+       "who": "ethan",
+       "t": 0.9,
+       "do": "sfx",
+       "kind": "ticking",
+       "dur": 1.3
+      },
+      {
+       "who": "ethan",
+       "t": 1.1,
+       "do": "sfx",
+       "kind": "whisper"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sc2",
+   "set": "town_street",
+   "time": "afternoon",
+   "beat": "first",
+   "ambience": "town",
+   "weather": [
+    "leaves"
+   ],
+   "grade": {
+    "saturation": 1.1
+   },
+   "cast": {
+    "ethan": {
+     "at": [
+      7.0,
+      6.05
+     ],
+     "yaw": 0
+    },
+    "cyclist": {
+     "at": [
+      -2.5,
+      3.15
+     ],
+     "yaw": 90,
+     "rides": "bike"
+    },
+    "walker": {
+     "at": [
+      2.5,
+      5.6
+     ],
+     "yaw": -90
+    },
+    "shadow": {
+     "at": [
+      26.0,
+      5.4
+     ],
+     "yaw": -90
+    }
+   },
+   "props": {
+    "watch": {
+     "held_by": "ethan",
+     "hands": "l",
+     "spot": "carry"
+    },
+    "cup": {
+     "held_by": "ethan",
+     "hands": "r",
+     "spot": "carry"
+    }
+   },
+   "start_expr": {
+    "ethan": "happy"
+   },
+   "shots": [
+    {
+     "id": "sh10",
+     "dur": 1.8,
+     "show": "Ethan steps out of the cafe with a coffee; a cyclist comes fast along the pavement.",
+     "intent": {
+      "purpose": "follow",
+      "attention": "ethan",
+      "with": [
+       "cyclist",
+       "bike"
+      ]
+     },
+     "cam": {
+      "size": "fs",
+      "on": "ethan",
+      "side": 30,
+      "move": "track"
+     },
+     "act": [
+      {
+       "who": "ethan",
+       "t": 0.0,
+       "do": "walk",
+       "to": [
+        7.5,
+        4.45
+       ],
+       "dur": 2.0,
+       "face": 0
+      },
+      {
+       "who": "cyclist",
+       "t": 0.0,
+       "do": "ride",
+       "to": [
+        18.0,
+        3.15
+       ],
+       "dur": 4.6,
+       "ease": "none",
+       "bell": 1.2,
+       "cue": "bike"
+      },
+      {
+       "who": "walker",
+       "t": 0.0,
+       "do": "walk",
+       "to": [
+        -3.0,
+        5.6
+       ],
+       "dur": 6.0
+      }
+     ]
+    },
+    {
+     "id": "sh11",
+     "dur": 1.26,
+     "show": "The bike clips him: coffee splashes all over his jacket.",
+     "intent": {
+      "purpose": "climax",
+      "attention": "ethan",
+      "feel": "chaotic",
+      "with": [
+       "cyclist",
+       "bike"
+      ]
+     },
+     "cam": {
+      "size": "fs",
+      "on": "ethan",
+      "side": 55,
+      "move": "static",
+      "shake": 0.35
+     },
+     "act": [
+      {
+       "who": "ethan",
+       "t": 0.25,
+       "do": "react",
+       "to": "cyclist",
+       "as": "look"
+      },
+      {
+       "who": "ethan",
+       "t": 0.3,
+       "do": "fx",
+       "kind": "splash",
+       "at": "cup.top",
+       "dur": 0.7,
+       "color": "#5A3A22"
+      },
+      {
+       "who": "ethan",
+       "t": 0.35,
+       "do": "wear",
+       "outfit": "stained"
+      },
+      {
+       "who": "ethan",
+       "t": 0.3,
+       "expr": "shock"
+      }
+     ]
+    },
+    {
+     "id": "sh12",
+     "lines": [
+      {
+       "id": "d05",
+       "at": 0.3
+      }
+     ],
+     "show": "He looks down at the brown stain: 'You've got to be kidding me.'",
+     "intent": {
+      "purpose": "react",
+      "attention": "ethan"
+     },
+     "cam": {
+      "size": "mcu",
+      "on": "ethan",
+      "side": 20,
+      "move": "drift"
+     },
+     "act": [
+      {
+       "who": "ethan",
+       "t": 0.0,
+       "expr": "annoyed",
+       "look": "cup.top"
+      },
+      {
+       "who": "ethan",
+       "t": 0.9,
+       "look": "cyclist",
+       "expr": "furious"
+      }
+     ]
+    },
+    {
+     "id": "sh13",
+     "dur": 1.35,
+     "show": "He remembers the watch, lifts it and presses the button.",
+     "intent": {
+      "purpose": "insert",
+      "attention": "watch"
+     },
+     "cam": {
+      "size": "insert",
+      "at": "watch.face",
+      "yaw": "point",
+      "dist": 0.42,
+      "height": "top",
+      "move": "track"
+     },
+     "act": [
+      {
+       "who": "ethan",
+       "t": 0.0,
+       "do": "hold",
+       "prop": "watch",
+       "spot": "out",
+       "tilt": 90,
+       "look": "watch",
+       "expr": "determined"
+      },
+      {
+       "who": "ethan",
+       "t": 0.95,
+       "do": "rewind",
+       "dur": 1.7,
+       "except": [
+        "shadow",
+        "watch"
+       ],
+       "cue": "rw1"
+      },
+      {
+       "who": "ethan",
+       "t": 0.95,
+       "do": "fx",
+       "kind": "shockwave",
+       "at": "watch.face",
+       "dur": 0.6
+      }
+     ]
+    },
+    {
+     "id": "sh14",
+     "dur": 1.6,
+     "show": "Time runs backwards: the coffee flies back into the cup, the bike rolls back, people walk backwards.",
+     "intent": {
+      "purpose": "transition",
+      "attention": "ethan",
+      "feel": "chaotic",
+      "with": [
+       "cyclist",
+       "bike",
+       "walker"
+      ]
+     },
+     "cam": {
+      "size": "ws",
+      "on": "ethan",
+      "side": -35,
+      "move": "orbit",
+      "arc": 30
+     },
+     "act": [
+      {
+       "who": "shadow",
+       "t": 0.0,
+       "look": "ethan"
+      }
+     ],
+     "hold": "the world itself moves backwards; the camera only circles"
+    },
+    {
+     "id": "sh15",
+     "dur": 2.16,
+     "show": "Back at the cafe door, clean again, he steps aside and the bike whizzes past.",
+     "intent": {
+      "purpose": "follow",
+      "attention": "ethan",
+      "with": [
+       "cyclist",
+       "bike"
+      ]
+     },
+     "cam": {
+      "size": "fs",
+      "on": "ethan",
+      "side": 35,
+      "move": "track"
+     },
+     "act": [
+      {
+       "who": "ethan",
+       "t": "@rw1.end+0.1",
+       "do": "walk",
+       "to": [
+        7.2,
+        5.3
+       ],
+       "dur": 1.0,
+       "face": 0,
+       "expr": "excited",
+       "look": "cyclist",
+       "direct": true
+      }
+     ]
+    },
+    {
+     "id": "sh16",
+     "lines": [
+      {
+       "id": "d06",
+       "at": 0.25
+      }
+     ],
+     "show": "He laughs, amazed: 'No way...'",
+     "intent": {
+      "purpose": "react",
+      "attention": "ethan",
+      "feel": "joyful"
+     },
+     "cam": {
+      "size": "mcu",
+      "on": "ethan",
+      "side": -20,
+      "move": "push"
+     },
+     "act": [
+      {
+       "who": "ethan",
+       "t": 0.0,
+       "expr": "surprise",
+       "look": "watch"
+      },
+      {
+       "who": "ethan",
+       "t": 0.9,
+       "do": "laugh",
+       "dur": 1.1,
+       "mask": "upper",
+       "expr": "laugh"
+      }
+     ]
+    },
+    {
+     "id": "sh17",
+     "dur": 1.44,
+     "show": "Far down the street, almost unnoticeable, a tall black figure stands still.",
+     "intent": {
+      "purpose": "reveal",
+      "attention": "shadow",
+      "feel": "tense",
+      "space": "negative"
+     },
+     "cam": {
+      "size": "ots",
+      "on": [
+       "ethan",
+       "shadow"
+      ],
+      "move": "push"
+     },
+     "act": [
+      {
+       "who": "shadow",
+       "t": 0.0,
+       "look": "ethan"
+      },
+      {
+       "who": "ethan",
+       "t": 0.0,
+       "do": "sfx",
+       "kind": "tick"
+      }
+     ],
+     "hold": "the figure does not move: that is the point"
+    }
+   ]
+  },
+  {
+   "id": "sc3",
+   "set": "town_square",
+   "time": "afternoon",
+   "beat": "play",
+   "ambience": "town",
+   "weather": [
+    "leaves"
+   ],
+   "cast": {
+    "ethan": {
+     "at": [
+      -2.0,
+      -3.3
+     ],
+     "yaw": 90
+    },
+    "walker": {
+     "at": [
+      6.0,
+      -1.0
+     ],
+     "yaw": -90
+    }
+   },
+   "props": {
+    "watch": {
+     "held_by": "ethan",
+     "hands": "l",
+     "spot": "carry"
+    },
+    "cup": {
+     "held_by": "ethan",
+     "hands": "r",
+     "spot": "carry"
+    },
+    "car": {
+     "at": [
+      -22.0,
+      -6.2
+     ],
+     "yaw": 90
+    }
+   },
+   "start_expr": {
+    "ethan": "happy"
+   },
+   "later": "a little later, he has wandered back across the square",
+   "shots": [
+    {
+     "id": "sh18",
+     "dur": 1.62,
+     "show": "Ethan strolls along the kerb past a muddy puddle; a car is coming.",
+     "intent": {
+      "purpose": "follow",
+      "attention": "ethan",
+      "with": [
+       "car",
+       "walker"
+      ]
+     },
+     "cam": {
+      "size": "fs",
+      "on": "ethan",
+      "side": -55,
+      "move": "track"
+     },
+     "act": [
+      {
+       "who": "ethan",
+       "t": 0.0,
+       "do": "walk",
+       "to": [
+        1.8,
+        -3.5
+       ],
+       "dur": 2.8
+      },
+      {
+       "who": "car",
+       "t": 0.0,
+       "do": "move",
+       "to": [
+        30.0,
+        -6.2
+       ],
+       "dur": 6.5,
+       "ease": "none",
+       "sfx": "truck"
+      },
+      {
+       "who": "walker",
+       "t": 0.0,
+       "do": "walk",
+       "to": [
+        -6.0,
+        -1.2
+       ],
+       "dur": 9.0
+      }
+     ]
+    },
+    {
+     "id": "sh19",
+     "dur": 1.44,
+     "show": "The car hits the puddle and muddy water splashes his trousers.",
+     "intent": {
+      "purpose": "climax",
+      "attention": "ethan",
+      "feel": "chaotic",
+      "with": [
+       "car"
+      ]
+     },
+     "cam": {
+      "size": "ws",
+      "on": "ethan",
+      "side": -80,
+      "height": "low",
+      "move": "static",
+      "shake": 0.5
+     },
+     "act": [
+      {
+       "who": "ethan",
+       "t": 0.45,
+       "do": "fx",
+       "kind": "splash",
+       "at": [
+        2.0,
+        -4.6,
+        0.1
+       ],
+       "dur": 0.7,
+       "color": "#5E4B36",
+       "scale": 2.0
+      },
+      {
+       "who": "ethan",
+       "t": 0.5,
+       "do": "wear",
+       "outfit": "muddy"
+      },
+      {
+       "who": "ethan",
+       "t": 0.5,
+       "do": "react",
+       "to": "car",
+       "as": "look"
+      }
+     ]
+    },
+    {
+     "id": "sh20",
+     "dur": 1.62,
+     "show": "He looks down at his trousers, smirks, and presses the watch.",
+     "intent": {
+      "purpose": "react",
+      "attention": "ethan"
+     },
+     "cam": {
+      "size": "mcu",
+      "on": "ethan",
+      "side": 25,
+      "move": "push"
+     },
+     "act": [
+      {
+       "who": "ethan",
+       "t": 0.0,
+       "look": [
+        1.8,
+        -3.7,
+        0.3
+       ],
+       "expr": "smirk"
+      },
+      {
+       "who": "ethan",
+       "t": 0.6,
+       "do": "hold",
+       "prop": "watch",
+       "spot": "out",
+       "tilt": 90,
+       "look": "watch"
+      },
+      {
+       "who": "ethan",
+       "t": 1.4,
+       "do": "rewind",
+       "dur": 1.4,
+       "except": [
+        "shadow",
+        "watch"
+       ],
+       "cue": "rw2"
+      }
+     ]
+    },
+    {
+     "id": "sh21",
+     "lines": [
+      {
+       "id": "d07",
+       "at": 1.9
+      }
+     ],
+     "show": "Time reverses; this time he steps back from the kerb and the car splashes nothing. 'Best purchase ever.'",
+     "intent": {
+      "purpose": "follow",
+      "attention": "ethan",
+      "with": [
+       "car",
+       "walker"
+      ]
+     },
+     "cam": {
+      "size": "ws",
+      "on": "ethan",
+      "side": -30,
+      "move": "track"
+     },
+     "act": [
+      {
+       "who": "ethan",
+       "t": "@rw2.end+0.4",
+       "do": "walk",
+       "to": [
+        -2.5,
+        -1.9
+       ],
+       "dur": 1.0,
+       "direct": true,
+       "expr": "proud"
+      },
+      {
+       "who": "ethan",
+       "t": "@rw2.end+2.0",
+       "do": "fx",
+       "kind": "splash",
+       "at": [
+        2.0,
+        -4.6,
+        0.1
+       ],
+       "dur": 0.7,
+       "color": "#5E4B36",
+       "scale": 2.0
+      },
+      {
+       "who": "ethan",
+       "t": "@rw2.end+2.2",
+       "look": "car",
+       "expr": "excited"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sc4",
+   "set": "town_square",
+   "time": "afternoon",
+   "beat": "play",
+   "ambience": "town",
+   "weather": [
+    "leaves"
+   ],
+   "later": "moments later, by the bin",
+   "grade": {
+    "saturation": 0.95
+   },
+   "cast": {
+    "ethan": {
+     "at": [
+      1.0,
+      -2.6
+     ],
+     "yaw": 60
+    },
+    "walker": {
+     "at": [
+      -6.0,
+      5.6
+     ],
+     "yaw": 90
+    },
+    "shadow": {
+     "at": [
+      3.5,
+      -12.6
+     ],
+     "yaw": 180
+    }
+   },
+   "props": {
+    "watch": {
+     "held_by": "ethan",
+     "hands": "l",
+     "spot": "carry"
+    },
+    "cup": {
+     "held_by": "ethan",
+     "hands": "r",
+     "spot": "out"
+    }
+   },
+   "start_expr": {
+    "ethan": "proud"
+   },
+   "shots": [
+    {
+     "id": "sh22",
+     "dur": 1.62,
+     "show": "He tosses his empty cup at the bin, and misses.",
+     "intent": {
+      "purpose": "follow",
+      "attention": "ethan",
+      "with": [
+       "cup"
+      ]
+     },
+     "cam": {
+      "size": "fs",
+      "on": "ethan",
+      "side": 60,
+      "move": "static"
+     },
+     "act": [
+      {
+       "who": "ethan",
+       "t": 0.2,
+       "do": "throw",
+       "prop": "cup",
+       "to": [
+        3.55,
+        -3.15
+       ],
+       "speed": 4.0,
+       "spin": 0,
+       "cue": "miss"
+      },
+      {
+       "who": "walker",
+       "t": 0.0,
+       "do": "walk",
+       "to": [
+        6.0,
+        5.6
+       ],
+       "dur": 8.0
+      },
+      {
+       "who": "ethan",
+       "t": "@miss.land+0.1",
+       "expr": "annoyed",
+       "look": "cup"
+      }
+     ]
+    },
+    {
+     "id": "sh23",
+     "dur": 1.44,
+     "show": "Click: the cup flies back up into his hand.",
+     "intent": {
+      "purpose": "transition",
+      "attention": "cup",
+      "with": [
+       "ethan"
+      ]
+     },
+     "cam": {
+      "size": "fs",
+      "on": "ethan",
+      "side": 40,
+      "move": "push"
+     },
+     "act": [
+      {
+       "who": "ethan",
+       "t": 0.15,
+       "do": "rewind",
+       "dur": 1.3,
+       "except": [
+        "shadow",
+        "watch"
+       ],
+       "cue": "rw3"
+      }
+     ]
+    },
+    {
+     "id": "sh24",
+     "dur": 1.8,
+     "show": "He throws again; it drops straight in. He celebrates like a champion.",
+     "intent": {
+      "purpose": "climax",
+      "attention": "ethan",
+      "feel": "joyful",
+      "with": [
+       "cup"
+      ]
+     },
+     "cam": {
+      "size": "fs",
+      "on": "ethan",
+      "side": 50,
+      "move": "static"
+     },
+     "act": [
+      {
+       "who": "ethan",
+       "t": 0.1,
+       "do": "throw",
+       "prop": "cup",
+       "to": [
+        3.0,
+        -3.7,
+        0.86
+       ],
+       "speed": 4.0,
+       "spin": 0,
+       "cue": "score"
+      },
+      {
+       "who": "ethan",
+       "t": "@score.land",
+       "do": "fist_pump",
+       "dur": 1.2,
+       "expr": "excited"
+      }
+     ]
+    },
+    {
+     "id": "sh25",
+     "dur": 1.98,
+     "show": "Behind him, across the road, the black figure stands motionless, watching.",
+     "intent": {
+      "purpose": "reveal",
+      "attention": "shadow",
+      "feel": "tense",
+      "with": [
+       "ethan"
+      ]
+     },
+     "cam": {
+      "size": "ots",
+      "on": [
+       "ethan",
+       "shadow"
+      ],
+      "move": "push"
+     },
+     "act": [
+      {
+       "who": "ethan",
+       "t": 0.0,
+       "do": "cheer",
+       "dur": 1.8
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sc5",
+   "set": "town_crossing",
+   "time": "dusk",
+   "beat": "wrong",
+   "ambience": "town_dread",
+   "weather": [
+    {
+     "kind": "dust",
+     "amount": 0.25
+    }
+   ],
+   "grade": {
+    "saturation": 0.6,
+    "exposure": -0.1
+   },
+   "cast": {
+    "ethan": {
+     "at": [
+      8.0,
+      4.0
+     ],
+     "yaw": 0
+    },
+    "shadow": {
+     "at": [
+      8.5,
+      -5.4
+     ],
+     "yaw": 180
+    },
+    "walker": {
+     "at": [
+      14.0,
+      5.2
+     ],
+     "yaw": 90
+    }
+   },
+   "props": {
+    "watch": {
+     "held_by": "ethan",
+     "hands": "l",
+     "spot": "carry"
+    },
+    "bus": {
+     "at": [
+      -30.0,
+      -1.8
+     ],
+     "yaw": 90
+    }
+   },
+   "start_expr": {
+    "ethan": "happy"
+   },
+   "shots": [
+    {
+     "id": "sh26",
+     "lines": [
+      {
+       "id": "d08",
+       "at": 1.0
+      }
+     ],
+     "show": "Ethan's smile fades: across the road the figure is staring at him. 'What the hell?'",
+     "intent": {
+      "purpose": "reveal",
+      "attention": "shadow",
+      "feel": "tense",
+      "with": [
+       "ethan"
+      ]
+     },
+     "cam": {
+      "size": "ots",
+      "on": [
+       "ethan",
+       "shadow"
+      ],
+      "move": "push"
+     },
+     "act": [
+      {
+       "who": "ethan",
+       "t": 0.2,
+       "look": "shadow",
+       "expr": "confused"
+      },
+      {
+       "who": "ethan",
+       "t": 0.9,
+       "expr": "suspicious"
+      },
+      {
+       "who": "bus",
+       "t": 0.0,
+       "do": "move",
+       "to": [
+        40.0,
+        -1.8
+       ],
+       "dur": 7.0,
+       "ease": "none",
+       "sfx": "truck"
+      },
+      {
+       "who": "walker",
+       "t": 0.0,
+       "do": "walk",
+       "to": [
+        17.0,
+        5.2
+       ],
+       "dur": 5.0
+      }
+     ]
+    },
+    {
+     "id": "sh27",
+     "dur": 1.44,
+     "show": "A bus roars past between them and blocks his view.",
+     "intent": {
+      "purpose": "follow",
+      "attention": "bus",
+      "feel": "tense",
+      "with": [
+       "ethan"
+      ]
+     },
+     "cam": {
+      "size": "ws",
+      "on": "ethan",
+      "side": 170,
+      "move": "static",
+      "lens": 28,
+      "key": 0.35
+     },
+     "act": [
+      {
+       "who": "ethan",
+       "t": 0.2,
+       "look": "bus",
+       "expr": "nervous"
+      },
+      {
+       "who": "shadow",
+       "t": 0.8,
+       "do": "place",
+       "off": true
+      }
+     ]
+    },
+    {
+     "id": "sh28",
+     "dur": 1.44,
+     "show": "When it has gone, the pavement opposite is empty: the figure has vanished.",
+     "intent": {
+      "purpose": "reveal",
+      "attention": "ethan",
+      "feel": "lonely",
+      "space": "negative"
+     },
+     "cam": {
+      "size": "pov",
+      "on": "ethan",
+      "at": [
+       8.5,
+       -5.4,
+       1.4
+      ]
+     },
+     "act": [
+      {
+       "who": "ethan",
+       "t": 0.0,
+       "look": [
+        8.5,
+        -5.4,
+        1.4
+       ],
+       "expr": "confused"
+      }
+     ]
+    },
+    {
+     "id": "sh29",
+     "dur": 1.44,
+     "show": "He looks around nervously.",
+     "intent": {
+      "purpose": "react",
+      "attention": "ethan",
+      "feel": "tense"
+     },
+     "cam": {
+      "size": "mcu",
+      "on": "ethan",
+      "side": 30,
+      "move": "drift"
+     },
+     "act": [
+      {
+       "who": "ethan",
+       "t": 0.0,
+       "do": "look_around",
+       "dur": 1.5,
+       "expr": "nervous"
+      }
+     ]
+    },
+    {
+     "id": "sh30",
+     "dur": 1.3,
+     "show": "He presses the watch, hoping to go back to before it vanished.",
+     "intent": {
+      "purpose": "insert",
+      "attention": "watch",
+      "feel": "tense"
+     },
+     "cam": {
+      "size": "insert",
+      "at": "watch.face",
+      "yaw": "point",
+      "dist": 0.42,
+      "height": "top",
+      "move": "track"
+     },
+     "act": [
+      {
+       "who": "ethan",
+       "t": 0.0,
+       "do": "hold",
+       "prop": "watch",
+       "spot": "out",
+       "tilt": 90,
+       "look": "watch",
+       "expr": "worried"
+      },
+      {
+       "who": "ethan",
+       "t": 0.85,
+       "do": "rewind",
+       "dur": 1.6,
+       "except": [
+        "shadow",
+        "watch"
+       ],
+       "cue": "rw4"
+      },
+      {
+       "who": "ethan",
+       "t": 0.85,
+       "do": "fx",
+       "kind": "shockwave",
+       "at": "watch.face",
+       "dur": 0.6
+      }
+     ]
+    },
+    {
+     "id": "sh31",
+     "dur": 1.5,
+     "show": "The world reverses: the bus rolls back, the walker walks backwards.",
+     "intent": {
+      "purpose": "transition",
+      "attention": "ethan",
+      "feel": "chaotic",
+      "with": [
+       "bus",
+       "walker"
+      ]
+     },
+     "cam": {
+      "size": "ws",
+      "on": "ethan",
+      "side": -20,
+      "move": "static",
+      "lens": 24
+     },
+     "act": [
+      {
+       "who": "shadow",
+       "t": 0.3,
+       "do": "place",
+       "at": [
+        5.4,
+        5.5
+       ],
+       "yaw": -100
+      },
+      {
+       "who": "shadow",
+       "t": 0.35,
+       "look": "ethan"
+      }
+     ],
+     "hold": "the world itself moves backwards"
+    },
+    {
+     "id": "sh32",
+     "dur": 1.98,
+     "show": "Everything is back where it was, except the figure: it now stands on Ethan's side of the road.",
+     "intent": {
+      "purpose": "reveal",
+      "attention": "shadow",
+      "feel": "tense",
+      "with": [
+       "ethan"
+      ]
+     },
+     "cam": {
+      "size": "two",
+      "on": [
+       "ethan",
+       "shadow"
+      ],
+      "move": "dolly_zoom"
+     },
+     "act": [
+      {
+       "who": "ethan",
+       "t": 0.6,
+       "do": "turn",
+       "to": "shadow",
+       "dur": 0.5,
+       "look": "shadow",
+       "expr": "horror"
+      },
+      {
+       "who": "ethan",
+       "t": 0.6,
+       "do": "sfx",
+       "kind": "heartbeat",
+       "dur": 3.6
+      },
+      {
+       "who": "ethan",
+       "t": 0.6,
+       "do": "sfx",
+       "kind": "sting"
+      }
+     ]
+    },
+    {
+     "id": "sh33",
+     "dur": 1.62,
+     "show": "He looks down at the watch, then back at the figure. He understands.",
+     "intent": {
+      "purpose": "react",
+      "attention": "ethan",
+      "feel": "tense"
+     },
+     "cam": {
+      "size": "cu",
+      "on": "ethan",
+      "side": 15,
+      "move": "push"
+     },
+     "act": [
+      {
+       "who": "ethan",
+       "t": 0.0,
+       "look": "watch",
+       "expr": "realise"
+      },
+      {
+       "who": "ethan",
+       "t": 0.9,
+       "look": "shadow",
+       "expr": "scared"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sc6",
+   "set": "town_alley",
+   "time": "dusk",
+   "beat": "chase",
+   "ambience": "alley",
+   "weather": [
+    {
+     "kind": "dust",
+     "amount": 0.25
+    }
+   ],
+   "grade": {
+    "saturation": 0.45,
+    "exposure": -0.15
+   },
+   "cast": {
+    "ethan": {
+     "at": [
+      -12.5,
+      0.2
+     ],
+     "yaw": 90
+    },
+    "walker": {
+     "at": [
+      -1.0,
+      -1.25
+     ],
+     "yaw": -90
+    },
+    "shadow": {
+     "at": [
+      11.0,
+      0.0
+     ],
+     "yaw": -90
+    }
+   },
+   "props": {
+    "watch": {
+     "held_by": "ethan",
+     "hands": "l",
+     "spot": "carry"
+    },
+    "crate_a": {
+     "at": [
+      -6.0,
+      0.75
+     ],
+     "yaw": 10
+    },
+    "crate_b": {
+     "at": [
+      -6.0,
+      -0.1
+     ],
+     "yaw": -6
+    }
+   },
+   "start_expr": {
+    "ethan": "scared"
+   },
+   "lights": {
+    "alley_lamp1": "flicker"
+   },
+   "shots": [
+    {
+     "id": "sh34",
+     "dur": 1.35,
+     "show": "Ethan sprints into a narrow alley.",
+     "intent": {
+      "purpose": "follow",
+      "attention": "ethan",
+      "feel": "chaotic"
+     },
+     "cam": {
+      "size": "fs",
+      "on": "ethan",
+      "side": -70,
+      "height": "low",
+      "move": "track"
+     },
+     "act": [
+      {
+       "who": "ethan",
+       "t": 0.0,
+       "do": "run",
+       "to": [
+        4.5,
+        0.2
+       ],
+       "style": "sprint",
+       "direct": true,
+       "cue": "dash"
+      },
+      {
+       "who": "walker",
+       "t": 0.0,
+       "do": "walk",
+       "to": [
+        -4.0,
+        -1.25
+       ],
+       "dur": 6.0
+      }
+     ]
+    },
+    {
+     "id": "sh35",
+     "dur": 1.2,
+     "show": "He smashes through a stack of crates and nearly hits a man.",
+     "intent": {
+      "purpose": "climax",
+      "attention": "ethan",
+      "feel": "chaotic",
+      "with": [
+       "crate_a",
+       "crate_b",
+       "walker"
+      ]
+     },
+     "cam": {
+      "size": "ws",
+      "on": "ethan",
+      "side": 70,
+      "move": "static"
+     },
+     "act": [
+      {
+       "who": "crate_a",
+       "t": 0.0,
+       "do": "knock",
+       "by": "ethan",
+       "cue": "crash",
+       "power": 0.45,
+       "as": "slide"
+      },
+      {
+       "who": "crate_b",
+       "t": 0.0,
+       "do": "knock",
+       "by": "ethan",
+       "power": 0.45,
+       "as": "slide"
+      },
+      {
+       "who": "walker",
+       "t": "@crash",
+       "do": "react",
+       "to": "@crash"
+      }
+     ]
+    },
+    {
+     "id": "sh36",
+     "dur": 1.44,
+     "show": "He skids to a stop: the figure is waiting at the far end of the alley.",
+     "intent": {
+      "purpose": "reveal",
+      "attention": "shadow",
+      "feel": "tense",
+      "with": [
+       "ethan"
+      ]
+     },
+     "cam": {
+      "size": "ots",
+      "on": [
+       "ethan",
+       "shadow"
+      ],
+      "move": "static"
+     },
+     "act": [
+      {
+       "who": "ethan",
+       "t": "@dash.end",
+       "do": "skid_stop",
+       "dur": 0.8,
+       "expr": "horror"
+      },
+      {
+       "who": "ethan",
+       "t": "@dash.end+0.75",
+       "do": "hold",
+       "prop": "watch",
+       "spot": "out",
+       "tilt": 90,
+       "blend": 0.3
+      }
+     ]
+    },
+    {
+     "id": "sh37",
+     "dur": 1.0,
+     "show": "Click: his thumb presses the watch again.",
+     "intent": {
+      "purpose": "insert",
+      "attention": "watch",
+      "feel": "tense"
+     },
+     "cam": {
+      "size": "insert",
+      "at": "watch.face",
+      "yaw": "point",
+      "dist": 0.42,
+      "height": "top",
+      "move": "track",
+      "key": 0.3
+     },
+     "act": [
+      {
+       "who": "ethan",
+       "t": 0.0,
+       "look": "watch"
+      },
+      {
+       "who": "ethan",
+       "t": 0.75,
+       "do": "rewind",
+       "dur": 1.4,
+       "except": [
+        "shadow",
+        "watch"
+       ],
+       "cue": "rw5"
+      },
+      {
+       "who": "ethan",
+       "t": 0.75,
+       "do": "sfx",
+       "kind": "ticking_fast",
+       "dur": 2.5
+      }
+     ]
+    },
+    {
+     "id": "sh38",
+     "dur": 1.5,
+     "show": "The crates rise back into place, the man walks backwards, Ethan is pulled back down the alley.",
+     "intent": {
+      "purpose": "transition",
+      "attention": "ethan",
+      "feel": "chaotic",
+      "with": [
+       "crate_a",
+       "crate_b",
+       "walker"
+      ]
+     },
+     "cam": {
+      "size": "ws",
+      "on": "ethan",
+      "side": -90,
+      "move": "static"
+     },
+     "act": [
+      {
+       "who": "shadow",
+       "t": 0.0,
+       "look": "ethan"
+      }
+     ],
+     "hold": "the world itself moves backwards"
+    },
+    {
+     "id": "sh39",
+     "dur": 1.44,
+     "show": "The figure does not go back. It takes one slow step towards him.",
+     "intent": {
+      "purpose": "reveal",
+      "attention": "shadow",
+      "feel": "tense"
+     },
+     "cam": {
+      "size": "fs",
+      "on": "shadow",
+      "side": 10,
+      "height": "low",
+      "move": "push"
+     },
+     "act": [
+      {
+       "who": "shadow",
+       "t": 0.1,
+       "do": "walk",
+       "to": [
+        10.0,
+        0.0
+       ],
+       "dur": 1.4,
+       "style": "heavy",
+       "face": -90
+      },
+      {
+       "who": "shadow",
+       "t": 0.8,
+       "do": "sfx",
+       "kind": "heavy_step"
+      },
+      {
+       "who": "ethan",
+       "t": 0.0,
+       "look": "shadow",
+       "expr": "scared"
+      }
+     ]
+    },
+    {
+     "id": "sh40",
+     "dur": 0.9,
+     "show": "Click: his thumb presses the watch again.",
+     "intent": {
+      "purpose": "insert",
+      "attention": "watch",
+      "feel": "tense"
+     },
+     "cam": {
+      "size": "insert",
+      "at": "watch.face",
+      "yaw": "point",
+      "dist": 0.42,
+      "height": "top",
+      "move": "track"
+     },
+     "act": [
+      {
+       "who": "ethan",
+       "t": 0.1,
+       "do": "rewind",
+       "dur": 0.8,
+       "span": 1.5,
+       "except": [
+        "shadow",
+        "watch"
+       ],
+       "cue": "rw6"
+      },
+      {
+       "who": "shadow",
+       "t": 0.5,
+       "do": "place",
+       "at": [
+        6.5,
+        0.0
+       ],
+       "yaw": -90
+      }
+     ],
+     "lights": {
+      "alley_lamp0": "flicker",
+      "alley_lamp1": 0
+     }
+    },
+    {
+     "id": "sh41",
+     "dur": 1.3,
+     "show": "The figure is closer now.",
+     "intent": {
+      "purpose": "reveal",
+      "attention": "shadow",
+      "feel": "tense",
+      "with": [
+       "ethan"
+      ]
+     },
+     "cam": {
+      "size": "ms",
+      "on": "shadow",
+      "side": -10,
+      "height": "low",
+      "move": "push"
+     },
+     "act": [
+      {
+       "who": "shadow",
+       "t": 0.1,
+       "do": "walk",
+       "to": [
+        5.5,
+        0.0
+       ],
+       "dur": 1.1,
+       "style": "heavy"
+      },
+      {
+       "who": "shadow",
+       "t": 0.7,
+       "do": "sfx",
+       "kind": "heavy_step"
+      }
+     ],
+     "lights": {
+      "alley_lamp0": "flicker",
+      "alley_lamp1": 0
+     }
+    },
+    {
+     "id": "sh42",
+     "dur": 0.9,
+     "show": "Click. The glass is cracking.",
+     "intent": {
+      "purpose": "insert",
+      "attention": "watch",
+      "feel": "tense"
+     },
+     "cam": {
+      "size": "insert",
+      "at": "watch.face",
+      "yaw": "point",
+      "dist": 0.42,
+      "height": "top",
+      "move": "track",
+      "shake": 0.2
+     },
+     "act": [
+      {
+       "who": "ethan",
+       "t": 0.1,
+       "do": "rewind",
+       "dur": 0.8,
+       "span": 1.5,
+       "except": [
+        "shadow",
+        "watch"
+       ],
+       "cue": "rw7"
+      },
+      {
+       "who": "shadow",
+       "t": 0.5,
+       "do": "place",
+       "at": [
+        2.5,
+        0.0
+       ],
+       "yaw": -90
+      }
+     ],
+     "lights": {
+      "alley_lamp0": 0,
+      "alley_lamp1": 0,
+      "alley_lamp2": "flicker"
+     }
+    },
+    {
+     "id": "sh43",
+     "dur": 1.2,
+     "show": "The figure is closer now.",
+     "intent": {
+      "purpose": "reveal",
+      "attention": "shadow",
+      "feel": "tense",
+      "with": [
+       "ethan"
+      ]
+     },
+     "cam": {
+      "size": "cu",
+      "on": "shadow",
+      "height": "low",
+      "move": "push"
+     },
+     "act": [
+      {
+       "who": "shadow",
+       "t": 0.1,
+       "do": "walk",
+       "to": [
+        1.6,
+        0.0
+       ],
+       "dur": 1.0,
+       "style": "heavy"
+      },
+      {
+       "who": "shadow",
+       "t": 0.6,
+       "do": "sfx",
+       "kind": "heavy_step"
+      }
+     ],
+     "lights": {
+      "alley_lamp0": 0,
+      "alley_lamp1": 0,
+      "alley_lamp2": "flicker"
+     }
+    },
+    {
+     "id": "sh44",
+     "lines": [
+      {
+       "id": "d09",
+       "at": 0.2
+      }
+     ],
+     "show": "Ethan, desperate, screams at it: 'Stop! Please, stop!'",
+     "intent": {
+      "purpose": "climax",
+      "attention": "ethan",
+      "feel": "chaotic"
+     },
+     "cam": {
+      "size": "cu",
+      "on": "ethan",
+      "side": 20,
+      "move": "push_fast",
+      "shake": 0.3
+     },
+     "act": [
+      {
+       "who": "ethan",
+       "t": 0.0,
+       "expr": "ugly_cry",
+       "do": "cower",
+       "dur": 1.6,
+       "mask": "upper"
+      }
+     ],
+     "lights": {
+      "alley_lamp0": 0,
+      "alley_lamp1": 0,
+      "alley_lamp2": 0
+     }
+    }
+   ]
+  },
+  {
+   "id": "sc7",
+   "set": "town_street",
+   "time": "night",
+   "beat": "price",
+   "ambience": "silence",
+   "weather": [],
+   "grade": {
+    "saturation": 0.35,
+    "exposure": -0.2
+   },
+   "cast": {
+    "ethan": {
+     "at": [
+      3.0,
+      0.4
+     ],
+     "yaw": 0
+    },
+    "shadow": {
+     "at": [
+      3.95,
+      0.05
+     ],
+     "yaw": -90
+    }
+   },
+   "props": {
+    "cracked": {
+     "held_by": "ethan",
+     "hands": "r",
+     "spot": "carry"
+    }
+   },
+   "start_expr": {
+    "ethan": "scared"
+   },
+   "shots": [
+    {
+     "id": "sh45",
+     "dur": 1.8,
+     "show": "Ethan stands alone in the middle of an empty street at night: no cars, no people, no wind.",
+     "intent": {
+      "purpose": "isolate",
+      "attention": "ethan",
+      "feel": "lonely",
+      "space": "negative"
+     },
+     "cam": {
+      "size": "ews",
+      "on": "ethan",
+      "move": "crane_up"
+     },
+     "act": [
+      {
+       "who": "shadow",
+       "t": 0.0,
+       "do": "place",
+       "off": true
+      },
+      {
+       "who": "ethan",
+       "t": 0.2,
+       "do": "look_around",
+       "dur": 1.6,
+       "expr": "nervous"
+      }
+     ],
+     "hold": "nothing moves: the town is empty"
+    },
+    {
+     "id": "sh47",
+     "dur": 1.44,
+     "show": "The watch: its glass is cracked, the second hand shudders.",
+     "intent": {
+      "purpose": "insert",
+      "attention": "cracked",
+      "feel": "tense"
+     },
+     "cam": {
+      "size": "insert",
+      "at": "cracked.face",
+      "yaw": "point",
+      "dist": 0.42,
+      "height": "top",
+      "move": "track",
+      "shake": {
+       "at": 0.2,
+       "amp": 0.4,
+       "dur": 1.3
+      }
+     },
+     "act": [
+      {
+       "who": "ethan",
+       "t": 0.0,
+       "do": "hold",
+       "prop": "cracked",
+       "spot": "out",
+       "tilt": 90,
+       "look": "cracked"
+      },
+      {
+       "who": "ethan",
+       "t": 0.0,
+       "do": "sfx",
+       "kind": "ticking_fast",
+       "dur": 1.6
+      }
+     ]
+    },
+    {
+     "id": "sh48",
+     "lines": [
+      {
+       "id": "d10",
+       "at": 0.3
+      }
+     ],
+     "show": "'Just one more time...' He presses it.",
+     "intent": {
+      "purpose": "react",
+      "attention": "ethan",
+      "feel": "intimate"
+     },
+     "cam": {
+      "size": "cu",
+      "on": "ethan",
+      "side": 15,
+      "move": "push"
+     },
+     "act": [
+      {
+       "who": "ethan",
+       "t": 0.0,
+       "expr": "teary"
+      },
+      {
+       "who": "ethan",
+       "t": "end:d10+0.2",
+       "do": "sfx",
+       "kind": "rewind_click"
+      },
+      {
+       "who": "ethan",
+       "t": "end:d10+0.3",
+       "do": "hold",
+       "prop": "cracked",
+       "spot": "carry"
+      }
+     ]
+    },
+    {
+     "id": "sh49",
+     "dur": 2.34,
+     "show": "Silence. The streetlights go out one after another, towards him.",
+     "intent": {
+      "purpose": "climax",
+      "attention": "ethan",
+      "feel": "tense",
+      "space": "negative"
+     },
+     "cam": {
+      "size": "ws",
+      "on": "ethan",
+      "side": 0,
+      "move": "push",
+      "lens": 24
+     },
+     "lights": {
+      "lamp_n0": [
+       [
+        1.35,
+        0
+       ]
+      ],
+      "lamp_n1": [
+       [
+        1.1,
+        0
+       ]
+      ],
+      "lamp_n2": [
+       [
+        0.85,
+        0
+       ]
+      ],
+      "lamp_n3": [
+       [
+        0.6,
+        0
+       ]
+      ],
+      "lamp_n4": [
+       [
+        0.35,
+        0
+       ]
+      ],
+      "lamp_n5": [
+       [
+        0.1,
+        0
+       ]
+      ],
+      "lamp_s0": [
+       [
+        1.35,
+        0
+       ]
+      ],
+      "lamp_s1": [
+       [
+        1.1,
+        0
+       ]
+      ],
+      "lamp_s2": [
+       [
+        0.85,
+        0
+       ]
+      ],
+      "lamp_s3": [
+       [
+        0.6,
+        0
+       ]
+      ]
+     },
+     "act": [
+      {
+       "who": "ethan",
+       "t": 0.1,
+       "do": "sfx",
+       "kind": "lamp_off"
+      },
+      {
+       "who": "ethan",
+       "t": 0.35,
+       "do": "sfx",
+       "kind": "lamp_off"
+      },
+      {
+       "who": "ethan",
+       "t": 0.6,
+       "do": "sfx",
+       "kind": "lamp_off"
+      },
+      {
+       "who": "ethan",
+       "t": 0.85,
+       "do": "sfx",
+       "kind": "lamp_off"
+      },
+      {
+       "who": "ethan",
+       "t": 1.1,
+       "do": "sfx",
+       "kind": "lamp_off"
+      },
+      {
+       "who": "ethan",
+       "t": 1.35,
+       "do": "sfx",
+       "kind": "lamp_off"
+      }
+     ],
+     "hold": "only the lights move"
+    },
+    {
+     "id": "sh50",
+     "dur": 1.98,
+     "show": "A long black hand slowly comes to rest on his shoulder.",
+     "intent": {
+      "purpose": "reveal",
+      "attention": "shadow",
+      "feel": "tense",
+      "with": [
+       "ethan"
+      ]
+     },
+     "cam": {
+      "size": "two",
+      "on": [
+       "ethan",
+       "shadow"
+      ],
+      "side": 20,
+      "move": "push"
+     },
+     "act": [
+      {
+       "who": "shadow",
+       "t": 0.0,
+       "do": "place",
+       "at": [
+        3.95,
+        0.05
+       ],
+       "yaw": -90
+      },
+      {
+       "who": "shadow",
+       "t": 0.2,
+       "do": "reach",
+       "to": "ethan.shoulder_l",
+       "touch": true,
+       "dur": 3.8,
+       "hand": "r"
+      },
+      {
+       "who": "ethan",
+       "t": 1.4,
+       "expr": "horror"
+      }
+     ]
+    },
+    {
+     "id": "sh51",
+     "lines": [
+      {
+       "id": "d11",
+       "at": 0.6
+      }
+     ],
+     "show": "The figure leans down to his ear: 'Time's up.'",
+     "intent": {
+      "purpose": "climax",
+      "attention": "ethan",
+      "feel": "intimate",
+      "with": [
+       "shadow"
+      ]
+     },
+     "cam": {
+      "size": "two",
+      "on": [
+       "ethan",
+       "shadow"
+      ],
+      "side": -25,
+      "move": "push"
+     },
+     "act": [
+      {
+       "who": "shadow",
+       "t": 0.0,
+       "look": "ethan.face"
+      },
+      {
+       "who": "ethan",
+       "t": 0.0,
+       "expr": "horror"
+      }
+     ]
+    },
+    {
+     "id": "sh52",
+     "dur": 1.2,
+     "show": "The watch drops from his hand.",
+     "intent": {
+      "purpose": "insert",
+      "attention": "cracked",
+      "feel": "tense"
+     },
+     "cam": {
+      "size": "insert",
+      "at": "cracked",
+      "dist": 1.0,
+      "height": "high",
+      "move": "track"
+     },
+     "act": [
+      {
+       "who": "ethan",
+       "t": 0.1,
+       "do": "throw",
+       "prop": "cracked",
+       "to": [
+        2.7,
+        -0.8,
+        0.035
+       ],
+       "speed": 1.6,
+       "arc": 0.05,
+       "spin": 0,
+       "cue": "drop"
+      },
+      {
+       "who": "ethan",
+       "t": "@drop.land",
+       "do": "sfx",
+       "kind": "clang"
+      }
+     ]
+    },
+    {
+     "id": "sh53",
+     "dur": 1.0,
+     "show": "Cut to black; a single metallic impact.",
+     "grade": {
+      "exposure": -12.0
+     },
+     "intent": {
+      "purpose": "transition",
+      "attention": "ethan",
+      "space": "negative"
+     },
+     "cam": {
+      "size": "ms",
+      "on": "ethan",
+      "move": "static"
+     },
+     "act": [
+      {
+       "who": "ethan",
+       "t": 0.0,
+       "expr": "horror"
+      }
+     ],
+     "hold": "cut to black"
+    }
+   ]
+  },
+  {
+   "id": "sc8",
+   "set": "town_square",
+   "time": "afternoon",
+   "beat": "button",
+   "ambience": "town",
+   "weather": [
+    "leaves",
+    "shafts"
+   ],
+   "grade": {
+    "saturation": 1.15
+   },
+   "cast": {
+    "customer": {
+     "at": [
+      -10.5,
+      -1.4
+     ],
+     "yaw": 90
+    },
+    "merchant": {
+     "at": [
+      -8.0,
+      1.5
+     ],
+     "yaw": 0
+    },
+    "ghost": {
+     "at": [
+      -7.6,
+      2.0
+     ],
+     "yaw": 0
+    },
+    "walker": {
+     "at": [
+      -2.0,
+      -3.0
+     ],
+     "yaw": -90
+    }
+   },
+   "props": {
+    "watch": {
+     "on": "stall.surface",
+     "at": [
+      0.3,
+      -0.2
+     ],
+     "yaw": 180
+    },
+    "car": {
+     "at": [
+      -24.0,
+      -6.2
+     ],
+     "yaw": 90
+    }
+   },
+   "start_expr": {
+    "customer": "happy",
+    "merchant": "calm"
+   },
+   "later": "another day, another customer",
+   "shots": [
+    {
+     "id": "sh54",
+     "lines": [
+      {
+       "id": "d12",
+       "at": 1.0
+      }
+     ],
+     "show": "Bright and busy again: a different young man picks up the watch, repaired. 'Does this thing even work?'",
+     "intent": {
+      "purpose": "establish",
+      "attention": "customer",
+      "feel": "calm",
+      "with": [
+       "merchant"
+      ]
+     },
+     "cam": {
+      "size": "ws",
+      "on": "customer",
+      "side": -30,
+      "move": "push"
+     },
+     "act": [
+      {
+       "who": "customer",
+       "t": 0.0,
+       "do": "walk",
+       "to": [
+        -7.75,
+        -0.55
+       ],
+       "dur": 1.6,
+       "face": [
+        -7.7,
+        0.4
+       ]
+      },
+      {
+       "who": "customer",
+       "t": 1.7,
+       "do": "pick_up",
+       "prop": "watch",
+       "spot": "out",
+       "hands": "r"
+      },
+      {
+       "who": "car",
+       "t": 0.0,
+       "do": "move",
+       "to": [
+        40.0,
+        -6.2
+       ],
+       "dur": 9.0,
+       "ease": "none",
+       "sfx": "truck"
+      },
+      {
+       "who": "walker",
+       "t": 0.0,
+       "do": "walk",
+       "to": [
+        -12.0,
+        -3.2
+       ],
+       "dur": 9.0
+      },
+      {
+       "who": "ghost",
+       "t": 0.0,
+       "do": "lie_down",
+       "dur": 12.0
+      }
+     ]
+    },
+    {
+     "id": "sh55",
+     "lines": [
+      {
+       "id": "d13",
+       "at": 0.5
+      }
+     ],
+     "show": "The merchant smiles: 'Press it, and you'll get ten seconds back.'",
+     "intent": {
+      "purpose": "react",
+      "attention": "merchant",
+      "feel": "tense"
+     },
+     "cam": {
+      "size": "cu",
+      "on": "merchant",
+      "side": -15,
+      "move": "push"
+     },
+     "act": [
+      {
+       "who": "merchant",
+       "t": 0.0,
+       "expr": "smirk",
+       "look": "customer"
+      }
+     ]
+    },
+    {
+     "id": "sh56",
+     "dur": 2.88,
+     "show": "Down under the stall, in the merchant's shadow, another dark shape writhes silently: it is Ethan.",
+     "intent": {
+      "purpose": "reveal",
+      "attention": "ghost",
+      "feel": "lonely"
+     },
+     "cam": {
+      "size": "fs",
+      "on": "ghost",
+      "height": "top",
+      "move": "push"
+     },
+     "act": [
+      {
+       "who": "ghost",
+       "t": 0.2,
+       "do": "tremble",
+       "dur": 2.8
+      },
+      {
+       "who": "ghost",
+       "t": 0.0,
+       "do": "sfx",
+       "kind": "ticking",
+       "dur": 3.0
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

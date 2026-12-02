@@ -228,3 +228,15 @@ def sink_unit(m):
     for sd in (-1, 1):
         m.cyl(0.018, 0.05, STEEL, loc=(sd * 0.1, 0.2, H + 0.04))
         m.box((0.05, 0.012, 0.012), STEEL, loc=(sd * 0.1, 0.2, H + 0.095), bevel=0.004)
+
+
+@model("coffee_cup", "kitchen", "Takeaway coffee cup with a white lid and a brown sleeve",
+       tags=["coffee", "cup", "takeaway", "drink", "cafe"], grip={"one": (0.062, 0, 0.1)}, hold="upright",
+       points={"top": (0, 0, 0.2), "lid": (0, -0.02, 0.2), "steam": (0, -0.02, 0.21), "lip": (0, -0.03, 0.2)},
+       variants={"color": "#F4F1EA", "sleeve": "#9A6A42"},
+       inside={"r": 0.05, "bottom": 0.01, "rim": 0.19, "fill": 0.17, "wall": 0.004})
+def coffee_cup(m, color="#F4F1EA", sleeve="#9A6A42"):
+    m.lathe([(0, 0), (0.048, 0), (0.062, 0.185), (0.058, 0.188), (0.044, 0.006), (0, 0.006)], f"paint:{color}", segs=36)
+    m.lathe([(0.052, 0.06), (0.06, 0.06), (0.064, 0.13), (0.056, 0.13)], f"paint:{sleeve}", segs=36, close=True)
+    m.lathe([(0, 0.185), (0.066, 0.185), (0.066, 0.2), (0.05, 0.205), (0.0, 0.207)], "plastic:#FFFFFF", segs=36)
+    m.box((0.02, 0.006, 0.004), "paint:#2A2020", loc=(0, -0.035, 0.206), bevel=0)

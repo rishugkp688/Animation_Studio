@@ -1,0 +1,70 @@
+{
+ "id": "puddle",
+ "category": "outdoor",
+ "desc": "A dark muddy puddle on the ground",
+ "tags": [
+  "puddle",
+  "mud",
+  "water",
+  "rain",
+  "road"
+ ],
+ "hold": null,
+ "solid": false,
+ "surface": null,
+ "attach": null,
+ "grip": null,
+ "points": {},
+ "seats": [],
+ "collide": null,
+ "variants": {},
+ "inside": null,
+ "handle": null,
+ "spin": null,
+ "rig": null,
+ "bbox": [
+  [
+   -0.7929,
+   -0.5769,
+   -0.0087
+  ],
+  [
+   1.1226,
+   0.5752,
+   0.0088
+  ]
+ ],
+ "size": [
+  1.9155,
+  1.1521,
+  0.0175
+ ],
+ "polys": 640,
+ "builder": "outdoor.puddle",
+ "fingerprint": "2b09ac3e37c2",
+ "license": {
+  "source": "own",
+  "spdx": "own",
+  "author": "Blocky Studio procedural builder outdoor.puddle",
+  "url": null
+ },
+ "style": "blocky",
+ "placement": {
+  "on": "floor",
+  "clearance": 0.05,
+  "indoor": false,
+  "outdoor": true,
+  "zones": [
+   "road",
+   "sidewalk",
+   "path"
+  ],
+  "near": [],
+  "avoid": [],
+  "scale": [
+   0.9,
+   1.1
+  ]
+ },
+ "affordances": {}
+}

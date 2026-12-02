@@ -371,6 +371,126 @@ def thump():
             + sum(np.sin(2 * math.pi * f * t) * a for f, a in ((610, 0.12), (1430, 0.06))) * np.exp(-t / 0.15))
 
 
+# ---- time and dread (rewinds, the watch motif, horror beats)
+def tick(gain=1.0, tone=3200.0):
+    """One watch tick: a tiny bright click with a metallic ring."""
+    m = int(0.05 * RATE)
+    tt = t_axis(m)
+    x = fft_filter(noise(m), lo=2500) * np.exp(-tt / 0.0035) * 0.6
+    x += np.sin(2 * math.pi * tone * tt) * np.exp(-tt / 0.012) * 0.25
+    return x * gain
+
+
+def ticking(dur=2.0, rate=2.0, grow=1.0):
+    """A watch ticking for `dur` s, `rate` ticks a second; `grow` > 1 gets louder and quicker."""
+    n = int(dur * RATE)
+    out = np.zeros(n)
+    t = 0.0
+    k = 0
+    while t < dur - 0.06:
+        u = t / max(dur, 1e-3)
+        g = 0.6 + 0.4 * (k % 2) + (grow - 1.0) * u
+        x = tick(g, 3200 if k % 2 else 2700)
+        i = int(t * RATE)
+        out[i:i + len(x)] += x[:n - i]
+        t += 1.0 / (rate * (1 + (grow - 1.0) * u))
+        k += 1
+    return out
+
+
+def ticking_fast(dur=2.0):
+    return ticking(dur, rate=5.0, grow=2.2) * 0.8
+
+
+def heartbeat(dur=3.0, bpm=62):
+    """A deep heartbeat: lub-dub, felt more than heard."""
+    n = int(dur * RATE)
+    out = np.zeros(n)
+    beat = 60.0 / bpm
+    t = 0.05
+    while t < dur - 0.4:
+        for off, g in ((0.0, 1.0), (0.28, 0.7)):
+            m = int(0.25 * RATE)
+            tt = t_axis(m)
+            x = np.sin(2 * math.pi * (48 - 14 * tt / 0.25) * tt) * np.exp(-tt / 0.07) * g
+            i = int((t + off) * RATE)
+            out[i:i + m] += x[:max(0, min(m, n - i))]
+        t += beat
+    return out * 0.9
+
+
+def whisper():
+    """A breathy whisper under the ticking: band-passed noise in word-like puffs."""
+    m = int(1.6 * RATE)
+    tt = t_axis(m)
+    x = fft_filter(noise(m), lo=1400, hi=5200)
+    env = np.zeros(m)
+    for c, w in ((0.15, 0.18), (0.45, 0.12), (0.7, 0.22), (1.05, 0.16), (1.3, 0.2)):
+        env += np.exp(-((tt - c) / w) ** 2 * 3)
+    return x * env * 0.35
+
+
+def rewind_click():
+    """The watch's crown pressed: a firm mechanical click and a short spring."""
+    m = int(0.12 * RATE)
+    tt = t_axis(m)
+    x = fft_filter(noise(m), lo=1200) * np.exp(-tt / 0.004) * 0.9
+    x += np.sin(2 * math.pi * 1900 * tt) * np.exp(-tt / 0.03) * 0.3
+    return x
+
+
+def rewind_sweep(dur=1.6):
+    """The world pulled backwards: a falling-then-rising swept tone, a reversed swell into a thud."""
+    n = int(dur * RATE)
+    tt = t_axis(n)
+    u = tt / dur
+    f = 220 * (1 + 3 * u ** 2)
+    ph = 2 * math.pi * np.cumsum(f) / RATE
+    x = np.sin(ph) * 0.18 + fft_filter(noise(n, "pink"), lo=300, hi=6000) * 0.25
+    x *= (u ** 1.5) * (1 - np.clip((u - 0.96) / 0.04, 0, 1))
+    m = int(0.35 * RATE)
+    th = np.sin(2 * math.pi * 55 * t_axis(m)) * np.exp(-t_axis(m) / 0.09) * 0.9
+    out = np.zeros(n + m)
+    out[:n] += x
+    out[n - int(0.01 * RATE):n - int(0.01 * RATE) + m] += th
+    return out
+
+
+def clang():
+    """Brass hitting stone: the watch dropped."""
+    m = int(1.4 * RATE)
+    tt = t_axis(m)
+    x = sum(np.sin(2 * math.pi * f * tt) * a * np.exp(-tt / d) for f, a, d in
+            ((1180, 0.35, 0.5), (2730, 0.22, 0.3), (4410, 0.12, 0.2), (690, 0.18, 0.7)))
+    x += fft_filter(noise(m), lo=2000) * np.exp(-tt / 0.01) * 0.6
+    return x
+
+
+def lamp_off():
+    """A street lamp dying: a relay clunk and the hum cut."""
+    m = int(0.5 * RATE)
+    tt = t_axis(m)
+    hum = np.sin(2 * math.pi * 100 * tt) * 0.15 * (tt < 0.08)
+    x = np.sin(2 * math.pi * 80 * tt) * np.exp(-tt / 0.05) * 0.8 + fft_filter(noise(m), lo=600, hi=3000) * np.exp(-tt / 0.01) * 0.5
+    return x + hum
+
+
+def sting():
+    """A low horror hit: a boom with a dissonant shimmer."""
+    m = int(2.5 * RATE)
+    tt = t_axis(m)
+    x = np.sin(2 * math.pi * (45 - 10 * tt / 2.5) * tt) * np.exp(-tt / 0.6) * 0.9
+    x += sum(np.sin(2 * math.pi * f * tt) for f in (622, 659, 698)) * 0.04 * np.exp(-tt / 1.2)
+    return x
+
+
+def footsteps_heavy():
+    """One slow, heavy footfall on stone (the figure's step)."""
+    m = int(0.6 * RATE)
+    tt = t_axis(m)
+    return np.sin(2 * math.pi * 60 * tt) * np.exp(-tt / 0.08) * 0.9 + fft_filter(noise(m, "brown"), hi=500) * np.exp(-tt / 0.05) * 0.5
+
+
 SFX = {"creak": (creak, 0.9), "click": (click, 0.8), "door": (door, 0.6),
        "thunder": (thunder, 1.0), "lever": (lever, 0.8), "match": (match, 0.7),
        # prop handling events from kit/layout.py
@@ -380,9 +500,13 @@ SFX = {"creak": (creak, 0.9), "click": (click, 0.8), "door": (door, 0.6),
        # throws (kit/layout._throw): the ball smacking into the catcher's hands
        "catch": (set_down, 0.55),
        # the town: bicycles, cats, trucks, phones (sfx actions, ride events, prop moves with "sfx")
-       "bell": (bell, 0.6), "brake": (brake, 0.7), "meow": (meow, 0.7), "ding": (ding, 0.8), "thump": (thump, 0.8)}   # kind -> (generator, gain)
+       "bell": (bell, 0.6), "brake": (brake, 0.7), "meow": (meow, 0.7), "ding": (ding, 0.8), "thump": (thump, 0.8),
+       # time and dread (rewinds, the watch, horror)
+       "tick": (tick, 0.5), "whisper": (whisper, 0.5), "rewind_click": (rewind_click, 0.9), "clang": (clang, 0.8),
+       "lamp_off": (lamp_off, 0.7), "sting": (sting, 0.9), "heavy_step": (footsteps_heavy, 0.9)}   # kind -> (generator, gain)
 # sounds that last as long as the event that makes them ({"dur": seconds} in the plan's event)
-LONG_SFX = {"ride": (bike_roll, 0.55), "truck": (truck, 0.6)}
+LONG_SFX = {"ride": (bike_roll, 0.55), "truck": (truck, 0.6), "ticking": (ticking, 0.55), "ticking_fast": (ticking_fast, 0.6),
+            "heartbeat": (heartbeat, 0.9)}
 # library effects that make a sound when they start (the rest are silent)
 FX_SOUNDS = {"ripple": (ripple, 0.7), "lightning_flash": (thunder, 0.9), "lightning_bolt": (thunder, 0.9), "explosion": (thunder, 1.0)}
 
@@ -546,6 +670,31 @@ def ambience(kind, n, seed=0):
         chatter = fft_filter(noise(n), lo=300, hi=2400)
         mod = np.clip(fft_filter(r.random(n) ** 6, hi=5) * 30, 0, 1)
         out += chatter * mod * 0.012
+    elif kind == "town_dread":
+        # The same town, wrong: the traffic gone far away, a thin wind, no birds, one far dog.
+        for c in range(2):
+            out[c] += fft_filter(noise(n, "brown"), hi=180) * 0.035
+            out[c] += _wind(n, r, gain=0.02)[c]
+        for k in range(int(n / RATE / 9) + 1):
+            m = int(3.0 * RATE)
+            tt = t_axis(m)
+            car = fft_filter(noise(m, "pink"), lo=60, hi=500) * np.sin(np.pi * tt / 3.0) ** 2 * 0.025
+            place(out, car, r.uniform(0, max(0.1, n / RATE - 3.0)), pan=r.uniform(-0.9, 0.9))
+    elif kind == "alley":
+        # A narrow alley at night: a buzzing lamp, wind through the gap, a drip.
+        out += (np.sin(2 * math.pi * 100 * t) * 0.006 + np.sign(np.sin(2 * math.pi * 100 * t)) * 0.002)[None, :]
+        for c in range(2):
+            out[c] += _wind(n, r, gain=0.03, howl=True)[c]
+            out[c] += fft_filter(noise(n, "brown"), hi=200) * 0.02
+        for k in range(int(n / RATE * 0.7)):
+            m = int(0.2 * RATE)
+            tt = t_axis(m)
+            drip = np.sin(2 * math.pi * (1500 - 700 * tt / 0.2) * tt) * np.exp(-tt / 0.025) * 0.025
+            place(out, drip, r.uniform(0, max(0.1, n / RATE - 0.3)), pan=r.uniform(-0.6, 0.6))
+    elif kind == "silence":
+        # Unnatural silence: only the faintest room tone, so the absence is heard.
+        for c in range(2):
+            out[c] += fft_filter(noise(n, "pink"), lo=40, hi=400) * 0.004
     elif kind == "corridor":
         buzz = np.sign(np.sin(2 * math.pi * 120 * t)) * 0.004 + np.sin(2 * math.pi * 120 * t) * 0.008
         out += buzz
@@ -617,6 +766,10 @@ PROG = {
     "resolve": [["C3", "G3", "E4", "G4", "D5"], ["F2", "C3", "A3", "E5"]],
     "outro": [["F2", "C3", "A3", "C5"], ["C3", "G3", "E4", "G5"]],
     "sneak": [["D2", "A2", "D3", "F3"], ["D2", "A2", "C3", "F3"], ["A#1", "F2", "A#2", "D3"], ["A1", "E2", "A2", "C#3"]],
+    "playful": [["C3", "G3", "C4", "E4"], ["A2", "E3", "A3", "C4"], ["F2", "C3", "F3", "A3"], ["G2", "D3", "G3", "B3"]],
+    "distort": [["C3", "G3", "C4", "E4"], ["A2", "E3", "A3", "C4"], ["F2", "C3", "F3", "A3"], ["G2", "D3", "G3", "B3"]],
+    "dread": [["A1", "A2", "A#2"], ["G#1", "G#2", "A2"]],
+    "chase": [["D2", "A2", "D3", "F3"], ["D2", "A#2", "D3", "G3"], ["C2", "G2", "C3", "D#3"], ["C#2", "G#2", "C#3", "E3"]],
 }
 STYLE = {  # (beats per chord, bpm, arpeggio pattern, piano vel, pad gain, level dB)
     "warm": (4, 76, "arp", 0.5, 0.05, -2),
@@ -629,6 +782,10 @@ STYLE = {  # (beats per chord, bpm, arpeggio pattern, piano vel, pad gain, level
     "resolve": (6, 62, "block", 0.65, 0.14, 1),
     "outro": (6, 60, "arp_slow", 0.4, 0.07, -3),
     "sneak": (4, 104, "tiptoe", 0.5, 0.0, -3),   # staccato low plucks on the beat: a tiptoe
+    "playful": (2, 112, "eighths", 0.55, 0.04, -1),  # bright bouncing eighths: a game being won
+    "distort": (2, 104, "wobble", 0.5, 0.05, -2),    # the playful tune going wrong: notes bend and drift flat
+    "dread": (8, 50, "none", 0.0, 0.16, -2),         # a low cluster pad, no melody
+    "chase": (2, 148, "pulse", 0.6, 0.06, 0),        # driving low pulse on every eighth
 }
 
 
@@ -672,6 +829,16 @@ def score(cues, total):
                 for k in range(int(span / beat)):
                     m = chord[k % len(chord)] + (12 if k % 4 == 3 else 0)
                     place(out, piano(m, beat * 0.22, vel * (1.0 if k % 2 == 0 else 0.75)) * g, t + k * beat, pan=-0.3 if k % 2 else 0.3)
+            elif pat == "wobble":
+                for k in range(int(span / (beat / 2))):
+                    bend = -0.6 * (ci + k / 8) / 6 + 0.35 * math.sin(k * 1.7 + ci)
+                    place(out, piano(chord[(k % 3) + 1] + bend, beat * 0.45, vel * (0.9 if k % 2 == 0 else 0.7)) * g, t + k * beat / 2, pan=0.2 * ((k % 2) * 2 - 1))
+                place(out, piano(chord[0] - 0.3 * ci, span, vel) * g, t)
+            elif pat == "pulse":
+                for k in range(int(span / (beat / 2))):
+                    place(out, piano(chord[0] + (12 if k % 4 == 3 else 0), beat * 0.3, vel * (1.0 if k % 2 == 0 else 0.8)) * g, t + k * beat / 2)
+                    if k % 4 == 0:
+                        place(out, piano(chord[1 + (k // 4) % (len(chord) - 1)] + 12, beat * 0.9, vel * 0.6) * g, t + k * beat / 2, pan=0.3)
             elif pat == "eighths":
                 for k in range(int(span / (beat / 2))):
                     place(out, piano(chord[(k % 3) + 1], beat * 0.45, vel * (0.9 if k % 2 == 0 else 0.7)) * g, t + k * beat / 2, pan=0.2 * ((k % 2) * 2 - 1))
@@ -762,6 +929,27 @@ def main():
             cues.append(dict(kind=f["kind"], t=f["t"], frame=round(f["t"] * fps) + 1))
     fx = convolve_stereo(fx, reverb_ir(0.5), 0.12)
 
+    # Rewinds (kit/layout._rewind): the town heard backwards. What was heard between s0 and the
+    # press is reversed and squeezed into the rewind window, over a rising sweep; the world's own
+    # sound is cut in the window (it is running backwards) and comes back with the replay.
+    rev = np.zeros((2, n))
+    for rw in plan.get("rewinds", []):
+        a, b, s0 = rw["t0"], rw["t1"], rw["s0"]
+        ia, ib, i0 = int(a * RATE), min(n, int(b * RATE)), int(s0 * RATE)
+        if ib - ia < 10 or ia - i0 < 10:
+            continue
+        src = (amb[:, i0:ia] + fx[:, i0:ia])[:, ::-1]
+        m = ib - ia
+        xs = np.linspace(0, src.shape[1] - 1, m)
+        squeezed = np.stack([np.interp(xs, np.arange(src.shape[1]), src[c]) for c in range(2)])
+        ramp = np.minimum(1, np.minimum(np.arange(m), m - np.arange(m)) / (0.03 * RATE))
+        rev[:, ia:ib] += squeezed * ramp * 1.4
+        fade = int(0.03 * RATE)
+        for buf in (amb, fx):
+            buf[:, ia:ib] *= 1 - ramp
+        place(rev, rewind_sweep(b - a), a, 0.8)
+        cues.append(dict(kind="rewind", t=a, frame=round(a * fps) + 1))
+
     # Score, ducked under speech.
     mus = score(plan["music"], total)[:, :n]
     if mus.shape[1] < n:
@@ -777,7 +965,13 @@ def main():
     mus[:, -fade_out:] *= np.linspace(1, 0, fade_out)
     amb[:, -fade_out:] *= np.linspace(1, 0, fade_out)
 
+    for rw in plan.get("rewinds", []):
+        ia, ib = int(rw["t0"] * RATE), min(n, int(rw["t1"] * RATE))
+        seg = mus[:, ia:ib].copy()
+        mus[:, ia:ib] = seg[:, ::-1] * 0.6          # the score is pulled backwards too
     stems = {"dialogue": dia * db(0), "ambience": amb * db(-3), "fx": fx * db(-2), "music": mus * db(-9)}
+    if plan.get("rewinds"):
+        stems["rewind"] = rev * db(-2)
     for k, v in stems.items():
         write(sd / f"{k}.wav", v)
     premix = sum(stems.values())

@@ -1,0 +1,158 @@
+{
+ "_lab": "Selective time reversal: a walk, a car, a strolling extra and a carried mug play backwards over 1.6 s, the world re-runs its past, the presser starts again where he stood and walks somewhere else; a figure outside time never moves back.",
+ "title": "Lab",
+ "fps": 24,
+ "cast": {
+  "kid": {
+   "preset": "boy_kai"
+  },
+  "passer": {
+   "preset": "dad_tired"
+  },
+  "figure": {
+   "preset": "villain_vex"
+  }
+ },
+ "props": {
+  "cup": {
+   "model": "mug"
+  },
+  "car": {
+   "model": "car"
+  }
+ },
+ "lines": [],
+ "scenes": [
+  {
+   "id": "sc1",
+   "set": "town_street",
+   "cast": {
+    "kid": {
+     "at": [
+      -4.0,
+      3.0
+     ],
+     "yaw": 90
+    },
+    "passer": {
+     "at": [
+      3.0,
+      1.5
+     ],
+     "yaw": -90
+    },
+    "figure": {
+     "at": [
+      8.0,
+      3.0
+     ],
+     "yaw": -90
+    }
+   },
+   "props": {
+    "cup": {
+     "held_by": "kid",
+     "hands": "r"
+    },
+    "car": {
+     "at": [
+      -14.0,
+      -1.8
+     ],
+     "yaw": -90
+    }
+   },
+   "shots": [
+    {
+     "id": "sh01",
+     "dur": 5.0,
+     "cam": {
+      "size": "ws",
+      "on": "kid",
+      "side": -20
+     },
+     "act": [
+      {
+       "who": "kid",
+       "t": 0.0,
+       "do": "walk",
+       "to": [
+        -0.5,
+        3.0
+       ]
+      },
+      {
+       "who": "passer",
+       "t": 0.0,
+       "do": "walk",
+       "to": [
+        -3.0,
+        1.5
+       ]
+      },
+      {
+       "who": "car",
+       "t": 0.0,
+       "do": "move",
+       "to": [
+        10.0,
+        -1.8
+       ],
+       "dur": 5.0,
+       "ease": "none"
+      },
+      {
+       "who": "figure",
+       "t": 1.0,
+       "do": "walk",
+       "to": [
+        6.5,
+        3.0
+       ]
+      }
+     ]
+    },
+    {
+     "id": "sh02",
+     "dur": 4.5,
+     "cam": {
+      "size": "fs",
+      "on": "kid",
+      "side": 30
+     },
+     "act": [
+      {
+       "who": "kid",
+       "t": 0.2,
+       "do": "rewind",
+       "span": 10,
+       "dur": 1.6,
+       "except": [
+        "figure"
+       ],
+       "cue": "rw"
+      },
+      {
+       "who": "kid",
+       "t": "@rw.end",
+       "do": "walk",
+       "to": [
+        -4.0,
+        3.0
+       ]
+      },
+      {
+       "who": "figure",
+       "t": "@rw.end",
+       "do": "walk",
+       "to": [
+        5.0,
+        3.0
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
